@@ -1,0 +1,157 @@
+# PROGRESO — PadelDS (a 4 de noviembre de 2026)
+
+Estado del trabajo sobre animaciones y jugabilidad. Resumen de Cambios por
+versión en `CHANGELOG.md`.
+
+**v0.6.2 (7 de noviembre de 2026) — jugadores humanos y pelota en la mano:**
+el masculino (Xbot) recibe la **cara trasplantada** del avatar de ReadyPlayerMe
+(ojos, nariz, boca y bigote reales) sobre su cuerpo atlético; se oculta la malla
+de articulaciones que le daba aspecto de robot y se le añaden pelo y cuello. La
+ropa se pinta por **hueso** (polo largo, short a la rodilla) y en la mujer se
+**tiñe la textura** de la ropa (antes salía con su armadura oscura). La pelota del
+saque se ve **en la mano** del sacador, con la pose reglamentaria. Halo de dos
+anillos para ver quién manda. 619 comprobaciones en 19 ficheros, 0 fallos.
+Detalle en `CHANGELOG.md`.
+
+**v0.4.1 (6 de noviembre de 2026) — jugabilidad, animaciones y gráficos:**
+el **sacador ahora saca desde detrás de la línea** (x = −10,2 m; antes lo hacía
+desde x = −6 m, dentro del campo), el saque bota dentro del cuadro, el rally es
+medible (8-10 contactos por punto, 5-10 s, pelota a 9-11 m/s),
+doble bote que ya puntúa a quien golpea, cámara predictiva, pelvis y cabeza
+animadas, antialias y sombras en calidad media y equipamiento con brillo.
+541 comprobaciones en 17 ficheros + E2E 13/13. Detalle en `CHANGELOG.md`.
+
+## Cómo medir la jugabilidad (instrumentos)
+```bash
+node test/banco_jugabilidad.mjs intermedio 20   # contactos, duración, velocidad...
+node test/partido_completo.mjs intermedio 40    # ¿el partido avanza? ¿se cuelga?
+node test/camara_encuadre.mjs                   # % de frames con la pelota fuera
+```
+
+**v0.4.0 (4 de noviembre de 2026) — identidad visual y técnica de pádel:**
+saque reglamentario (bote antes del contacto, por debajo de la cintura), pala de
+pádel sólida y perforada con la empuñadura dentro de la mano, pelota con fieltro
+y costuras, y personajes con cuerpo deportivo. 17 ficheros de prueba,
+**537 comprobaciones, 0 fallos** + E2E 13/13. Detalle en `CHANGELOG.md` y
+`docs/MODELOS_Y_RECURSOS.md`.
+
+## Hecho y verificado
+
+| Bloque | Estado | Prueba |
+|---|---|---|
+| Rotación reglamentaria del saque | hecho | `saque_rotacion_prueba` 30/30 + `e2e:rotacion` 13/13 |
+| Fase 1 — desplazamientos (locomoción, dt real, frenada, bob) | hecho | `personaje_prueba` 68/68 |
+| Fase 2 — pala (muñeca, cara orientada, acompañamiento) | hecho | `personaje_prueba` 68/68 |
+| Fase 3 — saque animado (una timeline, pelota en la mano) | hecho | `saque_gesto_prueba` 24/24 |
+| **Fase 4 — contacto real de la pala** | hecho | `contacto_real_prueba` 18/18 |
+| Fase 5 — transiciones, recuperación, repeticiones con golpes | hecho | `transiciones_prueba` 9/9 + `repeticiones_prueba` 29/29 |
+| Identidad visual: saque de pádel, pala, pelota, personajes | hecho | `saque_padel_prueba` 11/11 + `personaje_prueba` 84/84 + `escena_prueba` 29/29 + `rendimiento_visual_prueba` 7/7 |
+| v0.4.1: ritmo, rally, cámara predictiva, pelvis/cabeza, gráficos | hecho | `banco_jugabilidad` + `partido_completo` + `camara_encuadre` (bancos) y toda la suite en verde |
+
+**v0.4.2 (6 de noviembre de 2026) — que caminen como personas:** cinemática
+inversa de piernas con ciclo de paso (el pie de apoyo ya no patina: se mueve el
+13 % de lo que avanza el cuerpo, antes el 98 %), proporciones humanas reales,
+tobillo a 8 cm del suelo, pie nivelado, y el sacador un metro más adelante
+(±9,4 m). 18 ficheros, **554 comprobaciones, 0 fallos**.
+
+**v0.5.0 (6 de noviembre de 2026) — personajes humanos 3D:** malla con piel
+y animaciones profesionales (Mixamo, ver RECURSOS_ASSETS.md). La cadencia del
+clip se ata a la velocidad real (el pie de apoyo no patina), los clips del
+hombre se adaptan al esqueleto de la mujer, hay clamp de planta para que ningún
+pie traspase el suelo y el cuerpo se estira/agacha para alcanzar la pelota. El
+sistema procedural sigue intacto y se usa como reserva. 19 ficheros, **601
+comprobaciones, 0 fallos**. Verificado en el juego: saque, 3 golpes y punto.
+
+**v0.4.3 (6 de noviembre de 2026) — el paso alternado:** corregido el defecto
+"las dos piernas a la vez" (estados desincronizados, clamp que modificaba el
+punto de apoyo y zancada del ciclo distinta del avance del cuerpo). Medido:
+0 frames con las dos piernas apoyadas, 100 % con una, y el pie de apoyo ya no
+patina (0 % del avance del cuerpo). 18 ficheros, **557 comprobaciones, 0 fallos**.
+
+**v0.6.0 (7 de noviembre de 2026) — deportistas de verdad:** el masculino pasa
+a ser un avatar de ReadyPlayerMe con ropa deportiva y cara (la ropa lleva el
+color del equipo), el retarget de animaciones se ha rehecho y comprobado (era
+identidad consigo mismo, las unidades y los nombres), hay zoom de cámara con
+rueda/pinza/teclas/botones y límites, el brazo recorre un arco de golpe con
+impacto a 1,2 cm de la pelota, y el pie de apoyo ya no se arrastra (bloqueo de
+planta). 19 ficheros, **614 comprobaciones, 0 fallos**.
+
+**v0.6.1 (7 de noviembre de 2026) — deportistas, no maniquíes:** los dos
+masculinos pasan a Xbot de Mixamo (49.112 triángulos, esqueleto Mixamo puro, sin
+retarget) vestidos con el color del equipo por vértices; las femeninas siguen con
+Michelle (28.106). Metalness corregido (la ropa salía cromada), IBL con
+RoomEnvironment, mapeo de tonos ACES, bloqueo de planta movido al final del frame
+(y ahora el pie se desliza 16 cm en vez de 52), pala proporcionada y el partido
+ya arranca siempre con los modelos. 19 ficheros, **614 comprobaciones, 0 fallos**.
+
+**Suite completa:** 19 ficheros, **614 comprobaciones, 0 fallos**.
+`npm run pruebas` · `npm run e2e:rotacion` (13/13, tarda ~6 min porque los
+rallies duran 5-10 s).
+
+## El cambio que más se nota (Fase 4)
+
+El contacto entre la pala y la pelota **no existía**: medido en el juego real,
+0 contactos de pala en 68 puntos. Los jugadores swingaban y la pelota seguía su
+rebote en suelo, cristal y red; aun así cada swing contaba como "golpe".
+
+Ahora el barrido conecta de verdad:
+
+| nivel | contactos/punto | duración del punto |
+|---|---|---|
+| principiante | 2,93 | 2,87 s |
+| intermedio | 4,38 | 4,91 s |
+| profesional | 4,23 | 4,28 s |
+
+(Medido en Node con semilla fija y el mismo "humano competente" de siempre, para
+que las cifras sean comparables antes/después.)
+
+## Cómo comprobarlo
+
+```bash
+cd ~/PadelDS
+npm run pruebas        # todo, sin navegador
+npm run e2e:rotacion   # navegador real, rotación de saque
+node servidor.cjs      # jugar: WASD moverse, Espacio sacar, ratón cámara
+```
+
+## Pendiente (necesita tu validación, no se puede medir aquí)
+
+1. **Vista y sensación** en tu MacBook: el rally largo (3-5 golpes), el gesto del
+   saque, la recuperación tras el golpe. El entorno de desarrollo no tiene
+   ventana de navegador visible, así que **no hay capturas PNG**: la evidencia es
+   numérica, medida dentro del juego real.
+2. **Potencia de los golpes**: los multiplicadores por tipo (plano 1,00, remate
+   1,35, dejada 0,42, globo 0,72...) ya se aplican; falta ver si se leen bien en
+   pantalla.
+3. **Ritmo**: con rallies de 3-5 golpes el punto dura 3-5 s; ¿lo quieres así de
+   largo o más corto?
+4. **Repetición**: ahora se ven los golpes; comprobar que en cámara lenta se
+   entiende la jugada.
+5. **Identidad visual (v0.4.0)**: saque reglamentario de pádel (la pelota bota y
+   se golpea después, por debajo de la cintura), la pala con agujeros y
+   empuñadura dentro de la mano, la pelota con fieltro y costuras, y los cuerpos
+   nuevos. **No hay capturas PNG en este entorno**: falta que los veas tú.
+6. **Ritmo del rally**: con rallies de 3-5 golpes el punto dura 3-5 s; ¿lo
+   quieres así de largo o más corto?
+
+## Lo que NO se ha tocado
+
+- SkateDS, MusicDetectStudio, LibraryDS, MIDI y REA: ninguno.
+- Despliegues, puertos, DNS ni configuración externa: ninguno.
+- Dependencias: sigue solo `three` (la que ya estaba).
+
+## Estructura de los ficheros de prueba
+
+```
+test/saque_rotacion_prueba.js    rotación del saque (reglamento)
+test/saque_gesto_prueba.js       Fase 3: secuencia del saque
+test/contacto_real_prueba.js     Fase 4: contacto de la pala
+test/transiciones_prueba.js      Fase 5: recuperación y repeticiones
+test/motor_prueba.js             motor completo, rally, ritmo
+test/personaje_prueba.js         personaje, locomoción, poses, IK
+test/camaras_prueba.js           cámaras (datos reales del partido)
+test/reglas_prueba.js  test/fisica_prueba.js  test/controles_prueba.js
+test/persistencia_prueba.js  test/repeticiones_prueba.js
+test/calidad_prueba.js  test/escena_prueba.js  test/torneos_prueba.js
+test/e2e_rotacion.mjs            E2E en navegador (npm run e2e:rotacion)
+```

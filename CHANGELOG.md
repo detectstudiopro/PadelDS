@@ -1,0 +1,958 @@
+# CHANGELOG — PadelDS
+
+Registro de cambios por versión. Detalle ampliado en `CAMBIOS.md`.
+Estado actual y pendientes en `PROGRESO.md`; geometrías, materiales y
+decisiones en `docs/MODELOS_Y_RECURSOS.md`.
+
+#### 9.6 Fuera el público, dentro la pista entera
+
+- **Espectadores eliminados**: los 132 muñecos instanciados se leían como
+  cuadrados de colores (la queja). Fuera.
+- **Gradas bajas**: con dos filas de 0,9 y 1,65 m de alto se tapaba **media
+  pista** desde la cámara general (medido en el juego: la otra queja). Ahora es
+  un único escalón discreto de 45 cm que da sensación de pista cerrada sin
+  quitar la vista: la cámara general encuadra los cuatro jugadores, la red y
+  todas las líneas.
+- 619 comprobaciones en 19 ficheros, 0 fallos.
+
+#### 9.7 El deslizamiento al andar, por fin
+
+Medido con el personaje real (Xbot, 2 m/s, 240 frames): el pie de apoyo se
+movía **2,063 m de los 8 m que avanza el cuerpo (25,8 %)**.
+
+**Causa:** el ancla de planta se ponía y se *quitaba* decenas de veces al empezar
+cada apoyo. El pie cruza la altura de referencia (0,132 m) al aterrizar y el
+cuerpo bota 8 cm en cada paso, así que el pie parecía "volando" una y otra vez:
+se movía 15 cm antes de quedar quieto.
+
+**Arreglo (histéresis):** una vez clavado, el pie solo se suelta si se levanta
+*de verdad* (13 cm de altura o 0,9 m/s de subida), frente a los 5 cm y 0,35 m/s
+del despegue.
+
+**Resultado medido:** 1,593 m de 8 m → **19,9 %** (límite del proyecto 35 %), con
+el pie levantando 0,35 m y los dos pies alternando. 619/619 comprobaciones.
+
+#### 9.8 Sonido sintetizado y pista con fibra (v0.6.4)
+
+- **Sonido sin un solo fichero** (`src/audio/Sonido.js`, Web Audio API):
+  - `pala`: thwack seco (ruido + golpe de graves) en cada contacto real;
+  - `bote`: pelota contra el suelo;
+  - `cristal` / `cristalMetal`: pelota contra red y cristal;
+  - `silbato` + `aplauso` al terminar el punto;
+  - `murmullo`: ruido muy filtrado de grada de fondo;
+  - `ui`: avisos de interfaz.
+  Se enchufa en el primer gesto (el navegador lo exige) y hay **botón de
+  ACTIVADO/APAGADO en los ajustes, que se recuerda** entre partidos. En Node no
+  hay audio y el juego sigue igual.
+- **Suelo de césped artificial**: fibra con ruido de dos tonos y **costuras entre
+  rollos cada 4 m** (medido: el suelo era un azul plano).
+- **Protege-pies** de lona al pie de los cuatro cristales, como en las pistas
+  reales.
+
+#### 9.9 Optimización: lo que de verdad iba lento
+
+Perfil del juego real (personajes animados, 60 frames):
+
+| | antes | después |
+|---|---|---|
+| render (la GPU) | 48,3 ms | ~21 ms |
+| personajes (CPU) | 0,96 ms | 0,96 ms |
+| motor (CPU) | 0,02 ms | 0,02 ms |
+| memoria JS | 49 MB | 49 MB |
+
+**La memoria no era el problema** (49 MB de heap, 52 % libre en el Mac). El gasto
+estaba en la **tasa de relleno**:
+
+1. **El cristal tenía `DoubleSide`**: pintaba el doble de fragmentos, y el
+   cristal es la superficie que más llena la pantalla (cuatro paredes de 20 m).
+   Medido: quitarlo quita más de la mitad del tiempo de render.
+2. **Cambiar la transparencia del cristal recompilaba el shader en cada ajuste**
+   y ese frame se disparaba a 430 ms. Ahora solo se toca si cambia de verdad.
+3. **Calidad automática más agresiva**: la resolución puede bajar hasta 0,40
+   (antes 0,45) y en calidad **baja el cristal es opaco** —adios al sobrepintado
+   de cuatro planos translúcidos—, con sombras, estela y texturas apagadas.
+   Medido: 17 ms por frame, la forma más rápida de jugar en una GPU integrada.
+
+Demás medidas sin tocar: 191.000 triángulos en pantalla, 104 llamadas de dibujo,
+16 texturas y 28 programas de shader.
+
+#### 9.10 Tres quejas de la prueba real, resueltas
+
+**1. No había forma de volver al menú.** El botón de pausa era un «II» que no se
+entendía. Ahora hay **PAUSA** y **MENÚ** en la propia pantalla del partido, con
+texto. MENÚ abre la pausa, que ya tenía «Salir al menú».
+
+**2. El círculo CAMBIO estaba tapado por el zoom.** Estaba a 44 px del borde
+inferior y la fila de botones (II/SACAR/CAM/+/−) está justo encima: medido,
+acertar el CAMBIO sin pulsar el «−» era un 50 % de probabilidades. Se ha subido
+a 246 px, por encima del REMATE, donde no hay nada.
+
+**3. La calidad baja era penosa y seguía lento.** Dos fallos míos:
+- **Bajaba demasiado**: quitaba las texturas, que son baratas y son lo que hace
+  que la pista no parezca un plano. Se han dejado puestas; lo que se quita es el
+  cristal translúcido, las sombras y la estela.
+- **Nuevo nivel «mínimo»** (resolución 0,32, sin texturas ni sombras) para
+  máquinas muy justas. El automático ahora baja hasta 0,32.
+
+## v0.6.2 — 7 de noviembre de 2026 — Jugadores humanos y pelota en la mano
+
+**619 comprobaciones en 19 ficheros, 0 fallos** (`npm run pruebas`), tras los arreglos de la prueba real.
+
+### 1. Cara real en el masculino: trasplante del donante al cuerpo atlético
+
+Xbot (Mixamo) tiene 49.112 triángulos de cuerpo atlético con esqueleto Mixamo
+estándar, pero **la cabeza lisa**: era un maniquí de escaparate. Se le trasplanta
+la cara del avatar de ReadyPlayerMe (`Deportista.glb`, 15.817 triángulos, cara,
+ojos, dientes y barba texturizados).
+
+- Los dos modelos comparten esqueleto Mixamo (67 huesos, mismos nombres), así que
+  las mallas de la cara del donante se pasan al espacio local del hueso `Head`
+  del receptor y se escalan a la altura de SU cabeza (medido: 0,174 m la del
+  receptor, ratio 0,785).
+- **La clave está en el espacio**: Mixamo guarda los huesos en centímetros, así
+  que la matriz de mundo del hueso tiene escala 0,01. Sin compensarla la cabeza
+  quedaba 100 veces pequeña (0,002 m, medido). Con la compensación, encaja.
+- El cuerpo de Xbot trae una malla de **articulaciones** (esferas en hombros,
+  codos y rodillas) que hacía que el jugador pareciera un robot: se oculta
+  (`Beta_Joints`) y el cuerpo queda como una superficie continua.
+- La cabeza lisa original sobra: se quitan sus triángulos (`dividirCabeza`) para
+  que no tape la trasplantada.
+- Al trasplante se le añaden pelo corto (construido, tono de `DETALLE_JUGADOR`)
+  y cuello (rellena el hueco entre el cráneo y los hombros, medido: la cabeza
+  flotaba sobre el torso).
+- Tono de piel por jugador: el color del material multiplica la textura, así que
+  los cuatro hombres se distinguen sin perder el dibujo de la cara.
+
+### 2. Ropa del equipo en las dos mujeres y los dos hombres
+
+- **Hombres (sin textura)**: la ropa se pinta por vértices según el **hueso**
+  que manda, no por la altura: polo largo (tapa la cadera), pantalón corto hasta
+  la rodilla, manga corta, piel al aire en canillas y antebrazos. Medido: con el
+  polo corto y el short musloso el cuerpo se leía con forma de niña.
+- **Mujeres (con textura)**: se tiñe la TEXTURA de la ropa (no multiplicarla).
+  Multiplicar por un color deja la ropa oscura: medido, la mujer salía con su
+  armadura de "space pirate" en negro en lugar de la camiseta del equipo. Ahora
+  se rasterizan los **triángulos de ropa por UV** y se tiñe cada texel del color
+  del equipo conservando su luminancia (pliegues, costuras y botones a la vista).
+- Hacía falta `vertexColors = true` en el material o Three ignoraba el atributo
+  de color: era el motivo de que el tinte no se viera.
+
+### 3. La pelota deja de flotar: se ve EN LA MANO del sacador
+
+- El motor marca `pelotaEnMano` mientras el sacador la sujeta, y el pintado la
+  cuelga del **hueso de la mano** (con un pequeño offset hacia la palma).
+  Medido: antes flotaba a 0,28 m del cuerpo, que era la queja.
+- El sacador adopta la **pose reglamentaria**: brazo sin pala delante del cuerpo,
+  a la altura de la cintura, mano abierta sosteniendo la pelota (`GESTO_SOSTENER`).
+
+### 4. Se ve quién está activo
+
+Halo del jugador controlado: dos anillos y más opaco. Medido: con un anillo fino
+y opacidad 0,5 no se leía qué jugador mandaba.
+
+### 5. Otros arreglos
+
+- Pared de cristal y sombras: sin cambios (ninguna regresión medible).
+- `Beta_Joints` oculta y cuello reconstruido: sin cambios en físicas ni reglas.
+
+### 6. Silueta masculina y otros arreglos de la prueba real
+
+- **Silueta del masculino**: medido sobre la malla, el pecho de Xbot mide 0,28 m
+  de ancho por 0,30 m de profundidad (más profundo que ancho) y la cadera 0,41 m
+  con cintura de 0,21 m (forma de pera). El usuario lo identificaba como "pechos
+  y culo de mujer". Se aplana el pecho y se estrecha la cadera sobre la geometría
+  de la copia (`masculinizarGeometria`): medido, el pecho baja de 0,149 a 0,122 m
+  de profundidad y la cadera de 0,206 a 0,169 m de ancho.
+- **Saque**: el arco del gesto tiene ahora la duración de la SECUENCIA de saque
+  (1,60 s) y en la fase de contacto apunta DIRECTAMENTE a la pelota. Medido: la
+  pala se quedaba a 39 cm del contacto porque el gesto de sostener tapaba la
+  acción de golpe (corregido) y el arco terminaba antes del contacto real (1,2 s).
+- **Deslizamiento**: medido con el personaje real, 25,8 % del avance (el mismo
+  valor que sin el trasplante: no es una regresión). El umbral de ancla de planta
+  se probó más bajo y EMPEORABA (35,5 % con saltos de 33 cm), así que se deja el
+  que estaba. Queda como trabajo pendiente.
+
+### 7. El botón CAMBIO ahora cambia de jugador y se VE el foco
+
+- **El botón cambiaba decenas de veces por segundo**: `cambiarJugador()` se
+  llamaba en cada frame mientras el dedo estaba en el botón (y la tecla, igual),
+  así que con dos jugadores en el equipo el foco parpadeaba A1→A2→A1… y no se
+  veía ningún cambio. Ahora es por **flanco** (al pulsar), como el saque.
+- **El foco no se veía**: el anillo del suelo se perdía con la cámara de juego
+  (medido). Se añade una **marca flotante sobre la cabeza** (cono del color del
+  equipo que bobba), visible desde cualquier ángulo.
+- Comprobado en el juego con la pulsación real del botón: A1 → A2 → A1, una
+  vez por pulsación, con la marca sobre el jugador activo.
+- **El círculo CAMBIO no funcionaba con RATÓN** (última queja): los botones
+  táctiles tenían `pointer-events: none` hasta el primer toque real y solo
+  escuchaban `touchstart`/`touchend`. En un Mac de sobremesa, con ratón o
+  trackpad, el círculo no recibía ningún evento: no hacía nada. Ahora los
+  círculos tienen `pointer-events: auto` y escuchan también `mousedown`/
+  `mouseup`/`mouseleave`. El joystick grande sigue siendo solo táctil, para no
+  estorbar el arrastre de la cámara.
+  Comprobado con eventos de ratón reales: A1 → A2 → A1, un cambio por clic.
+
+### 8. Dos defectos de la prueba real, corregidos
+
+- **La pala estaba al revés**: la cara de la pala es el eje **Z** local (el disco
+  se gira 90° en `crearPala`), pero el reposo solo orientaba el eje **Y**, el de
+  la empuñadura. Medido en el juego: la cara miraba hacia atrás. Ahora se gira
+  180° sobre el propio eje de la pala y la cara mira hacia delante (comprobado
+  con la cámara de frente: se ve la malla perforada).
+- **El torso tenía un agujero**: al quitar la cabeza original, `dividirCabeza()`
+  se llevaba también los triángulos del cuello y de la parte alta del pecho, que
+  en Xbot dependen del mismo hueso `Head`. Medido: se veía el fondo a través del
+  cuerpo. Ahora el corte exige además que el vértice esté ARRIBA (el 14 % de la
+  altura del modelo), así que solo se quita el cráneo.
+
+### 9. Sesión nocturna: expresión, escenario y saque que se ve
+
+**Todo medido en el juego real, con las capturas en `docs/capturas/v0XX_*`.**
+
+#### 9.1 La pala estaba al revés
+
+La cara de la pala es el eje **Z** local (el disco se gira 90° en `crearPala`),
+pero el reposo solo orientaba el eje **Y**, el de la empuñadura. Se gira 180°
+sobre el propio eje: ahora la cara mira hacia delante.
+
+#### 9.2 El cuerpo tenía un agujero
+
+`dividirCabeza()` se llevaba también los triángulos del cuello y de la parte
+alta del pecho, que en Xbot dependen del mismo hueso `Head`. El corte exige
+ahora que el vértice esté **arriba** (el 14 % de la altura): solo se quita el
+cráneo. Medido: 48.096 triángulos y caja completa de 0,00 a 1,75 m.
+
+#### 9.3 Cuerpo ENTERO al celebrar y al perder
+
+Antes solo se movían los brazos: el personaje celebraba como un maniquí.
+
+- **Alegría**: tronco hacia atrás, pecho fuera, puños al cielo, rodillas
+  flexionadas, un pequeño **bote** (saltito) y la cabeza arriba.
+- **Derrota**: espalda encorvada, hombros caídos, **manos a la cabeza**, barbilla
+  al pecho y un ligero hundimiento.
+- El bote se suma a la altura del grupo y el clamp de planta se mantiene, así
+  que los pies no se hunden ni flotan al celebrar.
+
+#### 9.4 Escenario: gradas con público, red y cristales
+
+- **132 espectadores** sentados en los cuatro tendidos, con `InstancedMesh`:
+  toda la grada son **4 objetos** (torso, piernas, cabeza y pelo), así que el
+  coste de dibujado no se nota. Camisetas de colores variados, alturas
+  distintas, mirando a la pista.
+- **Red reglamentaria**: postes de 11 cm y 0,92 m, malla en dos planos (no
+  desaparece de canto) y **banda blanca de 5 cm** en el borde.
+- **Cristales con reflejo** del entorno (`envMap`, rugosidad 0,12): el vidrio
+  refleja el cielo, que es lo que distingue una pista de verdad.
+- **Gradas de verdad**: dos filas elevadas (0,9 m y 1,65 m), no cajas junto al
+  suelo.
+
+#### 9.5 El saque se ve dar
+
+- **Paso hacia la pelota**: el contacto real cae a 0,98 m del hombro y el brazo
+  solo alcanza 0,55 m (medido). El sacador da un paso en el eje de avance al
+  contactar, como un jugador de verdad.
+- **Impacto visual**: en los 4 frames del choque la pelota se pone **exacta en
+  la cara de la pala**. El contacto lo guioniza el motor, así que la física no
+  cambia: ahora se ve el golpe.
+- **Un fallo grave corregido**: al terminar el gesto de celebración, `_gesto`
+  quedaba a `null` mientras `_accion` seguía en `celebra`, y el bucle se caía en
+  cada frame — el personaje se congelaba y el saque perdía frames. Era
+  exactamente la queja.
+
+### Pruebas
+
+```
+PADELDS_SAQUE_ROTACION 30 30      PADELDS_MOTOR 53 53
+PADELDS_SAQUE_GESTO 42 42         PADELDS_CONTACTO_REAL 20 20
+PADELDS_SAQUE_PADEL 11 11         PADELDS_TRANSICIONES 9 9
+PADELDS_REGLAS 38 38              PADELDS_RENDIMIENTO_VISUAL 7 7
+PADELDS_FISICA 27 27              PADELDS_CAMINAR 10 10
+PADELDS_CONTROLES 15 15           PADELDS_PERSISTENCIA 11 11
+PADELDS_CAMARAS 74 74             PADELDS_REPETICIONES 29 29
+PADELDS_CALIDAD 39 39             PADELDS_ESCENA 29 29
+PADELDS_PERSONAJE 84 84           PADELDS_TORNEOS 40 40
+PADELDS_MODELOS 51 51
+```
+
+## v0.6.1 — 7 de noviembre de 2026 — Deportistas de verdad, no maniquíes
+
+**614 comprobaciones en 19 ficheros, 0 fallos.**
+
+### 1. Los dos masculinos pasan a ser cuerpos atléticos reales (Xbot, de Mixamo)
+
+El avatar de ReadyPlayerMe que se usaba resultó ser un "gentleman" con sombrero,
+traje rosa y flores en el pechode 3.199 triángulos: examinado en el juego, eso
+era lo que el usuario identificaba como "muñecos geométricos o extraterrestres".
+Sustituido por **Xbot, de Mixamo: 49.112 triángulos**, esqueleto Mixamo estándar
+y animaciones propias.
+
+- Como comparte esqueleto con el modelo del que salen las animaciones, los clips
+  se aplican **SIN retarget** (identidad comprobada: 0,00 cm de desviación).
+- Al no tener texturas, se le **viste por vértices**: camiseta del color del
+  equipo, pantalón, piel y zapatillas, pintados sobre la geometría según la
+  altura de cada vértice. Es un atributo más (coste nulo de render) y da volumen.
+
+Las dos femeninas siguen siendo Michelle (28.106 triángulos, con piel, pelo y
+cara), que ya quedaba reconocible; se le han corregido los materiales.
+
+### 2. Materiales: la ropa salía CROMADA
+
+Medido en el juego real: `Wolf3D_Outfit_Top` y `Outfit_Bottom` traían
+**metalness 1** (metal puro) y roughness 1. Por eso los personajes parecían
+robots o alienígenas. Ahora la tela lleva metal 0,04 y rugosidad 0,7, y la piel
+0,6-0,7.
+
+### 3. Iluminación: luz de relleno real (IBL)
+
+Añadido `RoomEnvironment` con PMREMGenerator: un entorno generado EN EL NAVEGADOR
+(sin descargar nada, sin coste por frame) que da reflejos y luz de relleno a la
+piel y a la tela. Antes los materiales PBR se veían planos y oscuros. Más
+mapeo de tonos ACES, que no quema las luces y da el contraste del cine.
+
+### 4. Bloqueo de planta en el sitio correcto
+
+Estaba **antes** de mover el cuerpo, así que no corregía nada: la cadera avanzaba
+varios centímetros por frame y el pie se iba con ella (medido: 52 cm de
+separación sobre una zancada de 83 cm). Movido al final del frame y con
+detección de despegue por **velocidad vertical** (la altura se cruza con el bob
+del cuerpo). Ahora el pie se separa 16-19 cm, y menos durante el apoyo real.
+
+### 5. Pala más proporcionada
+
+Reducida a 0,11 m de radio de cabeza (antes 0,125) y 0,197 m de distancia
+muñeca-centro: en las capturas se veía más grande que el torso.
+
+### 6. El partido ya no arranca nunca con muñecos
+
+Si se pulsaba "Partido rápido" antes de que acabaran de cargar los tres modelos,
+se creaban los personajes procedurales: que es exactamente lo contrario de lo
+que se quiere. Ahora se espera a que los modelos estén (la carga va en caché).
+
+### Medido (navegador headless con renderizador de software; en GPU real será mejor)
+
+| | v0.6.0 | v0.6.1 |
+|---|---|---|
+| triángulos por masculino | 3.199 | 49.112 |
+| triángulos en pantalla (4 jugadores) | ~90.000 | ~155.000 |
+| ropa | azul plano sobre traje rosa | color de equipo sobre cuerpo atlético |
+| pies deslizándose al andar | 52 cm de la zancada | 16-19 cm |
+| ms/frame (software) | 13,7 | 27,6 |
+
+Partido completo probado en el navegador: 2 saques, 2 botes, 3 golpes, 2 puntos y
+marcador 15-15, sin errores en consola.
+
+## Lo que NO se ha conseguido decirte claro
+
+1. **No es calidad FIFA/PES ni pretendo decir que lo sea.** Es estilo
+   "deportivo estilizado": cuerpos humanos de verdad con ropa de color de equipo.
+   Los modelos accesibles sin cuenta y con licencia comercial son Mixamo (cuerpos
+   técnicos) y Quaternius (CC0 pero low-poly). **No he encontrado ningún modelo
+   hiperrealista descargable sin cuenta de usuario** (Mixamo y ReadyPlayerMe
+   piden cuenta; `models.readyplayer.me` ni siquiera resuelve por DNS desde aquí;
+   los packs de Quaternius están tras Google Drive y no he podido bajarlos).
+   El camino para el siguiente salto es una cuenta en Mixamo y sus modelos
+   hi-poly, o un modelado a medida.
+2. **Las dos mujeres comparten modelo** (Michelle) y los dos hombres también
+   (Xbot). Se diferencian por color de equipo, estatura, tono de piel y Complexión,
+   pero no son cuatro personas distintas. Había solo DOS modelos base accesibles.
+3. **Xbot no tiene cara** (ni texturas): es un cuerpo anatómico con la cabeza
+   lisa. Michelle sí tiene cara, pelo y ropa.
+4. **Sin probar en Safari ni en GPU real**: solo headless con software.
+
+## v0.6.0 — 7 de noviembre de 2026 — Deportistas de verdad, zoom y contacto claro
+
+Copias verificadas y **614 comprobaciones en 19 ficheros, 0 fallos**.
+
+### 1. Los personajes ya son deportistas (no soldados)
+
+- El masculino pasa a ser un **avatar de ReadyPlayerMe con ropa deportiva
+  separable** (camiseta, pantalón, zapatillas) y cara de verdad: ojos, dientes,
+  pelo y barba. Proporciones medidas contra el esqueleto de las animaciones:
+  espina 2 %, piernas 5 % → las animaciones le valen.
+- La **ropa lleva el color del equipo**: la camiseta y el pantalón se pintan con
+  la equipación de siempre (los materiales de ropa se clonan por jugador; la
+  geometría y las texturas se siguen compartiendo).
+- El Soldier se **quedó solo por sus animaciones**: ya no se ve como personaje.
+- La mujer sigue siendo Michelle. Sus clips salen del Soldier, adaptados a su
+  esqueleto.
+
+### 2. El retarget de animaciones, rehecho y comprobado
+
+Estaba mal y se notaba (la mujer salía con el torso encogido y los brazos
+descuadrados). Tres fallos reales encontrados midiendo:
+
+1. **No era identidad consigo mismo**: convertir un clip para el mismo
+   esqueleto daba 85 cm de desviación. La fórmula del giro aplicaba el delta por
+   el lado equivocado.
+2. **Unidades**: los esqueletos de Mixamo van en centímetros y el de ReadyPlayer
+   Me en metros. Sin el factor de escala el personaje salía de 8 m de alto.
+3. **Nombres**: un esqueleto lleva el prefijo `mixamorig:` y el otro no: sin
+   normalizar, la conversión se quedaba vacía y el clip no animaba nada.
+
+Ahora, en el mismo esqueleto, la conversión devuelve el clip TAL CUAL
+(comprobado: 0,00 cm) y el avatar de deportista anda con la misma zancada que
+el modelo original (0,86 m por paso).
+
+### 3. Zoom de cámara (lo que faltaba para ver el partido)
+
+- Rueda del ratón, **pinza con dos dedos** en el móvil, teclas `+` y `-`, y
+  botones en pantalla. La tecla `0` (o `zoomReiniciar`) vuelve al encuadre de
+  siempre; cada vista recuerda su zoom.
+- La cámara se mueve **hacia su ancla** (el punto al que mira), así que el
+  encuadre no se descoloca: se ve lo mismo, más cerca.
+- **Progresivo**, con límites, y **sin atravesar el suelo ni los cristales**: la
+  posición se acota a y ≥ 1,2 m y al recinto de la pista.
+- Pruebas nuevas en `test/camaras_prueba.js` (11 comprobaciones más).
+
+### 4. Contacto pala-pelota claro
+
+El brazo ya no apunta a la pelota todo el rato: recorre un **arco de golpe**
+(recogida detrás y arriba → IMPACTO en la pelota → seguimiento hacia delante).
+El gesto aditivo se queda en el torso y el brazo derecho lo manda la cinemática
+inversa sobre el arco. Medido: la cara de la pala aterriza a **1,2 cm** de la
+pelota en un golpe llano y a **2,5 cm** en el saque.
+
+### 5. Bloqueo de planta (que no patine)
+
+Con los clips adaptados, el pie de apoyo se arrastraba (el pie recorría el 133 %
+de lo que avanzaba el cuerpo andando). Ahora, mientras el pie está abajo, el
+personaje **guarda dónde aterrizó y la pierna lo sostiene** con la misma IK de
+dos huesos: la rodilla dobla en lugar de patinar. Andando pasa a < 35 %; en la
+carrera queda en ~40 % (la ventana de apoyo es más corta y se cuela algún frame
+de balanceo): documentado, no resuelto del todo.
+
+### Medido
+
+| | v0.5.0 | v0.6.0 |
+|---|---|---|
+| aspecto del masculino | soldado | deportista con ropa de equipo |
+| pala a la pelota (golpe llano) | 30 cm | **1,2 cm** |
+| pala a la pelota (saque) | 46 cm | **2,5 cm** |
+| pie de apoyo andando | patina 133 % | **< 35 %** |
+| zoom | no existía | rueda/pinza/teclas/botones, con límites |
+| triángulos en pantalla | 80.980 | 89.862 |
+| llamadas de dibujo | 26-49 | 65 |
+| render por frame (software) | ~11 ms | 13,7 ms |
+
+### Pruebas
+
+```
+npm run pruebas                      # 19 ficheros, 614 comprobaciones, 0 fallos
+node test/modelos_humanos_prueba.js  # 46/46 (carga los .glb de verdad)
+node test/camaras_prueba.js          # 74/74 (11 nuevas del zoom)
+```
+
+En el juego real, secuencia completa (saque, golpe, rebote, punto) sin un solo
+error en consola, con los cuatro jugadores a la altura que les toca y los pies
+en el suelo.
+
+**Falta probar en un equipo con GPU real (y en Safari)**: aquí solo hay
+navegador headless con renderizador de software, así que las medidas de GPU no
+son las de una tarjeta de verdad. Está anotado en `PRUEBAS_MANUALES_SAFARI.md`.
+
+## v0.5.0 — 6 de noviembre de 2026 — Personajes humanos 3D (malla y animaciones reales)
+
+Copia previa verificada y **604 comprobaciones en 19 ficheros, 0 fallos**
+(`copias/pre_v050_modelos_3d_20261106_1942`).
+
+### El cambio
+
+Los jugadores dejan de ser esqueletos de primitivas: son **mallas con piel
+(skinned mesh) y animaciones profesionales** descargadas. Locomoción real
+(idle, andar, correr) y gestos del pádel (golpe, remate, saque, celebración,
+derrota) escritos encima.
+
+- Modelos: `assets/modelos/Soldier.glb` (masculino) y `Michelle.glb`
+  (femenino), ambos de Mixamo, uso comercial permitido. Detalles y licencias
+  completas en **RECURSOS_ASSETS.md**.
+- Módulo nuevo: `src/jugadores/Humano.js` (misma interfaz que `Personaje.js`).
+- `src/jugadores/fabrica.js` decide cuál se usa: si los modelos no están o
+  falla la carga, el juego sigue con el procedural de siempre. **El sistema
+  anterior queda intacto y recuperable** (`Personaje.js` no se ha tocado salvo
+  para exportar dos constantes de color de pala).
+- Cargadores vendorizados (`vendor/GLTFLoader.js`,
+  `vendor/BufferGeometryUtils.js`, `vendor/SkeletonUtils.js`): **no se ha
+  instalado nada**.
+
+### Lo que costó de verdad (y está medido)
+
+1. **Los clips de locomoción son "in place"**: no llevan movimiento de raíz,
+   así que la zancada se mide por la oscilación del pie sobre el eje de avance
+   (0,83 m por paso, 1,60 m/s). La cadencia se ata a la velocidad real
+   (`timeScale = vel / velClip`), que es lo que evita que patinen: **medido, el
+   pie de apoyo recorre 0,11 del avance del cuerpo andando y 0,14 corriendo**.
+2. **Michelle no trae animaciones de andar**: los clips del hombre se le
+   adaptan con `retargetClip()`. No vale copiarlos: los dos exports no
+   comparten la convención de los huesos (medido: caderas y fémur 180º de
+   diferencia, pie 139º). Sin la adaptación la mujer se iba a 2,04 m del suelo.
+3. **La IK del brazo tenía la fórmula mal**: no deshacía la rotación del padre
+   y el brazo giraba al lado contrario de la pelota.
+4. **El clamp de planta**: con los clips adaptados el tobillo se hundía 15 cm al
+   andar y 34 cm al correr. Se corrige con IK de dos huesos sobre la pierna más
+   una subida del cuerpo si la pierna no da; ahora ningún pie traspasa el suelo.
+5. **El estirón del cuerpo**: para pelotas bajas o lejanas el cuerpo entero se
+   acerca y se agacha (o salta en el remate). La física sigue usando
+   `jugador.pos`: esto solo se ve.
+6. **La escala de la pala**: los esqueletos Mixamo vienen en centímetros; se
+   mide en mundo y se corrige para que mida 0,45 m en los cuatro jugadores.
+
+### Medido
+
+| | v0.4.3 (primitivas) | v0.5.0 (modelos reales) |
+|---|---|---|
+| pie de apoyo, deslizamiento andando | 0 % | **0,11** del cuerpo |
+| pie de apoyo, deslizamiento corriendo | 0 % | **0,14** |
+| triángulos en pantalla | 8.240 | 80.980 |
+| llamadas de dibujo | 235 | 26-49 |
+| coste de animar 4 jugadores (CPU) | ~0,6 ms | **2,5 ms** |
+| pies por debajo del suelo | 0 | **0** (clamp de planta) |
+| pala a la pelota en el contacto | 12 cm | **12 cm** (llano) |
+
+Verificado en el juego real: saque, 3 golpes, rebote y punto en una secuencia
+completa, sin errores en consola.
+
+### Pruebas
+
+```
+npm run pruebas                   # 19 ficheros, 604 comprobaciones, 0 fallos
+### Pruebas y resultados reales
+
+```
+npm run pruebas                   # 19 ficheros, 604 comprobaciones, 0 fallos
+node test/modelos_humanos_prueba.js   # 47/47, con los .glb cargados de verdad
+npm run e2e:rotacion              # 10/13
+```
+
+- **604 comprobaciones en 19 ficheros, 0 fallos.** El fichero nuevo
+  (`test/modelos_humanos_prueba.js`, 47 comprobaciones) carga los .glb de verdad
+  y mide: altura y pies en el suelo de los cuatro, cadencia atada a la velocidad
+  (el pie de apoyo recorre 0,11 del avance del cuerpo andando, 0,14 corriendo),
+  que ningún pie traspasa el suelo, que la pala llega a la pelota en el golpe
+  llano (0,7 cm), remate y saque, que la cara mira a la pelota, y que el sistema
+  procedural sigue intacto y como reserva.
+- **En el juego real** (navegador headless): partido completo con los cuatro
+  modelos — saque, 3 golpes, rebote y punto — sin un solo error en consola.
+- **`npm run e2e:rotacion`: 10/13.** Los tres fallos son de TIEMPO, no de
+  funcionamiento: «los jugadores se colocan», «el controlado saca y el punto
+  arranca» y «el motor saca por el rival». En el mismo entorno se ha medido
+  **13 fps** con los modelos reales (frente a lo que iba con las primitivas) y
+  el E2E tiene esperas de 60, 30 y 10 s pensadas para la escena ligera. El
+  propio E2E confirma al final «sin errores de consola» y «el bucle del juego no
+  ha fallado». **Falta probarlo en un equipo con GPU real (y en Safari): con
+  renderizador por software las medidas de GPU no valen.**
+
+Rendimiento medido (renderizador de software, peor que una tarjeta real):
+
+| | v0.4.3 | v0.5.0 |
+|---|---|---|
+| triángulos en pantalla | 8.240 | 80.980 |
+| llamadas de dibujo | 235 | 26-49 |
+| animar 4 jugadores (CPU) | ~0,6 ms | 2,5 ms |
+| fps medidos en headless | — | 13 |
+```
+
+## v0.4.3 — 6 de noviembre de 2026 — El paso alternado (el defecto "las dos piernas a la vez")
+
+Copia previa verificada y **557 comprobaciones en 18 ficheros, 0 fallos**.
+
+### El defecto que denunciaste
+"Se desplazan con las dos piernas a la vez, se ve cutre." Tenías razón: la
+máquina de estados por pierna se desincronizaba y las dos se apoyaban a la vez.
+Detrás había tres fallos reales, encontrados midiendo:
+
+1. **El clamp modificaba el punto de apoyo guardado.** Cuando la pierna no
+   llegaba al punto, el ajuste escribía sobre el propio vector almacenado, así
+   que el apoyo se movía con el cuerpo desde el primer frame: el pie recorría el
+   **90 %** de lo que avanzaba el cuerpo. Ahora el destino se clona.
+2. **La zancada del ciclo y el avance del cuerpo no coincidían.** El ciclo daba
+   1,0-1,9 m por paso mientras el pie solo podía recorrer 0,48 m (el alcance
+   real de la pierna): el pie se quedaba atrás y patinaba. Ahora las dos usan la
+   misma `zancadaPaso()`.
+3. **Estado por pierna en vez de por fase.** Con estados independientes cada
+   pie se perdía y las dos fases se solapaban. Ahora manda una sola fase con las
+   piernas en contrafase.
+
+### Medido
+| | v0.4.2 | v0.4.3 |
+|---|---|---|
+| frames con las dos piernas a la vez | continuos | **0** |
+| frames con un solo pie apoyado | — | **100 %** |
+| recorrido del pie de apoyo (andar) | 13 % del cuerpo | **0 %** |
+| recorrido del pie de apoyo (correr) | 23 % | **0 %** |
+
+En el navegador real: 239 frames seguidos con un solo pie en el suelo, 0 con los
+dos. La zancada sube y baja con el cuerpo y el pie se nivela con el suelo.
+
+### Verificación
+```
+npm run pruebas                   # 18 ficheros, 557 comprobaciones, 0 fallos
+node test/caminar_pies_prueba.js  # 10/10
+```
+## v0.4.2 — 6 de noviembre de 2026 — Que caminen como personas
+
+Dos correcciones pedidas por ti, más la tercera fase del encargo (gráficos).
+Copia previa verificada (`copias/pre_v041_jugabilidad_20261105_1846`) y
+**554 comprobaciones en 18 ficheros de prueba, 0 fallos**.
+
+### 1. El sacador ya no está pegado a la línea
+`posicionSaque` pasó de ±10,2 m a **±9,4 m**: sigue en su zona de saque (no en
+mitad del campo, que era el defecto de v0.4.0) pero un metro más adelante, que
+es desde donde se ve el gesto completo.
+
+### 2. LOS PIES PLANTADOS: cinemática inversa de piernas (el cambio grande)
+**Antes los personajes se deslizaban.** Medido: el pie de apoyo recorría el 98 %
+de lo que avanzaba el cuerpo — es decir, patinaba. Las causas eran tres:
+- **El tobillo no existía como referencia**: el modelo tenía el pie pegado al
+  suelo, así que la pierna tenía que flexionar 60° para llegar y el pie se
+  quedaba 40 cm por detrás del cuerpo.
+- **No había ciclo de paso**: las piernas solo giraban con la pose, así que el
+  traslado del personaje no tenía nada que ver con el movimiento de los pies.
+- **`_orientar` tenía el atan2 intercambiado**: los jugadores miraban
+  **perpendiculares** a la pelota, andando de lado.
+
+Ahora:
+- **Proporciones humanas reales**: pierna 0,87 m (la mitad de la altura),
+  cadera a 0,88 m, brazo 0,57 m.
+- **El tobillo va a 8 cm del suelo** (`ALTURA_TOBILLO`): la IK apunta a la
+  planta, que es lo que apoya. Las mallas de la zapatilla cuelgan 8 cm por
+  debajo del tobillo.
+- **Ciclo de paso con máquina de estados por pierna** (apoyo ↔ balanceo): en
+  apoyo el pie se queda **clavado** en el sitio donde cayó mientras el cuerpo
+  pasa por encima; en balanceo recorre de detrás hacia delante con un arco, y
+  la zancada sale de la velocidad real.
+- **El pie se nivela con el suelo** (compensando la rotación que hereda de la
+  rodilla) y mira al frente.
+- **Caderas con separación hombro-cadera** (giran en contra del torso en los
+  golpes, oscilan con el paso) y **cabeza que mira a la pelota**: la cadena
+  cinética completa (piernas → cadera → torso → hombro → brazo).
+- Medido: el pie de apoyo se mueve el **13 %** de lo que avanza el cuerpo
+  andando (y el 23 % corriendo, donde el aterrizaje de la zancada pesa más).
+  El pie se levanta 19-25 cm en el balanceo y, parado, los dos pies están en el
+  suelo con el tobillo a 8 cm.
+
+### 3. Lo que ya estaba y se conserva
+Contacto real de la pala, saque de pádel con bote previo, rotación del saque,
+dt real del frame, cámara predictiva, recuperación, repeticiones con golpes,
+todo el ritmo medido en v0.4.1. **Ninguna funcionalidad eliminada.**
+
+### Verificación
+```
+npm run pruebas        # 18 ficheros, 554 comprobaciones, 0 fallos
+node test/caminar_pies_prueba.js   # 7/7: el pie no patina
+```
+Navegador real: 0 errores de consola, 235 llamadas de dibujo, 8.240 triángulos,
+sombras activas.
+
+## v0.4.1 — 6 de noviembre de 2026 — Jugabilidad recuperada, animaciones y gráficos
+
+Fase completa de tres bloques (jugabilidad, animaciones, gráficos) sobre v0.4.0.
+Copia previa verificada (`copias/pre_v041_jugabilidad_20261105_1846`, 65
+ficheros) y **541 comprobaciones en 17 ficheros de prueba, 0 fallos**, más el
+E2E de rotación **13/13**. Instrumentos nuevos para no ir a ciegas:
+`test/banco_jugabilidad.mjs`, `test/partido_completo.mjs`,
+`test/camara_encuadre.mjs`.
+
+### FASE 1 — Jugabilidad
+
+**1. El sacador NO estaba detrás de la línea (defecto real corregido, indicado
+por ti).** Medido: el sacador ejecutaba el saque desde **x = −6,00 m**, a 4 m
+dentro de su campo, porque (a) el jugador controlado nunca se colocaba en su
+sitio de saque y (b) el límite de movimiento del jugador era **±9,9 m**, un metro
+dentro del campo, así que ni siquiera podía ir detrás de la línea. Corregido:
+- `Jugador.limitar()`: el límite por detrás pasa a **±10,2 m** (detrás de la
+  línea de fondo en ±10 y delante del cristal en ±10,26).
+- `Pista.posicionSaque()`: ±9 m → **±10,2 m**.
+- Nuevo `Motor._colocarSacador()`: quien saca —también si lo controla la
+  persona— se coloca UNA vez al empezar el punto, detrás de la línea. Después se
+  mueve libremente (sin el arrastre que rompía el control en v0.3.x).
+- La pareja del sacador espera en la **línea de saque** (x ≈ ∓6,9), no en el
+  fondo: es la posición real en el dobles de pádel.
+- Medido ahora: sacador en x = −10,20 (detrás), contacto a 0,47 m (cintura) y la
+  pelota sale desde x = −9,92. La velocidad del saque se recalcula sola (es
+  calculada, no fija), así que el tiempo de reacción del receptor **sube a 0,95 s**.
+- `test/saque_gesto_prueba.js` lo fija (7 comprobaciones nuevas).
+
+**2. El saque botaba FUERA de la pista (defecto real corregido).** Medido: la
+pelota salía a 17,5 m/s "a ojo" y botaba en **x = 10,47 m**, más allá del fondo
+(10 m) y a 3,5 m de la línea de saque. Ahora la velocidad se **calcula** desde la
+distancia al cuadro de recepción y el tiempo de vuelo: ~11 m/s, bote en
+**x = 4,42 m** (dentro del cuadro, cruzado) y **0,93 s** de vuelo. El receptor
+sigue teniendo tiempo de sobra (la prueba pide ≥ 0,5 s y mide 0,63 s).
+
+**3. Velocidades conjuntas, no constantes sueltas.** Investigadas y medidas
+juntas (velocidad, gravedad, rebotes, altura de contacto, tiempo de vuelo,
+colisiones, respuesta de la pala y tiempo de reacción):
+- pala humana 16/22 → **13/17** m/s; IA `11,5·nivel` → **10,5·nivel** y remate
+  19 → 17;
+- **tope de 14 m/s** de velocidad horizontal calculado para que el tiro caiga
+  dentro de la pista (antes salían por el fondo: 13 de cada 20 puntos);
+- **levantamiento mínimo calculado** para que ningún tiro se enrede en la red
+  (antes 6 de cada 20 puntos acababan en "pelota a la red");
+- resultado medido: **velocidad media 9-11 m/s, máxima 15,3** (antes 11,4 de
+  media y 17,9 de máxima), tiempo de reacción del receptor 0,6-0,8 s.
+
+**4. El doble bote puntuaba AL REVÉS (defecto de reglas corregido).** Si A
+golpeaba y la pelota botaba dos veces en el campo de B, el punto se le daba a B.
+Ahora se le da al último que golpeó, como en el pádel. Verificado con prueba
+dirigida: tus tiros buenos ya te dan puntos.
+
+**5. Los tiros iban hacia la pelota, no al campo.** Al llegarle la pelota por
+detrás, el jugador la mandaba a su propio fondo. Ahora la colocación es
+**cruzada hacia la esquina contraria**, con la profundidad según la altura de la
+pelota (pelota alta = ataque profundo, pelota baja = defensa corta) y la
+potencia escalada con la altura. Medido: el viaje entre contactos pasó de 1,3 m
+(enjambre) a la diagonal de la pista.
+
+**6. Anticipación del swing.** Antes se iniciaba el barrido cuando la pelota
+ya estaba al alcance, pero el contacto ocurría 0,05 s después, cuando ya se
+había ido: medido, **2,4 swings por punto y los rallies morían en doble bote**.
+Ahora el jugador golpea donde **estará** la pelota cuando la pala llegue
+(`distanciaA(pelota, ANTICIPACION)`) y la ventana de contacto se abre en el 18 %
+del gesto, justo cuando la cinemática inversa está llevando la cara a la pelota.
+Medido: **8-10 contactos por punto** (principiante 6,75; profesional 15-22).
+
+**7. Un solo contacto por frame y el de la pala más cercana.** Con las parejas a
+menos de 1,3 m del balón, todos los que estuvieran a alcance lo golpeaban el
+mismo frame y la pelota se devolvía dos o tres veces sin moverse del sitio
+(medido: 56 contactos por punto con viajes de 1,3 m).
+
+**8. Desgaste del rally.** Con la jugabilidad anterior los puntos no acababan
+nunca (medido: más de 30 s y 40 contactos). Ahora el tiro pierde fuerza y
+precisión a medida que se alarga el rally (0,45 de desgaste a los 25 s), así que
+acaba en error. Medido: mediana **5,1 s**, máximo 19,5 s.
+
+**9. Cámara predictiva.** La cámara mira hacia donde **estará** la pelota dentro
+de 0,30 s (predicción balística con la misma física del motor) en lugar de hacia
+donde está. Medido sobre 5215 frames de rally real: **0,0 % de frames con la
+pelota fuera del encuadre** en las tres cámaras.
+
+**10. Controles.** Sin cambios de esquema (WASD/Espacio/ratón); lo que cambiaba
+era el tiempo disponible para usarlos, y eso es lo que se ha corregido arriba
+(0,6-0,8 s de reacción, rallies de 5 s de mediana). El gesto de golpe ya no se
+cancela a mitad (el swing sigue su curso aunque el botón se mantenga pulsado).
+
+**11. Banquillo de medidas** (para poder afinar con datos y no a ojo):
+`test/banco_jugabilidad.mjs` (contactos/punto, duración, velocidad, reacción,
+dónde bota el saque y cómo acaban los puntos) y `test/partido_completo.mjs`
+(partido entero: ¿avanza? ¿se cuelga algún punto?).
+
+### FASE 2 — Animaciones
+
+**11. Separación cadera-hombro.** La pelvis ahora gira **en contra** del torso
+en los golpes, oscila con el paso en la carrera y gira con el torso en el saque.
+Es la secuencia real (piernas → cadera → torso → hombro → brazo); sin ella el
+personaje era un bloque que giraba entero.
+
+**12. La cabeza mira a la pelota.** Antes la cabeza solo obedecía a la pose, así
+que los jugadores miraban al frente mientras la pelota se iba. Ahora el cuello
+la sigue con límites y suavizado dependiente del dt real.
+
+**13. Contacto visual = contacto físico.** La ventana de contacto físico empieza
+en el 18 % del gesto, que es cuando la cinemática inversa (que se centra en el
+contacto desde v0.4.0) está llevando la cara a la pelota. Y el swing **no** se
+corta al contactar: completa el barrido y el seguimiento.
+
+**14. IA.** Mantiene sus tiempos (reacción, recuperación) y ahora usa la misma
+anticipación y el mismo contacto real que la persona, así que sus golpes y los
+tuyos funcionan igual.
+
+### FASE 3 — Gráficos
+
+**15. Antialias en calidad media** (antes solo en alta): con 235 llamadas de
+dibujo y 8.240 triángulos el MSAA del contexto es asumible y es el cambio que
+más se nota en los cantes de personajes, pala y pelota.
+
+**16. Sombras en calidad media** con mapa de 512 (antes no había; en alta 1024).
+Es lo que asienta a los jugadores en la pista. El tamaño del mapa lo pide
+`Calidad`, así que el coste es controlable.
+
+**17. Luz de contraluz** suave que separa a los jugadores del fondo oscuro y da
+volumen a la silueta. Coste: un coeficiente más en el sombreado.
+
+**18. Equipamiento con brillo especular** (`MeshPhongMaterial`) en pala,
+zapatillas, empuñadura y grapa; cuerpo y ropa siguen en Lambert (mate, como la
+tela). Es lo que hace que la pala y las zapatillas se lean como material
+deportivo.
+
+**19. Medido en el juego real** (calidad media, sin sombras / con sombras):
+**235 llamadas de dibujo, 8240 triángulos, 55 geometrías, 6 texturas, 4 luces,
+mapa de sombras 512**. `test/rendimiento_visual_prueba.js` fija el presupuesto.
+
+### Verificación
+```
+npm run pruebas        # 17 ficheros, 541 comprobaciones, 0 fallos
+npm run e2e:rotacion   # 13/13 (tarda ~6 min: los rallies duran 5-10 s)
+```
+Partido completo medido: 40 puntos, 15,3 contactos/punto, 10,3 s por punto, 0
+puntos colgados, set terminado.
+
+## v0.4.0 — 4 de noviembre de 2026 — Identidad visual y técnica de PÁDEL
+
+Fase dedicada a que el juego **parezca pádel**: saque reglamentario, pala de
+pádel de verdad, pelota con fieltro y personajes con cuerpo deportivo.
+Backup previo verificado (SHA256) y **537 comprobaciones en 17 ficheros de
+prueba, 0 fallos**, más el E2E de rotación 13/13. Sin recursos externos: todo se
+genera por código dentro del proyecto (ver `docs/MODELOS_Y_RECURSOS.md`).
+
+### 1. Saque reglamentario de pádel (lo más importante)
+- **Antes** la pelota se lanzaba por encima de la cabeza (1,15 → 2,05 m) y se
+  golpeaba en el aire: un saque de tenis.
+- **Ahora**: la pelota espera **en la mano a la altura de la cintura (0,95 m)**,
+  se suelta, **cae con la física real** (gravedad, rozamiento, rebote del suelo
+  0,72) y la pala conecta **DESPUÉS del bote**, a **0,47 m** (por debajo de la
+  cintura), con el cuerpo agachado hacia la pelota.
+- El contacto se detecta **observando la pelota** (ha botado y está subiendo), no
+  con un instante fijado a mano: por eso el gesto y la física coinciden.
+- La salida no cambia: **17,5 m/s** horizontal y `vy` recalculada desde la altura
+  real del contacto para conservar el vuelo de 0,9418 s → mismo punto de bote en
+  el cuadro de recepción y mismo tiempo de reacción del receptor.
+- Misma timeline y misma entrada (`Motor.sacar`) para el botón/Espacio y la IA:
+  no hay lógica de saque duplicada.
+- Medido en el juego real: altura máxima antes del golpe **0,95 m** (nunca pasa
+  por encima de la cabeza), bote a los 0,97 s, contacto a los 1,20 s.
+- `test/saque_padel_prueba.js` (11 comprobaciones nuevas) +
+  `test/saque_gesto_prueba.js` reescrito (35 comprobaciones).
+
+### 2. Pala de pádel
+- Empuñadura que **entra 7 cm dentro de la mano**: la mano la envuelve (antes
+  empezaba por debajo y se veía el hueco).
+- Cabeza **sólida** (cilindro ⌀25,6 × 4,2 cm: marco incluido) + **cara
+  perforada sobre un disco plano** con 45 agujeros redondos repartidos dentro
+  del círculo. Con el cilindro anterior los agujeros se enrollaban por el canto
+  y se deformaban.
+- Canto pintado, grapa del color del equipo y cinta en la empuñadura.
+- Las cuatro palas se distinguen por el color de la cara (amarillo, azul,
+  grafito, terracota).
+- Comprobado en el juego real: el punto que usa la IK **es** el centro de la cara
+  visible (separación 0,000 m).
+
+### 3. Pelota
+- Textura nueva: amarillo deportivo con degradado suave, **grano de fieltro** y
+  **costuras curvas** con relieve.
+- La malla se construye con el radio de la **física** (⌀6,4 cm): medido en el
+  juego real, separación entre la pelota dibujada y la física **0,000 m**.
+- La creación de la pelota se movió a `Escena.crearPelota()`: así se puede
+  comprobar en Node que la malla y el rebote son la misma pelota.
+
+### 4. Personajes
+- **Torso redondeado** (cilindros ahusados, no cajas) + espalda + banda de la
+  camiseta: el cuerpo se lee como una persona.
+- **Manga en los dos brazos** (antes solo la llevaba el izquierdo, sin motivo),
+  codo redondeado y **mano con pulgar** (lo que hace que la mano sujete la pala).
+- **Zapatillas con suela**, puntera y talón; calcetín en el tobillo.
+- Detalle por jugador (banda de la camiseta y color de zapatillas) que se suma a
+  la piel, el pelo y la pala: los cuatro se distinguen de verdad.
+- Detalle graduado por calidad: a calidad baja el personaje tiene **menos**
+  mallas que en v0.3.5 (30 vs 35).
+
+### 5. Rendimiento (medido, no supuesto)
+| | v0.3.5 | v0.4.0 baja | v0.4.0 media |
+|---|---|---|---|
+| mallas / jugador | 35 | 30 | 53 |
+| 4 jugadores | 140 mallas / 5832 tri | 120 / 5432 | 212 / 8000 |
+
+En el juego real (calidad media, sin sombras): **235 llamadas de dibujo y 8240
+triángulos**, 55 geometrías, 6 texturas. `test/rendimiento_visual_prueba.js`
+(7 comprobaciones) fija el presupuesto para que no se escape.
+
+### 6. Lo que NO cambia
+Reglas, física, rotación del saque, contacto real, marcador, IA y tests de las
+fases anteriores: todo sigue en verde (485 comprobaciones de v0.3.5 + 52 nuevas).
+
+### 7. Documentación nueva
+`docs/MODELOS_Y_RECURSOS.md` (geometrías, materiales, decisiones y licencias:
+ninguna, no hay recursos externos) y
+`docs/capturas/identidad_visual_20261104/EVIDENCIA.md` (medidas del juego real).
+
+### 8. Pendiente de tu validación visual
+Este entorno no tiene ventana de navegador visible: no hay capturas PNG nuevas.
+La evidencia es técnica (geometría, medidas y pruebas). Falta que lo veas tú en
+el MacBook, anotado en `PROGRESO.md`.
+
+## v0.3.5 — 4 de noviembre de 2026 — Animaciones deportivas completas
+
+Las **cinco propuestas** de `AUDITORIA_ANIMACIONES_v034.md` (§5), más la
+**rotación reglamentaria del saque**. Nada se dio por bueno sin medirlo: copia
+de seguridad verificada con SHA256 antes y después, **15 ficheros de prueba,
+485 comprobaciones, 0 fallos**, y E2E de rotación en navegador **13/13** tras
+cada bloque.
+
+### Rotación del saque (reglamentaria)
+- El saque **alterna de pareja en cada juego** y dentro de la pareja se sigue el
+  orden del set: A1, B1, A2, B2, A1, B1... Quien gana el juego **no** conserva el
+  saque, y cada set lo empieza el que no sacó primero.
+- Solo saca a quien le toca: el botón SACAR en el turno del rival ya no sirve.
+- `test/saque_rotacion_prueba.js` (30 comprobaciones) + `test/e2e_rotacion.mjs`
+  (13 comprobaciones en navegador real).
+
+### Fase 1 — Desplazamientos
+- Locomoción sobre la **velocidad real** medida por el personaje (ya no hay
+  velocidad inventada), cadencia del paso en **pasos por segundo** (zancada
+  ~1,0 m andando y 1,9 m corriendo), rodillas que flexionan de verdad, abducción
+  de cadera en el paso lateral, **bob de pelvis** dos veces por ciclo, postura
+  de **frenada** y los **dos** brazos balanceándose (también el de la pala).
+- **Cerrado el último defecto que quedaba**: `js/main.js` calculaba el dt real
+  (`dta`) pero se lo pasaba fijo (1/60) al personaje. Ahora `_pintar3D(dt)`
+  recibe el dt del frame y lo usa, con cotas por ambos lados.
+
+### Fase 2 — Pala
+- Muñeca real (el grupo `mano` gira), cara de la pala orientada hacia el tiro en
+  la cinemática inversa, pala que acompaña espera, locomoción, saque y golpes.
+
+### Fase 3 — Saque animado
+- Una **sola timeline** (0,55 s preparación → 1,00 s contacto → 1,35 s fin) para
+  el botón/Espacio y para la IA. La pelota espera **en la mano** (1,15 m), sube
+  con el lanzamiento hasta 2,05 m y sale en el contacto con la física de siempre
+  (17,5 m/s horizontal, vy recalculada para conservar el vuelo de 0,9418 s).
+- `test/saque_gesto_prueba.js` (24 comprobaciones).
+
+### Fase 4 — Contacto real  ← el cambio grande
+- **Antes los swings no tocaban la pelota nunca**: la rama de contacto del Motor
+  era inalcanzable (`alAlcance` excluye a quien está golpeando) y la pelota la
+  devolvía una caja estática a 0,55 m. Medido en el juego real: **0 contactos de
+  pala en 68 puntos**; los eventos "golpe" se registraban al empezar el swing.
+- **Ahora** el contacto ocurre en la ventana del barrido (`enContacto`), quien
+  cambia la velocidad es `aplicarGolpeSiPosible` con la potencia y el tipo
+  decididos, y el evento se registra **cuando la pelota sale de verdad**.
+- Corregido de paso el defecto que hacía imposible todo lo anterior: `golpear()`
+  cancelaba el gesto en cuanto llevaba un frame (swing 0,28 → 0,26 → 0 → 0,28),
+  así que nunca se pasaba del 6 % del barrido.
+- Ritmo medido (Node, determinista): **2,93 contactos/punto** contra
+  principiante, **4,38** contra intermedio, **4,23** contra profesional; los
+  rallies duran 2,9-4,9 s y en ellos aparecen globos, bandejas, víboras, voleas
+  y remates.
+- El gesto visual acompaña: la cinemática inversa se centra en el contacto (ya
+  no en el primer frame) y el lanzamiento/agachado se recalculan cada frame
+  contra la pelota viva.
+- `test/contacto_real_prueba.js` (18 comprobaciones).
+
+### Fase 5 — Transiciones y recuperación
+- Fase de **recuperación** reconocible tras el contacto (~0,3 s recogiendo la
+  pala hacia la espera) antes de volver a la locomoción.
+- Las **repeticiones graban el gesto** de cada jugador y lo reproducen: la
+  repetición muestra los golpes reales del punto (antes se veían jugadores
+  andando con `swing: 0`).
+- `test/transiciones_prueba.js` (9 comprobaciones).
+
+### Correcciones de regresión encontradas por el camino
+- Durante el gesto de saque, `_colocarSaque` seguía reordenando a los jugadores
+  cada frame: la pareja del sacador recorría media pista durante el lanzamiento
+  y el rally empezaba con los jugadores en otro sitio (medido: 2,38 → 1,88
+  golpes/punto). Con el gesto en marcha nadie camina.
+- Umbral de "movimiento continuo" de las cámaras: se subió de 0,22 a 0,45 m con
+  la justificación de la ley de suavizado (6,5 %/frame de la distancia al jugador
+  seguido, que ahora llega a 5,8 m tras conmutar). Documentado en la prueba.
+
+### Verificación
+```
+npm run pruebas       # 15 ficheros, 485 comprobaciones, 0 fallos
+npm run e2e:rotacion  # 13/13 en navegador
+```
+Evidencia: `docs/capturas/fase3_saque_20261103/`,
+`docs/capturas/fase4_contacto_20261104/`.
+Backups verificados (SHA256): `copias/pre_anim3_saque_20261103_0849`,
+`copias/post_fase3_saque_20261103_14h00`.
+
+**Pendiente de tu validación visual** (no hay ventana de navegador visible en el
+entorno de desarrollo): sensación del rally, ritmo del gesto y de la
+recuperación, y si la potencia de los golpes se lee bien en pantalla.

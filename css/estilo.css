@@ -1,0 +1,227 @@
+/* PadelDS — hoja de estilo única. Pensada para Safari y para i5 de 1,6 GHz:
+ * poco desenfoque, sombras baratas, todo en CSS plano. */
+
+:root {
+  --fondo: #0d1117;
+  --panel: #151d29;
+  --borde: #243247;
+  --texto: #e8eef7;
+  --suave: #9fb0c6;
+  --acento: #4f7fd4;
+  --acento-osc: #3a66ad;
+  --verde: #2fa88a;
+  --pista: #2a7fae;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--fondo); color: var(--texto);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pantalla { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.oculto { display: none !important; }
+
+/* ---------- Menús ---------- */
+.menu-caja {
+  width: min(560px, 92vw);
+  max-height: 92vh; overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--borde);
+  border-radius: 18px; padding: 26px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+}
+.logo { font-size: 44px; margin: 0 0 4px; letter-spacing: 1px; font-weight: 800; }
+.logo span { color: var(--acento); }
+.lema { color: var(--suave); font-size: 13px; margin: 0 0 22px; }
+
+.menu-opciones { display: grid; gap: 10px; }
+.menu-boton {
+  background: #1d2839; color: var(--texto);
+  border: 1px solid var(--borde); border-radius: 12px;
+  padding: 14px 18px; font-size: 16px; font-weight: 600; cursor: pointer;
+  min-height: 48px;
+}
+.menu-boton:hover:not(:disabled) { border-color: var(--acento); }
+.menu-boton:disabled { opacity: .45; cursor: default; }
+.menu-boton.primario { background: var(--acento); border-color: var(--acento); color: #fff; }
+.menu-boton.primario:hover { background: var(--acento-osc); }
+
+.menu-extra { margin-top: 14px; color: var(--suave); font-size: 12px; }
+
+/* Ajustes */
+.menu-caja h3 { margin: 20px 0 8px; font-size: 13px; color: var(--suave); text-transform: uppercase; letter-spacing: 1px; }
+.campo { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; text-align: left; }
+.campo label { font-size: 14px; color: var(--suave); }
+.campo select {
+  background: #1d2839; color: var(--texto); border: 1px solid var(--borde);
+  border-radius: 10px; padding: 10px; font-size: 15px;
+}
+.fila-botones { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.nota { color: var(--suave); font-size: 12px; }
+
+.controles-lista { display: grid; gap: 6px; }
+.control-fila {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #1d2839; border: 1px solid var(--borde); border-radius: 10px;
+  padding: 8px 12px; font-size: 14px;
+}
+.control-fila .tecla {
+  background: var(--acento); color: #fff; border-radius: 8px;
+  padding: 4px 12px; font-weight: 700; min-width: 74px; text-align: center;
+  cursor: pointer; border: 0;
+}
+.control-fila .tecla.escuchando { background: var(--verde); }
+.control-fila.conflicto { border-color: #a33; }
+.control-fila .aviso { color: #e88a92; font-size: 12px; }
+
+.ayuda-texto { text-align: left; font-size: 14px; line-height: 1.5; }
+.ayuda-texto h4 { margin: 14px 0 6px; font-size: 14px; color: var(--acento); }
+.ayuda-texto table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ayuda-texto td { border: 1px solid var(--borde); padding: 6px 8px; }
+.ayuda-texto td:first-child { background: #1d2839; font-weight: 700; width: 90px; text-align: center; }
+
+/* ---------- Juego ---------- */
+#juego { display: block; }
+#pista { position: absolute; inset: 0; }
+#pista canvas { display: block; width: 100%; height: 100%; }
+
+.hud-marcador {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: stretch; gap: 6px;
+  background: rgba(13,17,23,.86); border: 1px solid var(--borde);
+  border-radius: 12px; padding: 6px 10px; z-index: 20;
+  pointer-events: none;   /* no debe cortar el arrastre de la vista */
+}
+.hud-equipo { display: flex; align-items: baseline; gap: 6px; padding: 0 8px; }
+.hud-nombre { font-size: 10px; color: var(--suave); letter-spacing: 1px; }
+.hud-puntos { font-size: 24px; font-weight: 800; min-width: 42px; text-align: center; }
+.hud-juegos { font-size: 14px; color: var(--suave); }
+.hud-saque { font-size: 12px; color: var(--suave); align-self: center; padding-left: 8px; border-left: 1px solid var(--borde); }
+
+.hud-activo {
+  position: absolute; top: 10px; left: 12px; z-index: 20;
+  background: rgba(13,17,23,.86); border: 1px solid var(--borde);
+  border-left: 4px solid var(--acento);
+  border-radius: 10px; padding: 6px 12px; text-align: left;
+  pointer-events: none;   /* no debe cortar el arrastre de la vista */
+}
+.hud-activo-etiqueta { display: block; font-size: 9px; color: var(--suave); letter-spacing: 1px; }
+.hud-activo-nombre { font-size: 20px; font-weight: 800; }
+.hud-activo.activo-B { border-left-color: var(--verde); }
+
+.hud-aviso {
+  position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%);
+  background: rgba(13,17,23,.9); border: 1px solid var(--borde);
+  border-radius: 10px; padding: 8px 16px; font-size: 14px;
+  opacity: 0; transition: opacity .2s; z-index: 20; pointer-events: none;
+}
+.hud-aviso.visible { opacity: 1; }
+.hud-aviso.error { border-color: #a33; color: #e88a92; }
+
+/* Banda de repetición: se queda mientras dura el pase. */
+.hud-repeticion {
+  position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+  background: rgba(120, 40, 120, .88); border: 1px solid #e0a0e0;
+  border-radius: 8px; padding: 6px 14px; font-size: 13px; letter-spacing: .04em;
+  opacity: 0; transition: opacity .2s; z-index: 19; pointer-events: none;
+  white-space: nowrap;
+}
+.hud-repeticion.visible { opacity: 1; }
+
+/* ---------- Torneos ---------- */
+.torneo-progreso {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  font-size: 13px; color: var(--suave); margin-bottom: 14px;
+}
+.torneo-progreso b { color: var(--texto); font-size: 16px; }
+
+.torneo-cuadro { margin-bottom: 16px; }
+.torneo-cuadro h3 { font-size: 14px; color: var(--suave); margin: 0 0 8px; text-align: center; }
+.torneo-partido {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--borde);
+  border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px;
+}
+.torneo-partido.nuestro { border-color: #f2d21e; background: rgba(242,210,30,.07); }
+.torneo-partido.jugado { opacity: .75; }
+.torneo-equipo { flex: 1; }
+.torneo-equipo.ganador { color: #7ee0a0; font-weight: 600; }
+.torneo-marcador { font-size: 12px; color: var(--suave); white-space: nowrap; }
+.torneo-jugar {
+  background: var(--acento); color: #06121f; border: 0; border-radius: 6px;
+  padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.torneo-jugar[disabled] { opacity: .4; cursor: default; }
+.torneo-campeon { text-align: center; font-size: 16px; color: #f2d21e; margin: 6px 0 12px; }
+
+.hud-camaras { position: absolute; top: 10px; right: 12px; display: flex; gap: 6px; z-index: 20; }
+.hud-camaras button {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(13,17,23,.86); color: var(--suave);
+  border: 1px solid var(--borde); font-weight: 700; cursor: pointer;
+}
+.hud-camaras button.activa { background: var(--acento); color: #fff; border-color: var(--acento); }
+
+#botones-partido { position: absolute; bottom: 14px; right: 12px; display: flex; gap: 8px; z-index: 20; }
+/* PAUSA y MENÚ con texto: el «II» no se entendía (la queja: no había forma de
+   volver al menú desde el juego). */
+.redondo.ancho { width: auto; min-width: 58px; padding: 0 10px; border-radius: 26px; font-size: 11px; }
+.redondo {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(13,17,23,.86); color: var(--texto);
+  border: 1px solid var(--borde); font-weight: 700; font-size: 12px; cursor: pointer;
+}
+
+/* ---------- Controles táctiles ----------
+   IMPORTANTE: estas zonas son GRANDES (45%x55% y 50%x60% de la pantalla).
+   Si están siempre con `pointer-events: auto`, tapan la mitad inferior del
+   lienzo y el ratón/trackpad nunca llegan al canvas en esa zona: por eso la
+   vista "no se movía" arrastrando en Safari y en Chrome. Ahora solo se
+   activan tras el primer TOQUE real (clase `tactil--activo`, que pone en
+   marcha Tactil.js); con ratón o trackpad el lienzo queda libre. */
+.tactil { position: absolute; inset: 0; z-index: 15; pointer-events: none; }
+.tactil-joystick-zona { position: absolute; left: 0; bottom: 0; width: 45%; height: 55%; pointer-events: none; }
+.tactil.tactil--activo .tactil-joystick-zona { pointer-events: auto; }
+.tactil-joystick {
+  position: absolute; left: 50%; top: 60%; width: 110px; height: 110px;
+  margin: -55px 0 0 -55px; border-radius: 50%;
+  background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.18);
+  opacity: .55;
+}
+.tactil-joystick-palo {
+  position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
+  margin: -26px 0 0 -26px; border-radius: 50%;
+  background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.4);
+}
+.tactil-botones { position: absolute; right: 0; bottom: 0; width: 50%; height: 60%; pointer-events: none; }
+.tactil.tactil--activo .tactil-botones { pointer-events: auto; }
+/* Los CÍRCULOS reciben ratón siempre (no dependen del primer toque): los
+   botones GOLPE, REMATE y CAMBIO se tienen que poder pulsar con ratón en un Mac
+   de sobremesa. El joystick grande sigue siendo solo táctil, para no estorbar
+   el arrastre de la cámara con ratón. */
+.tactil-boton {
+  position: absolute; border-radius: 50%; pointer-events: auto; cursor: pointer;
+  background: rgba(79,127,212,.4); border: 2px solid rgba(255,255,255,.3);
+  color: #fff; font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.tactil-golpe { right: 24px; bottom: 118px; width: 84px; height: 84px; }
+.tactil-remate { right: 112px; bottom: 150px; width: 74px; height: 74px; background: rgba(47,168,138,.4); }
+/* ARRIBA, no debajo: a 44 px del borde inferior quedaba JUSTO detrás del botón
+   «−» del zoom y acertar el CAMBIO sin pulsar el zoom era un 50 % de
+   probabilidades (era la queja). */
+.tactil-cambiar { right: 24px; bottom: 246px; width: 58px; height: 58px; font-size: 10px; }
+
+/* Pantalla estrecha / móvil */
+@media (max-width: 700px) {
+  .logo { font-size: 34px; }
+  .hud-puntos { font-size: 20px; min-width: 34px; }
+  .hud-saque { display: none; }
+  .redondo { width: 46px; height: 46px; font-size: 11px; }
+}

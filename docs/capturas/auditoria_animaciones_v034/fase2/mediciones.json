@@ -1,0 +1,59 @@
+{
+ "espera": {
+  "munecaX": -0.16,
+  "munecaY": 0.1
+ },
+ "filas": [
+  {
+   "caso": "al frente",
+   "contacto": {
+    "angCara": 42,
+    "distCara": 0.084,
+    "munecaX": -0.16,
+    "munecaY": 0.1,
+    "palaX": 1.76
+   },
+   "continuacion": {
+    "angCara": 102,
+    "distCara": 0.708,
+    "munecaX": -0.333,
+    "munecaY": -0.03,
+    "palaX": 0.06
+   }
+  },
+  {
+   "caso": "izquierda-abajo",
+   "contacto": {
+    "angCara": 42,
+    "distCara": 0.095,
+    "munecaX": -0.314,
+    "munecaY": -0.015,
+    "palaX": 1.89
+   },
+   "continuacion": {
+    "angCara": 92.2,
+    "distCara": 0.487,
+    "munecaX": -0.421,
+    "munecaY": -0.095,
+    "palaX": -0.11
+   }
+  },
+  {
+   "caso": "derecha-arriba",
+   "contacto": {
+    "angCara": 36,
+    "distCara": 0.077,
+    "munecaX": -0.342,
+    "munecaY": -0.036,
+    "palaX": 1.83
+   },
+   "continuacion": {
+    "angCara": 73.1,
+    "distCara": 1.28,
+    "munecaX": -0.436,
+    "munecaY": 0.239,
+    "palaX": -0.14
+   }
+  }
+ ]
+}

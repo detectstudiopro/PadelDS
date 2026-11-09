@@ -1,0 +1,18 @@
+{
+  "name": "padelds",
+  "version": "0.6.2",
+  "description": "Padel Direct Strike - juego de padel 3D para navegador",
+  "main": "index.js",
+  "scripts": {
+    "start": "node servidor.cjs",
+    "pruebas": "node test/saque_rotacion_prueba.js && node test/saque_gesto_prueba.js && node test/saque_padel_prueba.js && node test/reglas_prueba.js && node test/fisica_prueba.js && node test/motor_prueba.js && node test/contacto_real_prueba.js && node test/transiciones_prueba.js && node test/rendimiento_visual_prueba.js && node test/caminar_pies_prueba.js && node test/controles_prueba.js && node test/persistencia_prueba.js && node test/camaras_prueba.js && node test/repeticiones_prueba.js && node test/calidad_prueba.js && node test/escena_prueba.js && node test/personaje_prueba.js && node test/torneos_prueba.js && node test/modelos_humanos_prueba.js",
+    "e2e:rotacion": "node test/e2e_rotacion.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.180.0"
+  }
+}
