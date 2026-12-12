@@ -460,7 +460,13 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  </head>
+  <script src="assets/players/coello.js"></script>
+<script src="assets/players/tapia.js"></script>
+<script src="assets/players/galan.js"></script>
+<script src="assets/players/chingotto.js"></script>
+<script src="assets/players/lebron.js"></script>
+<script src="assets/players/augsburger.js"></script>
+</head>
   <body>
     <div class="wrap">
       <header>
@@ -2123,7 +2129,7 @@
           flushRigPending();
         }, undefined, rigLoadError);
         PLAYERS.forEach(function (def) {
-          loader.load('assets/players/' + def.model + '.glb', function (gltf) {
+          loader.load(window.PLAYER_MODELS[def.model], function (gltf) {
             gltf.scene.updateMatrixWorld(true);
             // Bind-pose world position of every vertex, so kit zones are
             // painted where the body actually is (metres, facing +Z).
