@@ -1,0 +1,156 @@
+[
+ {
+  "name": "pala1",
+  "source": "SPRTCourt-A_single_padel_ball_-Elevenlabs__1.mp3",
+  "start": 0.024,
+  "dur": 0.196,
+  "gain_db": -0.6
+ },
+ {
+  "name": "pala2",
+  "source": "SPRTCourt-A_single_padel_ball_-Elevenlabs__2.mp3",
+  "start": 0,
+  "dur": 0.199,
+  "gain_db": 0.7
+ },
+ {
+  "name": "pala3",
+  "source": "SPRTCourt-A_single_padel_ball_-Elevenlabs__3.mp3",
+  "start": 0,
+  "dur": 0.253,
+  "gain_db": -0.3
+ },
+ {
+  "name": "pala4",
+  "source": "SPRTCourt-Single_crisp_padel_b-Elevenlabs.mp3",
+  "start": 0.01,
+  "dur": 0.357,
+  "gain_db": 2.8
+ },
+ {
+  "name": "pala5",
+  "source": "SPRTCourt-Single_crisp_padel_b-Elevenlabs__1.mp3",
+  "start": 0,
+  "dur": 0.168,
+  "gain_db": 0.2
+ },
+ {
+  "name": "pala6",
+  "source": "SPRTCourt-Single_sharp_padel_b-Elevenlabs.mp3",
+  "start": 0.031,
+  "dur": 0.225,
+  "gain_db": -0.3
+ },
+ {
+  "name": "pala7",
+  "source": "SPRTCourt-A_single_padel_ball_-Elevenlabs.mp3",
+  "start": 0.121,
+  "dur": 0.9,
+  "gain_db": -0.3
+ },
+ {
+  "name": "pala8",
+  "source": "SPRTCourt-Crisp__bright__high--Elevenlabs.mp3",
+  "start": 0.099,
+  "dur": 0.615,
+  "gain_db": -0.2
+ },
+ {
+  "name": "pala9",
+  "source": "SPRTIndor-A_single_crisp__holl-Elevenlabs.mp3",
+  "start": 0.242,
+  "dur": 0.9,
+  "gain_db": -2.0
+ },
+ {
+  "name": "remate1",
+  "source": "SPRTCourt-A_single_powerful_pa-Elevenlabs.mp3",
+  "start": 0.036,
+  "dur": 0.989,
+  "gain_db": 4.2
+ },
+ {
+  "name": "remate2",
+  "source": "SPRTCourt-Heavy_topspin_tennis-Elevenlabs.mp3",
+  "start": 0.92,
+  "dur": 0.809,
+  "gain_db": 2.1
+ },
+ {
+  "name": "remate3",
+  "source": "SPRTField-A_single_realistic_h-Elevenlabs.mp3",
+  "start": 0,
+  "dur": 0.405,
+  "gain_db": -1.5
+ },
+ {
+  "name": "saque1",
+  "source": "SPRTCourt-Tennis_serve_impact_-Elevenlabs.mp3",
+  "start": 0.299,
+  "dur": 0.34,
+  "gain_db": -0.0
+ },
+ {
+  "name": "bote1",
+  "source": "SPRTCourt-Tennis_ball_bouncing-Elevenlabs.mp3",
+  "start": 0.505,
+  "dur": 0.45,
+  "gain_db": -0.9
+ },
+ {
+  "name": "bote2",
+  "source": "SPRTCourt-Single_crisp__sharp_-Elevenlabs.mp3",
+  "start": 0,
+  "dur": 0.45,
+  "gain_db": 1.0
+ },
+ {
+  "name": "bote3",
+  "source": "SPRTCourt-A_single_pressurized-Elevenlabs.mp3",
+  "start": 0,
+  "dur": 0.488,
+  "gain_db": -1.0
+ },
+ {
+  "name": "cristal1",
+  "source": "GLASImpt-A_single_padel_ball_-Elevenlabs.mp3",
+  "start": 0.099,
+  "dur": 0.202,
+  "gain_db": -0.6
+ },
+ {
+  "name": "cristal2",
+  "source": "SPRTIndor-padel_ball_hitting_t-Elevenlabs.mp3",
+  "start": 0.089,
+  "dur": 0.656,
+  "gain_db": 5.0
+ },
+ {
+  "name": "reja1",
+  "source": "FOLYMisc-Realistic_foley_soun-Elevenlabs.mp3",
+  "start": 0.139,
+  "dur": 0.676,
+  "gain_db": 3.0
+ },
+ {
+  "name": "reja2",
+  "source": "FOLYMisc-Realistic_foley_soun-Elevenlabs__1.mp3",
+  "start": 0.063,
+  "dur": 1.003,
+  "gain_db": 0.6
+ },
+ {
+  "name": "reja3",
+  "source": "FOLYMisc-Realistic_foley_soun-Elevenlabs__2.mp3",
+  "start": 0.125,
+  "dur": 1.25,
+  "gain_db": 0.8
+ },
+ {
+  "name": "aplausos-lib",
+  "source": "CRWDApls-Realistic_tennis_sta-Elevenlabs.mp3",
+  "start": 0.7,
+  "dur": 6.0,
+  "gain_db": 7.9
+ }
+]
