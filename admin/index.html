@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PadelDS Admin</title>
+<meta name="theme-color" content="#04122e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PadelDS Admin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<style>
+  :root{
+    --navy:#04122e; --navy2:#0b2a5b; --panel:#0a1f45; --line:#1d3a6e;
+    --yellow:#ffc21c; --text:#eef4ff; --muted:#9db4dd; --bad:#ff7a7a; --ok:#5eeaa0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#123a7d,var(--navy) 60%);color:var(--text);min-height:100dvh}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;align-items:center;gap:14px;padding:10px 0 18px;flex-wrap:wrap}
+  header img{width:56px;height:56px;border-radius:14px}
+  header h1{margin:0;font-size:28px;letter-spacing:2px}
+  header h1 span{color:var(--yellow)}
+  header .sub{color:var(--muted);font-size:13px;letter-spacing:2px}
+  .spacer{flex:1}
+  .card{background:rgba(10,31,69,.85);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px}
+  .card h2{margin:0 0 14px;font-size:19px}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+  input,select,textarea{width:100%;background:#061736;border:1px solid var(--line);border-radius:12px;
+    color:var(--text);padding:12px 14px;font-size:16px;font-family:inherit}
+  textarea{min-height:150px;resize:vertical;line-height:1.5}
+  button{border:0;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+  button:disabled{opacity:.5;cursor:wait}
+  .primary{background:var(--yellow);color:#071633}
+  .ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .danger{background:#ff5a5a;color:#fff}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+  .row>*{flex:1;min-width:180px}
+  .row .narrow{flex:0 0 auto;min-width:0}
+  .msg{margin-top:14px;padding:12px 14px;border-radius:12px;display:none;font-size:15px;line-height:1.45}
+  .msg.ok{display:block;background:rgba(46,160,90,.18);border:1px solid #2ea05a;color:#c9f5da}
+  .msg.bad{display:block;background:rgba(200,60,60,.16);border:1px solid #c83c3c;color:#ffd7d7}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:#061736;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .stat b{display:block;font-size:32px;color:var(--yellow)}
+  .stat span{color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-size:12px;letter-spacing:1px}
+  td.num,th.num{text-align:right}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:14px;background:#04122e}
+  .hidden{display:none!important}
+  .muted{color:var(--muted);font-size:14px;line-height:1.5}
+  #loginCard{max-width:440px;margin:8vh auto 0}
+  #loginCard img{display:block;margin:0 auto 14px;width:96px;height:96px;border-radius:22px}
+  #loginCard h2{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../icons/icon-192.png" alt="PadelDS">
+    <div>
+      <h1>PADEL<span>DS</span> ADMIN</h1>
+      <div class="sub">THE ULTIMATE PADEL EXPERIENCE</div>
+    </div>
+    <div class="spacer"></div>
+    <button id="installBtn" class="ghost hidden" type="button">Instalar app</button>
+    <button id="logoutBtn" class="ghost hidden" type="button">Salir</button>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginCard" class="card">
+    <img src="../icons/icon-512.png" alt="PadelDS Admin">
+    <h2>Acceso administrador</h2>
+    <p class="muted" style="text-align:center">Solo para Albert. Inicia sesión con tu cuenta de Supabase Auth.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" autocomplete="username" value="detect.studio.pro@gmail.com" required>
+      <label for="loginPass">Contraseña</label>
+      <input id="loginPass" type="password" autocomplete="current-password" required>
+      <div style="margin-top:18px"><button id="loginBtn" class="primary" type="submit" style="width:100%">Entrar</button></div>
+    </form>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <!-- PANEL -->
+  <main id="panel" class="hidden">
+    <section class="card">
+      <h2>📊 Panel</h2>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">–</b><span>Contactos totales</span></div>
+        <div class="stat"><b id="stConsented">–</b><span>Con consentimiento</span></div>
+        <div class="stat"><b id="stEmail">–</b><span>Con email</span></div>
+        <div class="stat"><b id="stPhone">–</b><span>Con teléfono</span></div>
+      </div>
+      <p class="muted" id="byLang"></p>
+      <h2 style="margin-top:22px">🏆 Ranking Top 10</h2>
+      <div id="rankingBox"><p class="muted">Cargando…</p></div>
+      <div class="row" style="margin-top:16px">
+        <div class="narrow"><button id="refreshBtn" class="ghost" type="button">Actualizar</button></div>
+        <div class="narrow"><button id="recipientsBtn" class="ghost" type="button">Ver destinatarios</button></div>
+      </div>
+      <div id="recipientsBox" class="hidden" style="margin-top:14px"></div>
+      <div id="dashMsg" class="msg"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>✉️ Nueva campaña</h2>
+        <div class="row">
+          <div>
+            <label for="template">Plantilla</label>
+            <select id="template">
+              <option value="novedades">Novedades</option>
+              <option value="clasificacion">Clasificación semanal</option>
+              <option value="torneo">Torneo</option>
+              <option value="bienvenida">Bienvenida</option>
+            </select>
+          </div>
+          <div>
+            <label for="lang">Idioma</label>
+            <select id="lang">
+              <option value="ca">Català</option>
+              <option value="es" selected>Castellano</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+        <label for="subject">Asunto</label>
+        <input id="subject" type="text">
+        <label for="title">Título</label>
+        <input id="title" type="text">
+        <label for="body">Texto (usa {{nick}} para personalizar)</label>
+        <textarea id="body"></textarea>
+        <div class="row">
+          <div><label for="buttonText">Texto del botón</label><input id="buttonText" type="text"></div>
+          <div><label for="buttonUrl">Enlace del botón</label><input id="buttonUrl" type="url"></div>
+        </div>
+        <label for="audience">Audiencia</label>
+        <select id="audience">
+          <option value="all">Todos los consentidos con email</option>
+          <option value="ca">Solo català</option>
+          <option value="es">Solo castellano</option>
+          <option value="en">Only English</option>
+        </select>
+        <label for="testEmail">Correo de prueba</label>
+        <input id="testEmail" type="email" value="detect.studio.pro@gmail.com">
+        <div class="row" style="margin-top:18px">
+          <div class="narrow"><button id="testBtn" class="ghost" type="button">Enviar prueba</button></div>
+          <div class="narrow"><button id="sendBtn" class="primary" type="button">Enviar a consentidos</button></div>
+        </div>
+        <div id="sendMsg" class="msg"></div>
+      </section>
+
+      <section class="card">
+        <h2>👀 Vista previa</h2>
+        <iframe id="preview" title="Vista previa del correo"></iframe>
+        <p class="muted">Así se verá el correo. En la clasificación, la tabla Top 10 se rellena con datos reales al enviar.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+"use strict";
+const SUPABASE_URL = "https://nyxrcbmakzrvisfgdttw.supabase.co";
+const PUBLISHABLE_KEY = "sb_publishable_eLjXAV_ps06Z7BoDJY71ew_37hrc451";
+const ADMIN_EMAIL = "detect.studio.pro@gmail.com";
+const API_URL = SUPABASE_URL + "/functions/v1/admin-api";
+const GAME_URL = "https://detectstudiopro.github.io/PadelDS/";
+const ICON_URL = "https://detectstudiopro.github.io/PadelDS/icons/icon-512.png";
+
+let session = null;
+let rankingCache = [];
+
+const $ = (id) => document.getElementById(id);
+function showMsg(id, text, ok) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "msg " + (ok ? "ok" : "bad");
+}
+function esc(s) {
+  return String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
+/* ---------- Sesión Supabase Auth ---------- */
+function saveSession(s) {
+  session = s;
+  if (s) localStorage.setItem("padelds-admin-session", JSON.stringify(s));
+  else localStorage.removeItem("padelds-admin-session");
+}
+async function authRequest(path, body) {
+  const res = await fetch(SUPABASE_URL + "/auth/v1/" + path, {
+    method: "POST",
+    headers: { apikey: PUBLISHABLE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error_description || data.msg || ("Error de acceso (" + res.status + ")"));
+  return data;
+}
+async function restoreSession() {
+  try {
+    const raw = localStorage.getItem("padelds-admin-session");
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!saved.refresh_token) return false;
+    const data = await authRequest("token?grant_type=refresh_token", { refresh_token: saved.refresh_token });
+    if ((data.user?.email || "").toLowerCase() !== ADMIN_EMAIL) { saveSession(null); return false; }
+    saveSession(data);
+    return true;
+  } catch { saveSession(null); return false; }
+}
+
+/* ---------- API admin (Edge Function) ---------- */
+async function api(action, extra = {}) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      apikey: PUBLISHABLE_KEY,
+      Authorization: "Bearer " + session.access_token,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ action, ...extra }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.ok === false) throw new Error(data.error || ("Error del servidor (" + res.status + ")"));
+  return data;
+}
+
+/* ---------- Plantillas ---------- */
+const PRESETS = {
+  novedades: {
+    ca: { subject: "Novetats de PadelDS", title: "¡Novetats a PadelDS!",
+      body: "Hola {{nick}},\n\nTenim novetats a PadelDS. Entra, juga un partit i puja a la classificació.",
+      buttonText: "Jugar ara" },
+    es: { subject: "Novedades de PadelDS", title: "¡Novedades en PadelDS!",
+      body: "Hola {{nick}},\n\nTenemos novedades en PadelDS. Entra, juega un partido y sube en la clasificación.",
+      buttonText: "Jugar ahora" },
+    en: { subject: "PadelDS news", title: "News from PadelDS!",
+      body: "Hi {{nick}},\n\nWe have news at PadelDS. Jump in, play a match and climb the ranking.",
+      buttonText: "Play now" },
+  },
+  clasificacion: {
+    ca: { subject: "Classificació setmanal de PadelDS", title: "🏆 Classificació setmanal",
+      body: "Hola {{nick}},\n\nAixí va la classificació de PadelDS aquesta setmana. Qui s'atreveix a desbancar el líder?",
+      buttonText: "Jugar i pujar" },
+    es: { subject: "Clasificación semanal de PadelDS", title: "🏆 Clasificación semanal",
+      body: "Hola {{nick}},\n\nAsí va la clasificación de PadelDS esta semana. ¿Quién se atreve a desbancar al líder?",
+      buttonText: "Jugar y subir" },
+    en: { subject: "PadelDS weekly ranking", title: "🏆 Weekly ranking",
+      body: "Hi {{nick}},\n\nHere is this week's PadelDS ranking. Who dares to dethrone the leader?",
+      buttonText: "Play and climb" },
+  },
+  torneo: {
+    ca: { subject: "Nou torneig a PadelDS", title: "🎾 Nou torneig PadelDS",
+      body: "Hola {{nick}},\n\nObre un nou torneig a PadelDS. Apunta-t'hi des del joc i demostra qui mana a la pista.",
+      buttonText: "Entrar al torneig" },
+    es: { subject: "Nuevo torneo en PadelDS", title: "🎾 Nuevo torneo PadelDS",
+      body: "Hola {{nick}},\n\nAbre un nuevo torneo en PadelDS. Apúntate desde el juego y demuestra quién manda en la pista.",
+      buttonText: "Entrar al torneo" },
+    en: { subject: "New PadelDS tournament", title: "🎾 New PadelDS tournament",
+      body: "Hi {{nick}},\n\nA new PadelDS tournament is open. Join from the game and show who rules the court.",
+      buttonText: "Join the tournament" },
+  },
+  bienvenida: {
+    ca: { subject: "Benvingut a PadelDS", title: "Benvingut a PadelDS, {{nick}}!",
+      body: "Hola {{nick}},\n\nGràcies per registrar-te. Rebràs la classificació i les novetats de PadelDS. Ens veiem a la pista!",
+      buttonText: "Començar a jugar" },
+    es: { subject: "Bienvenido a PadelDS", title: "¡Bienvenido a PadelDS, {{nick}}!",
+      body: "Hola {{nick}},\n\nGracias por registrarte. Recibirás la clasificación y las novedades de PadelDS. ¡Nos vemos en la pista!",
+      buttonText: "Empezar a jugar" },
+    en: { subject: "Welcome to PadelDS", title: "Welcome to PadelDS, {{nick}}!",
+      body: "Hi {{nick}},\n\nThanks for signing up. You will receive PadelDS rankings and news. See you on court!",
+      buttonText: "Start playing" },
+  },
+};
+
+function applyPreset() {
+  const p = PRESETS[$("template").value][$("lang").value];
+  $("subject").value = p.subject;
+  $("title").value = p.title;
+  $("body").value = p.body;
+  $("buttonText").value = p.buttonText;
+  $("buttonUrl").value = GAME_URL;
+  renderPreview();
+}
+function campaign() {
+  return {
+    template: $("template").value,
+    lang: $("lang").value,
+    subject: $("subject").value.trim(),
+    title: $("title").value.trim(),
+    body: $("body").value.trim(),
+    buttonText: $("buttonText").value.trim(),
+    buttonUrl: $("buttonUrl").value.trim() || GAME_URL,
+  };
+}
+
+/* ---------- Vista previa (réplica local del HTML de la Edge Function) ---------- */
+function renderPreview() {
+  const c = campaign();
+  const bodyHtml = esc(c.body.replaceAll("{{nick}}", "Albert"))
+    .split(/\n{2,}/)
+    .map((p) => `<p style="margin:0 0 16px;font-size:16px;line-height:1.55;color:#16233f;">${p.replaceAll("\n", "<br>")}</p>`)
+    .join("");
+  let rankingHtml = "";
+  if (c.template === "clasificacion") {
+    const rows = rankingCache.length
+      ? rankingCache.map((r, i) =>
+          `<tr><td style="padding:8px 10px;border-bottom:1px solid #dbe4f5;font-weight:700;color:#0b2a5b;">${i + 1}</td>` +
+          `<td style="padding:8px 10px;border-bottom:1px solid #dbe4f5;color:#16233f;">${esc(r.nick)}</td>` +
+          `<td style="padding:8px 10px;border-bottom:1px solid #dbe4f5;text-align:right;color:#16233f;">${r.partidos}</td>` +
+          `<td style="padding:8px 10px;border-bottom:1px solid #dbe4f5;text-align:right;color:#16233f;">${r.victorias}</td>` +
+          `<td style="padding:8px 10px;border-bottom:1px solid #dbe4f5;text-align:right;font-weight:800;color:#0b2a5b;">${r.puntos}</td></tr>`).join("")
+      : `<tr><td colspan="5" style="padding:12px;color:#5b6b8c;">—</td></tr>`;
+    rankingHtml = `<h2 style="margin:24px 0 10px;font-size:20px;color:#0b2a5b;">🏆 Top 10</h2>` +
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#f4f8ff;border-radius:12px;overflow:hidden;">` +
+      `<tr><th style="padding:8px 10px;text-align:left;color:#5b6b8c;font-size:12px;">#</th>` +
+      `<th style="padding:8px 10px;text-align:left;color:#5b6b8c;font-size:12px;">Nick</th>` +
+      `<th style="padding:8px 10px;text-align:right;color:#5b6b8c;font-size:12px;">PJ</th>` +
+      `<th style="padding:8px 10px;text-align:right;color:#5b6b8c;font-size:12px;">V</th>` +
+      `<th style="padding:8px 10px;text-align:right;color:#5b6b8c;font-size:12px;">Pts</th></tr>${rows}</table>`;
+  }
+  const button = c.buttonText
+    ? `<p style="margin:26px 0 6px;text-align:center;"><a href="${esc(c.buttonUrl)}" style="display:inline-block;background:#ffc21c;color:#071633;font-weight:800;font-size:17px;text-decoration:none;padding:14px 34px;border-radius:999px;">${esc(c.buttonText)}</a></p>`
+    : "";
+  $("preview").srcdoc =
+    `<!doctype html><html><body style="margin:0;padding:0;background:#04122e;font-family:Arial,Helvetica,sans-serif;">` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#04122e;padding:24px 12px;"><tr><td align="center">` +
+    `<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:20px;overflow:hidden;">` +
+    `<tr><td style="background:linear-gradient(135deg,#04122e,#0b2a5b);padding:28px;text-align:center;">` +
+    `<img src="${ICON_URL}" width="96" height="96" alt="PadelDS" style="border-radius:22px;display:block;margin:0 auto 12px;">` +
+    `<div style="color:#ffffff;font-size:30px;font-weight:900;letter-spacing:2px;">PADEL<span style="color:#ffc21c;">DS</span></div>` +
+    `<div style="color:#bcd2ff;font-size:13px;letter-spacing:3px;margin-top:4px;">THE ULTIMATE PADEL EXPERIENCE</div></td></tr>` +
+    `<tr><td style="padding:30px 34px 10px;">` +
+    `<h1 style="margin:0 0 18px;font-size:26px;line-height:1.25;color:#0b2a5b;">${esc(c.title.replaceAll("{{nick}}", "Albert"))}</h1>` +
+    bodyHtml + rankingHtml + button +
+    `</td></tr><tr><td style="padding:20px 34px 28px;border-top:1px solid #e3ebfa;">` +
+    `<p style="margin:0;font-size:12px;color:#7a89a8;">by DetectStudio · detectstudiopro.github.io/PadelDS</p>` +
+    `</td></tr></table></td></tr></table></body></html>`;
+}
+
+/* ---------- Dashboard ---------- */
+async function loadDashboard() {
+  try {
+    const d = await api("dashboard");
+    $("stTotal").textContent = d.contacts.total;
+    $("stConsented").textContent = d.contacts.consented;
+    $("stEmail").textContent = d.contacts.withEmail;
+    $("stPhone").textContent = d.contacts.withPhone;
+    const langs = Object.entries(d.contacts.byLang || {})
+      .map(([k, v]) => `${k}: ${v}`).join(" · ");
+    $("byLang").textContent = langs ? "Consentidos por idioma — " + langs : "";
+    rankingCache = d.ranking || [];
+    $("rankingBox").innerHTML = rankingCache.length
+      ? "<table><tr><th>#</th><th>Nick</th><th class='num'>Partidos</th><th class='num'>Victorias</th><th class='num'>Puntos</th></tr>" +
+        rankingCache.map((r, i) =>
+          `<tr><td>${i + 1}</td><td>${esc(r.nick)}</td><td class="num">${r.partidos}</td><td class="num">${r.victorias}</td><td class="num"><b>${r.puntos}</b></td></tr>`).join("") +
+        "</table>"
+      : "<p class='muted'>Todavía no hay partidos en el ranking.</p>";
+    renderPreview();
+  } catch (e) {
+    showMsg("dashMsg", e.message, false);
+  }
+}
+
+async function loadRecipients() {
+  const box = $("recipientsBox");
+  try {
+    const d = await api("recipients");
+    box.classList.remove("hidden");
+    box.innerHTML = d.recipients.length
+      ? "<table><tr><th>Nick</th><th>Email</th><th>Teléfono</th><th>Idioma</th></tr>" +
+        d.recipients.map((r) =>
+          `<tr><td>${esc(r.nick)}</td><td>${esc(r.email)}</td><td>${esc(r.telefono || "—")}</td><td>${esc(r.idioma || "—")}</td></tr>`).join("") +
+        "</table>"
+      : "<p class='muted'>Nadie consentido con email todavía.</p>";
+  } catch (e) {
+    showMsg("dashMsg", e.message, false);
+  }
+}
+
+/* ---------- Envíos ---------- */
+async function withBusy(btn, fn) {
+  btn.disabled = true;
+  try { await fn(); } finally { btn.disabled = false; }
+}
+
+$("testBtn").addEventListener("click", () => withBusy($("testBtn"), async () => {
+  try {
+    const d = await api("sendtest", { ...campaign(), toEmail: $("testEmail").value.trim() });
+    showMsg("sendMsg", d.message || "Prueba enviada.", true);
+  } catch (e) { showMsg("sendMsg", e.message, false); }
+}));
+
+$("sendBtn").addEventListener("click", () => withBusy($("sendBtn"), async () => {
+  const audience = $("audience").value;
+  const label = audience === "all" ? "todos los consentidos con email" : "los consentidos de idioma " + audience;
+  if (!confirm(`¿Enviar «${$("subject").value}» a ${label}?`)) return;
+  try {
+    const d = await api("sendcampaign", { ...campaign(), audience });
+    showMsg("sendMsg", d.message + (d.failures?.length ? " Fallos: " + d.failures.join(" | ") : ""), d.failed === 0);
+  } catch (e) { showMsg("sendMsg", e.message, false); }
+}));
+
+/* ---------- Login / logout ---------- */
+function enterPanel() {
+  $("loginCard").classList.add("hidden");
+  $("panel").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  applyPreset();
+  loadDashboard();
+}
+$("loginForm").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  withBusy($("loginBtn"), async () => {
+    try {
+      const email = $("loginEmail").value.trim().toLowerCase();
+      if (email !== ADMIN_EMAIL) throw new Error("Esta cuenta no es la de administrador.");
+      const data = await authRequest("token?grant_type=password", {
+        email, password: $("loginPass").value,
+      });
+      if ((data.user?.email || "").toLowerCase() !== ADMIN_EMAIL) {
+        throw new Error("Esta cuenta no es la de administrador.");
+      }
+      saveSession(data);
+      enterPanel();
+    } catch (e) { showMsg("loginMsg", e.message, false); }
+  });
+});
+$("logoutBtn").addEventListener("click", () => {
+  saveSession(null);
+  location.reload();
+});
+$("refreshBtn").addEventListener("click", loadDashboard);
+$("recipientsBtn").addEventListener("click", loadRecipients);
+$("template").addEventListener("change", applyPreset);
+$("lang").addEventListener("change", applyPreset);
+for (const id of ["subject", "title", "body", "buttonText", "buttonUrl"]) {
+  $(id).addEventListener("input", renderPreview);
+}
+
+/* ---------- PWA ---------- */
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  $("installBtn").classList.remove("hidden");
+});
+$("installBtn").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  $("installBtn").classList.add("hidden");
+});
+
+restoreSession().then((ok) => { if (ok) enterPanel(); });
+</script>
+</body>
+</html>
