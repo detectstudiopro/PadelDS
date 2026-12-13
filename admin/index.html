@@ -38,6 +38,8 @@
   .primary{background:var(--yellow);color:#071633}
   .ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
   .danger{background:#ff5a5a;color:#fff}
+  .wa{display:inline-block;background:#25d366;color:#06351a;font-weight:800;font-size:14px;
+    text-decoration:none;padding:8px 16px;border-radius:999px;white-space:nowrap}
   .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
   .row>*{flex:1;min-width:180px}
   .row .narrow{flex:0 0 auto;min-width:0}
@@ -111,6 +113,49 @@
       <div id="dashMsg" class="msg"></div>
     </section>
 
+    <section class="card">
+      <h2>⏰ Envío automático de la clasificación</h2>
+      <p class="muted">Solo la clasificación con el Top 10 se envía sola, en el idioma de cada jugador.
+        Las novedades de la app se envían a mano cuando pulses «Enviar a consentidos».</p>
+      <label style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--text)">
+        <input id="schedEnabled" type="checkbox" checked style="width:auto"> Activar envío automático
+      </label>
+      <div class="row">
+        <div>
+          <label for="schedEvery">Cada</label>
+          <input id="schedEvery" type="number" min="1" max="52" value="1">
+        </div>
+        <div>
+          <label for="schedUnit">Unidad</label>
+          <select id="schedUnit">
+            <option value="weeks" selected>semana(s)</option>
+            <option value="days">día(s)</option>
+          </select>
+        </div>
+        <div>
+          <label for="schedWeekday">Día de la semana</label>
+          <select id="schedWeekday">
+            <option value="1" selected>Lunes</option>
+            <option value="2">Martes</option>
+            <option value="3">Miércoles</option>
+            <option value="4">Jueves</option>
+            <option value="5">Viernes</option>
+            <option value="6">Sábado</option>
+            <option value="7">Domingo</option>
+          </select>
+        </div>
+        <div>
+          <label for="schedTime">Hora</label>
+          <input id="schedTime" type="time" value="10:00">
+        </div>
+        <div class="narrow">
+          <button id="schedSaveBtn" class="primary" type="button">Guardar</button>
+        </div>
+      </div>
+      <p class="muted" id="schedInfo"></p>
+      <div id="schedMsg" class="msg"></div>
+    </section>
+
     <div class="grid">
       <section class="card">
         <h2>✉️ Nueva campaña</h2>
@@ -155,6 +200,7 @@
         <div class="row" style="margin-top:18px">
           <div class="narrow"><button id="testBtn" class="ghost" type="button">Enviar prueba</button></div>
           <div class="narrow"><button id="sendBtn" class="primary" type="button">Enviar a consentidos</button></div>
+          <div class="narrow"><button id="copyChannelBtn" class="ghost" type="button">Copiar texto para canal</button></div>
         </div>
         <div id="sendMsg" class="msg"></div>
       </section>
@@ -179,6 +225,7 @@ const ICON_URL = "https://detectstudiopro.github.io/PadelDS/icons/icon-512.png";
 
 let session = null;
 let rankingCache = [];
+let recipientsCache = null;
 
 const $ = (id) => document.getElementById(id);
 function showMsg(id, text, ok) {
@@ -292,6 +339,7 @@ function applyPreset() {
   $("buttonText").value = p.buttonText;
   $("buttonUrl").value = GAME_URL;
   renderPreview();
+  renderRecipients();
 }
 function campaign() {
   return {
@@ -303,6 +351,26 @@ function campaign() {
     buttonText: $("buttonText").value.trim(),
     buttonUrl: $("buttonUrl").value.trim() || GAME_URL,
   };
+}
+
+/* ---------- WhatsApp ---------- */
+function whatsappText(nick) {
+  const c = campaign();
+  const fill = (s) => nick
+    ? s.replaceAll("{{nick}}", nick)
+    : s.replaceAll("{{nick}}", "").replace(/ +([,!.])/g, "$1").replace(/ {2,}/g, " ");
+  return `*${fill(c.subject)}*\n\n*${fill(c.title)}*\n\n${fill(c.body)}\n\n🎾 ${GAME_URL}`;
+}
+function waPhone(raw) {
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (/^[67]/.test(d) && d.length === 9) d = "34" + d;
+  return d;
+}
+function waLink(r) {
+  const phone = waPhone(r.telefono);
+  if (!phone) return "";
+  return `https://wa.me/${phone}?text=${encodeURIComponent(whatsappText(r.nick))}`;
 }
 
 /* ---------- Vista previa (réplica local del HTML de la Edge Function) ---------- */
@@ -374,21 +442,72 @@ async function loadDashboard() {
   }
 }
 
-async function loadRecipients() {
+function renderRecipients() {
+  if (!recipientsCache) return;
   const box = $("recipientsBox");
+  box.classList.remove("hidden");
+  box.innerHTML = recipientsCache.length
+    ? "<table><tr><th>Nick</th><th>Email</th><th>Teléfono</th><th>Idioma</th><th>WhatsApp</th></tr>" +
+      recipientsCache.map((r) => {
+        const link = waLink(r);
+        const wa = link
+          ? `<a class="wa" href="${esc(link)}" target="_blank" rel="noopener">WhatsApp</a>`
+          : "—";
+        return `<tr><td>${esc(r.nick)}</td><td>${esc(r.email || "—")}</td><td>${esc(r.telefono || "—")}</td><td>${esc(r.idioma || "—")}</td><td>${wa}</td></tr>`;
+      }).join("") +
+      "</table><p class='muted'>El botón WhatsApp abre el chat con el texto de la plantilla actual ya escrito, personalizado con su nick.</p>"
+    : "<p class='muted'>Nadie consentido con email o teléfono todavía.</p>";
+}
+
+async function loadRecipients() {
   try {
     const d = await api("recipients");
-    box.classList.remove("hidden");
-    box.innerHTML = d.recipients.length
-      ? "<table><tr><th>Nick</th><th>Email</th><th>Teléfono</th><th>Idioma</th></tr>" +
-        d.recipients.map((r) =>
-          `<tr><td>${esc(r.nick)}</td><td>${esc(r.email)}</td><td>${esc(r.telefono || "—")}</td><td>${esc(r.idioma || "—")}</td></tr>`).join("") +
-        "</table>"
-      : "<p class='muted'>Nadie consentido con email todavía.</p>";
+    recipientsCache = d.recipients;
+    renderRecipients();
   } catch (e) {
     showMsg("dashMsg", e.message, false);
   }
 }
+
+/* ---------- Envío automático de la clasificación ---------- */
+function schedWeekdayState() {
+  $("schedWeekday").disabled = $("schedUnit").value !== "weeks";
+}
+async function loadSchedule() {
+  try {
+    const d = await api("getconfig");
+    const c = d.config;
+    $("schedEnabled").checked = c.enabled;
+    $("schedEvery").value = c.intervalValue;
+    $("schedUnit").value = c.intervalUnit;
+    $("schedWeekday").value = String(c.weekday);
+    $("schedTime").value =
+      String(c.hour).padStart(2, "0") + ":" + String(c.minute).padStart(2, "0");
+    schedWeekdayState();
+    $("schedInfo").textContent =
+      (d.configured ? "" : "Aún no has guardado la configuración: hasta que pulses Guardar no se enviará nada automático. ") +
+      (d.lastSent ? "Último envío automático: " + d.lastSent + "." : "Todavía no ha habido ningún envío automático.");
+  } catch (e) {
+    showMsg("schedMsg", e.message, false);
+  }
+}
+$("schedUnit").addEventListener("change", schedWeekdayState);
+$("schedSaveBtn").addEventListener("click", () => withBusy($("schedSaveBtn"), async () => {
+  const [hour, minute] = ($("schedTime").value || "10:00").split(":").map(Number);
+  const config = {
+    enabled: $("schedEnabled").checked,
+    intervalValue: Math.min(52, Math.max(1, Math.trunc(Number($("schedEvery").value)) || 1)),
+    intervalUnit: $("schedUnit").value,
+    weekday: Number($("schedWeekday").value),
+    hour: hour || 0,
+    minute: minute || 0,
+  };
+  try {
+    const d = await api("saveconfig", { config });
+    showMsg("schedMsg", d.message || "Configuración guardada.", true);
+    loadSchedule();
+  } catch (e) { showMsg("schedMsg", e.message, false); }
+}));
 
 /* ---------- Envíos ---------- */
 async function withBusy(btn, fn) {
@@ -413,6 +532,21 @@ $("sendBtn").addEventListener("click", () => withBusy($("sendBtn"), async () => 
   } catch (e) { showMsg("sendMsg", e.message, false); }
 }));
 
+$("copyChannelBtn").addEventListener("click", async () => {
+  const text = whatsappText(null);
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  showMsg("sendMsg", "Texto copiado. Pégalo en tu canal de WhatsApp.", true);
+});
+
 /* ---------- Login / logout ---------- */
 function enterPanel() {
   $("loginCard").classList.add("hidden");
@@ -420,6 +554,7 @@ function enterPanel() {
   $("logoutBtn").classList.remove("hidden");
   applyPreset();
   loadDashboard();
+  loadSchedule();
 }
 $("loginForm").addEventListener("submit", (ev) => {
   ev.preventDefault();
@@ -447,7 +582,7 @@ $("recipientsBtn").addEventListener("click", loadRecipients);
 $("template").addEventListener("change", applyPreset);
 $("lang").addEventListener("change", applyPreset);
 for (const id of ["subject", "title", "body", "buttonText", "buttonUrl"]) {
-  $(id).addEventListener("input", renderPreview);
+  $(id).addEventListener("input", () => { renderPreview(); renderRecipients(); });
 }
 
 /* ---------- PWA ---------- */

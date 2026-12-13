@@ -54,6 +54,90 @@ envía desde servidores de Supabase con IP variable.
 5. Cuando quieras, **Enviar a consentidos** manda la campaña solo a jugadores
    con consentimiento y email (puedes filtrar por idioma).
 
+## 5. Envío automático de la clasificación (parametrizable)
+
+La clasificación con el Top 10 se puede enviar sola, en el idioma de cada
+jugador consentido con email. La frecuencia se configura desde el propio
+admin, en la sección **«Envío automático de la clasificación»**: activar o
+desactivar, cada X días o X semanas, día de la semana si es semanal, y hora.
+Las **novedades de la app no tienen automatismo**: se envían a mano cuando
+pulses «Enviar a consentidos».
+
+Cómo funciona: pg_cron llama a la función **cada día a las 09:00 UTC**
+(10:00 en España en invierno, 11:00 en verano) y la función decide si ese
+día toca enviar según tu configuración y la última fecha de envío, guardadas
+en la tabla `admin_config`. Si no toca, si está desactivado, si no hay
+ranking o si no hay consentidos, no envía nada.
+
+Pasos, una sola vez:
+
+1. **Crea la tabla de configuración.** En Supabase → **SQL Editor**:
+
+```sql
+create table if not exists public.admin_config (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.admin_config enable row level security;
+grant select, insert, update on public.admin_config to service_role;
+```
+
+   Sin políticas para anon/authenticated: solo la Edge Function, con la clave
+   de servicio, puede leer y escribir la configuración.
+
+2. **Crea el secreto del cron.** Genera una cadena larga y aleatoria (por
+   ejemplo con tu gestor de contraseñas) y añádela en Supabase →
+   **Edge Functions → Secrets**:
+   - Nombre: `CRON_SECRET`
+   - Valor: esa cadena. No la pongas en ningún archivo ni en el chat.
+
+3. **Actualiza la función**: pega de nuevo el contenido actual de
+   `supabase/functions/admin-api/index.ts` en el editor de la función
+   `admin-api` y despliega. «Verify JWT» debe seguir **desactivado**, porque
+   el cron no inicia sesión: la acción `weekly` se protege con `CRON_SECRET`.
+
+4. **Programa la comprobación diaria.** En el **SQL Editor**, ejecuta esto
+   sustituyendo `TU_CRON_SECRET` por el mismo valor del paso 2:
+
+```sql
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+select cron.schedule(
+  'padelds-clasificacion-diaria',
+  '0 9 * * *',
+  $$
+  select net.http_post(
+    url := 'https://nyxrcbmakzrvisfgdttw.supabase.co/functions/v1/admin-api',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-cron-secret', 'TU_CRON_SECRET'
+    ),
+    body := jsonb_build_object('action', 'weekly')
+  );
+  $$
+);
+```
+
+   **pg_cron trabaja en UTC**: `0 9 * * *` es cada día a las 09:00 UTC, las
+   10:00 en España en invierno y las 11:00 en verano. La hora que configures
+   en el admin es la hora mínima de envío; como la comprobación es una vez
+   al día a esa hora, deja la hora del admin en 10:00 o antes para que el
+   envío salga en la comprobación de ese día.
+
+5. **Configura y guarda desde el admin**: entra en el panel, ajusta la
+   sección «Envío automático de la clasificación» y pulsa **Guardar**.
+   Hasta que no guardes una primera vez, no se envía nada automático.
+
+Para comprobar el cron: `select * from cron.job;` y las últimas ejecuciones
+con `select * from cron.job_run_details order by start_time desc limit 5;`
+Para quitarlo: `select cron.unschedule('padelds-clasificacion-diaria');`
+
+El secreto queda guardado en la definición del trabajo dentro de tu base de
+datos; no lo subas a GitHub ni lo compartas. Si algún día lo cambias, hay que
+actualizarlo en los dos sitios: el secret de la función y el SQL del cron.
+
 ## Seguridad
 
 - La página solo contiene la clave publicable de Supabase (la misma del juego).
@@ -61,5 +145,7 @@ envía desde servidores de Supabase con IP variable.
   Edge Function.
 - La función comprueba en cada llamada que el JWT es válido y que el email es
   `detect.studio.pro@gmail.com`; cualquier otra cuenta recibe «No autorizado».
+  La única excepción es la acción `weekly` del cron, protegida por el secreto
+  `CRON_SECRET`, que solo envía la clasificación a los consentidos.
 - Los datos de contacto siguen sin poder leerse desde el juego (tabla
   insert/update-only); solo la función, con la clave de servicio, los lee.
