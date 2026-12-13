@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
-    <title>PadelDS v3.1.2 · Joc Arcade</title>
+    <title>PadelDS v3.1.3 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -990,11 +990,11 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=3.1.2"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=3.1.3"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body>
     <div class="wrap">
       <header>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v3.1.2</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v3.1.3</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1046,7 +1046,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v3.1.2</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v3.1.3</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1127,7 +1127,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v3.1.2</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v3.1.3</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1137,7 +1137,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.3</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1158,7 +1158,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.3</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1182,7 +1182,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.3</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1200,7 +1200,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v3.1.2</p>
+          <p class="kick">PadelDS · v3.1.3</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1211,7 +1211,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v3.1.2</p>
+          <p class="kick">PadelDS · v3.1.3</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1225,7 +1225,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v3.1.2</p>
+          <p class="kick">PadelDS · v3.1.3</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1236,7 +1236,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v3.1.2</p>
+          <p class="kick">PadelDS · v3.1.3</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1258,7 +1258,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v3.1.2</p>
+          <p class="kick">PadelDS · v3.1.3</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1278,7 +1278,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v3.1.2</p>
+          <p class="kick">PadelDS · v3.1.3</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1288,7 +1288,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v3.1.2</p>
+          <p class="kick">PadelDS · v3.1.3</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1489,7 +1489,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v3.1.2</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v3.1.3</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1625,7 +1625,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v3.1.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v3.1.3', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -1671,14 +1671,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v3.1.2', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v3.1.3', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v3.1.2', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v3.1.3', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -1823,7 +1823,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v3.1.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v3.1.3', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -1869,14 +1869,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v3.1.2', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v3.1.3', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v3.1.2', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v3.1.3', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2020,7 +2020,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v3.1.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v3.1.3', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2066,14 +2066,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v3.1.2', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v3.1.3', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v3.1.2', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v3.1.3', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2457,9 +2457,9 @@
         peers: {}, peerId: null, peerNick: '', status: 'waiting',
         pendingInviteTo: null, pendingInviteFrom: null, inviteTimer: null,
         myChoice: null, peerChoice: null, readyMe: false, readyPeer: false,
-        events: [], guestInput: { tx: 0, tz: -6.3, aim: 0 }, pulses: [],
+        events: [], guestInput: { tx: 0, tz: -6.3, aim: 0, seq: 0 }, pulses: [],
         snapTimer: 0, inputTimer: 0, presenceTimer: 0, lastSnapAt: 0,
-        guestServeWait: 0, applyingRemote: false
+        guestServeWait: 0, applyingRemote: false, guestServeSeq: 0
       };
       function netOnline() { return NET.mode === 'online'; }
       function netHost() { return NET.mode === 'online' && NET.role === 'host'; }
@@ -2869,7 +2869,7 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '3.1.2';
+      var APP_VERSION = '3.1.3';
       var VOICE_MODELS = {
         ca: { m: { id: 'pau', model: 'ca_ES-upc_pau' }, f: { id: 'ona', model: 'ca_ES-upc_ona' } },
         es: { m: { id: 'davefx', model: 'es_ES-davefx' }, f: { id: 'sharvard', model: 'es_ES-sharvard' } },
@@ -6275,8 +6275,40 @@
       }
 
       // ================= Serve =================
-      function pickBySide(team, xSign) {
-        return (team[0].x * xSign >= 0) ? team[0] : team[1];
+      var serveSeq = 0;
+      function pickReceiver(team, recvXSign, recvHalfSign) {
+        // The receiver is the player whose real side (drive/revés) the
+        // diagonal box is on, not whoever happened to end the last rally
+        // standing on that side. Home x sign mirrors for the far pair.
+        for (var i = 0; i < team.length; i++) {
+          var homeSign = (team[i].def.side === 'L' ? -1 : 1) * (recvHalfSign > 0 ? 1 : -1);
+          if (homeSign === recvXSign) return team[i];
+        }
+        return (team[0].x * recvXSign >= 0) ? team[0] : team[1];
+      }
+      // Real padel serve/return formation, mirrored every point with the
+      // diagonal: server deep on his side, his partner at the net on the
+      // other side; receiver deep near the back glass in his diagonal
+      // half (room to let the serve bounce and come off the wall), his
+      // partner advanced toward the net on his own side. Nobody camps
+      // in the centre.
+      function applyServeFormation() {
+        var si = serveInfo; if (!si) return;
+        var sx = Math.sign(si.spotX);
+        si.serverPlayer.tx = si.spotX; si.serverPlayer.tz = si.sSide * 8.3;
+        si.mate.tx = -sx * 2.6; si.mate.tz = si.sSide * 2.0;
+        si.receiver.tx = -sx * 3.0; si.receiver.tz = -si.sSide * 8.7;
+        si.receiverMate.tx = sx * 2.6; si.receiverMate.tz = -si.sSide * 2.8;
+        si.seq = ++serveSeq;
+      }
+      // The serve waits until everyone has walked into formation.
+      function serveDelay() {
+        var si = serveInfo, maxD = 0;
+        [si.serverPlayer, si.mate, si.receiver, si.receiverMate].forEach(function (pl) {
+          var d = Math.sqrt((pl.tx - pl.x) * (pl.tx - pl.x) + (pl.tz - pl.z) * (pl.tz - pl.z));
+          if (d > maxD) maxD = d;
+        });
+        return clamp(0.65 + maxD / 7.5, 1.05, 2.8);
       }
       function setupServe(first) {
         var server = currentServer();
@@ -6304,9 +6336,9 @@
         }
         var sp = sTeam[score.servingSlot];
         var mate = sTeam[1 - score.servingSlot];
-        var recv = pickBySide(rTeam, Math.sign(-spotX));
+        var recv = pickReceiver(rTeam, Math.sign(-spotX), -sSide);
         var recvMate = recv === rTeam[0] ? rTeam[1] : rTeam[0];
-        serveInfo = { server: server, box: box, spotX: spotX, sSide: sSide, serverPlayer: sp, receiver: recv };
+        serveInfo = { server: server, box: box, spotX: spotX, sSide: sSide, serverPlayer: sp, mate: mate, receiver: recv, receiverMate: recvMate };
         // involvement: you serve every service game of your pair, and you
         // receive every rival serve — control moves to that player now.
         // Online the same holds mirrored for the guest pair.
@@ -6317,13 +6349,10 @@
         ball.serveNum = 1;
         ball.live = false; ball.dead = false; ball.serveShot = false;
         stats.rally = 0;
-        sp.tx = spotX; sp.tz = sSide * 8.3;
-        mate.tx = -spotX * 0.55; mate.tz = sSide * 2.4;      // server's partner at the net
-        recv.tx = -spotX * 0.8; recv.tz = -sSide * 5.0;      // diagonal receiver at the back
-        recvMate.tx = spotX * 0.55; recvMate.tz = -sSide * 2.8;
+        applyServeFormation();
         var humanServe = sp === you;
         var guestServe = netHost() && rivalPlayers.indexOf(sp) >= 0;
-        state = 'serve'; stateT = humanServe ? 0 : (guestServe ? 25 : 1.05); // guest serves when ready (25 s cap)
+        state = 'serve'; stateT = humanServe ? 0 : (guestServe ? 25 : serveDelay()); // guest serves when ready (25 s cap)
         el.btnServe.hidden = !humanServe;
         marker.visible = humanServe;
         if (marker.visible) marker.position.set((box.x0 + box.x1) / 2, 0.012, (box.z0 + box.z1) / 2);
@@ -6387,7 +6416,8 @@
           commentate('fault', {}, 1);
           ball.serveNum = 2; ball.live = false;
           showBanner(t('fault'), t('secondServe'), 1100);
-          state = 'serve'; stateT = serveInfo.serverPlayer === you ? 0 : ((netHost() && rivalPlayers.indexOf(serveInfo.serverPlayer) >= 0) ? 25 : 1.0);
+          applyServeFormation(); // everyone back into formation for the second serve
+          state = 'serve'; stateT = serveInfo.serverPlayer === you ? 0 : ((netHost() && rivalPlayers.indexOf(serveInfo.serverPlayer) >= 0) ? 25 : serveDelay());
           el.btnServe.hidden = serveInfo.serverPlayer !== you;
           marker.visible = serveInfo.serverPlayer === you;
           updateScorebug();
@@ -6977,7 +7007,8 @@
               showBanner('Let', t('letSub'), 1300);
               commentate('let', {}, 1);
               ball.live = false;
-              state = 'serve'; stateT = serveInfo.serverPlayer === you ? 0 : ((netHost() && rivalPlayers.indexOf(serveInfo.serverPlayer) >= 0) ? 25 : 1.0);
+              applyServeFormation(); // let: formation reset before the replayed serve
+              state = 'serve'; stateT = serveInfo.serverPlayer === you ? 0 : ((netHost() && rivalPlayers.indexOf(serveInfo.serverPlayer) >= 0) ? 25 : serveDelay());
               el.btnServe.hidden = serveInfo.serverPlayer !== you;
               marker.visible = serveInfo.serverPlayer === you;
               sndWhistle();
@@ -7160,11 +7191,11 @@
         if (role === 'yield') {
           var itx = incomingTarget ? incomingTarget.x : you.x;
           var itz = incomingTarget ? incomingTarget.z : you.z;
-          var cx = clamp(-itx * 0.62, -3.4, 3.4);
+          var cx = clamp(-itx * 1.05, -3.2, 3.2); // cover your own half, never invade the centre
           if (Math.abs(cx - you.x) < 1.9) cx = clamp(you.x + (cx >= you.x ? 2.3 : -2.3), -4.25, 4.25);
           if (Math.abs(cx - itx) < 1.6) cx = clamp(itx + (cx >= itx ? 2.0 : -2.0), -4.25, 4.25);
           p.tx = cx;
-          p.tz = itz > 6 ? 2.7 : 4.7; // you deep -> partner at net; you short -> partner covers the lob
+          p.tz = (itz > 6 || you.z > 6.5) ? 2.7 : 4.7; // you deep (returning) -> partner up at the net; you short -> partner covers the lob
         } else if (role === 'attack') {
           p.tx = zoneSign * 2.35; p.tz = sideSign * 3.6;
         } else if (role === 'cover') {
@@ -7196,7 +7227,7 @@
           movePlayer(gp, dt, 7.4);
           gp.faceT = Math.atan2(ball.x - gp.x, ball.z - gp.z);
           var incoming = ball.live && ball.shotBy === 'you';
-          var cx2 = clamp(-gp.x * 0.62, -3.4, 3.4);
+          var cx2 = clamp(-gp.x * 1.05, -3.2, 3.2); // guest's partner covers his own half
           if (Math.abs(cx2 - gp.x) < 1.9) cx2 = clamp(gp.x + (cx2 >= gp.x ? 2.3 : -2.3), -4.25, 4.25);
           gOther.tx = cx2;
           gOther.tz = incoming ? (gp.z < -6 ? -2.7 : -4.7) : -3.6;
@@ -7223,7 +7254,12 @@
       function moveAIToTargets(dt, speed) {
         if (netHost()) {
           var gp2 = guestPlayer();
-          if (!(state === 'serve' && serveInfo && serveInfo.serverPlayer === gp2)) {
+          // During the serve the guest walks into formation first: stale
+          // input from the previous point (sent before the guest saw this
+          // serve setup, seq mismatch) must not drag the receiver back to
+          // wherever he ended the last rally.
+          var staleServeInput = state === 'serve' && serveInfo && NET.guestInput.seq !== serveInfo.seq;
+          if (!(state === 'serve' && serveInfo && serveInfo.serverPlayer === gp2) && !staleServeInput) {
             gp2.tx = clamp(-NET.guestInput.tx, -4.55, 4.55);
             gp2.tz = clamp(-NET.guestInput.tz, -9.55, -0.65);
           }
@@ -7559,8 +7595,8 @@
             }
             if (stateT <= 0) doServe();
           }
-          movePlayer(you, dt, 7.4);
-          moveAIToTargets(dt, 6.5);
+          movePlayer(you, dt, (typeof pointerOn !== 'undefined' && pointerOn) ? 7.4 : 8.4);
+          moveAIToTargets(dt, 8.0); // jog into formation before the serve
         } else if (state === 'rally') {
           // energy
           if (energy < 1) energy = Math.min(1, energy + dt / 6);
@@ -10506,12 +10542,12 @@
       function netPulse(type) {
         if (!netGuest()) return;
         safeSend(NET.matchActions && NET.matchActions.input,
-          { tx: you.tx, tz: you.tz, aim: aimShift, pulse: type }, NET.peerId);
+          { tx: you.tx, tz: you.tz, aim: aimShift, seq: NET.guestServeSeq, pulse: type }, NET.peerId);
       }
       function applyGuestInput(data) {
         if (!data) return;
         if (typeof data.tx === 'number') {
-          NET.guestInput = { tx: data.tx, tz: data.tz, aim: data.aim || 0 };
+          NET.guestInput = { tx: data.tx, tz: data.tz, aim: data.aim || 0, seq: data.seq || 0 };
         }
         if (!data.pulse || NET.phase !== 'match') return;
         if (data.pulse === 'serve') {
@@ -10559,7 +10595,8 @@
         }
         if (serveInfo && (state === 'serve' || state === 'rally')) {
           snap.serve = { serverIdx: order.indexOf(serveInfo.serverPlayer),
-            box: serveInfo.box, serveNum: ball.serveNum };
+            box: serveInfo.box, serveNum: ball.serveNum, seq: serveInfo.seq || 0,
+            targets: order.map(function (pl) { return { x: pl.tx, z: pl.tz }; }) };
         }
         return snap;
       }
@@ -10702,6 +10739,19 @@
           var b = snap.serve.box;
           marker.position.set(-((b.x0 + b.x1) / 2) + aimShift, 0.012, -((b.z0 + b.z1) / 2));
         }
+        // New serve setup: adopt the formation spot the host assigned to
+        // the controlled player (receiver deep in his diagonal, server
+        // deep on his side) instead of keeping the previous point's
+        // target. Once per setup (seq), so dragging still overrides it.
+        if (state === 'serve' && snap.serve && snap.serve.seq &&
+            snap.serve.seq !== NET.guestServeSeq && snap.serve.targets) {
+          NET.guestServeSeq = snap.serve.seq;
+          var ft = snap.serve.targets[2 + (snap.ctrlGuest || 0)];
+          if (ft && !(typeof pointerOn !== 'undefined' && pointerOn)) {
+            you.tx = clamp(-ft.x, -4.55, 4.55);
+            you.tz = clamp(-ft.z, 0.65, 9.55);
+          }
+        }
         (snap.events || []).forEach(applyNetEvent);
         if ((state === 'point' || state === 'over') && rec.length > 45) saveLastPoint(null, '');
         if (state === 'serve') { rec = []; }
@@ -10807,7 +10857,7 @@
           NET.inputTimer += dt;
           if (NET.inputTimer >= 1 / 30) {
             NET.inputTimer = 0;
-            safeSend(NET.matchActions.input, { tx: you.tx, tz: you.tz, aim: aimShift }, NET.peerId);
+            safeSend(NET.matchActions.input, { tx: you.tx, tz: you.tz, aim: aimShift, seq: NET.guestServeSeq }, NET.peerId);
           }
           if (NET.lastSnapAt && performance.now() - NET.lastSnapAt > 8000) peerDisconnected();
         }
