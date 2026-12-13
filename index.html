@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
-    <title>PadelDS v4.0.3 · Joc Arcade</title>
+    <title>PadelDS v4.0.4 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -999,11 +999,11 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=4.0.3"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=4.0.4"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body>
     <div class="wrap">
       <header>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v4.0.3</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v4.0.4</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1055,7 +1055,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v4.0.3</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v4.0.4</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1136,7 +1136,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v4.0.3</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v4.0.4</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1146,7 +1146,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.3</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.4</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1167,7 +1167,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.3</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.4</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1191,7 +1191,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.3</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.4</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1209,7 +1209,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v4.0.3</p>
+          <p class="kick">PadelDS · v4.0.4</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1220,7 +1220,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v4.0.3</p>
+          <p class="kick">PadelDS · v4.0.4</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1234,7 +1234,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v4.0.3</p>
+          <p class="kick">PadelDS · v4.0.4</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1245,7 +1245,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v4.0.3</p>
+          <p class="kick">PadelDS · v4.0.4</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1267,7 +1267,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v4.0.3</p>
+          <p class="kick">PadelDS · v4.0.4</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1287,7 +1287,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v4.0.3</p>
+          <p class="kick">PadelDS · v4.0.4</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1297,7 +1297,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v4.0.3</p>
+          <p class="kick">PadelDS · v4.0.4</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1499,7 +1499,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v4.0.3</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v4.0.4</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1671,7 +1671,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v4.0.3', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v4.0.4', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -1717,14 +1717,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v4.0.3', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v4.0.4', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v4.0.3', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v4.0.4', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -1869,7 +1869,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v4.0.3', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v4.0.4', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -1915,14 +1915,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v4.0.3', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v4.0.4', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v4.0.3', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v4.0.4', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2066,7 +2066,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v4.0.3', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v4.0.4', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2112,14 +2112,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v4.0.3', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v4.0.4', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v4.0.3', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v4.0.4', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2682,10 +2682,11 @@
         } catch (e) { return false; }
       }
       // v4.0.3 library SFX pools (ElevenLabs sound-effects library,
-      // trimmed/normalised; provenance in sfx-lib/seleccion.json).
+      // trimmed/normalised; provenance in sfx-lib/seleccion.json);
+      // v4.0.4 adds pala10-pala26 and remate4-remate5 to the rotation.
       var LIB_SFX = {
-        pala:    [1,2,3,4,5,6,7,8,9].map(function (i) { return 'assets/voices/sfx-lib/pala' + i + '.mp3'; }),
-        remate:  [1,2,3].map(function (i) { return 'assets/voices/sfx-lib/remate' + i + '.mp3'; }),
+        pala:    [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26].map(function (i) { return 'assets/voices/sfx-lib/pala' + i + '.mp3'; }),
+        remate:  [1,2,3,4,5].map(function (i) { return 'assets/voices/sfx-lib/remate' + i + '.mp3'; }),
         saque:   ['data:application/octet-stream;base64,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LGbOp2nyOinlaDhZCmLBT/SiHpyJRpp1a1KrMq5HYhA3X1XrU5Zf6euwYwZrpwtEpskpHj5qMmrSoLkJU4VWzEuKkwlHZ7RcvOTFaSX/+5Jk6QIDzzxJCww00EhiaZ09gzpOUQ8lR6RzQRCGJWSWGJlL1TBDioxhnFKGv1GAqpQGJ+QCDHJVDCmuWNOlgMxyfLEU/9ivbd8FUoAEGAAEMEUjoZIlHnMDBwpyLOWhQBNIyzLt67BiZT8wFXCiVUj1My2CxrRK3RjElSQKrcehq5bgaekliIkFS3IusWAHoMRPJElsCNcvqqXzxBNELDpOjlCdZoSidC79YVrX5pJUjkWWj769CpAUYDtuMxWZiWoycWRkolk5rErCck0ij68y7EiQdOy0NCG6IlRKROnS0lunvAX/+qWIsO/4lAxbYCpvE2SJIVAGHgqYSmXIwAnVf1KMzUqQZxOAy0qsaqtARjDCllpBhwEYyaCqCzys9qJHtWHcY8FSQiR576kTpFVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//uSZOuOJBQ7xJMsHiRB5IjYJMMsC+yo/mewzYEKEt+Ikw2IVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7kmRAj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU='],
         bote:    [1,2,3].map(function (i) { return 'assets/voices/sfx-lib/bote' + i + '.mp3'; }),
         cristal: [1,2].map(function (i) { return 'assets/voices/sfx-lib/cristal' + i + '.mp3'; }),
@@ -3308,7 +3309,7 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '4.0.2';
+      var APP_VERSION = '4.0.4';
       // v4.0.0 real commentator voices (ElevenLabs): Roger + Eli in
       // Catalan, Bernardo + Eli in Spanish, George + Eli in English.
       var VOICE_MODELS = {

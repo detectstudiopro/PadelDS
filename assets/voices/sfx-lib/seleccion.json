@@ -152,5 +152,138 @@
   "start": 0.7,
   "dur": 6.0,
   "gain_db": 7.9
+ },
+ {
+  "name": "pala10",
+  "source": "SPRTCourt-Padel_ball_hit_by_a_-Elevenlabs__1.mp3",
+  "start": 0,
+  "dur": 0.6,
+  "gain_db": 6.3
+ },
+ {
+  "name": "pala11",
+  "source": "SPRTIndor-Padel_racket_hitting-Elevenlabs.mp3",
+  "start": 0.26,
+  "dur": 0.6,
+  "gain_db": -2.5
+ },
+ {
+  "name": "remate4",
+  "source": "SPRTCourt-Powerful_padel_racke-Elevenlabs__1.mp3",
+  "start": 0.14,
+  "dur": 0.9,
+  "gain_db": -0.1
+ },
+ {
+  "name": "pala12",
+  "source": "SPRTCourt-A_single_padel_racke-Elevenlabs__4.mp3",
+  "start": 0.105,
+  "dur": 0.502,
+  "gain_db": -1.6
+ },
+ {
+  "name": "remate5",
+  "source": "SPRTCourt-One_clean_powerful_i-Elevenlabs.mp3",
+  "start": 0,
+  "dur": 0.9,
+  "gain_db": -4.5
+ },
+ {
+  "name": "pala13",
+  "source": "SPRTCourt-Single_padel_ball_hi-Elevenlabs__6.mp3",
+  "start": 0.07,
+  "dur": 0.6,
+  "gain_db": -3.2
+ },
+ {
+  "name": "pala14",
+  "source": "SPRTCourt-A_single_padel_racke-Elevenlabs__2.mp3",
+  "start": 0.2,
+  "dur": 0.407,
+  "gain_db": -0.3
+ },
+ {
+  "name": "pala15",
+  "source": "SPRTCourt-A_single_padel_racke-Elevenlabs__1.mp3",
+  "start": 0,
+  "dur": 0.6,
+  "gain_db": -1.5
+ },
+ {
+  "name": "pala16",
+  "source": "SPRTCourt-A_single_padel_racke-Elevenlabs.mp3",
+  "start": 0.12,
+  "dur": 0.487,
+  "gain_db": -0.6
+ },
+ {
+  "name": "pala17",
+  "source": "SPRTCourt-Single_padel_racket_-Elevenlabs.mp3",
+  "start": 0,
+  "dur": 0.487,
+  "gain_db": 8.9
+ },
+ {
+  "name": "pala18",
+  "source": "SPRTCourt-Padel_racket_hits_a_-Elevenlabs.mp3",
+  "start": 0.81,
+  "dur": 0.6,
+  "gain_db": -0.7
+ },
+ {
+  "name": "pala19",
+  "source": "SPRTCourt-Ultra-realistic_clos-Elevenlabs.mp3",
+  "start": 0.06,
+  "dur": 0.427,
+  "gain_db": -1.4
+ },
+ {
+  "name": "pala20",
+  "source": "SPRTCourt-Single_padel_ball_st-Elevenlabs__3.mp3",
+  "start": 0.515,
+  "dur": 0.6,
+  "gain_db": -1.5
+ },
+ {
+  "name": "pala21",
+  "source": "SPRTCourt-Single_padel_ball_st-Elevenlabs.mp3",
+  "start": 0.34,
+  "dur": 0.6,
+  "gain_db": 7.1
+ },
+ {
+  "name": "pala22",
+  "source": "SPRTCourt-Single_padel_ball_hi-Elevenlabs__4.mp3",
+  "start": 0.28,
+  "dur": 0.6,
+  "gain_db": 6.3
+ },
+ {
+  "name": "pala23",
+  "source": "SPRTCourt-Single_padel_ball_hi-Elevenlabs__3.mp3",
+  "start": 0.67,
+  "dur": 0.6,
+  "gain_db": -1.6
+ },
+ {
+  "name": "pala24",
+  "source": "SPRTCourt-Single_padel_ball_hi-Elevenlabs__2.mp3",
+  "start": 1.1,
+  "dur": 0.6,
+  "gain_db": 1.9
+ },
+ {
+  "name": "pala25",
+  "source": "SPRTCourt-Single_padel_ball_hi-Elevenlabs__1.mp3",
+  "start": 1.41,
+  "dur": 0.59,
+  "gain_db": 7.1
+ },
+ {
+  "name": "pala26",
+  "source": "SPRTCourt-Single_padel_ball_hi-Elevenlabs.mp3",
+  "start": 0.065,
+  "dur": 0.6,
+  "gain_db": 9.7
  }
 ]
