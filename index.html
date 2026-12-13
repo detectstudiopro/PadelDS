@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
-    <title>PadelDS v4.0.1 · Joc Arcade</title>
+    <title>PadelDS v4.0.2 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -999,11 +999,11 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=4.0.1"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=4.0.2"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body>
     <div class="wrap">
       <header>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v4.0.1</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v4.0.2</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1055,7 +1055,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v4.0.1</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v4.0.2</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1136,7 +1136,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v4.0.1</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v4.0.2</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1146,7 +1146,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.1</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.2</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1167,7 +1167,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.1</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.2</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1191,7 +1191,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.1</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.2</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1209,7 +1209,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v4.0.1</p>
+          <p class="kick">PadelDS · v4.0.2</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1220,7 +1220,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v4.0.1</p>
+          <p class="kick">PadelDS · v4.0.2</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1234,7 +1234,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v4.0.1</p>
+          <p class="kick">PadelDS · v4.0.2</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1245,7 +1245,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v4.0.1</p>
+          <p class="kick">PadelDS · v4.0.2</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1267,7 +1267,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v4.0.1</p>
+          <p class="kick">PadelDS · v4.0.2</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1287,7 +1287,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v4.0.1</p>
+          <p class="kick">PadelDS · v4.0.2</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1297,7 +1297,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v4.0.1</p>
+          <p class="kick">PadelDS · v4.0.2</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1499,7 +1499,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v4.0.1</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v4.0.2</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1671,7 +1671,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v4.0.1', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v4.0.2', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -1717,14 +1717,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v4.0.1', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v4.0.2', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v4.0.1', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v4.0.2', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -1869,7 +1869,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v4.0.1', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v4.0.2', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -1915,14 +1915,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v4.0.1', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v4.0.2', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v4.0.1', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v4.0.2', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2066,7 +2066,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v4.0.1', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v4.0.2', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2112,14 +2112,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v4.0.1', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v4.0.2', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v4.0.1', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v4.0.2', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -3249,7 +3249,7 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '4.0.1';
+      var APP_VERSION = '4.0.2';
       // v4.0.0 real commentator voices (ElevenLabs): Roger + Eli in
       // Catalan, Bernardo + Eli in Spanish, George + Eli in English.
       var VOICE_MODELS = {
@@ -3296,7 +3296,8 @@
       // between points they talk to each other with the pre-recorded
       // dialogue banks (dialogos / dialogos3 / dialogos4-<lang>: 36
       // each, 12 per combo; dialogos1-<lang>: 12 more man+woman;
-      // 120 dialogues per language), so it never gets boring.
+      // dialogos5/7: 20 each, dialogos6: 6, dialogos8: 7, same combo
+      // cycle; 173 dialogues per language), so it never gets boring.
       var duoCombo = 'mf', duoTurn = 0, duoPoints = 0, duoLastDialogue = '';
       function pickDuo() {
         duoCombo = ['mm', 'ff', 'mf'][Math.floor(Math.random() * 3)];
@@ -3306,6 +3307,11 @@
           loadVoiceSprite('dialogos-' + lang);
           loadVoiceSprite('dialogos3-' + lang);
           loadVoiceSprite('dialogos4-' + lang);
+          loadVoiceSprite('dialogos5-' + lang);
+          loadVoiceSprite('dialogos6-' + lang);
+          loadVoiceSprite('dialogos7-' + lang);
+          loadVoiceSprite('dialogos8-' + lang);
+          loadVoiceSprite('sedes-' + lang); // venue presentation
           if (duoCombo === 'mf') loadVoiceSprite('dialogos1-' + lang);
           loadVoiceSprite(nombresSpriteName('m'));
           loadVoiceSprite(nombresSpriteName('f'));
@@ -3935,22 +3941,32 @@
       };
       var DIALOGUES = {"ca": [["Tot el joc pel centre, oi?", "Sí, i quan obren l'angle fan mal!"], ["Quina bandeja més fina!", "Cau morta, no hi ha res a fer!"], ["Víbora endimoniada!", "Aquesta no la torna ningú!"], ["Confia molt en el vidre, eh?", "I tant, el domina com ningú!"], ["L'ha tret per la porta!", "La grada s'ha aixecat sencera!"], ["Per tres! Brutal!", "Quina potència de rematada!"], ["Per quatre, increïble!", "Això és d'un altre planeta!"], ["Globus altíssim, a veure...", "I baixa just a la línia!"], ["Quina xiqueta més dolça!", "Els ha deixat clavats a la xarxa."], ["Baixada de paret perfecta!", "Quin toc, quina classe!"], ["La dormilona... entra?", "Entra! Punt de geni!"], ["Defensa numantina, eh?", "No passa ni una bola!"], ["Estan atacant sense parar!", "Si aguanten, el set és seu."], ["Guanyar la xarxa és clau, oi?", "Qui mana a la xarxa, mana al partit!"], ["Quin servei més fi.", "Sempre al vidre lateral!"], ["Segon servei, risc total.", "I l'ha clavat! Quina valentia!"], ["Bola de break, quina pressió.", "El públic no respira..."], ["Semblaven morts i mira!", "Mai donis una parella per morta!"], ["Tie-break, nervis d'acer.", "Cada bola val or, ara."], ["Escolta la grada, quina festa!", "Això empeny qualsevol parella!"], ["Les cames ja pesen, eh?", "Doncs encara corren com si res!"], ["Era dins o fora, tu què dius?", "Jo la veig dins, però mana l'àrbitre."], ["Quin percentatge de primers serveis!", "Avui estan intractables!"], ["Quin ambient en aquesta seu!", "La pista és una caldera!"], ["Amb aquesta calor, la bola vola.", "I els remats surten sols!"], ["L'historial entre elles és igualat.", "Avui es trenca l'empat!"], ["Quina joventut, quin futur!", "Sense por de res, m'encanta!"], ["L'experiència es nota, oi?", "Llegeixen el joc com un llibre!"], ["L'entrenador demana calma.", "I li fan cas, quina disciplina!"], ["Demana el fisio, mala senyal.", "Esperem que no sigui res."], ["Boles noves, joc més ràpid!", "Ara els remats volaran!"], ["Canvi de costat, a respirar.", "I a pensar l'estratègia!"], ["Quin punt més llarg!", "No s'acaba mai, quin nivell!"], ["Error no forçat, quina llàstima.", "En aquests moments, això pesa."], ["Com ho celebren!", "La grada ho celebra amb elles!"], ["Això s'acaba, quin partit!", "Pàdel en estat pur, amics!"]], "es": [["Todo el juego por el centro, ¿eh?", "¡Sí, y cuando abren el ángulo hacen daño!"], ["¡Qué bandeja más fina!", "¡Cae muerta, no hay nada que hacer!"], ["¡Víbora endemoniada!", "¡Esa no la devuelve nadie!"], ["Confía mucho en el cristal, ¿eh?", "¡Y tanto, lo domina como nadie!"], ["¡La ha sacado por la puerta!", "¡La grada se ha levantado entera!"], ["¡Por tres! ¡Brutal!", "¡Qué potencia de remate!"], ["¡Por cuatro, increíble!", "¡Eso es de otro planeta!"], ["Globo altísimo, a ver...", "¡Y baja justo en la línea!"], ["¡Qué chiquita más dulce!", "Los ha dejado clavados en la red."], ["¡Bajada de pared perfecta!", "¡Qué toque, qué clase!"], ["La dormilona... ¿entra?", "¡Entra! ¡Punto de genio!"], ["Defensa numantina, ¿eh?", "¡No pasa ni una bola!"], ["¡Están atacando sin parar!", "Si aguantan, el set es suyo."], ["Ganar la red es clave, ¿eh?", "¡Quien manda en la red, manda en el partido!"], ["Qué saque más fino.", "¡Siempre al cristal lateral!"], ["Segundo saque, riesgo total.", "¡Y lo ha clavado! ¡Qué valentía!"], ["Bola de break, qué presión.", "El público no respira..."], ["¡Parecían muertos y mira!", "¡Nunca des una pareja por muerta!"], ["Tie-break, nervios de acero.", "Cada bola vale oro, ahora."], ["¡Escucha la grada, qué fiesta!", "¡Eso empuja a cualquier pareja!"], ["Las piernas ya pesan, ¿eh?", "¡Pues aún corren como si nada!"], ["¿Era dentro o fuera, tú qué dices?", "Yo la veo dentro, pero manda el árbitro."], ["¡Qué porcentaje de primeros saques!", "¡Hoy están intratables!"], ["¡Qué ambiente en esta sede!", "¡La pista es una caldera!"], ["Con este calor, la bola vuela.", "¡Y los remates salen solos!"], ["El historial entre ellos es igualado.", "¡Hoy se rompe el empate!"], ["¡Qué juventud, qué futuro!", "¡Sin miedo a nada, me encanta!"], ["La experiencia se nota, ¿eh?", "¡Leen el juego como un libro!"], ["El entrenador pide calma.", "¡Y le hacen caso, qué disciplina!"], ["Pide el fisio, mala señal.", "Esperemos que no sea nada."], ["¡Bolas nuevas, juego más rápido!", "¡Ahora los remates volarán!"], ["Cambio de lado, a respirar.", "¡Y a pensar la estrategia!"], ["¡Qué punto más largo!", "¡No se acaba nunca, qué nivel!"], ["Error no forzado, qué lástima.", "En estos momentos, eso pesa."], ["¡Cómo lo celebran!", "¡La grada lo celebra con ellos!"], ["¡Esto se acaba, qué partido!", "¡Pádel en estado puro, amigos!"]]};
       var DIALOGUES1 = {"ca": [["Bona nit! Quina pista, quina afició! Com ho veus?", "Espectacular! Avui tindrem un partit de traca!"], ["Estan jugant molt pel centre, oi?", "Sí, i quan obren l'angle, fan molt de mal!"], ["Has vist això?! Quin puntàs!", "Increïble! La grada encara està dempeus!"], ["Aquesta bola... era dins o fora?", "Jo la veig dins, però l'àrbitre mana!"], ["Se'ls nota cansats, les cames pesen.", "Doncs encara corren com si res!"], ["Escolta la grada, quina festa!", "Això empeny qualsevol parella!"], ["Tie-break! Nervis d'acer, eh?", "Cada bola val or, ara sí!"], ["Qui ho havia de dir, quina remuntada!", "No donis mai una parella per morta!"], ["Quin servei més fi, sempre al vidre.", "I el segon, encara més valent!"], ["Quina safata, cau morta al racó!", "De manual, per ensenyar a les escoles!"], ["Quina víbora! No hi arriba ningú!", "Endimoniada, quin efecte més dolent!"], ["Això s'acaba, quin espectacle!", "Gràcies a tothom, fins al pròxim partit!"]], "es": [["¡Buenas noches! ¡Qué pista y qué afición! ¿Cómo lo ves?", "¡Espectacular! ¡Hoy tendremos un partidazo!"], ["Están jugando mucho por el centro, ¿verdad?", "¡Sí, y cuando abren el ángulo hacen mucho daño!"], ["¿¡Has visto eso?! ¡Qué puntazo!", "¡Increíble! ¡La grada sigue de pie!"], ["Esa bola... ¿era dentro o fuera?", "Yo la veo dentro, ¡pero manda el árbitro!"], ["Se les nota cansados, las piernas pesan.", "¡Pues aún corren como si nada!"], ["¡Escucha la grada, qué fiesta!", "¡Esto empuja a cualquier pareja!"], ["¡Tie-break! Nervios de acero, ¿eh?", "¡Cada bola vale oro, ahora sí!"], ["¡Quién lo iba a decir, qué remontada!", "¡Nunca des a una pareja por muerta!"], ["Qué saque más fino, siempre al cristal.", "¡Y el segundo, aún más valiente!"], ["¡Qué bandeja, cae muerta en el rincón!", "¡De manual, para enseñar en las escuelas!"], ["¡Qué víbora! ¡No llega nadie!", "¡Endemoniada, qué efecto más venenoso!"], ["Esto se acaba, ¡qué espectáculo!", "¡Gracias a todos, hasta el próximo partido!"]]};
-      // v4.0.1: dialogos3 + dialogos4 banks (36 each, same
+      // v4.0.2: dialogos3 + dialogos4 banks (36 each, same
       // mm / ff / mf cycle), subtitles without emotion tags.
       var DIALOGUES3 = {"ca": [["Recordes aquell punt de l'any passat?", "Com oblidar-lo, va ser màgic!"], ["Aquesta bola tenia GPS, eh?", "I amb destinació al racó!"], ["Barcelona sempre respon, oi?", "El Palau Sant Jordi és únic!"], ["Roma i el Foro Itàlico, quin escenari.", "Història pura del pàdel!"], ["París, Roland Garros, quina joia.", "Aquí cada punt pesa doble."], ["Aquesta rivalitat ja és clàssica.", "I mai decepciona, mai!"], ["Aquesta jove promesa espanta!", "El futur ja és aquí!"], ["La veterana mana amb la mirada.", "Quin respecte imposa!"], ["Mira els nens de la grada!", "Futurs campions, segur!"], ["Quina calor fa avui, eh?", "La bola corre el doble."], ["El vent mou la bola, compte.", "Doncs la controlen de meravella!"], ["Pista lenta, punts llargs.", "Aquí guanya la paciència!"], ["Pista ràpida, tot vola!", "Reflexos o res, amic."], ["Boles gastades, joc més lent.", "Ara veurem més defensa!"], ["Quina pala més potent porta!", "El carboni fa la seva feina."], ["Canvi de sabatilles, relliscava.", "Bona decisió, seguretat total!"], ["El fisio treballa a la banqueta.", "Esperem que torni sencer."], ["Cap fred, clau en aquests punts.", "La ment també juga!"], ["Remuntades així fan història!", "De zero a herois!"], ["Bola de partit, silenci total.", "No respira ni la grada..."], ["Punt d'or, tot o res!", "Quin coratge el d'aquest punt!"], ["Super tie-break, deu punts de foc.", "Aquí no hi ha marge!"], ["Servei al cos, bona idea.", "Li treu tot l'angle!"], ["Quin resto més agressiu!", "Li ha robat la xarxa!"], ["Globus defensiu, a respirar.", "I recupera la posició!"], ["Contraatac fulminant!", "De defensa a atac en un segon!"], ["Defensa de vidre impecable.", "Sembla que hi visqui!"], ["Sortida de paret espectacular!", "L'ha tret de la màniga!"], ["Un altre per tres!", "Avui no perdona ni una!"], ["Dormilona amb molta intenció...", "I entra, quina picardia!"], ["Xiqueta als peus, perfecte!", "No pot aixecar-la, impossible."], ["Baixada amb efecte, brutal!", "La bola s'escapa sola!"], ["Víbora al racó, letal!", "Aquesta no té resposta."], ["Safata profunda, molt ben pensada.", "Control absolut del punt!"], ["Remat pla, sense pietat!", "Ha passat com un míssil!"], ["Quina comunicació de parella!", "Es parlen cada bola, així sí!"]], "es": [["¿Recuerdas aquel punto del año pasado?", "¡Cómo olvidarlo, fue mágico!"], ["Esa bola llevaba GPS, ¿eh?", "¡Y destino a la esquina!"], ["Barcelona siempre responde, ¿eh?", "¡El Palau Sant Jordi es único!"], ["Roma y el Foro Itálico, qué escenario.", "¡Historia pura del pádel!"], ["París, Roland Garros, qué joya.", "Aquí cada punto pesa doble."], ["Esta rivalidad ya es clásica.", "¡Y nunca decepciona, nunca!"], ["¡Esta joven promesa asusta!", "¡El futuro ya está aquí!"], ["La veterana manda con la mirada.", "¡Qué respeto impone!"], ["¡Mira los niños de la grada!", "¡Futuros campeones, seguro!"], ["Qué calor hace hoy, ¿eh?", "La bola corre el doble."], ["El viento mueve la bola, ojo.", "¡Pues la controlan de maravilla!"], ["Pista lenta, puntos largos.", "¡Aquí gana la paciencia!"], ["¡Pista rápida, todo vuela!", "Reflejos o nada, amigo."], ["Bolas gastadas, juego más lento.", "¡Ahora veremos más defensa!"], ["¡Qué pala más potente lleva!", "El carbono hace su trabajo."], ["Cambio de zapatillas, resbalaba.", "¡Buena decisión, seguridad total!"], ["El fisio trabaja en el banquillo.", "Esperemos que vuelva entero."], ["Cabeza fría, clave en estos puntos.", "¡La mente también juega!"], ["¡Remontadas así hacen historia!", "¡De cero a héroes!"], ["Bola de partido, silencio total.", "No respira ni la grada..."], ["¡Punto de oro, todo o nada!", "¡Qué coraje el de este punto!"], ["Super tie-break, diez puntos de fuego.", "¡Aquí no hay margen!"], ["Saque al cuerpo, buena idea.", "¡Le quita todo el ángulo!"], ["¡Qué resto más agresivo!", "¡Le ha robado la red!"], ["Globo defensivo, a respirar.", "¡Y recupera la posición!"], ["¡Contraataque fulminante!", "¡De defensa a ataque en un segundo!"], ["Defensa de cristal impecable.", "¡Parece que viva ahí!"], ["¡Salida de pared espectacular!", "¡La ha sacado de la manga!"], ["¡Otro por tres!", "¡Hoy no perdona ni una!"], ["Dormilona con mucha intención...", "¡Y entra, qué picardía!"], ["¡Chiquita a los pies, perfecto!", "No puede levantarla, imposible."], ["¡Bajada con efecto, brutal!", "¡La bola se escapa sola!"], ["¡Víbora a la esquina, letal!", "Esa no tiene respuesta."], ["Bandeja profunda, muy bien pensada.", "¡Control absoluto del punto!"], ["¡Remate plano, sin piedad!", "¡Ha pasado como un misil!"], ["¡Qué comunicación de pareja!", "¡Se hablan cada bola, así sí!"]]};
       var DIALOGUES4 = {"ca": [["Ja es respira final!", "Concentració màxima, segur."], ["Tant viatge cansa, eh?", "Però cada ciutat enamora!"], ["Cada seu, un plat estrella!", "I la grada ho celebra tot!"], ["Quin fred a la pista avui...", "La bola gairebé no bota."], ["Humitat alta, bola pesada.", "Doncs a treballar cada punt!"], ["La grada canta sense parar!", "Això empeny qualsevol parella!"], ["Entra amb el peu dret...", "Rituals de campió, amic!"], ["Tres bots i servei.", "Sempre igual, sempre concentrat!"], ["El pàdel va néixer a Acapulco!", "I mira fins on ha arribat!"], ["Dotze punts seguits!", "Quina ratxa!"], ["Pala nova, sensacions noves!", "A veure si li dona control."], ["El grip nou es nota, oi?", "Ni una bola se li escapa!"], ["Escalfament seriós.", "Surt a pista ja endollat!"], ["Instruccions clares a banqueta.", "Ho té claríssim!"], ["Toalla, aigua i a seguir!", "Trenta segons de respir."], ["Els petits demanen fotos!", "Inspiren molt!"], ["Quantes parelles a la grada!", "El pàdel és cosa de dos!"], ["Silenci, demana l'àrbitre.", "Respecte absolut a la pista."], ["Revisió de vídeo, tensió!", "I la bola era bona!"], ["Temps mort, bona pausa.", "Cal trencar el ritme rival!"], ["Canvi de pala ara.", "Busca més potència, clar!"], ["Es toca el turmell, compte.", "Esperem que no sigui res."], ["Quin retorn de lesió!", "La grada s'aixeca!"], ["Debut en un Major!", "Nervis, però talent sobra."], ["Últim torneig, llegenda...", "Gràcies per tant, campiona!"], ["Germans de parella!", "Es coneixen mirant-se!"], ["Angles impossibles de l'esquerrana.", "Quin avantatge a la xarxa!"], ["Amb aquesta alçada ho tanca tot!", "Globus perfecte o res."], ["Petit però rapidíssim!", "Arriba a totes, impressionant!"], ["Defensa heroica!", "La grada embogeix!"], ["La bola toca la xarxa i cau...", "Dins! Quina sort, quina sort!"], ["Error no forçat, quina llàstima.", "A oblidar-lo i a seguir!"], ["Abraçada de parella, quin moment!", "Aquest punt val or!"], ["L'onada recorre el pavelló!", "Quin ambient més espectacular!"], ["Final anticipada, això.", "Dues parelles de gràcia!"], ["El títol està en joc, senyors!", "Ningú vol marxar d'aquí."]], "es": [["¡¡Ya se respira final!", "Concentración máxima, seguro."], ["Tanto viaje cansa, ¿eh?", "¡Pero cada ciudad enamora!"], ["¡Cada sede, un plato estrella!", "¡Y la grada lo celebra todo!"], ["Qué frío en la pista hoy...", "La bola casi no bota."], ["Humedad alta, bola pesada.", "¡Pues a trabajar cada punto!"], ["¡La grada canta sin parar!", "¡Eso empuja a cualquier pareja!"], ["Entra con el pie derecho...", "¡Rituales de campeón, amigo!"], ["Tres botes y saque.", "¡Siempre igual, siempre concentrado!"], ["¡El pádel nació en Acapulco!", "¡Y mira hasta dónde ha llegado!"], ["¡¡Doce puntos seguidos!", "¡¡Qué racha!"], ["¡Pala nueva, sensaciones nuevas!", "A ver si le da control."], ["El grip nuevo se nota, ¿eh?", "¡Ni una bola se le escapa!"], ["Calentamiento serio.", "¡Sale a pista ya enchufado!"], ["Instrucciones claras en banquillo.", "¡¡Lo tiene clarísimo!"], ["¡Toalla, agua y a seguir!", "Treinta segundos de respiro."], ["¡¡Los pequeños piden fotos!", "¡¡Inspiran mucho!"], ["¡Cuántas parejas en la grada!", "¡El pádel es cosa de dos!"], ["Silencio, pide el árbitro.", "Respeto absoluto en la pista."], ["Revisión de vídeo, ¡tensión!", "¡Y la bola era buena!"], ["Tiempo muerto, buena pausa.", "¡Hay que romper el ritmo rival!"], ["Cambio de pala ahora.", "¡Busca más potencia, claro!"], ["Se toca el tobillo, cuidado.", "Esperemos que no sea nada."], ["¡¡Qué regreso de lesión!", "¡¡La grada se levanta!"], ["¡¡Debut en un Major!", "Nervios, pero talento sobra."], ["Último torneo, leyenda...", "¡Gracias por tanto, campeona!"], ["¡¡Hermanos de pareja!", "¡¡Se conocen mirándose!"], ["Ángulos imposibles de la zurda.", "¡Qué ventaja en la red!"], ["¡¡Con esa altura lo cierra todo!", "Globo perfecto o nada."], ["¡Pequeño pero rapidísimo!", "¡Llega a todas, impresionante!"], ["¡¡Defensa heroica!", "¡¡La grada enloquece!"], ["La bola toca la red y cae...", "¡Dentro! ¡Qué suerte, qué suerte!"], ["Error no forzado, qué lástima.", "¡A olvidarlo y a seguir!"], ["¡Abrazo de pareja, qué momento!", "¡Este punto vale oro!"], ["¡La ola recorre el pabellón!", "¡Qué ambiente más espectacular!"], ["Final anticipada, esto.", "¡¡Dos parejas de gracia!"], ["¡El título está en juego, señores!", "Nadie quiere marcharse de aquí."]]};
+      // v4.0.2: dialogos5 (20) + dialogos6 (6) + dialogos7 (20) +
+      // dialogos8 (7) banks, same mm / ff / mf cycle; subtitles
+      // without emotion tags. VENUE_INTRO: the 24 venue presentations
+      // (sedes-<lang> sprite, Roger ca / Bernardo es) keyed by venue
+      // id -> [clip slug, ca subtitle, es subtitle].
+      var DIALOGUES5 = {"ca": [["Quina sorpresa aquest resultat!", "Ningú s'ho esperava, ningú!"], ["Regularitat, aquesta és la clau.", "Punt a punt, sense regalar res!"], ["Servei que puja com un ascensor!", "Impossible de restar, això!"], ["Defensa contra la paret, brutal!", "Sembla fàcil i no ho és gens."], ["Canvi de ritme sobtat...", "I la bola queda morta!"], ["Ovació dempeus del públic!", "S'ho han guanyat, i tant!"], ["Parella compacta, sense forats.", "No passa ni l'aire!"], ["Atac decidit a la xarxa!", "I tanca el punt com un mur!"], ["Globus mil·limètric al fons...", "Precisió de cirurgià!"], ["Error rival, punt de regal.", "Cal aprofitar-ho, eh?"], ["Remuntada en aquest set!", "Quina fe hi tenen!"], ["Punt etern, quin desgast...", "I el guanya la paciència!"], ["La xarxa avui somriu a uns...", "I fa plorar els altres!"], ["Boles noves, joc més viu!", "A veure qui s'hi adapta abans."], ["Canvi de costat, a respirar.", "I a tornar-hi amb tot!"], ["L'entrenador fa gestos clars!", "La parella ho entén al vol."], ["Silenci absolut abans del servei...", "I esclata tot el pavelló!"], ["Defensa arran de terra!", "Com l'ha aixecada, mare meva!"], ["Atac al cos, sense espai!", "No ha pogut ni moure la pala."], ["Es parlen cada bola!", "Així es guanyen els partits!"]], "es": [["¡Qué sorpresa este resultado!", "¡Nadie se lo esperaba, nadie!"], ["Regularidad, esa es la clave.", "¡Punto a punto, sin regalar nada!"], ["¡Saque que sube como un ascensor!", "¡Imposible de restar, eso!"], ["¡Defensa contra la pared, brutal!", "Parece fácil y no lo es nada."], ["Cambio de ritmo repentino...", "¡Y la bola queda muerta!"], ["¡Ovación en pie del público!", "¡Se lo han ganado, y tanto!"], ["Pareja compacta, sin agujeros.", "¡No pasa ni el aire!"], ["¡Ataque decidido en la red!", "¡Y cierra el punto como un muro!"], ["Globo milimétrico al fondo...", "¡Precisión de cirujano!"], ["Error rival, punto de regalo.", "Hay que aprovecharlo, ¿eh?"], ["¡Remontada en este set!", "¡Qué fe tienen!"], ["Punto eterno, qué desgaste...", "¡Y lo gana la paciencia!"], ["La red hoy sonríe a unos...", "¡Y hace llorar a los otros!"], ["¡Bolas nuevas, juego más vivo!", "A ver quién se adapta antes."], ["Cambio de lado, a respirar.", "¡Y a volver con todo!"], ["¡El entrenador hace gestos claros!", "La pareja lo entiende al vuelo."], ["Silencio absoluto antes del saque...", "¡Y estalla todo el pabellón!"], ["¡Defensa a ras de suelo!", "¡Cómo la ha levantado, madre mía!"], ["¡Ataque al cuerpo, sin espacio!", "No ha podido ni mover la pala."], ["¡Se hablan cada bola!", "¡Así se ganan los partidos!"]]};
+      var DIALOGUES6 = {"ca": [["Ambient de Finals, senyors!", "Això és el millor del pàdel!"], ["El campionat es decideix avui.", "Quina pressió més bonica!"], ["El públic canta els noms!", "Pels de pell de gallina!"], ["Últim punt, tothom dempeus...", "I campions, campions!"], ["Abraçada final a la xarxa.", "Respecte i espectacle, sempre."], ["Aixequen el trofeu!", "Una nit per recordar!"]], "es": [["¡Ambiente de Finals, señores!", "¡Esto es lo mejor del pádel!"], ["El campeonato se decide hoy.", "¡Qué presión más bonita!"], ["¡El público canta los nombres!", "¡Piel de gallina!"], ["Último punto, todos en pie...", "¡Y campeones, campeones!"], ["Abrazo final en la red.", "Respeto y espectáculo, siempre."], ["¡Levantan el trofeo!", "¡Una noche para recordar!"]]};
+      var DIALOGUES7 = {"ca": [["Ha sortit per la porta!", "I la torna des de fora!"], ["Contra la paret i dins!", "Això només ho fa un geni."], ["Servei a la xarxa, let.", "Respira, que hi ha segon servei."], ["Doble falta, quin cop dur.", "Cal oblidar-ho de seguida."], ["Punt d'or, tot o res!", "La grada no respira..."], ["Tie-break, nervis d'acer.", "Cada punt és una final!"], ["Bola de set!", "Quina tensió al pavelló!"], ["Bola de partit, silenci.", "I la tanca, campions!"], ["Defensa de vidre impossible!", "Sembla que hi visqui, sí."], ["Baixada de paret brutal!", "La bola s'escapa sola!"], ["Víbora al racó, letal!", "Sense resposta possible."], ["Safata profunda al fons.", "Control absolut, quin domini!"], ["Remat per quatre!", "La bola ni torna, espectacle!"], ["Globus defensiu, a respirar.", "I recupera la xarxa!"], ["Xiqueta als peus, perfecta!", "No la pot aixecar, impossible."], ["Dormilona vora la xarxa...", "I entra, quina picardia!"], ["Contraatac a la xarxa!", "De defensa a atac, fulminant!"], ["Abraçada de parella, quin moment!", "Aquest punt val or!"], ["Tothom dempeus al pavelló!", "Quin ambient, mare meva!"], ["Última bola del partit...", "I s'acaba, quin final!"]], "es": [["¡Ha salido por la puerta!", "¡Y la devuelve desde fuera!"], ["¡Contra la pared y dentro!", "Eso solo lo hace un genio."], ["Saque a la red, let.", "Respira, que hay segundo saque."], ["Doble falta, qué golpe duro.", "Hay que olvidarlo enseguida."], ["¡Punto de oro, todo o nada!", "La grada no respira..."], ["Tie-break, nervios de acero.", "¡Cada punto es una final!"], ["¡Bola de set!", "¡Qué tensión en el pabellón!"], ["Bola de partido, silencio.", "¡Y la cierra, campeones!"], ["¡Defensa de cristal imposible!", "Parece que viva ahí, sí."], ["¡Bajada de pared brutal!", "¡La bola se escapa sola!"], ["¡Víbora a la esquina, letal!", "Sin respuesta posible."], ["Bandeja profunda al fondo.", "¡Control absoluto, qué dominio!"], ["¡Remate por cuatro!", "¡La bola ni vuelve, espectáculo!"], ["Globo defensivo, a respirar.", "¡Y recupera la red!"], ["¡Chiquita a los pies, perfecta!", "No la puede levantar, imposible."], ["Dormilona junto a la red...", "¡Y entra, qué picardía!"], ["¡Contraataque en la red!", "¡De defensa a ataque, fulminante!"], ["¡Abrazo de pareja, qué momento!", "¡Este punto vale oro!"], ["¡Todos en pie en el pabellón!", "¡Qué ambiente, madre mía!"], ["Última bola del partido...", "¡Y se acaba, qué final!"]]};
+      var DIALOGUES8 = {"ca": [["Quin circuit el de 2026!", "Vint-i-quatre seus de somni!"], ["La final, a Barcelona!", "El Palau Sant Jordi bull!"], ["Les joves promeses apreten!", "El futur ja truca a la porta."], ["Els veterans no fallen mai.", "Experiència que val or!"], ["Parelles de veritat, com sempre!", "Així és el pàdel professional!"], ["Famílies senceres a la grada!", "El pàdel és de tothom!"], ["Gràcies per venir, afició!", "Ens veiem a la propera seu!"]], "es": [["¡Qué circuito el de 2026!", "¡Veinticuatro sedes de sueño!"], ["¡La final, en Barcelona!", "¡El Palau Sant Jordi hierve!"], ["¡Las jóvenes promesas aprietan!", "El futuro ya llama a la puerta."], ["Los veteranos no fallan nunca.", "¡Experiencia que vale oro!"], ["¡Parejas de verdad, como siempre!", "¡Así es el pádel profesional!"], ["¡Familias enteras en la grada!", "¡El pádel es de todos!"], ["¡Gracias por venir, afición!", "¡Nos vemos en la próxima sede!"]]};
+      var VENUE_INTRO = {"riad": ["riad", "Benvinguts a Riad! P1 al desert, obre la temporada!", "¡Bienvenidos a Riad! P1 en el desierto, abre la temporada!"], "gijon": ["gijon", "Benvinguts a Gijón! P2 davant del Cantàbric!", "¡Bienvenidos a Gijón! P2 frente al Cantábrico!"], "cancun": ["cancun", "Benvinguts a Cancún! P2 amb olor de mar Carib!", "¡Bienvenidos a Cancún! P2 con olor a mar Caribe!"], "miami": ["miami", "Benvinguts a Miami! P1 a la ciutat del sol!", "¡Bienvenidos a Miami! P1 en la ciudad del sol!"], "newgiza": ["newgiza", "Benvinguts a Newgiza! P2 amb les piràmides al fons!", "¡Bienvenidos a Newgiza! P2 con las pirámides al fondo!"], "brussels": ["bruselas", "Benvinguts a Bruselas! P2 al cor d'Europa!", "¡Bienvenidos a Bruselas! P2 en el corazón de Europa!"], "asuncion": ["asuncion", "Benvinguts a Asunción! P2, passió paraguaiana!", "¡Bienvenidos a Asunción! P2, pasión paraguaya!"], "buenosaires": ["buenos-aires", "Benvinguts a Buenos Aires! P1, tango i pàdel!", "¡Bienvenidos a Buenos Aires! P1, tango y pádel!"], "roma": ["roma", "Benvinguts a Roma! Major al Foro Itálico!", "¡Bienvenidos a Roma! Major en el Foro Itálico!"], "valencia": ["valencia", "Benvinguts a Valencia! P1 vora el Mediterrani!", "¡Bienvenidos a Valencia! P1 junto al Mediterráneo!"], "valladolid": ["valladolid", "Benvinguts a Valladolid! P2 a plena Castella!", "¡Bienvenidos a Valladolid! P2 en plena Castilla!"], "bordeaux": ["burdeos", "Benvinguts a Burdeos! P2 entre vinyes i rius!", "¡Bienvenidos a Burdeos! P2 entre viñas y ríos!"], "malaga": ["malaga", "Benvinguts a Málaga! P1 a la Costa del Sol!", "¡Bienvenidos a Málaga! P1 en la Costa del Sol!"], "pretoria": ["pretoria", "Benvinguts a Pretoria! P1, debut a Sud-àfrica!", "¡Bienvenidos a Pretoria! P1, debut en Sudáfrica!"], "london": ["londres", "Benvinguts a Londres! P1 vora el Tàmesi!", "¡Bienvenidos a Londres! P1 junto al Támesis!"], "madrid": ["madrid", "Benvinguts a Madrid! P1 a la capital!", "¡Bienvenidos a Madrid! P1 en la capital!"], "paris": ["paris", "Benvinguts a París! Major a Roland Garros!", "¡Bienvenidos a París! Major en Roland Garros!"], "rotterdam": ["roterdam", "Benvinguts a Róterdam! P2 entre canals!", "¡Bienvenidos a Róterdam! P2 entre canales!"], "dusseldorf": ["dusseldorf", "Benvinguts a Düsseldorf! P2 vora el Rin!", "¡Bienvenidos a Düsseldorf! P2 junto al Rin!"], "milan": ["milan", "Benvinguts a Milán! P1, capital de la moda!", "¡Bienvenidos a Milán! P1, capital de la moda!"], "kuwait": ["kuwait", "Benvinguts a Kuwait! Major al Golf Pèrsic!", "¡Bienvenidos a Kuwait! Major en el Golfo Pérsico!"], "dubai": ["dubai", "Benvinguts a Dubái! P1 entre gratacels!", "¡Bienvenidos a Dubái! P1 entre rascacielos!"], "acapulco": ["acapulco", "Benvinguts a Acapulco! Major on va néixer el pàdel!", "¡Bienvenidos a Acapulco! Major donde nació el pádel!"], "barcelona": ["barcelona", "Benvinguts a Barcelona! Finals al Palau Sant Jordi!", "¡Bienvenidos a Barcelona! Finals en el Palau Sant Jordi!"]};
       // Play one two-commentator dialogue (a -> b) between points,
       // waiting for the play-by-play line to finish first and never
       // stepping on the rally. Silent if the sprite is missing.
       function playDialogue(bank, n) {
         if (!soundOn || voiceProfile === 'off') return;
         if (lang !== 'ca' && lang !== 'es') return;
-        var bankTexts = bank === 1 ? DIALOGUES1 : bank === 3 ? DIALOGUES3
-          : bank === 4 ? DIALOGUES4 : DIALOGUES;
+        var bankTexts = { 0: DIALOGUES, 1: DIALOGUES1, 3: DIALOGUES3,
+          4: DIALOGUES4, 5: DIALOGUES5, 6: DIALOGUES6, 7: DIALOGUES7,
+          8: DIALOGUES8 }[bank] || DIALOGUES;
         var texts = bankTexts[lang];
         if (!texts || !texts[n - 1]) return;
-        var sprite = (bank === 1 ? 'dialogos1-' : bank === 3 ? 'dialogos3-'
-          : bank === 4 ? 'dialogos4-' : 'dialogos-') + lang;
+        var sprite = (bank ? 'dialogos' + bank + '-' : 'dialogos-') + lang;
         var id = 'dialogo_' + (n < 10 ? '0' : '') + n;
         var tries = 0;
         (function attempt() {
@@ -3965,14 +3981,16 @@
         })();
       }
       function dialoguePool() {
-        // dialogos / dialogos3 / dialogos4 cycle mm / ff / mf every
-        // three dialogues; dialogos1 adds 12 more man+woman ones.
-        // Pool per duo: 36 (mm/ff) or 48 (mf); 120 dialogues/lang.
+        // Every bank cycles mm / ff / mf every three dialogues;
+        // dialogos1 adds 12 more man+woman ones. Pool per duo:
+        // 55 (mm), 54 (ff) or 64 (mf); 173 dialogues/lang.
         var want = duoCombo === 'mm' ? 0 : duoCombo === 'ff' ? 1 : 2;
         var pool = [];
-        [0, 3, 4].forEach(function (bank) {
-          for (var n = 1; n <= 36; n++) if ((n - 1) % 3 === want) pool.push([bank, n]);
-        });
+        [[0, 36], [3, 36], [4, 36], [5, 20], [6, 6], [7, 20], [8, 7]]
+          .forEach(function (bs) {
+            for (var n = 1; n <= bs[1]; n++)
+              if ((n - 1) % 3 === want) pool.push([bs[0], n]);
+          });
         if (duoCombo === 'mf') for (var m = 1; m <= 12; m++) pool.push([1, m]);
         return pool;
       }
@@ -6852,7 +6870,9 @@
       // sees the same state through snapshots.
       var presentLights = null;
       function startPresentation() {
-        state = 'present'; stateT = 2.6;
+        state = 'present';
+        stateT = (soundOn && voiceProfile !== 'off' &&
+          (lang === 'ca' || lang === 'es')) ? 4.2 : 2.6;
         var v = currentVenue();
         $('presentKick').textContent = t('presentTitle') + ' · ' + v.tourney;
         $('presentNames').textContent = pairShort(teamYouDefs) + '  VS  ' + pairShort(teamRivalDefs);
@@ -6880,7 +6900,9 @@
         updateMenuMusic();
         presentPairNames();
       }
-      // The commentators present both pairs by name (nombres sprites:
+      // Entering the court: the venue is presented first (sedes
+      // sprite, Roger ca / Bernardo es), then the commentators
+      // present both pairs by name (nombres sprites:
       // pareja_<slug>-<slug> for every real pair, ca/es).
       var presentedMatchId = null;
       function presentPairNames() {
@@ -6891,6 +6913,11 @@
         var a = pairClipId(pairShort(teamYouDefs), g);
         var b = pairClipId(pairShort(teamRivalDefs), g === 'm' ? 'f' : 'm');
         var clips = [];
+        if (lang === 'ca' || lang === 'es') {
+          var intro = VENUE_INTRO[currentVenue().id];
+          if (intro) clips.push({ s: 'sedes-' + lang, c: intro[0],
+            txt: lang === 'ca' ? intro[1] : intro[2] });
+        }
         if (a && typeof a === 'object') clips.push({ s: a.s, c: a.c, txt: teamYouDefs[0].name + ' + ' + teamYouDefs[1].name });
         if (b && typeof b === 'object') clips.push({ s: b.s, c: b.c, txt: teamRivalDefs[0].name + ' + ' + teamRivalDefs[1].name });
         if (!clips.length) return;
