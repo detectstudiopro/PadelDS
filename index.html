@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
-    <title>PadelDS v3.0.0 · Joc Arcade</title>
+    <title>PadelDS v3.1.0 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -285,6 +285,31 @@
       .nick-change { min-height:42px; padding:8px 16px; font-size:.92rem; }
       #nickEditRow { margin-bottom:10px; }
       #nickEditRow[hidden] { display:none; }
+      /* ---------- v3.1.0: optional contact registration ---------- */
+      #nickBlock { width:min(430px,100%); }
+      #nickBlock > p { margin-left:auto; margin-right:auto; }
+      #nickBlock .nickrow { margin-left:auto; margin-right:auto; }
+      .contact-box { width:min(430px,100%); margin:2px auto 10px; text-align:left; display:flex; flex-direction:column; gap:8px; }
+      .screen .contact-box p { margin:0; max-width:none; }
+      .screen .contact-title { color:var(--yellow); font-size:.78rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:var(--yellow); }
+      .contact-box input[type="email"], .contact-box input[type="tel"] {
+        width:100%; box-sizing:border-box; font-family:inherit; font-weight:700; font-size:1rem;
+        background:rgba(13,22,36,.92); color:var(--ink); border:1px solid var(--line);
+        border-radius:9px; padding:11px 13px; min-height:48px;
+      }
+      .contact-box input:focus { outline:2px solid var(--yellow); outline-offset:1px; }
+      .contact-box input[aria-invalid="true"] { border-color:var(--coral); }
+      .consent-row { display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-weight:700; font-size:.9rem; color:var(--ink); line-height:1.35; }
+      .consent-row input[type="checkbox"] { width:26px; height:26px; accent-color:var(--yellow); flex:0 0 auto; margin:0; }
+      .screen .privacy-note { font-size:.78rem; line-height:1.45; color:var(--ink-soft); font-weight:600; }
+      .screen .contact-status { font-size:.85rem; font-weight:800; color:var(--yellow); max-width:46ch; margin:0 auto 8px; }
+      .screen .contact-status:empty { display:none; }
+      .profile-edit { width:min(430px,100%); margin:0 auto 10px; }
+      .profile-edit .nickrow { width:100%; margin:0 0 8px; }
+      .profile-edit .contact-box { width:100%; margin-bottom:8px; }
+      .profile-edit > .btn { width:100%; }
+      .btn.whatsapp { display:flex; align-items:center; justify-content:center; text-decoration:none; background:#128c4a; border-color:#25d366; color:#fff; }
+      .btn.whatsapp[hidden] { display:none; }
       .langswitch .lang-ico, .langmenu .lang-ico {
         display: flex; align-items: center; padding: 0 3px 0 6px;
         color: var(--yellow);
@@ -840,7 +865,7 @@
         .menu-grid { gap: 5px; }
         .menu-grid .btn { min-height: 40px; padding: 8px 6px; font-size: .86rem; }
       }
-      /* ---------- v3.0.0: stats, presentation, spectator, access ---------- */
+      /* ---------- v3.1.0: stats, presentation, spectator, access ---------- */
       .climate-line, .adaptive-line { font-weight:800; color:var(--yellow); margin:2px 0 8px !important; font-size:.9rem !important; }
       .adaptive-line { color:var(--ink-soft); }
       .match-stats { width:min(560px,100%); background:rgba(10,18,30,.92); border:1px solid rgba(255,255,255,.16); border-top:3px solid var(--yellow); border-radius:10px; padding:12px 14px; margin:4px 0 14px; text-align:left; }
@@ -948,11 +973,11 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=3.0.0"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=3.1.0"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body>
     <div class="wrap">
       <header>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v3.0.0</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v3.1.0</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1004,7 +1029,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v3.0.0</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v3.1.0</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1019,16 +1044,35 @@
               <input id="nickInput" type="text" maxlength="18" autocomplete="nickname" data-i18n-ph="nickPh" placeholder="El teu nick" />
               <button class="btn gold" id="btnNickSave" type="button" data-i18n="nickSave">Entra</button>
             </div>
+            <div class="contact-box">
+              <p class="contact-title" data-i18n="contactTitle">Email i telèfon (opcional)</p>
+              <input id="regEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" data-i18n-ph="emailPh" placeholder="Email (opcional)" aria-label="Email" />
+              <input id="regPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" data-i18n-ph="phonePh" placeholder="Telèfon / WhatsApp (opcional)" aria-label="Telèfon / WhatsApp" />
+              <label class="consent-row"><input id="regConsent" type="checkbox" /><span data-i18n="consentLabel">Vull rebre la classificació i les novetats de PadelDS per correu i/o WhatsApp.</span></label>
+              <p class="privacy-note" data-i18n="privacyText">Només farem servir el teu email i telèfon per enviar-te la classificació i les novetats de PadelDS. Mai seran públics ni apareixeran al rànquing o al lobby. Pots donar-te de baixa quan vulguis desmarcant la casella; sense consentiment no desem cap dada de contacte.</p>
+              <p class="contact-status" id="regContactStatus" role="status"></p>
+            </div>
           </div>
           <div id="modeBlock" hidden>
             <div class="nick-bar">
               <span class="nick-who"><span data-i18n="yourNick">El teu nick</span>: <b id="nickHello">—</b></span>
               <button class="btn gold nick-change" id="btnChangeNick" type="button" data-i18n="changeNick">Canvia el nick</button>
             </div>
-            <div class="nickrow" id="nickEditRow" hidden>
-              <input id="nickEditInput" type="text" maxlength="18" autocomplete="nickname" data-i18n-ph="nickPh" placeholder="El teu nick" />
+            <div class="profile-edit" id="nickEditRow" hidden>
+              <div class="nickrow">
+                <input id="nickEditInput" type="text" maxlength="18" autocomplete="nickname" data-i18n-ph="nickPh" placeholder="El teu nick" />
+              </div>
+            <div class="contact-box">
+              <p class="contact-title" data-i18n="contactTitle">Email i telèfon (opcional)</p>
+              <input id="editEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" data-i18n-ph="emailPh" placeholder="Email (opcional)" aria-label="Email" />
+              <input id="editPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" data-i18n-ph="phonePh" placeholder="Telèfon / WhatsApp (opcional)" aria-label="Telèfon / WhatsApp" />
+              <label class="consent-row"><input id="editConsent" type="checkbox" /><span data-i18n="consentLabel">Vull rebre la classificació i les novetats de PadelDS per correu i/o WhatsApp.</span></label>
+              <p class="privacy-note" data-i18n="privacyText">Només farem servir el teu email i telèfon per enviar-te la classificació i les novetats de PadelDS. Mai seran públics ni apareixeran al rànquing o al lobby. Pots donar-te de baixa quan vulguis desmarcant la casella; sense consentiment no desem cap dada de contacte.</p>
+              <p class="contact-status" id="editContactStatus" role="status"></p>
+            </div>
               <button class="btn gold" id="btnNickEditSave" type="button" data-i18n="saveNickBtn">Desa</button>
             </div>
+            <p class="contact-status" id="profileContactStatus" role="status"></p>
             <p class="level-line" id="levelLine"></p>
             <div class="level-track" aria-hidden="true"><div class="level-fill" id="levelFill"></div></div>
             <p class="rank-summary" id="rankSummary" hidden></p>
@@ -1044,7 +1088,8 @@
                 <button class="btn" id="btnModeTraining" type="button" data-i18n="modeTraining">Entrenament</button>
                 <button class="btn" id="btnModeCourt" type="button" data-i18n="modeCourt">Circuit Premier</button>
                 <button class="btn" id="btnModeSettings" type="button" data-i18n="settingsBtn">Configuració</button>
-                <button class="btn install js-install-btn wide" id="btnInstallMenu" type="button"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M4.5 17.5v1A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-1"></path></svg><span class="install-txt"><span data-i18n="installBtn">Instal·la l'app</span><small data-i18n="installSub">A la pantalla d'inici</small></span></button>
+                <button class="btn install js-install-btn wide" id="btnInstallMenu" type="button"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M4.5 17.5v1A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-1"></path></svg><span class="install-txt"><span data-i18n="installBtn">Instal·la l'app</span><span data-i18n="installSub">A la pantalla d'inici</span></span></button>
+                <a class="btn whatsapp wide" id="btnWhatsAppChannel" hidden target="_blank" rel="noopener noreferrer"><span data-i18n="whatsappChannel">Canal de WhatsApp</span></a>
               </div>
             </div>
           </div>
@@ -1065,7 +1110,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v3.0.0</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v3.1.0</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1075,7 +1120,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.0.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.0</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1096,7 +1141,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.0.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.0</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1120,7 +1165,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.0.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.0</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1136,9 +1181,9 @@
           <button class="btn big" id="btnBracketBack" type="button" data-i18n="tourneyBackList">Torneigs</button>
         </div>
 
-        <!-- v3.0.0: achievements + level by nick -->
+        <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v3.0.0</p>
+          <p class="kick">PadelDS · v3.1.0</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1147,9 +1192,9 @@
           <button class="btn big" id="btnAchBack" type="button" data-i18n="backBtn">Torna</button>
         </div>
 
-        <!-- v3.0.0: career / season against the AI -->
+        <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v3.0.0</p>
+          <p class="kick">PadelDS · v3.1.0</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1161,9 +1206,9 @@
           </div>
         </div>
 
-        <!-- v3.0.0: friends league (round robin) -->
+        <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v3.0.0</p>
+          <p class="kick">PadelDS · v3.1.0</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1174,7 +1219,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v3.0.0</p>
+          <p class="kick">PadelDS · v3.1.0</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1196,7 +1241,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v3.0.0</p>
+          <p class="kick">PadelDS · v3.1.0</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1214,9 +1259,9 @@
           <button class="btn big" id="btnLeagueBack" type="button" data-i18n="leagueBackList">Lligues</button>
         </div>
 
-        <!-- v3.0.0: Premier Padel circuit venues -->
+        <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v3.0.0</p>
+          <p class="kick">PadelDS · v3.1.0</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1224,9 +1269,9 @@
           <button class="btn big" id="btnCourtBack" type="button" data-i18n="backBtn">Torna</button>
         </div>
 
-        <!-- v3.0.0: training drills -->
+        <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v3.0.0</p>
+          <p class="kick">PadelDS · v3.1.0</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1427,7 +1472,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v3.0.0</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v3.1.0</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1563,9 +1608,20 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v3.0.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v3.1.0', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
-          nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Canvia el nick', saveNickBtn: 'Desa', yourNick: 'El teu nick',
+          nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
+          contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
+          consentLabel: 'Vull rebre la classificació i les novetats de PadelDS per correu i/o WhatsApp.',
+          privacyText: 'Només farem servir el teu email i telèfon per enviar-te la classificació i les novetats de PadelDS. Mai seran públics ni apareixeran al rànquing o al lobby. Pots donar-te de baixa quan vulguis desmarcant la casella; sense consentiment no desem cap dada de contacte.',
+          contactSaved: 'Dades de contacte desades. Rebràs la classificació i les novetats de PadelDS.',
+          contactLocal: 'Dades desades en aquest dispositiu; les enviarem quan el registre estigui actiu. Pots jugar igualment.',
+          contactRemoved: 'Baixa feta: ja no t\'enviarem la classificació ni les novetats.',
+          contactRemovedLocal: 'Baixa desada en aquest dispositiu; la confirmarem quan el registre estigui actiu.',
+          contactBadEmail: 'Revisa l\'email: no sembla vàlid.',
+          contactBadPhone: 'Revisa el telèfon: escriu-lo amb 9 dígits o amb prefix internacional (+34…).',
+          contactNeedOne: 'Per rebre la classificació i les novetats, escriu un email o un telèfon (o desmarca la casella).',
+          whatsappChannel: 'Canal de WhatsApp',
           modeAI: 'Jugar contra la IA', modeAISub: 'Les parelles reals del Premier Padel, amb personalització',
           modeOnline: 'Joc en línia', modeOnlineSub: 'Contra un amic, cadascú amb la seva parella',
           lobbyKick: 'Joc en línia', lobbyTitle: 'Esperant segon jugador…',
@@ -1598,14 +1654,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v3.0.0', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v3.1.0', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v3.0.0', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v3.1.0', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -1750,9 +1806,20 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v3.0.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v3.1.0', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
-          nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Cambiar nick', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
+          nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
+          contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
+          consentLabel: 'Quiero recibir la clasificación y las novedades de PadelDS por correo y/o WhatsApp.',
+          privacyText: 'Solo usaremos tu email y tu teléfono para enviarte la clasificación y las novedades de PadelDS. Nunca serán públicos ni aparecerán en el ranking o en el lobby. Puedes darte de baja cuando quieras desmarcando la casilla; sin consentimiento no guardamos ningún dato de contacto.',
+          contactSaved: 'Datos de contacto guardados. Recibirás la clasificación y las novedades de PadelDS.',
+          contactLocal: 'Datos guardados en este dispositivo; los enviaremos cuando el registro esté activo. Puedes jugar igualmente.',
+          contactRemoved: 'Baja hecha: ya no te enviaremos la clasificación ni las novedades.',
+          contactRemovedLocal: 'Baja guardada en este dispositivo; la confirmaremos cuando el registro esté activo.',
+          contactBadEmail: 'Revisa el email: no parece válido.',
+          contactBadPhone: 'Revisa el teléfono: escríbelo con 9 dígitos o con prefijo internacional (+34…).',
+          contactNeedOne: 'Para recibir la clasificación y las novedades, escribe un email o un teléfono (o desmarca la casilla).',
+          whatsappChannel: 'Canal de WhatsApp',
           modeAI: 'Jugar contra la IA', modeAISub: 'Las parejas reales del Premier Padel, con personalización',
           modeOnline: 'Juego en línea', modeOnlineSub: 'Contra un amigo, cada uno con su pareja',
           lobbyKick: 'Juego en línea', lobbyTitle: 'Esperando segundo jugador…',
@@ -1785,14 +1852,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v3.0.0', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v3.1.0', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v3.0.0', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v3.1.0', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -1936,9 +2003,20 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v3.0.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v3.1.0', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
-          nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Change nick', saveNickBtn: 'Save', yourNick: 'Your nick',
+          nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
+          contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
+          consentLabel: 'I want to receive the PadelDS ranking and news by email and/or WhatsApp.',
+          privacyText: 'We will only use your email and phone to send you the PadelDS ranking and news. They will never be public or appear in the ranking or the lobby. You can opt out at any time by unticking the box; without consent we store no contact details.',
+          contactSaved: 'Contact details saved. You will receive the PadelDS ranking and news.',
+          contactLocal: 'Details saved on this device; we will send them once registration is active. You can play as usual.',
+          contactRemoved: 'Opted out: we will no longer send you the ranking or the news.',
+          contactRemovedLocal: 'Opt-out saved on this device; we will confirm it once registration is active.',
+          contactBadEmail: 'Check your email: it does not look valid.',
+          contactBadPhone: 'Check your phone: use 9 digits or an international prefix (+34…).',
+          contactNeedOne: 'To receive the ranking and news, enter an email or a phone number (or untick the box).',
+          whatsappChannel: 'WhatsApp channel',
           modeAI: 'Play against the AI', modeAISub: 'The real Premier Padel pairs, with customisation',
           modeOnline: 'Online game', modeOnlineSub: 'Against a friend, each with your own pair',
           lobbyKick: 'Online game', lobbyTitle: 'Waiting for a second player…',
@@ -1971,14 +2049,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v3.0.0', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v3.1.0', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v3.0.0', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v3.1.0', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2132,6 +2210,125 @@
         try { window.localStorage.setItem('padelds-nick', myNick); } catch (e) { /* session only */ }
         return myNick;
       }
+
+      // ================= v3.1.0: optional contact registration =================
+      // Email and phone are OPTIONAL and are only ever stored with the
+      // player's explicit consent (checkbox unticked by default) to
+      // receive the ranking and PadelDS news by email/WhatsApp. They go
+      // to a private Supabase table the game can only insert/update,
+      // never read back: with no select policy, contact details can
+      // never appear in the ranking or the lobby, and no player ever
+      // sees another player's email or phone. Without consent nothing
+      // is stored anywhere; unticking after consenting clears the
+      // stored details and records consentimiento = false (opt-out).
+      // Required table (run once in the Supabase SQL editor; until it
+      // exists the details stay on this device marked pending, the game
+      // says so politely, and play is never blocked):
+      //   create table public.jugadores_contacto (
+      //     nick text primary key, email text, telefono text,
+      //     consentimiento boolean not null default false,
+      //     idioma text, updated_at timestamptz default now());
+      //   alter table public.jugadores_contacto enable row level security;
+      //   create policy "insert contact" on public.jugadores_contacto
+      //     for insert to anon with check (true);
+      //   create policy "update contact" on public.jugadores_contacto
+      //     for update to anon using (true) with check (true);
+      //   -- deliberately NO select policy: contacts cannot be read
+      //   -- from the game; only the project owner sees them in Supabase.
+      // Renaming a nick upserts a row under the new nick; the old row
+      // can be deleted by the owner in Supabase.
+      // Set this to the PadelDS WhatsApp channel URL to show the
+      // «Canal de WhatsApp» button in the menu; empty = button hidden.
+      var WHATSAPP_CHANNEL_URL = '';
+      var contactRec = null; // own record only, kept on this device
+      try { contactRec = JSON.parse(window.localStorage.getItem('padelds-contact-v1') || 'null'); } catch (e) { contactRec = null; }
+      if (!contactRec || typeof contactRec !== 'object') contactRec = null;
+      function saveContactLocal() {
+        try {
+          if (contactRec) window.localStorage.setItem('padelds-contact-v1', JSON.stringify(contactRec));
+          else window.localStorage.removeItem('padelds-contact-v1');
+        } catch (e) { /* session only */ }
+      }
+      function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+      function cleanPhone(v) { return String(v || '').replace(/[\s().-]/g, ''); }
+      function validPhone(v) { return /^\+?\d{9,15}$/.test(cleanPhone(v)); }
+      // Read and validate one contact form ('reg' on the nick screen,
+      // 'edit' in the menu profile editor). Returns null after showing
+      // the error in the form, else { email, telefono, consentimiento }.
+      function readContactForm(prefix) {
+        var emailEl = $(prefix + 'Email'), phoneEl = $(prefix + 'Phone'),
+            consentEl = $(prefix + 'Consent'), statusEl = $(prefix + 'ContactStatus');
+        var email = (emailEl.value || '').trim().toLowerCase();
+        var phone = cleanPhone(phoneEl.value);
+        var consent = !!consentEl.checked;
+        emailEl.removeAttribute('aria-invalid');
+        phoneEl.removeAttribute('aria-invalid');
+        function fail(el, key) {
+          if (statusEl) statusEl.textContent = t(key);
+          if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
+          return null;
+        }
+        if (email && !validEmail(email)) return fail(emailEl, 'contactBadEmail');
+        if (phone && !validPhone(phone)) return fail(phoneEl, 'contactBadPhone');
+        if (consent && !email && !phone) return fail(emailEl, 'contactNeedOne');
+        if (statusEl) statusEl.textContent = '';
+        return { email: email, telefono: phone, consentimiento: consent };
+      }
+      var contactSyncBusy = false, contactRetryDone = false;
+      function syncContact(statusEl) {
+        if (!contactRec || contactSyncBusy || !window.fetch || typeof supaFetch !== 'function') return;
+        contactSyncBusy = true;
+        var rec = contactRec;
+        supaFetch('/rest/v1/jugadores_contacto?on_conflict=nick', {
+          method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+          body: JSON.stringify({ nick: rec.nick, email: rec.email || null,
+            telefono: rec.telefono || null, consentimiento: !!rec.consentimiento,
+            idioma: rec.idioma || lang, updated_at: new Date().toISOString() })
+        }).then(function () {
+          rec.pending = false; saveContactLocal();
+          if (statusEl) statusEl.textContent = t(rec.consentimiento ? 'contactSaved' : 'contactRemoved');
+        }).catch(function () {
+          // Table not created yet (or offline): keep it on this device
+          // and retry next visit; never block the game over this.
+          rec.pending = true; saveContactLocal();
+          if (statusEl) statusEl.textContent = t(rec.consentimiento ? 'contactLocal' : 'contactRemovedLocal');
+        }).then(function () { contactSyncBusy = false; });
+      }
+      function applyContact(nick, form, statusEl) {
+        var hadConsent = !!(contactRec && contactRec.consentimiento);
+        if (!form.consentimiento && !hadConsent) {
+          contactRec = null; saveContactLocal();
+          if (statusEl) statusEl.textContent = '';
+          return;
+        }
+        contactRec = { nick: nick,
+          email: form.consentimiento ? form.email : '',
+          telefono: form.consentimiento ? form.telefono : '',
+          consentimiento: form.consentimiento, idioma: lang, pending: true };
+        saveContactLocal();
+        syncContact(statusEl);
+      }
+      function fillContactForms() {
+        ['reg', 'edit'].forEach(function (prefix) {
+          var emailEl = $(prefix + 'Email'), phoneEl = $(prefix + 'Phone'), consentEl = $(prefix + 'Consent');
+          if (!emailEl || !phoneEl || !consentEl) return;
+          if (document.activeElement === emailEl || document.activeElement === phoneEl) return;
+          var show = !!(contactRec && contactRec.consentimiento);
+          emailEl.value = show ? (contactRec.email || '') : '';
+          phoneEl.value = show ? (contactRec.telefono || '') : '';
+          consentEl.checked = show;
+        });
+        var wa = $('btnWhatsAppChannel');
+        if (wa) {
+          if (WHATSAPP_CHANNEL_URL) { wa.href = WHATSAPP_CHANNEL_URL; wa.hidden = false; }
+          else { wa.removeAttribute('href'); wa.hidden = true; }
+        }
+      }
+      function retryPendingContact() {
+        if (contactRetryDone) return;
+        contactRetryDone = true;
+        if (contactRec && contactRec.pending) syncContact(null);
+      }
       var KEY_ACTIONS = ['up', 'down', 'left', 'right', 'action', 'smash', 'switch', 'pause'];
       var KEY_DEFAULTS = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight',
         action: 'Space', smash: 'ShiftLeft', switch: 'KeyC', pause: 'KeyP' };
@@ -2155,7 +2352,7 @@
         if (/^Digit[0-9]$/.test(code)) return code.slice(5);
         return code;
       }
-      // ================= v3.0.0: accessibility, quality, music prefs =================
+      // ================= v3.1.0: accessibility, quality, music prefs =================
       // Persisted per device. Left-handed mode mirrors the action and
       // control rows (and the desktop side panel); big buttons enlarge
       // every tap target; graphics quality pins pixel ratio / shadows
@@ -7462,34 +7659,61 @@
         if (typeof updatePointButtons === 'function') updatePointButtons();
         var inp = $('nickInput');
         if (inp && document.activeElement !== inp) inp.value = myNick;
+        if (typeof fillContactForms === 'function') fillContactForms();
+        if (typeof retryPendingContact === 'function') retryPendingContact();
       }
       $('btnNickSave').addEventListener('click', function () {
         ensureAudio();
-        var n = saveNick($('nickInput').value);
+        var n = ($('nickInput').value || '').trim();
         if (!n) { $('nickInput').focus(); return; }
+        var form = readContactForm('reg');
+        if (!form) return;
+        saveNick(n);
         renderMenu();
+        applyContact(myNick, form, $('profileContactStatus'));
       });
       $('nickInput').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') $('btnNickSave').click();
       });
-      // Change nick right from the main menu: no digging in settings.
+      ['regEmail', 'regPhone'].forEach(function (id) {
+        $(id).addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') $('btnNickSave').click();
+        });
+      });
+      // Edit profile right from the main menu: nick plus the optional
+      // email/phone and consent, no digging in settings.
       $('btnChangeNick').addEventListener('click', function () {
         ensureAudio();
         var row = $('nickEditRow');
         row.hidden = !row.hidden;
-        if (!row.hidden) { $('nickEditInput').value = myNick; $('nickEditInput').focus(); $('nickEditInput').select(); }
+        if (!row.hidden) {
+          $('nickEditInput').value = myNick;
+          fillContactForms();
+          $('editContactStatus').textContent = '';
+          $('nickEditInput').focus(); $('nickEditInput').select();
+        }
       });
       function saveEditedNick() {
-        var n = saveNick($('nickEditInput').value);
+        var n = ($('nickEditInput').value || '').trim();
         if (!n) { $('nickEditInput').focus(); return; }
+        var form = readContactForm('edit');
+        if (!form) return;
+        saveNick(n);
         $('nickEditRow').hidden = true;
         renderMenu();
+        applyContact(myNick, form, $('profileContactStatus'));
         if (NET.lobby) sendPresence();
       }
       $('btnNickEditSave').addEventListener('click', function () { ensureAudio(); saveEditedNick(); });
       $('nickEditInput').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') saveEditedNick();
         if (e.key === 'Escape') $('nickEditRow').hidden = true;
+      });
+      ['editEmail', 'editPhone'].forEach(function (id) {
+        $(id).addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') saveEditedNick();
+          if (e.key === 'Escape') $('nickEditRow').hidden = true;
+        });
       });
       $('btnModeAI').addEventListener('click', function () {
         ensureAudio();
@@ -7575,7 +7799,13 @@
       $('cfgMusicVol').addEventListener('input', function () { SET.musicVol = (+this.value || 0) / 100; saveSettings(); if (typeof setMusicVolume === 'function') setMusicVolume(); if (typeof updateMenuMusic === 'function') updateMenuMusic(); });
       $('btnCfgNickSave').addEventListener('click', function () {
         var n = saveNick($('cfgNickInput').value);
-        if (n) { renderMenu(); if (NET.lobby) sendPresence(); }
+        if (n) {
+          if (contactRec && contactRec.nick !== n) {
+            contactRec.nick = n; contactRec.pending = true;
+            saveContactLocal(); syncContact(null);
+          }
+          renderMenu(); if (NET.lobby) sendPresence();
+        }
       });
 
       // ---- Player shouts: grunts, encouragement, protests (Piper clips) ----
