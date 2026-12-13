@@ -368,6 +368,7 @@ async function loadDashboard() {
         "</table>"
       : "<p class='muted'>Todavía no hay partidos en el ranking.</p>";
     renderPreview();
+    const dm = $("dashMsg"); dm.textContent = ""; dm.className = "msg";
   } catch (e) {
     showMsg("dashMsg", e.message, false);
   }
