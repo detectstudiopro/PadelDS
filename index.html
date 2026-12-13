@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
-    <title>PadelDS v3.1.0 · Joc Arcade</title>
+    <title>PadelDS v3.1.1 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -511,6 +511,15 @@
 
       .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; flex: 0 0 auto; }
       .controls .btn { padding: 8px 13px; min-height: 40px; font-size: .86rem; }
+      /* v3.1.1: match controls (smash energy, SMASH, Normes, switch,
+         pause, restart, sound) only show during a match. Whenever a
+         menu/list/intro/over screen or a training drill is up, they
+         hide and the stage takes the freed height, so the main menu
+         stays clean. The online quick-chat button is the one
+         exception: it stays reachable while choosing pairs. */
+      .wrap:has(.stage .screen:not([hidden]), #trainingHud:not([hidden]), #trainingEnd:not([hidden])) .actions { display: none; }
+      .wrap:has(.stage .screen:not([hidden]), #trainingHud:not([hidden]), #trainingEnd:not([hidden])) .controls .btn:not(#btnChat) { display: none; }
+      .wrap:has(.stage .screen:not([hidden]), #trainingHud:not([hidden]), #trainingEnd:not([hidden])) .controls:not(:has(#btnChat:not([hidden]))) { display: none; }
       .difficulty { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
       .difficulty .label { font-weight: 700; color: var(--ink-soft); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
       .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
@@ -662,6 +671,14 @@
         .commentary .comm-text { font-size:1.05rem; padding:10px 16px; }
         .sb .nm { font-size:.86rem; } .sb .gm, .sb .pt { font-size:1.2rem; }
         .modal-card { max-width:640px; }
+        /* Outside a match the side panel is hidden (see .actions /
+           .controls above): give the stage the full width instead of
+           leaving an empty 300px column beside the menu. */
+        .wrap:has(.stage .screen:not([hidden]), #trainingHud:not([hidden]), #trainingEnd:not([hidden])):not(:has(#btnChat:not([hidden]))) {
+          grid-template-columns:minmax(0,1fr);
+          grid-template-rows:auto minmax(0,1fr) auto;
+          grid-template-areas:"head" "stage" "foot";
+        }
       }
       /* ---------- v2.1.0: ranking + tournaments ---------- */
       .menu-row { display:flex; gap:10px; width:100%; }
@@ -973,11 +990,11 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=3.1.0"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=3.1.1"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body>
     <div class="wrap">
       <header>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v3.1.0</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v3.1.1</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1029,7 +1046,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v3.1.0</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v3.1.1</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1110,7 +1127,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v3.1.0</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v3.1.1</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1120,7 +1137,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.1</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1141,7 +1158,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.1</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1165,7 +1182,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v3.1.1</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1183,7 +1200,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v3.1.0</p>
+          <p class="kick">PadelDS · v3.1.1</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1194,7 +1211,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v3.1.0</p>
+          <p class="kick">PadelDS · v3.1.1</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1208,7 +1225,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v3.1.0</p>
+          <p class="kick">PadelDS · v3.1.1</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1219,7 +1236,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v3.1.0</p>
+          <p class="kick">PadelDS · v3.1.1</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1241,7 +1258,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v3.1.0</p>
+          <p class="kick">PadelDS · v3.1.1</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1261,7 +1278,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v3.1.0</p>
+          <p class="kick">PadelDS · v3.1.1</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1271,7 +1288,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v3.1.0</p>
+          <p class="kick">PadelDS · v3.1.1</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1472,7 +1489,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v3.1.0</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v3.1.1</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1608,7 +1625,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v3.1.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v3.1.1', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -1654,14 +1671,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v3.1.0', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v3.1.1', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v3.1.0', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v3.1.1', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -1806,7 +1823,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v3.1.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v3.1.1', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -1852,14 +1869,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v3.1.0', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v3.1.1', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v3.1.0', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v3.1.1', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2003,7 +2020,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v3.1.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v3.1.1', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2049,14 +2066,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v3.1.0', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v3.1.1', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v3.1.0', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v3.1.1', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2235,7 +2252,7 @@
       //     for update to anon using (true) with check (true);
       //   -- deliberately NO select policy: contacts cannot be read
       //   -- from the game; only the project owner sees them in Supabase.
-      // Renaming a nick upserts a row under the new nick; the old row
+      // Renaming a nick saves a row under the new nick; the old row
       // can be deleted by the owner in Supabase.
       // Set this to the PadelDS WhatsApp channel URL to show the
       // «Canal de WhatsApp» button in the menu; empty = button hidden.
@@ -2274,29 +2291,64 @@
         if (statusEl) statusEl.textContent = '';
         return { email: email, telefono: phone, consentimiento: consent };
       }
-      var contactSyncBusy = false, contactRetryDone = false;
+      var contactSyncBusy = false, contactSyncQueued = false, contactQueuedStatus = null;
       function syncContact(statusEl) {
-        if (!contactRec || contactSyncBusy || !window.fetch || typeof supaFetch !== 'function') return;
+        if (!contactRec || !window.fetch || typeof supaFetch !== 'function') return;
+        if (contactSyncBusy) {
+          // A newer save arrived while one was in flight: run again
+          // with the latest record as soon as this attempt finishes.
+          contactSyncQueued = true;
+          if (statusEl) contactQueuedStatus = statusEl;
+          return;
+        }
         contactSyncBusy = true;
         var rec = contactRec;
-        supaFetch('/rest/v1/jugadores_contacto?on_conflict=nick', {
-          method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
-          body: JSON.stringify({ nick: rec.nick, email: rec.email || null,
-            telefono: rec.telefono || null, consentimiento: !!rec.consentimiento,
-            idioma: rec.idioma || lang, updated_at: new Date().toISOString() })
+        var fields = { email: rec.email || null, telefono: rec.telefono || null,
+          consentimiento: !!rec.consentimiento, idioma: rec.idioma || lang,
+          updated_at: new Date().toISOString() };
+        // v3.1.1: insert first, PATCH on conflict. An upsert
+        // (resolution=merge-duplicates) makes PostgREST read the row,
+        // which needs SELECT — and this table deliberately grants
+        // none, so it failed with 42501. A plain insert answers 409
+        // when the nick already has a row; then update that row by
+        // nick. Neither step can read anyone's contact details.
+        supaFetch('/rest/v1/jugadores_contacto', {
+          method: 'POST', prefer: 'return=minimal',
+          body: JSON.stringify({ nick: rec.nick, email: fields.email,
+            telefono: fields.telefono, consentimiento: fields.consentimiento,
+            idioma: fields.idioma, updated_at: fields.updated_at })
+        }).catch(function (err) {
+          if (err && (err.status === 409 || /409|conflict/i.test(String(err.message || err)))) {
+            return supaFetch('/rest/v1/jugadores_contacto?nick=eq.' + encodeURIComponent(rec.nick), {
+              method: 'PATCH', prefer: 'return=minimal',
+              body: JSON.stringify(fields)
+            });
+          }
+          throw err;
         }).then(function () {
-          rec.pending = false; saveContactLocal();
-          if (statusEl) statusEl.textContent = t(rec.consentimiento ? 'contactSaved' : 'contactRemoved');
+          if (contactRec === rec) { rec.pending = false; saveContactLocal(); }
+          if (statusEl && contactRec === rec) statusEl.textContent = t(rec.consentimiento ? 'contactSaved' : 'contactRemoved');
         }).catch(function () {
-          // Table not created yet (or offline): keep it on this device
-          // and retry next visit; never block the game over this.
-          rec.pending = true; saveContactLocal();
-          if (statusEl) statusEl.textContent = t(rec.consentimiento ? 'contactLocal' : 'contactRemovedLocal');
-        }).then(function () { contactSyncBusy = false; });
+          // Offline or server error: keep it on this device marked
+          // pending and retry on next open / profile save; never
+          // block the game over this.
+          if (contactRec === rec) { rec.pending = true; saveContactLocal(); }
+          if (statusEl && contactRec === rec) statusEl.textContent = t(rec.consentimiento ? 'contactLocal' : 'contactRemovedLocal');
+        }).then(function () {
+          contactSyncBusy = false;
+          if (contactSyncQueued) {
+            contactSyncQueued = false;
+            var queuedStatus = contactQueuedStatus; contactQueuedStatus = null;
+            if (contactRec && contactRec.pending) syncContact(queuedStatus);
+          }
+        });
       }
       function applyContact(nick, form, statusEl) {
         var hadConsent = !!(contactRec && contactRec.consentimiento);
         if (!form.consentimiento && !hadConsent) {
+          // A pending opt-out still has to reach the server, or the
+          // old row would keep the details: retry it, don't drop it.
+          if (contactRec && contactRec.pending) { syncContact(statusEl); return; }
           contactRec = null; saveContactLocal();
           if (statusEl) statusEl.textContent = '';
           return;
@@ -2324,9 +2376,10 @@
           else { wa.removeAttribute('href'); wa.hidden = true; }
         }
       }
+      // Pending details (saved on this device after a failed send)
+      // retry when the game opens / returns to the menu, when the
+      // profile is saved, and when connectivity comes back.
       function retryPendingContact() {
-        if (contactRetryDone) return;
-        contactRetryDone = true;
         if (contactRec && contactRec.pending) syncContact(null);
       }
       var KEY_ACTIONS = ['up', 'down', 'left', 'right', 'action', 'smash', 'switch', 'pause'];
@@ -7803,6 +7856,8 @@
           if (contactRec && contactRec.nick !== n) {
             contactRec.nick = n; contactRec.pending = true;
             saveContactLocal(); syncContact(null);
+          } else if (contactRec && contactRec.pending) {
+            syncContact(null); // profile saved: retry pending details
           }
           renderMenu(); if (NET.lobby) sendPresence();
         }
@@ -8400,7 +8455,7 @@
           signal: ctrl ? ctrl.signal : undefined
         }).then(function (res) {
           if (timer) clearTimeout(timer);
-          if (!res.ok) throw new Error('Supabase ' + res.status);
+          if (!res.ok) { var err = new Error('Supabase ' + res.status); err.status = res.status; throw err; }
           return res.status === 204 ? null : res.json().catch(function () { return null; });
         }, function (err) { if (timer) clearTimeout(timer); throw err; });
       }
@@ -10810,7 +10865,11 @@
       applySettings();
       applyLang();
       syncRanking(); // flush queued results + load the global ranking
-      window.addEventListener('online', function () { syncRanking(); });
+      if (typeof retryPendingContact === 'function') retryPendingContact(); // pending contact details from a previous visit
+      window.addEventListener('online', function () {
+        syncRanking();
+        if (typeof retryPendingContact === 'function') retryPendingContact();
+      });
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () { setTimeout(__init, 10); });
