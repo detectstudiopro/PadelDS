@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
-    <link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
-    <title>PadelDS v4.0.7 · Joc Arcade</title>
+    <link rel="manifest" href="manifest.webmanifest?v=5.0.0" />
+    <title>PadelDS v5.0.1 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -101,6 +101,18 @@
         display: inline-flex; align-items: center; justify-content: center;
       }
       header .voicetest:active { background: #22354d; }
+      /* ---------- Global navigation (back / home / forward) ---------- */
+      .globalnav { display: inline-flex; gap: 4px; flex: 0 0 auto; align-items: center; }
+      .globalnav button {
+        font-family: inherit; background: #182638; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+        min-width: 38px; min-height: 38px; padding: 6px; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .globalnav button:active:not(:disabled) { background: #22354d; }
+      .globalnav button:disabled { opacity: .32; cursor: default; }
+      .globalnav button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+      @media (max-width: 560px) { .globalnav button { min-width: 34px; min-height: 36px; padding: 5px; } }
       .voice-note {
         flex: 0 0 auto; margin: -1px 2px 6px; padding: 5px 8px;
         border: 1px solid rgba(255,201,60,.38); border-radius: 7px;
@@ -993,17 +1005,171 @@
       }
       .credit a:hover, .credit a:active { color: var(--yellow); text-decoration-color: var(--yellow); }
       .credit a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; border-radius: 4px; }
+
+      /* ================= v5.0.1 broadcast presentation =================
+         Cinematic match intro (own PadelDS identity, no third-party
+         marks), clean EA-style menus, in-match stat overlays and
+         broadcast replays. */
+      body.cine .actions, body.cine .controls,
+      body.cine .credit, body.cine .langswitch { display:none !important; }
+      /* global nav stays reachable even during the cinematic intro */
+      body.cine header {
+        position: fixed; top: calc(7.5% + 10px); left: 50%;
+        transform: translateX(-50%); z-index: 70; margin: 0;
+      }
+      body.cine header > *:not(.globalnav) { display: none !important; }
+      body.cine .globalnav button { background: rgba(5,9,15,.66); border-color: rgba(255,255,255,.45); }
+      body.cine .wrap { padding:0; max-width:none; }
+      body.cine .stage { border:0; border-radius:0; }
+      @media (min-width:1024px) {
+        body.cine .wrap { display:block; }
+        body.cine .stage { height:100dvh; }
+      }
+      .cine-overlay { position:absolute; inset:0; z-index:60; pointer-events:none;
+        opacity:0; transition:opacity .35s ease; overflow:hidden; }
+      .cine-overlay.on { opacity:1; }
+      .cine-bar { position:absolute; left:0; right:0; height:7.5%; background:#000; z-index:3;
+        transition:transform .6s cubic-bezier(.7,0,.2,1); }
+      .cine-bar.top { top:0; } .cine-bar.bot { bottom:0; }
+      .cine-flash { position:absolute; inset:0; background:#fff; opacity:0; z-index:4; pointer-events:none; }
+      .cine-flash.go { animation:cineFlash .32s ease-out; }
+      @keyframes cineFlash { 0%{opacity:0} 18%{opacity:.85} 100%{opacity:0} }
+      .cine-logo { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; text-align:center; opacity:0; }
+      .cine-overlay.shot-logo .cine-logo { animation:cineLogo 1.55s cubic-bezier(.2,.8,.2,1) both; }
+      @keyframes cineLogo {
+        0%{opacity:0; transform:scale(1.14); filter:blur(10px)}
+        35%{opacity:1; transform:scale(1); filter:blur(0)}
+        82%{opacity:1} 100%{opacity:0; transform:scale(.985)} }
+      .cine-logo .mark { position:relative; font-size:clamp(2.6rem,11vw,5.6rem); font-weight:900;
+        letter-spacing:.04em; text-transform:uppercase; line-height:.95; color:#fff;
+        text-shadow:0 6px 34px rgba(0,0,0,.75); padding:0 .18em;
+        width:fit-content; max-width:96vw; white-space:nowrap; }
+      .cine-logo .mark .ds { color:var(--coral); }
+      .cine-logo .mark::after { content:""; position:absolute; top:-20%; bottom:-20%; width:34%;
+        left:-45%; transform:skewX(-18deg);
+        background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+        animation:cineSweep 1.15s .25s ease-out both; }
+      @keyframes cineSweep { to { left:115%; } }
+      .cine-logo .rule { width:min(420px,72vw); height:4px; margin:14px 0 10px;
+        background:linear-gradient(90deg,transparent,var(--yellow),transparent); }
+      .cine-logo .sub { font-weight:900; letter-spacing:.42em; text-transform:uppercase;
+        font-size:clamp(.62rem,2.4vw,.85rem); color:#dbe7f4; text-shadow:0 2px 12px #000; }
+      .cine-live { position:absolute; top:calc(7.5% + 12px); right:14px; z-index:6;
+        display:flex; align-items:center; gap:7px; background:rgba(5,9,15,.72);
+        border:1px solid rgba(255,255,255,.25); padding:5px 10px; border-radius:4px;
+        font-weight:900; letter-spacing:.18em; font-size:.66rem; text-transform:uppercase; }
+      .cine-live i { width:8px; height:8px; border-radius:50%; background:var(--coral);
+        box-shadow:0 0 9px var(--coral); animation:blink 1.1s steps(2) infinite; }
+      .cine-lower { position:absolute; left:0; right:0; bottom:calc(7.5% + 18px); z-index:6;
+        padding:0 clamp(14px,5vw,54px); opacity:0; transform:translateY(16px);
+        transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+      .cine-overlay.show-lower .cine-lower { opacity:1; transform:none; }
+      .cine-lower .kick { display:inline-block; background:var(--yellow); color:#191104;
+        font-weight:900; letter-spacing:.22em; text-transform:uppercase; font-size:.68rem;
+        padding:5px 10px 4px; margin:0 0 8px; }
+      .cine-lower .title { font-size:clamp(1.35rem,5.6vw,2.7rem); font-weight:900;
+        text-transform:uppercase; line-height:1.04; color:#fff; margin:0;
+        text-shadow:0 4px 26px rgba(0,0,0,.85); max-width:20ch; }
+      .cine-lower .sub { margin:7px 0 0; font-weight:800; color:#d7e5f2;
+        font-size:clamp(.8rem,3vw,1rem); text-shadow:0 2px 14px #000; }
+      .cine-skip { position:absolute; left:14px; top:calc(7.5% + 12px); z-index:7;
+        pointer-events:auto; font-family:inherit; font-weight:900; letter-spacing:.12em;
+        text-transform:uppercase; font-size:.72rem; color:#fff; cursor:pointer;
+        background:rgba(5,9,15,.66); border:1px solid rgba(255,255,255,.45);
+        border-radius:99px; padding:10px 16px; min-height:40px; }
+      .cine-skip:active { background:var(--yellow); color:#191104; }
+      body.cine .scorebug { z-index:65; top:calc(7.5% + 10px); }
+      body.cine .commentary { display:none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        .cine-overlay, .cine-lower, .cine-bar { transition:none; }
+        .cine-overlay.shot-logo .cine-logo, .cine-logo .mark::after,
+        .cine-flash.go, .cine-live i { animation:none; }
+        .cine-overlay.shot-logo .cine-logo { opacity:1; }
+      }
+      /* in-match broadcast stat overlay */
+      .stats-overlay { position:absolute; right:10px; bottom:64px; z-index:9; width:min(330px,calc(100% - 20px));
+        background:linear-gradient(180deg,rgba(7,13,22,.94),rgba(7,13,22,.86));
+        border:1px solid rgba(255,255,255,.18); border-top:3px solid var(--yellow);
+        border-radius:6px; padding:10px 12px; pointer-events:none;
+        opacity:0; transform:translateX(18px); transition:opacity .35s ease,transform .35s ease;
+        font-variant-numeric:tabular-nums; box-shadow:0 14px 36px rgba(0,0,0,.5); }
+      .stats-overlay.on { opacity:1; transform:none; }
+      .stats-overlay h3 { margin:0 0 7px; font-size:.7rem; font-weight:900; letter-spacing:.2em;
+        text-transform:uppercase; color:var(--yellow); }
+      .stats-overlay .srow { display:grid; grid-template-columns:1fr auto auto; gap:12px;
+        padding:3.5px 0; border-top:1px solid rgba(255,255,255,.09);
+        font-size:.82rem; font-weight:700; color:var(--ink-soft); }
+      .stats-overlay .srow b { color:#fff; min-width:2.2em; text-align:right; }
+      .stats-overlay .srow b.me { color:var(--yellow); }
+      .stats-overlay .shead { display:grid; grid-template-columns:1fr auto auto; gap:12px;
+        font-size:.64rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); }
+      .stats-overlay .shead span { min-width:2.2em; text-align:right; }
+      @media (prefers-reduced-motion: reduce) { .stats-overlay { transition:none; } }
+      /* contact quality chip */
+      .contact-tag { position:absolute; left:50%; bottom:23%; z-index:9; transform:translate(-50%,8px);
+        background:rgba(7,13,22,.88); border:1px solid rgba(255,255,255,.28); color:#fff;
+        font-weight:900; letter-spacing:.16em; text-transform:uppercase; font-size:.72rem;
+        padding:7px 13px; border-radius:99px; opacity:0; pointer-events:none;
+        transition:opacity .18s ease,transform .18s ease; white-space:nowrap; }
+      .contact-tag.on { opacity:1; transform:translate(-50%,0); }
+      .contact-tag.perfect { border-color:var(--yellow); color:var(--yellow); }
+      .contact-tag.stretched { border-color:var(--coral); color:#ffb3a6; }
+      /* lob button */
+      .btn.lob { background:#173a5e; border-color:#3f7fbf; color:#eaf4ff; border-radius:50%;
+        width:74px; height:74px; min-height:74px; padding:0; font-size:.8rem; flex:0 0 auto; }
+      .btn.lob.armed { background:var(--blue); color:#fff; outline:3px solid var(--yellow); }
+      @media (min-width:1024px) { .btn.lob { width:100%; height:64px; min-height:64px; border-radius:16px; } }
+      @media (max-width:640px) {
+        .actions { gap:7px; }
+        .smash-box { padding:7px 9px; gap:8px; min-width:0; }
+        .smash-meter .label { font-size:.6rem; letter-spacing:.08em; }
+        .btn.serve { padding:11px 13px; font-size:.92rem; }
+        .btn.lob, .btn.smash { width:62px; height:62px; min-height:62px; font-size:.72rem; }
+      }
+      /* clean menu language: flat rows, one accent, court visible */
+      .screen { background:linear-gradient(90deg,rgba(4,8,14,.9) 0%,rgba(4,8,14,.72) 52%,rgba(4,8,14,.34) 100%); }
+      .screen.list-screen { background:linear-gradient(180deg,rgba(4,8,14,.9),rgba(4,8,14,.78)); }
+      #scrMenu, #scrSelect, #scrIntro { align-items:flex-start; text-align:left; padding-left:clamp(16px,5vw,56px); padding-right:clamp(16px,5vw,56px); }
+      #scrMenu .menu-modes, #scrMenu .nickrow, #scrMenu #nickBlock, #scrMenu .contact-box,
+      #scrMenu .profile-edit { margin-left:0; }
+      #scrMenu .langmenu { align-self:flex-start; }
+      #scrMenu h2 { font-size:clamp(2.2rem,8vw,3.6rem); letter-spacing:.02em; }
+      .menu-modes { gap:7px; }
+      .menu-modes .btn, .menu-row .btn { border-radius:6px; text-align:left;
+        background:rgba(10,18,30,.88); border:1px solid rgba(255,255,255,.14);
+        border-left:4px solid transparent; transition:background .13s ease,border-color .13s ease,transform .13s ease; }
+      .menu-modes .btn:hover, .menu-modes .btn:focus-visible,
+      .menu-row .btn:hover, .menu-row .btn:focus-visible {
+        border-left-color:var(--yellow); background:rgba(24,40,62,.95); transform:translateX(4px); outline:none; }
+      .menu-modes .btn.primary { background:linear-gradient(90deg,var(--coral),#d63c28); border-left-color:#fff; }
+      .menu-modes .btn.gold { background:linear-gradient(90deg,var(--yellow),#f0ae14); border-left-color:#fff; }
+      .menu-row .btn { text-align:center; padding:12px 8px; }
+      .pcard { border-radius:6px; background:rgba(10,18,30,.88); }
+      .pcard:hover, .pcard:focus-visible { background:rgba(24,40,62,.95); outline:1px solid rgba(255,201,60,.55); }
+      #scrIntro .vs { width:min(640px,100%); }
+      #scrIntro .vs .side .nm { font-size:clamp(1.05rem,4.8vw,1.6rem); }
+      .btn { border-radius:7px; }
+      .scorebug .sb, .sb-info { border-radius:4px; }
+      body.replaying .actions, body.replaying .controls .btn:not(#btnSkip) { display:none !important; }
+      .replay-tag { border-radius:4px; }
+
       #errbox {
         position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 40;
         background: #5c1610; color: #ffd9d2; border: 1px solid #ff8a76; border-radius: 8px;
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=4.0.7"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <script src="assets/players/coello.js"></script><script src="assets/players/tapia.js"></script><script src="assets/players/galan.js"></script><script src="assets/players/chingotto.js"></script><script src="assets/players/lebron.js"></script><script src="assets/players/augsburger.js"></script><link rel="manifest" href="manifest.webmanifest?v=5.0.1"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body>
     <div class="wrap">
       <header>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v4.0.7</span></h1>
+        <nav class="globalnav" id="globalNav" aria-label="Navegació / Navegación / Navigation">
+          <button type="button" id="btnNavBack" disabled aria-label="Enrere" title="Enrere"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+          <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
+          <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+        </nav>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.0.1</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1040,7 +1206,7 @@
 
         <div class="banner" id="banner"><span class="big" id="bannerBig"></span><span class="sub" id="bannerSub"></span></div>
         <div class="commentary" id="commentary" aria-live="polite"><span class="live-tag" data-i18n="liveTag">Directe</span><span class="comm-text" id="commText"></span></div>
-        <div class="replay-tag" id="replayTag"><span class="rec"></span><span data-i18n="replay">Repetició · Càmera lenta</span></div>
+        <div class="replay-tag" id="replayTag"><span class="rec"></span><span data-i18n="replay">Repetició · Càmera lenta</span><span id="replayInfo"></span></div>
 
         <!-- Language switcher inside the game: this compact pill shows
              during the match (the main menu has its own full-name
@@ -1055,7 +1221,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v4.0.7</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.0.1</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1136,7 +1302,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v4.0.7</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.0.1</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1146,7 +1312,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.7</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.0.1</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1167,7 +1333,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.7</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.0.1</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1191,7 +1357,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v4.0.7</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.0.1</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1209,7 +1375,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v4.0.7</p>
+          <p class="kick">PadelDS · v5.0.1</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1220,7 +1386,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v4.0.7</p>
+          <p class="kick">PadelDS · v5.0.1</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1234,7 +1400,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v4.0.7</p>
+          <p class="kick">PadelDS · v5.0.1</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1245,7 +1411,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v4.0.7</p>
+          <p class="kick">PadelDS · v5.0.1</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1267,7 +1433,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v4.0.7</p>
+          <p class="kick">PadelDS · v5.0.1</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1287,7 +1453,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v4.0.7</p>
+          <p class="kick">PadelDS · v5.0.1</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1297,7 +1463,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v4.0.7</p>
+          <p class="kick">PadelDS · v5.0.1</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1440,6 +1606,16 @@
           <div class="pn" id="presentNames"></div>
           <p class="pv" id="presentVenue"></p>
         </div>
+        <div class="cine-overlay" id="cineOverlay" aria-hidden="true">
+          <div class="cine-bar top"></div><div class="cine-bar bot"></div>
+          <div class="cine-flash" id="cineFlash"></div>
+          <div class="cine-logo"><div class="mark">Padel<span class="ds">DS</span></div><div class="rule"></div><div class="sub">Premier Padel</div></div>
+          <div class="cine-live"><i></i><span data-i18n="liveTag">Directe</span></div>
+          <div class="cine-lower"><p class="kick" id="cineKick"></p><p class="title" id="cineTitle"></p><p class="sub" id="cineSub"></p></div>
+          <button class="cine-skip" id="btnSkipIntro" type="button" data-i18n="skipIntro">Omet la intro</button>
+        </div>
+        <div class="stats-overlay" id="statsOverlay" aria-hidden="true"></div>
+        <div class="contact-tag" id="contactTag" aria-hidden="true"></div>
         <div class="spectator-bar" id="spectatorBar" hidden>
           <span class="live-dot" aria-hidden="true"></span>
           <span id="spectatorText"></span>
@@ -1456,6 +1632,7 @@
           </div>
           <button class="btn serve" id="btnServe" type="button" hidden data-i18n="serveBtn">Serveix</button>
         </div>
+        <button class="btn lob" id="btnLob" type="button" data-i18n="lobBtn">GLOBO</button>
         <button class="btn smash" id="btnSmash" type="button">SMASH</button>
       </div>
 
@@ -1499,7 +1676,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v4.0.7</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.0.1</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1670,8 +1847,8 @@
           voiceLoading: 'Estic carregant les veus del dispositiu per triar la correcta…',
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
-          settingsBtn: 'Configuració', backBtn: 'Torna', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v4.0.7', menuTitle: 'PadelDS',
+          settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
+          menuKick: 'Premier Padel · Joc arcade · v5.0.1', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -1717,14 +1894,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v4.0.7', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.0.1', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v4.0.7', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.0.1', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -1858,7 +2035,7 @@
           sharedTitle: 'Quadre compartit', sharedText: 'Comparteix el codi perquè els amics vegin el mateix quadre o lliga. Si el servidor no respon, queda guardat en aquest dispositiu.', sharedCode: 'Codi', sharedJoin: 'Uneix-t\'hi amb un codi', sharedJoinPh: 'Ex.: PDS-AB12CD', sharedCopy: 'Copia el codi', sharedCopied: 'Codi copiat', sharedLocal: 'Guardat en aquest dispositiu (sense sincronitzar)', sharedSynced: 'Sincronitzat amb els amics', sharedNotFound: 'No s\'ha trobat cap quadre amb aquest codi.',
           climateLabel: 'Clima', climate_wind: 'Vent del Cantàbric: la pilota es desvia de costat', climate_night: 'Nit amb focus: pista ràpida i llum de gala', climate_heat: 'Calor: la pilota bota més viva', climate_rain: 'Humitat: la pilota bota més baixa i lenta', climate_altitude: 'Altitud: la pilota vola més ràpida', climate_indoor: 'Interior: condicions perfectes, sense vent', climate_mild: 'Condicions suaus, sense efecte a la pilota',
           adaptiveLabel: 'IA adaptativa', adaptiveUp: 'La IA puja de nivell segons els teus resultats', adaptiveDown: 'La IA baixa de nivell segons els teus resultats', adaptiveSame: 'La IA s\'adapta als teus resultats', adaptiveOff: 'IA adaptativa desactivada',
-          presentTitle: 'Presentació de parelles', musicLabel: 'Música i ambient del menú', musicVol: 'Volum de la música',
+          presentTitle: 'Presentació de parelles', skipIntro: 'Omet la intro', lobBtn: 'GLOBO', contactPerfect: 'Contacte perfecte', contactGood: 'Bon contacte', contactStretched: 'Forçat', cineExterior: 'Nit de Premier Padel', cineTunnel: 'Surten les parelles', cineAerial: 'La pista central', replayPoint: 'Repetició del punt', musicLabel: 'Música i ambient del menú', musicVol: 'Volum de la música',
           accessTitle: 'Accessibilitat i rendiment', leftyLabel: 'Mode esquerrà', leftySub: 'SMASH i controls a l\'altra banda', bigBtnsLabel: 'Botons grans', bigBtnsSub: 'Controls més grans i fàcils de tocar', qualityLabel: 'Qualitat gràfica', quality_auto: 'Automàtica', quality_high: 'Alta', quality_medium: 'Mitjana', quality_low: 'Baixa (mòbils fluixos)', adaptiveToggle: 'Dificultat adaptativa de la IA', adaptiveSub: 'Puja o baixa segons els resultats del teu nick',
           reasons: { 'Doble falta': 'Doble falta', 'Doble bot': 'Doble bot', 'A la xarxa': 'A la xarxa', 'Retorna de vidre': 'Retorna de vidre', 'Fora': 'Fora', 'Fora · Vidre propi': 'Fora · Vidre propi', 'Fora · Vidre abans del bot': 'Fora · Vidre abans del bot', 'La pilota mor a la reixa': 'La pilota mor a la reixa', 'Fora · Reixa': 'Fora · Reixa', 'Fora de la pista · Punt': 'Fora de la pista · Punt', 'Falta de servei': 'Falta de servei' }
         },
@@ -1868,8 +2045,8 @@
           voice_fEnergy: 'Eli · enérgica', voice_fCalm: 'Eli · tranquila', voice_off: 'Sin locutores',
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
-          settingsBtn: 'Configuración', backBtn: 'Volver', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v4.0.7', menuTitle: 'PadelDS',
+          settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
+          menuKick: 'Premier Padel · Juego arcade · v5.0.1', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -1915,14 +2092,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v4.0.7', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.0.1', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v4.0.7', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.0.1', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2055,7 +2232,7 @@
           sharedTitle: 'Cuadro compartido', sharedText: 'Comparte el código para que tus amigos vean el mismo cuadro o liga. Si el servidor no responde, queda guardado en este dispositivo.', sharedCode: 'Código', sharedJoin: 'Únete con un código', sharedJoinPh: 'Ej.: PDS-AB12CD', sharedCopy: 'Copiar el código', sharedCopied: 'Código copiado', sharedLocal: 'Guardado en este dispositivo (sin sincronizar)', sharedSynced: 'Sincronizado con tus amigos', sharedNotFound: 'No se ha encontrado ningún cuadro con ese código.',
           climateLabel: 'Clima', climate_wind: 'Viento del Cantábrico: la pelota se desvía de lado', climate_night: 'Noche con focos: pista rápida y luz de gala', climate_heat: 'Calor: la pelota bota más viva', climate_rain: 'Humedad: la pelota bota más baja y lenta', climate_altitude: 'Altitud: la pelota vuela más rápida', climate_indoor: 'Interior: condiciones perfectas, sin viento', climate_mild: 'Condiciones suaves, sin efecto en la pelota',
           adaptiveLabel: 'IA adaptativa', adaptiveUp: 'La IA sube de nivel según tus resultados', adaptiveDown: 'La IA baja de nivel según tus resultados', adaptiveSame: 'La IA se adapta a tus resultados', adaptiveOff: 'IA adaptativa desactivada',
-          presentTitle: 'Presentación de parejas', musicLabel: 'Música y ambiente del menú', musicVol: 'Volumen de la música',
+          presentTitle: 'Presentación de parejas', skipIntro: 'Saltar la intro', lobBtn: 'GLOBO', contactPerfect: 'Contacto perfecto', contactGood: 'Buen contacto', contactStretched: 'Forzado', cineExterior: 'Noche de Premier Padel', cineTunnel: 'Salen las parejas', cineAerial: 'La pista central', replayPoint: 'Repetición del punto', musicLabel: 'Música y ambiente del menú', musicVol: 'Volumen de la música',
           accessTitle: 'Accesibilidad y rendimiento', leftyLabel: 'Modo zurdo', leftySub: 'SMASH y controles al otro lado', bigBtnsLabel: 'Botones grandes', bigBtnsSub: 'Controles más grandes y fáciles de tocar', qualityLabel: 'Calidad gráfica', quality_auto: 'Automática', quality_high: 'Alta', quality_medium: 'Media', quality_low: 'Baja (móviles flojos)', adaptiveToggle: 'Dificultad adaptativa de la IA', adaptiveSub: 'Sube o baja según los resultados de tu nick',
           reasons: { 'Doble falta': 'Doble falta', 'Doble bot': 'Doble bote', 'A la xarxa': 'A la red', 'Retorna de vidre': 'Vuelve del cristal', 'Fora': 'Fuera', 'Fora · Vidre propi': 'Fuera · Cristal propio', 'Fora · Vidre abans del bot': 'Fuera · Cristal antes del bote', 'La pilota mor a la reixa': 'La pelota muere en la reja', 'Fora · Reixa': 'Fuera · Reja', 'Fora de la pista · Punt': 'Fuera de la pista · Punto', 'Falta de servei': 'Falta de servicio' }
         },
@@ -2065,8 +2242,8 @@
           voice_fEnergy: 'Eli · energetic', voice_fCalm: 'Eli · calm', voice_off: 'No commentators',
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
-          settingsBtn: 'Settings', backBtn: 'Back', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v4.0.7', menuTitle: 'PadelDS',
+          settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
+          menuKick: 'Premier Padel · Arcade game · v5.0.1', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2112,14 +2289,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v4.0.7', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.0.1', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v4.0.7', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.0.1', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2252,7 +2429,7 @@
           sharedTitle: 'Shared bracket', sharedText: 'Share the code so friends see the same bracket or league. If the server does not answer, it stays saved on this device.', sharedCode: 'Code', sharedJoin: 'Join with a code', sharedJoinPh: 'E.g. PDS-AB12CD', sharedCopy: 'Copy code', sharedCopied: 'Code copied', sharedLocal: 'Saved on this device (not synced)', sharedSynced: 'Synced with your friends', sharedNotFound: 'No bracket found with that code.',
           climateLabel: 'Weather', climate_wind: 'Cantabrian wind: the ball drifts sideways', climate_night: 'Night under floodlights: fast court, gala light', climate_heat: 'Heat: the ball bounces livelier', climate_rain: 'Damp air: the ball bounces lower and slower', climate_altitude: 'Altitude: the ball flies faster', climate_indoor: 'Indoors: perfect conditions, no wind', climate_mild: 'Mild conditions, no effect on the ball',
           adaptiveLabel: 'Adaptive AI', adaptiveUp: 'The AI levels up with your results', adaptiveDown: 'The AI levels down with your results', adaptiveSame: 'The AI adapts to your results', adaptiveOff: 'Adaptive AI off',
-          presentTitle: 'Pair presentation', musicLabel: 'Menu music and ambience', musicVol: 'Music volume',
+          presentTitle: 'Pair presentation', skipIntro: 'Skip intro', lobBtn: 'LOB', contactPerfect: 'Perfect contact', contactGood: 'Good contact', contactStretched: 'Stretched', cineExterior: 'Premier Padel night', cineTunnel: 'The pairs walk out', cineAerial: 'Centre court', replayPoint: 'Point replay', musicLabel: 'Menu music and ambience', musicVol: 'Music volume',
           accessTitle: 'Accessibility and performance', leftyLabel: 'Left-handed mode', leftySub: 'SMASH and controls on the other side', bigBtnsLabel: 'Big buttons', bigBtnsSub: 'Larger, easier-to-tap controls', qualityLabel: 'Graphics quality', quality_auto: 'Automatic', quality_high: 'High', quality_medium: 'Medium', quality_low: 'Low (weak phones)', adaptiveToggle: 'Adaptive AI difficulty', adaptiveSub: 'Rises or falls with your nick results',
           reasons: { 'Doble falta': 'Double fault', 'Doble bot': 'Double bounce', 'A la xarxa': 'Into the net', 'Retorna de vidre': 'Back off the glass', 'Fora': 'Out', 'Fora · Vidre propi': 'Out · Own glass', 'Fora · Vidre abans del bot': 'Out · Glass before the bounce', 'La pilota mor a la reixa': 'The ball dies on the fence', 'Fora · Reixa': 'Out · Fence', 'Fora de la pista · Punt': 'Out of the court · Point', 'Falta de servei': 'Service fault' }
         }
@@ -2733,7 +2910,7 @@
           if (pr && pr.catch) pr.catch(function () { ambienteAudio = null; });
         }
         if (!ambienteAudio) return;
-        var target = want ? AMBIENTE_VOL * ((typeof voicePlaying !== 'undefined' && voicePlaying) ? 0.45 : 1) : 0;
+        var target = want ? AMBIENTE_VOL * ((typeof voicePlaying !== 'undefined' && voicePlaying) ? 0.62 : 1) : 0;
         var cur = ambienteAudio.volume;
         ambienteAudio.volume = Math.max(0, Math.min(1, cur + (target - cur) * (want ? 0.35 : 0.65)));
         if (!want && ambienteAudio.volume <= 0.002 && !ambienteAudio.paused) ambienteAudio.pause();
@@ -3309,7 +3486,7 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '4.0.7';
+      var APP_VERSION = '5.0.1';
       // v4.0.0 real commentator voices (ElevenLabs): Roger + Eli in
       // Catalan, Bernardo + Eli in Spanish, George + Eli in English.
       var VOICE_MODELS = {
@@ -3569,22 +3746,69 @@
         // the crowd recording ducks too, so applause / cheers / ohhh
         // never cover the commentator's voice
         if (crowdAudio) {
-          try { crowdAudio.volume = crowdBaseVol * (on && soundOn ? 0.35 : 1); } catch (e) { /* ignore */ }
+          try { crowdAudio.volume = crowdBaseVol * (on && soundOn ? 0.55 : 1); } catch (e) { /* ignore */ }
         }
         if (animoGain && audioCtx) {
-          try { animoGain.gain.setTargetAtTime(on && soundOn ? 0.35 : 1, audioCtx.currentTime, 0.09); } catch (e) { /* ignore */ }
+          try { animoGain.gain.setTargetAtTime(on && soundOn ? 0.55 : 1, audioCtx.currentTime, 0.09); } catch (e) { /* ignore */ }
         }
         updateAmbiente(); // pavilion murmur ducks under the voice too
         if (!masterGain || !audioCtx) return;
         try {
           var now = audioCtx.currentTime;
           masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setTargetAtTime(on && soundOn ? 0.34 : (soundOn ? 0.9 : 0), now, 0.09);
+          masterGain.gain.setTargetAtTime(on && soundOn ? 0.52 : (soundOn ? 0.9 : 0), now, 0.09);
         } catch (e) { /* clips still play */ }
       }
-      var pendingVoice = null; // important line waiting for the current phrase to END
+      // v5.0.1: priority queue for ALL commentary. Before, one pending
+      // slot plus drop-on-busy and a dialogue retry that aborted as
+      // soon as the next rally started meant the duo barely spoke
+      // after the presentation: the between-points pause (1.2 s +
+      // serve walk-up) is shorter than a point line (~4 s), so every
+      // dialogue died waiting. Now lines queue by priority
+      // (3 point/game/match/presentation, 2 dialogue, 1 notable
+      // rally call, 0 colour), each with a TTL so stale colour is
+      // dropped instead of piling up, and a dialogue only STARTS
+      // between points (point/serve/replay/over) but is held in the
+      // queue through a rally instead of being thrown away.
+      var voiceQueue = [], lastVoiceEndAt = 0;
+      function voiceQueueIdle() { return !voicePlaying && !voiceQueue.length; }
+      function enqueueVoice(item) {
+        // at most one queued dialogue and one colour line: no backlog
+        if ((item.kind === 'dialogue' || item.kind === 'colour') &&
+            voiceQueue.some(function (q) { return q.kind === item.kind; })) return;
+        voiceQueue.push(item);
+        voiceQueue.sort(function (a, b) {
+          return (b.priority - a.priority) || (a.at - b.at);
+        });
+        while (voiceQueue.length > 4) voiceQueue.pop(); // drop lowest priority
+      }
+      function pumpVoiceQueue() {
+        if (voicePlaying || !soundOn || voiceProfile === 'off') return;
+        var now = Date.now();
+        voiceQueue = voiceQueue.filter(function (q) { return now - q.at < q.ttl; });
+        for (var i = 0; i < voiceQueue.length; i++) {
+          var q = voiceQueue[i];
+          // dialogues start between points, never mid-rally; a rally
+          // call queued behind one may still go first
+          if (q.kind === 'dialogue' && typeof state !== 'undefined' && state === 'rally') continue;
+          voiceQueue.splice(i, 1);
+          if (q.txt) {
+            var bar = document.getElementById('commentary');
+            var ct = document.getElementById('commText');
+            if (bar && ct) {
+              ct.textContent = q.txt;
+              bar.classList.add('show');
+              if (commTimer) clearTimeout(commTimer);
+              commTimer = setTimeout(function () { bar.classList.remove('show'); }, 5200);
+            }
+          }
+          playVoiceClips(q.clips, false, 120, false, q.txt, q.sprite,
+            { priority: q.priority, kind: q.kind, ttl: q.ttl, fromQueue: true });
+          return;
+        }
+      }
       function stopVoiceClips() {
-        pendingVoice = null;
+        voiceQueue = [];
         voiceSeqToken++;
         voicePlaying = false;
         voiceSources.forEach(function (src) {
@@ -3594,18 +3818,27 @@
         voiceSources = [];
         duckForVoice(false);
       }
-      // A phrase is NEVER cut mid-way by a new event: if a line is
-      // speaking, an important (priority) line waits in pendingVoice
-      // and starts only after the current one has fully ended; minor
-      // colour lines are simply dropped. Only an explicit user action
-      // (voice sample tap, language/sound switch) may stop speech.
-      function playVoiceClips(clips, interrupt, delay, force, txt, spriteName) {
+      // A phrase is NEVER cut mid-way by a new event and the two
+      // commentators never overlap: if a line is speaking (or a
+      // dialogue would start mid-rally) the new line waits in the
+      // priority queue and starts only after the current one has
+      // fully ended. Only an explicit user action (voice sample
+      // tap, language/sound switch) may stop speech.
+      function playVoiceClips(clips, interrupt, delay, force, txt, spriteName, opts) {
         if (!soundOn || voiceProfile === 'off' || !clips || !clips.length) return;
-        if (voicePlaying && !force) {
-          if (interrupt) pendingVoice = { clips: clips.slice(), txt: txt || '', at: Date.now(), sprite: spriteName };
+        opts = opts || {};
+        if (force) stopVoiceClips();
+        else if (voicePlaying ||
+            (opts.kind === 'dialogue' && !opts.fromQueue &&
+             typeof state !== 'undefined' && state === 'rally')) {
+          enqueueVoice({
+            clips: clips.slice(), txt: txt || '', sprite: spriteName,
+            priority: opts.priority != null ? opts.priority : (interrupt ? 3 : 1),
+            kind: opts.kind || 'rally',
+            ttl: opts.ttl || 9000, at: Date.now()
+          });
           return;
         }
-        if (force) stopVoiceClips();
         var token = ++voiceSeqToken;
         var prof = VOICE_PROFILES[voiceProfile];
         var rate = prof ? prof.rate : 1;
@@ -3626,21 +3859,9 @@
             if (token !== voiceSeqToken) return;
             voicePlaying = false;
             voiceSources = [];
+            lastVoiceEndAt = Date.now();
             duckForVoice(false);
-            if (pendingVoice && Date.now() - pendingVoice.at < 9000) {
-              var pv = pendingVoice; pendingVoice = null;
-              if (pv.txt) {
-                var bar = document.getElementById('commentary');
-                var ct = document.getElementById('commText');
-                if (bar && ct) {
-                  ct.textContent = pv.txt;
-                  bar.classList.add('show');
-                  if (commTimer) clearTimeout(commTimer);
-                  commTimer = setTimeout(function () { bar.classList.remove('show'); }, 5200);
-                }
-              }
-              setTimeout(function () { playVoiceClips(pv.clips, false, 120, false, pv.txt, pv.sprite); }, 160);
-            } else pendingVoice = null;
+            setTimeout(pumpVoiceQueue, 180); // next queued line, by priority
           }
           if (!entry || !soundOn || voiceProfile === 'off') { finish(); return; }
           // Chain the pieces sequentially: each one starts only when
@@ -4036,7 +4257,7 @@
       // (Roger ca / Bernardo es), even ones Eli; offsets are
       // dialogo_01..30 with no _a/_b. Subtitles without tags.
       var DIALOGUES12 = {"ca": ["Aquest ha estat dolent, dolent amb avarícia!", "Ara entenc perquè et dediques al periodisme i no a l'humor.", "El vidre plora de vergonya aliena, ho saps?", "Fins la xarxa ha demanat un descans.", "La bola ha fugit per no escoltar-te.", "Això ho has escrit tu, oi? Es nota molt.", "El públic calla, però per respecte.", "Quin remat d'acudit, fora de la pista!", "Aquesta safata d'humor venia buida.", "L'acudit ha pujat com un globus i ha explotat.", "Dormilona d'acudit, m'has adormit.", "Víbora d'acudit: verí pur, però sense gràcia.", "Xiqueta d'acudit, petita i als peus.", "Ni la paret te l'ha tornat, aquest.", "L'acudit ha sortit per la porta, corrents.", "En humor perds el tie-break sempre.", "Punt d'or? Aquest acudit era de llauna.", "L'entrenador demana temps mort per l'acudit.", "Que vingui el fisio, m'he fet mal rient de pena.", "L'àrbitre ha cantat falta d'humor.", "El micròfon ha intentat desconnectar-se tot sol.", "A la cabina fem veure que no t'hem sentit.", "Pitjor que pronunciar els cognoms, això.", "Els teus acudits com els pronòstics: mai encerten.", "Sense cafè fas millors acudits, segur.", "La meva àvia explica millors acudits dormint.", "Avui dorms al sofà de la cabina, eh?", "Trofeu al pitjor acudit de la temporada!", "Ni amb cava passa, aquest acudit.", "Demà porta els acudits escrits, si us plau."], "es": ["Ese ha sido malo, pero malo con avaricia.", "Ahora entiendo por qué te dedicas al periodismo y no al humor.", "El cristal llora de vergüenza ajena, ¿sabes?", "Hasta la red ha pedido un descanso.", "La bola ha huido por no escucharte.", "Eso lo has escrito tú, ¿verdad? Se nota mucho.", "El público calla, pero por respeto.", "¡Qué remate de chiste, fuera de la pista!", "Esa bandeja de humor venía vacía.", "El chiste subió como un globo y explotó.", "Dormilona de chiste, me has dormido.", "Víbora de chiste: veneno puro, pero sin gracia.", "Chiquita de chiste, pequeña y a los pies.", "Ni la pared te lo ha devuelto, este.", "El chiste salió por la puerta, corriendo.", "En humor pierdes el tie-break siempre.", "¿Punto de oro? Este chiste era de hojalata.", "El entrenador pide tiempo muerto por el chiste.", "Que venga el fisio, me he hecho daño riendo de pena.", "El árbitro ha cantado falta de humor.", "El micrófono ha intentado desconectarse solo.", "En la cabina hacemos como que no te hemos oído.", "Peor que pronunciar los apellidos, esto.", "Tus chistes como tus pronósticos: nunca aciertan.", "Sin café haces mejores chistes, seguro.", "Mi abuela cuenta mejores chistes dormida.", "Hoy duermes en el sofá de la cabina, ¿eh?", "¡Trofeo al peor chiste de la temporada!", "Ni con cava pasa, este chiste.", "Mañana trae los chistes escritos, por favor."]};
-      // v4.0.7: dialogos13 (29 per language) three-line dialogues:
+      // v5.0.0: dialogos13 (29 per language) three-line dialogues:
       // a (first commentator) -> b (the other, laughing) -> c
       // (first again, teasing back). Same mm / ff / mf cycle;
       // subtitles without emotion tags.
@@ -4058,12 +4279,12 @@
         if (!texts || !texts[n - 1]) return;
         var sprite = (bank ? 'dialogos' + bank + '-' : 'dialogos-') + lang;
         var id = 'dialogo_' + (n < 10 ? '0' : '') + n;
-        var tries = 0;
         (function attempt() {
           if (!soundOn || voiceProfile === 'off') return;
-          if (typeof state !== 'undefined' && state === 'rally') return;
-          if (voicePlaying && tries < 30) { tries++; setTimeout(attempt, 250); return; }
-          if (voicePlaying) return;
+          // v5.0.1: queued behind the point line (priority 2) and
+          // held through the next rally if needed, instead of the
+          // old retry loop that aborted the moment play resumed --
+          // which was almost always, so jokes/gossip never aired.
           // Two clips (a -> b); bank 13 adds a third (c, the
           // first commentator teasing back), chained the same way.
           var clips = texts[n - 1].map(function (txt, ci) {
@@ -4087,7 +4308,8 @@
               c: 'dialogo_' + (rep < 10 ? '0' : '') + rep,
               txt: DIALOGUES12[lang][rep - 1] });
           }
-          playVoiceClips(clips, false, 150, false, texts[n - 1][0], sprite);
+          playVoiceClips(clips, true, 150, false, texts[n - 1][0], sprite,
+            { priority: 2, kind: 'dialogue', ttl: 30000 });
         })();
       }
       function dialoguePool() {
@@ -4115,7 +4337,9 @@
         playDialogue(pick[0], pick[1]);
       }
       // Key moments get their own dialogue; ordinary points get one
-      // every few points so the duo keeps chatting without repeating.
+      // every second point (v5.0.1: was every third point at 80%,
+      // and most of those were aborted before they could start), so
+      // jokes, gossip and anecdotes run through the whole match.
       function maybeDialogue(key) {
         if (lang !== 'ca' && lang !== 'es') return;
         if (key === 'welcome') {
@@ -4127,18 +4351,22 @@
           if (duoCombo === 'mf') playDialogue(1, 12); else randomDialogue();
           return;
         }
-        if (key === 'game' || key === 'set') { if (Math.random() < 0.75) randomDialogue(); return; }
-        if (/^point|^winner|^error/.test(key)) {
+        if (key === 'game' || key === 'set') { randomDialogue(); return; }
+        if (/^(point|winner|error|deuce|advantage)/.test(key)) {
           duoPoints++;
-          if (duoPoints % 3 === 0 && Math.random() < 0.8) randomDialogue();
+          if (duoPoints % 2 === 0) randomDialogue();
         }
       }
-      // priority: 2 = point/game/match (interrupts), 1 = notable, 0 = colour
+      // priority: 2 = point/game/match, 1 = notable rally call,
+      // 0 = colour. v5.0.1: short cooldowns (was 7 s / 9 s, which
+      // silently ate most rally and serve lines) and every line
+      // goes through the priority queue with a TTL instead of being
+      // dropped when the other commentator is mid-sentence.
       function commentate(key, data, priority) {
         var now = performance.now();
         priority = priority || 0;
-        if (priority === 0 && now - lastCommAt < 7000) return;
-        if (priority < 2 && key === lastCommKey && now - lastCommAt < 9000) return;
+        if (priority === 0 && now - lastCommAt < 2600 && !voiceQueueIdle()) return;
+        if (priority < 2 && key === lastCommKey && now - lastCommAt < 5500) return;
         var gender = duoGender();
         var built = commBuild(key, data, gender);
         if (!built || !built.txt) return;
@@ -4155,10 +4383,29 @@
         }
         // Let the crowd react first on a point, then speak over the tail of
         // it, like a real broadcast. Notable in-rally calls stay immediate.
-        playVoiceClips(built.clips, priority >= 2, priority >= 2 ? 260 : (priority === 1 ? 40 : 120), false, txt,
-          commentatorSpriteName(gender));
+        playVoiceClips(built.clips, true, priority >= 2 ? 260 : (priority === 1 ? 40 : 120), false, txt,
+          commentatorSpriteName(gender), {
+            priority: (priority >= 2 || key === 'welcome') ? 3 : priority,
+            kind: (priority >= 2 || key === 'welcome') ? 'point' : (priority === 1 ? 'rally' : 'colour'),
+            ttl: priority >= 2 ? 15000 : (priority === 1 ? 6000 : 3500)
+          });
         if (priority >= 1) maybeDialogue(key);
       }
+      // v5.0.1 long-pause filler: if the duo has been silent for a
+      // while between points (waiting for the human serve, change
+      // of ends, replay), they fill it with a dialogue; also
+      // releases a dialogue held through a rally when the pause
+      // comes and nothing else is speaking.
+      setInterval(function () {
+        if (!soundOn || voiceProfile === 'off' || voicePlaying) return;
+        if (typeof paused !== 'undefined' && paused) return;
+        if (voiceQueue.length) { pumpVoiceQueue(); return; }
+        if (typeof state === 'undefined' || (state !== 'serve' && state !== 'point')) return;
+        if (typeof currentMatchId === 'undefined' || !currentMatchId) return;
+        if (lang !== 'ca' && lang !== 'es') return; // no dialogue banks in English
+        if (Date.now() - lastVoiceEndAt < 8000) return;
+        randomDialogue();
+      }, 2500);
       function renderVoiceOptions() {
         var sel = document.getElementById('voiceSel');
         if (!sel) return;
@@ -4176,7 +4423,7 @@
       // ================= Three setup =================
       var canvas = document.getElementById('gl');
       var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -4232,7 +4479,7 @@
       var key = new THREE.DirectionalLight(0xfff6e8, 1.98);
       key.position.set(8, 16, 9);
       key.castShadow = true;
-      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.mapSize.set(2048, 2048);
       key.shadow.camera.left = -14; key.shadow.camera.right = 14;
       key.shadow.camera.top = 14; key.shadow.camera.bottom = -14;
       key.shadow.camera.far = 48; key.shadow.bias = -0.00035; key.shadow.normalBias = 0.02;
@@ -4999,16 +5246,23 @@
         var c = document.createElement('canvas'); c.width = w; c.height = h;
         draw(c.getContext('2d'), w, h);
         var t = new THREE.CanvasTexture(c);
-        t.anisotropy = 4;
+        t.anisotropy = 8;
         return t;
       }
-      function makeTurfTex(base) { return canvasTex(512, 1024, function (g, w, h) {
+      function makeTurfTex(base) { return canvasTex(1024, 2048, function (g, w, h) {
         g.fillStyle = base; g.fillRect(0, 0, w, h);
         var i, x, y;
-        for (i = 0; i < 5200; i++) {
-          g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.045)' : 'rgba(0,20,60,0.05)';
-          g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+        for (i = 0; i < 26000; i++) { // artificial-grass grain + sand infill
+          g.fillStyle = Math.random() < 0.42 ? 'rgba(255,255,255,0.05)'
+            : (Math.random() < 0.5 ? 'rgba(0,20,60,0.055)' : 'rgba(232,217,168,0.05)');
+          g.fillRect(Math.random() * w, Math.random() * h, 2, 3);
         }
+        // worn, lighter patches where feet plant: net, service line, back glass
+        [0.5, 0.315, 0.685, 0.06, 0.94].forEach(function (fy) {
+          var wg = g.createRadialGradient(w / 2, h * fy, 10, w / 2, h * fy, w * 0.52);
+          wg.addColorStop(0, 'rgba(255,255,255,0.07)'); wg.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = wg; g.fillRect(0, h * fy - w * 0.52, w, w * 1.04);
+        });
         for (i = 0; i < 8; i++) { // mowing bands along length
           if (i % 2) continue;
           g.fillStyle = 'rgba(255,255,255,0.05)';
@@ -5016,7 +5270,7 @@
         }
         function mx(m) { return (m + HX) / CW * w; }
         function mz(m) { return (m + HZ) / CL * h; }
-        g.strokeStyle = '#ffffff'; g.lineWidth = 5;
+        g.strokeStyle = '#ffffff'; g.lineWidth = 9;
         g.strokeRect(mx(-HX + 0.06), mz(-HZ + 0.06), (CW - 0.12) / CW * w, (CL - 0.12) / CL * h);
         g.beginPath();
         g.moveTo(mx(-HX), mz(-SERV_Z)); g.lineTo(mx(HX), mz(-SERV_Z));
@@ -5073,7 +5327,7 @@
       // ================= Court build =================
       var MAT = {
         frame: new THREE.MeshStandardMaterial({ color: 0x1b2735, roughness: 0.55, metalness: 0.6 }),
-        glass: new THREE.MeshStandardMaterial({ color: 0xaedcff, roughness: 0.06, metalness: 0, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.4 }),
+        glass: new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.9, clearcoat: 0.7, clearcoatRoughness: 0.12 }),
         chain: new THREE.MeshStandardMaterial({ map: chainTex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.7, color: 0xdfe8f0 }),
         dark: new THREE.MeshStandardMaterial({ color: 0x0e1a26, roughness: 0.95 })
       };
@@ -5148,20 +5402,31 @@
       });
       // stands: tiered crowd behind the rival glass and along both
       // sides, so each court ambience reads as a different arena
-      var crowdTex = canvasTex(512, 128, function (g, w, h) {
-        g.fillStyle = '#101823'; g.fillRect(0, 0, w, h);
-        var cols = ['#d8dee8', '#b8c4d4', '#8fa3ba', '#e8c9a8', '#c96a5a', '#5a7fc9', '#e8e2d4', '#7a8a9a'];
-        for (var row = 0; row < 7; row++) {
-          for (var i = 0; i < 90; i++) {
+      var crowdTex = canvasTex(1024, 256, function (g, w, h) {
+        var bg = g.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#0a121e'); bg.addColorStop(1, '#16222f');
+        g.fillStyle = bg; g.fillRect(0, 0, w, h);
+        var skin = ['#e8c9a8', '#d9a878', '#b57e52', '#8a5a38', '#f0d4b4'];
+        var cols = ['#d8dee8', '#b8c4d4', '#8fa3ba', '#c96a5a', '#5a7fc9', '#e8e2d4',
+          '#7a8a9a', '#31435c', '#7a2e3a', '#1f5c46', '#c9a227', '#e8e8f0'];
+        for (var row = 0; row < 9; row++) {
+          var scale = 0.82 + row * 0.045, yBase = 16 + row * 26;
+          for (var i = 0; i < 118; i++) {
+            var x = 5 + i * (w - 10) / 118 + (Math.random() * 4 - 2);
+            var y = yBase + (Math.random() * 3 - 1.5);
+            g.globalAlpha = 0.62 + Math.random() * 0.38;
             g.fillStyle = cols[Math.floor(Math.random() * cols.length)];
-            g.globalAlpha = 0.55 + Math.random() * 0.45;
-            var x = 4 + i * (w - 8) / 90 + (Math.random() * 3 - 1.5);
-            var y = 10 + row * 17 + (Math.random() * 3 - 1.5);
-            g.beginPath(); g.arc(x, y, 3.1, 0, Math.PI * 2); g.fill();
-            g.fillRect(x - 3.4, y + 3, 6.8, 6);
+            g.beginPath(); // shoulders
+            g.ellipse(x, y + 7 * scale, 4.6 * scale, 3.6 * scale, 0, Math.PI, 0);
+            g.fillRect(x - 4.6 * scale, y + 7 * scale, 9.2 * scale, 5 * scale); g.fill();
+            g.fillStyle = skin[Math.floor(Math.random() * skin.length)];
+            g.beginPath(); g.arc(x, y, 3.1 * scale, 0, Math.PI * 2); g.fill(); // head
+            g.fillStyle = 'rgba(20,14,8,0.85)'; // hair cap
+            g.beginPath(); g.arc(x, y - 0.8 * scale, 3.1 * scale, Math.PI * 1.05, Math.PI * 1.95); g.fill();
           }
+          g.globalAlpha = 0.35; g.fillStyle = '#000'; g.fillRect(0, yBase + 13, w, 2);
+          g.globalAlpha = 1;
         }
-        g.globalAlpha = 1;
       });
       crowdTex.wrapS = THREE.RepeatWrapping;
       var standMats = [];
@@ -5193,6 +5458,9 @@
         lampMats.push(lampMat);
         var lamp = box(1.5, 0.5, 0.3, lampMat, p[0], 7.6, p[1], scene, false);
         lamp.lookAt(0, 0, 0);
+        var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0xfff0c4,
+          transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
+        glow.scale.set(4.6, 2.6, 1); glow.position.set(p[0], 7.6, p[1]); scene.add(glow);
       });
 
       // ---- Venue dressing: giant skyline screen behind the stands,
@@ -5255,6 +5523,144 @@
         ring.rotation.x = -Math.PI / 2; ring.position.y = 0.008; ring.renderOrder = 2;
         scene.add(ring);
       })();
+
+      // ---- v5.0.0 cinematic set: stadium exterior at night (built far
+      // from the court so the match scene is untouched) + players'
+      // tunnel mouth behind the open side of the court. Both hidden
+      // except during the match intro.
+      var cineExterior = new THREE.Group(); cineExterior.visible = false;
+      var cineTunnel = new THREE.Group(); cineTunnel.visible = false;
+      var cineSignMat = new THREE.MeshBasicMaterial({ fog: false, toneMapped: false });
+      var cineTunnelSignMat = new THREE.MeshBasicMaterial({ fog: false, toneMapped: false });
+      function drawCineSigns(v) {
+        var tex = canvasTex(1536, 512, function (g, w, h) {
+          var gr = g.createLinearGradient(0, 0, 0, h);
+          gr.addColorStop(0, '#101c2c'); gr.addColorStop(0.7, '#0a1420'); gr.addColorStop(1, '#060b12');
+          g.fillStyle = gr; g.fillRect(0, 0, w, h);
+          // lit windows / hospitality boxes
+          for (var r = 0; r < 4; r++) for (var c = 0; c < 46; c++) {
+            var lit = Math.random() < 0.72;
+            g.fillStyle = lit ? (Math.random() < 0.25 ? '#ffe9b0' : '#bcd8f2') : '#16222f';
+            g.globalAlpha = lit ? 0.5 + Math.random() * 0.5 : 1;
+            g.fillRect(36 + c * 32, 196 + r * 44, 20, 26);
+          }
+          g.globalAlpha = 1;
+          // main sign
+          g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillStyle = '#ffffff'; g.font = '900 118px Archivo, sans-serif';
+          g.fillText('PADEL', w / 2 - 118, 92);
+          g.fillStyle = '#ff5d47'; g.fillText('DS', w / 2 + 252, 92);
+          g.fillStyle = v.accent; g.fillRect(w / 2 - 330, 158, 660, 6);
+          g.font = '800 40px Archivo, sans-serif'; g.fillStyle = '#dbe7f4';
+          g.fillText((v.city + ' · ' + v.tourney).toUpperCase(), w / 2, 452);
+          // entrance glow
+          var eg = g.createRadialGradient(w / 2, h, 20, w / 2, h, 330);
+          eg.addColorStop(0, 'rgba(255,233,176,0.95)'); eg.addColorStop(1, 'rgba(255,233,176,0)');
+          g.fillStyle = eg; g.fillRect(w / 2 - 340, h - 190, 680, 190);
+          g.fillStyle = '#0a1420'; g.fillRect(w / 2 - 120, h - 128, 240, 128);
+          g.fillStyle = 'rgba(255,240,200,0.9)'; g.fillRect(w / 2 - 108, h - 116, 216, 116);
+        });
+        if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+        if (cineSignMat.map) cineSignMat.map.dispose();
+        cineSignMat.map = tex; cineSignMat.needsUpdate = true;
+        var tt = canvasTex(1024, 160, function (g, w, h) {
+          g.fillStyle = '#070d16'; g.fillRect(0, 0, w, h);
+          g.fillStyle = v.accent; g.fillRect(0, h - 10, w, 10);
+          g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.font = '900 84px Archivo, sans-serif'; g.fillStyle = '#ffffff';
+          g.fillText('PADEL', w / 2 - 86, h / 2 - 4);
+          g.fillStyle = '#ff5d47'; g.fillText('DS', w / 2 + 196, h / 2 - 4);
+        });
+        if (THREE.SRGBColorSpace) tt.colorSpace = THREE.SRGBColorSpace;
+        if (cineTunnelSignMat.map) cineTunnelSignMat.map.dispose();
+        cineTunnelSignMat.map = tt; cineTunnelSignMat.needsUpdate = true;
+      }
+      (function buildCineSet() {
+        var EX = 80;
+        cineExterior.position.set(EX, 0, 0);
+        // night sky backdrop
+        var skyTex = canvasTex(1024, 512, function (g, w, h) {
+          var gr = g.createLinearGradient(0, 0, 0, h);
+          gr.addColorStop(0, '#02060f'); gr.addColorStop(0.65, '#0a1a30'); gr.addColorStop(1, '#1c3350');
+          g.fillStyle = gr; g.fillRect(0, 0, w, h);
+          for (var i = 0; i < 260; i++) {
+            g.fillStyle = 'rgba(255,255,255,' + (0.25 + Math.random() * 0.7) + ')';
+            g.fillRect(Math.random() * w, Math.random() * h * 0.62, 2, 2);
+          }
+          var mg = g.createRadialGradient(w * 0.82, h * 0.16, 4, w * 0.82, h * 0.16, 90);
+          mg.addColorStop(0, 'rgba(240,248,255,0.95)'); mg.addColorStop(0.18, 'rgba(210,230,255,0.35)');
+          mg.addColorStop(1, 'rgba(210,230,255,0)');
+          g.fillStyle = mg; g.fillRect(w * 0.82 - 95, h * 0.16 - 95, 190, 190);
+        });
+        var sky = new THREE.Mesh(new THREE.PlaneGeometry(420, 170),
+          new THREE.MeshBasicMaterial({ map: skyTex, fog: false, toneMapped: false }));
+        sky.position.set(0, 20, -34); cineExterior.add(sky);
+        // plaza
+        var plaza = new THREE.Mesh(new THREE.PlaneGeometry(150, 80),
+          new THREE.MeshStandardMaterial({ color: 0x0d1622, roughness: 0.35, metalness: 0.25, envMapIntensity: 0.8 }));
+        plaza.rotation.x = -Math.PI / 2; plaza.position.set(0, -0.02, 18); cineExterior.add(plaza);
+        // facade + roof + wings
+        var facade = new THREE.Mesh(new THREE.PlaneGeometry(52, 17.3), cineSignMat);
+        facade.position.set(0, 8.65, 0); cineExterior.add(facade);
+        var roofMat = new THREE.MeshStandardMaterial({ color: 0x16263a, roughness: 0.5, metalness: 0.55, envMapIntensity: 0.7 });
+        var roof = box(56, 1.1, 9, roofMat, 0, 17.9, 2.4, cineExterior, false);
+        roof.rotation.x = 0.1;
+        [-1, 1].forEach(function (sd) {
+          var wing = box(15, 13.5, 1.2, new THREE.MeshStandardMaterial({ color: 0x0e1a2a, roughness: 0.8 }),
+            sd * 31, 6.75, 3.4, cineExterior, false);
+          wing.rotation.y = -sd * 0.62;
+        });
+        // floodlight pylons with glow + beams
+        [-23, 23].forEach(function (px) {
+          box(0.55, 21, 0.55, MAT.frame, px, 10.5, 13, cineExterior, false);
+          var bank = box(5.4, 2.1, 0.5, new THREE.MeshStandardMaterial({
+            color: 0x222222, emissive: 0xfff3cf, emissiveIntensity: 2.6 }), px, 21.6, 13, cineExterior, false);
+          bank.lookAt(EX, 6, 0);
+          var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0xfff0c4,
+            transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+          glow.scale.set(17, 9, 1); glow.position.set(px, 21.6, 13.4); cineExterior.add(glow);
+          var beam = new THREE.Mesh(new THREE.ConeGeometry(9, 30, 24, 1, true),
+            new THREE.MeshBasicMaterial({ color: 0xffeec2, transparent: true, opacity: 0.07,
+              depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
+          beam.position.set(px * 0.62, 12, 7.5); beam.rotation.z = px > 0 ? 0.62 : -0.62;
+          beam.rotation.x = 0.32; cineExterior.add(beam);
+        });
+        // flags + plaza light strips
+        [-14, -7, 7, 14].forEach(function (px, i) {
+          box(0.14, 9, 0.14, MAT.frame, px, 4.5, 12, cineExterior, false);
+          var fm = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: false, toneMapped: false,
+            color: [0xffc93c, 0xff5d47, 0x2f7fe0, 0x0ea47a][i] });
+          var fl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.4), fm);
+          fl.position.set(px + 1.25, 8.1, 12); cineExterior.add(fl);
+        });
+        var stripMat = new THREE.MeshBasicMaterial({ color: 0xffc93c, fog: false, toneMapped: false });
+        [-9, 9].forEach(function (px) {
+          var st = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 26), stripMat);
+          st.rotation.x = -Math.PI / 2; st.position.set(px, 0.02, 15); cineExterior.add(st);
+        });
+        scene.add(cineExterior);
+        // ---- tunnel mouth behind the open side ----
+        var wallMat = new THREE.MeshStandardMaterial({ color: 0x0c1624, roughness: 0.85 });
+        box(0.5, 3.4, 4.6, wallMat, -2.7, 1.7, 13.6, cineTunnel, true);
+        box(0.5, 3.4, 4.6, wallMat, 2.7, 1.7, 13.6, cineTunnel, true);
+        box(5.9, 0.55, 4.6, wallMat, 0, 3.65, 13.6, cineTunnel, true);
+        box(5.9, 3.9, 0.4, new THREE.MeshStandardMaterial({ color: 0x05090f, roughness: 1 }),
+          0, 1.95, 15.9, cineTunnel, false);
+        var sign = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 0.85), cineTunnelSignMat);
+        sign.position.set(0, 3.62, 11.28); sign.rotation.y = Math.PI; cineTunnel.add(sign);
+        var stripGlow = new THREE.MeshBasicMaterial({ color: 0xfff0c4, fog: false, toneMapped: false });
+        [-2.42, 2.42].forEach(function (px) {
+          [0.5, 1.7, 2.9].forEach(function (py) {
+            box(0.07, 0.09, 4.4, stripGlow, px, py, 13.6, cineTunnel, false);
+          });
+        });
+        var carpet = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 6.4),
+          new THREE.MeshStandardMaterial({ color: 0x5e1224, roughness: 0.95 }));
+        carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.015, 12.4);
+        carpet.receiveShadow = true; cineTunnel.add(carpet);
+        scene.add(cineTunnel);
+      })();
+
       function applyVenueDressing(v) {
         var back = canvasTex(1280, 480, function (g, w, h) { drawVenueScene(g, w, h, v, false); });
         if (THREE.SRGBColorSpace) back.colorSpace = THREE.SRGBColorSpace;
@@ -5295,6 +5701,7 @@
           fm.map = flagTex; fm.needsUpdate = true;
         });
         venueAccentMat.color.set(v.accent);
+        drawCineSigns(v);
       }
 
       function hexCss(n) { return '#' + ('000000' + n.toString(16)).slice(-6); }
@@ -5594,7 +6001,16 @@
               new THREE.BufferAttribute(kitVertexColors(tpl.bindList[mi], kit), 3));
             o.material.vertexColors = true;
           }
-          o.material.envMapIntensity = 0.35;
+          o.material.envMapIntensity = 0.5;
+          // photographic detail, not plastic: full normal detail,
+          // skin a touch satin, fabric matte, sharp texture filtering
+          if (o.material.normalScale) o.material.normalScale.set(1, 1);
+          var isHead = /head/i.test(o.material.name || '');
+          o.material.roughness = isHead ? 0.52 : 0.86;
+          [o.material.map, o.material.normalMap].forEach(function (tx) {
+            if (tx) tx.anisotropy = 8;
+          });
+          (p.mats = p.mats || []).push({ mat: o.material, head: isHead });
         });
         p.model = model;
         p.root.add(model);
@@ -5612,7 +6028,7 @@
         model.traverse(function (o) {
           if (!o.isBone) return;
           if (/Finger|Thumb/.test(o.name)) {
-            p.fingerBones.push({ bone: o, thumb: /Thumb/.test(o.name) });
+            p.fingerBones.push({ bone: o, thumb: /Thumb/.test(o.name), left: /_L_| L /.test(o.name) });
           }
         });
         function markOwnMaps(grp) {
@@ -5688,7 +6104,7 @@
             tail.castShadow = true;
             fhg.add(tail);
           }
-          p.bones.Head.add(fhg);
+          p.hairGrp = fhg; p.hairBaseQ = fhg.quaternion.clone(); p.bones.Head.add(fhg);
         }
         if (def.female && p.bones.Hips) {
           var skirtMat = new THREE.MeshStandardMaterial({
@@ -5702,7 +6118,7 @@
           skirt.quaternion.copy(hipsQ.invert());
           skirt.position.set(0, -0.02, 0);
           skirt.castShadow = true;
-          p.bones.Hips.add(skirt);
+          p.skirtMesh = skirt; p.skirtBaseQ = skirt.quaternion.clone(); p.bones.Hips.add(skirt);
         }
         // Chingotto's cap / Lebrón's headband over the real hair
         if (p.bones.Head && (def.cap || def.band)) {
@@ -5792,7 +6208,7 @@
           animSpeed: 0, gaitPhase: Math.random(), runAmt: 0, walkAmt: 0,
           leanX: 0, leanZ: 0, headYaw: 0, headPitch: 0,
           protestT: 0, celebrateT: 0, reactT: 0,
-          breathPhase: Math.random() * Math.PI * 2,
+          breathPhase: Math.random() * Math.PI * 2, hairSwayX: 0, hairSwayZ: 0, skirtSway: 0,
           poseCur: null, poseVel: null
         };
         scene.add(root);
@@ -6083,6 +6499,8 @@
         targetPose.rFwd += Math.sin(tNow * 2.15 + p.breathPhase) * 0.026 * p.ready * settle;
         targetPose.lFwd -= Math.sin(tNow * 2.15 + p.breathPhase + 0.7) * 0.02 * p.ready * settle;
         targetPose.rElbow += breath * 0.018 * settle;
+        targetPose.rDown -= breath * 0.012 * settle;
+        targetPose.lDown -= breath * 0.012 * settle;
         targetPose.lElbow -= breath * 0.014 * settle;
         var pose = springPose(p, targetPose, dt, swingActive);
         p.jumpY += (jump - p.jumpY) * Math.min(dt * (jump > p.jumpY ? 16 : 10), 1);
@@ -6095,8 +6513,9 @@
         p.wWalk += (p.walkAmt - p.wWalk) * blend;
         p.wRun += (p.runAmt - p.wRun) * blend;
         var wSum = Math.max(p.wIdle + p.wWalk + p.wRun, 0.0001);
-        var stride = 1.45 + (3.05 - 1.45) * p.runAmt;
+        var stride = (1.45 + (3.05 - 1.45) * p.runAmt) * ((p.h || 1.84) / 1.84);
         if (aSpeed > 0.16) p.gaitPhase += dt * aSpeed / stride;
+        if (aSpeed > 0.4) p.gaitPhase += Math.abs(p.faceVel) * dt * 0.13; // shuffle through turns
         if (p.mixer) {
           if (p.actions.idle) {
             p.actions.idle.setEffectiveWeight(p.wIdle / wSum);
@@ -6135,6 +6554,25 @@
           p.model.rotation.z = p.leanZ;
           p.model.rotation.x = p.leanX;
         }
+        // secondary motion: ponytail/braid and skirt lag behind the body
+        var swayK = Math.min(dt * 6.5, 1);
+        p.hairSwayX += (clamp(-p.az * 0.016 - forward * 0.012, -0.3, 0.3) - p.hairSwayX) * swayK;
+        p.hairSwayZ += (clamp(p.ax * 0.016 + lateral * 0.012, -0.3, 0.3) - p.hairSwayZ) * swayK;
+        if (p.hairGrp && p.hairBaseQ) {
+          _aq.setFromEuler(new THREE.Euler(p.hairSwayX, 0, p.hairSwayZ));
+          p.hairGrp.quaternion.copy(p.hairBaseQ).multiply(_aq);
+        }
+        p.skirtSway += (clamp(lateral * 0.02, -0.22, 0.22) - p.skirtSway) * swayK;
+        if (p.skirtMesh && p.skirtBaseQ) {
+          _aq.setFromEuler(new THREE.Euler(0, 0, p.skirtSway));
+          p.skirtMesh.quaternion.copy(p.skirtBaseQ).multiply(_aq);
+        }
+        // sweat sheen builds through a long rally
+        if (p.mats) {
+          var rallyLen = (inPlay && typeof stats !== 'undefined' && stats) ? stats.rally : 0;
+          var skinRough = 0.52 - Math.min(0.15, rallyLen * 0.009);
+          p.mats.forEach(function (m) { if (m.head) m.mat.roughness = skinRough; });
+        }
         p.blob.position.y = 0.012 - p.jumpY;
         var bScale = 1 - p.jumpY * 0.8;
         p.blob.scale.set(1.15 * bScale, 0.72 * bScale, 1);
@@ -6168,20 +6606,25 @@
           B.Root.position.y += -0.085 * crouch + split * 0.018;
           B.Root.position.x += Math.sin(tNow * 0.92 + p.breathPhase * 1.7) *
             0.016 * p.ready * (p.animSpeed < 1.5 ? 1 : 0.25);
+          // weight transfers onto the hitting-side leg through the swing
+          B.Root.position.x += pose.spineYaw * 0.05 * (swingActive ? 1 : p.ready * 0.4);
+          B.Root.position.z += pose.spinePitch * 0.03 * (swingActive ? 1 : p.ready * 0.4);
         }
         rotAxis(p, B.Hips, 1, 0, 0, pose.spinePitch * 0.16 * legAmt);
         rotAxis(p, B.Hips, 0, 1, 0, pose.hipYaw * (swingActive ? 0.8 : legAmt));
         rotAxis(p, B.Hips, 0, 0, 1, pose.hipRoll);
         // legs: athletic crouch, feet split for the split-step
         var spread = 0.07 * crouch + split * 0.035;
-        rotAxis(p, B.RightUpLeg, 1, 0, 0, -0.34 * crouch);
+        // hip/knee/ankle share the crouch like a real athletic stance:
+        // the ankle compensates so feet stay flat instead of folding
+        rotAxis(p, B.RightUpLeg, 1, 0, 0, -0.3 * crouch);
         rotAxis(p, B.RightUpLeg, 0, 0, 1, -spread);
-        rotAxis(p, B.LeftUpLeg, 1, 0, 0, -0.34 * crouch);
+        rotAxis(p, B.LeftUpLeg, 1, 0, 0, -0.3 * crouch);
         rotAxis(p, B.LeftUpLeg, 0, 0, 1, spread);
-        rotAxis(p, B.RightLeg, 1, 0, 0, clamp(0.5 * crouch, 0, 0.55));
-        rotAxis(p, B.LeftLeg, 1, 0, 0, clamp(0.5 * crouch, 0, 0.55));
-        rotAxis(p, B.RightFoot, 1, 0, 0, -0.2 * crouch);
-        rotAxis(p, B.LeftFoot, 1, 0, 0, -0.2 * crouch);
+        rotAxis(p, B.RightLeg, 1, 0, 0, clamp(0.46 * crouch, 0, 0.5));
+        rotAxis(p, B.LeftLeg, 1, 0, 0, clamp(0.46 * crouch, 0, 0.5));
+        rotAxis(p, B.RightFoot, 1, 0, 0, -0.17 * crouch);
+        rotAxis(p, B.LeftFoot, 1, 0, 0, -0.17 * crouch);
         // torso: shot rotation + counter-rotation toward the ball, spread
         // over the three spine joints
         var torsoAmt = swingActive ? 1 : clamp(0.25 + p.ready * 0.75, 0, 1);
@@ -6200,14 +6643,17 @@
         // rDown lifts the racket arm sideways, as the pose keys intend),
         // left-arm abduction is -Z, elbow flexion is -X with a slight
         // inward roll. Elbows are capped so the fold stays human.
-        var rElbow = clamp(pose.rElbow * armAmt, -0.12, 0.94);
-        var lElbow = clamp(pose.lElbow * armAmt, -0.12, 0.94);
+        var rElbow = clamp(pose.rElbow * armAmt, -0.1, 0.88);
+        var lElbow = clamp(pose.lElbow * armAmt, -0.1, 0.88);
+        rotAxis(p, B.RightShoulder, 0, 1, 0, -pose.spineYaw * 0.16 * armAmt); // shoulder girdle leads
+        rotAxis(p, B.LeftShoulder, 0, 1, 0, -pose.spineYaw * 0.16 * armAmt);
         rotAxis(p, B.RightShoulder, 1, 0, 0, -pose.rFwd * 0.18 * armAmt);
         rotAxis(p, B.RightShoulder, 0, 0, 1, pose.rDown * 0.15 * armAmt);
         rotAxis(p, B.RightArm, 1, 0, 0, -pose.rFwd * 0.82 * armAmt);
         rotAxis(p, B.RightArm, 0, 0, 1, pose.rDown * 0.85 * armAmt);
         rotAxis(p, B.RightForeArm, 1, 0, 0, -rElbow);
         rotAxis(p, B.RightForeArm, 0, 0, 1, rElbow * 0.18);
+        rotAxis(p, B.RightForeArm, 0, 1, 0, pose.rWrist * 0.55 * armAmt); // pronation through contact
         rotAxis(p, B.RightHand, 1, 0, 0, -pose.rWrist * armAmt);
         rotAxis(p, B.RightHand, 0, 0, 1, pose.rWrist * 0.4 * armAmt);
         rotAxis(p, B.LeftShoulder, 1, 0, 0, -pose.lFwd * 0.18 * armAmt);
@@ -6216,12 +6662,14 @@
         rotAxis(p, B.LeftArm, 0, 0, 1, -pose.lDown * 0.85 * armAmt);
         rotAxis(p, B.LeftForeArm, 1, 0, 0, -lElbow);
         rotAxis(p, B.LeftForeArm, 0, 0, 1, -lElbow * 0.18);
+        rotAxis(p, B.LeftForeArm, 0, 1, 0, -pose.lWrist * 0.4 * armAmt);
         rotAxis(p, B.LeftHand, 1, 0, 0, -pose.lWrist * armAmt);
         rotAxis(p, B.LeftHand, 0, 0, 1, -pose.lWrist * 0.4 * armAmt);
         // fingers close around the grip instead of splaying flat
         if (p.fingerBones) {
-          var curl = swingActive ? 0.5 : 0.42;
+          var squeeze = swingActive ? 0.5 + Math.sin(Math.PI * clamp(p.swing, 0, 1)) * 0.14 : 0.44;
           p.fingerBones.forEach(function (f) {
+            var curl = f.left ? squeeze * 0.55 : squeeze;
             f.bone.rotateZ(curl * (f.thumb ? 0.45 : 1));
           });
         }
@@ -6245,10 +6693,11 @@
         var headK = Math.min((dt || 0.016) * 7.5, 1);
         p.headYaw += (targetYaw - p.headYaw) * headK;
         p.headPitch += (targetPitch - p.headPitch) * Math.min((dt || 0.016) * 6.5, 1);
-        rotAxis(p, B.Neck, 1, 0, 0, p.headPitch * 0.42);
+        var stabPitch = p.headPitch - pose.spinePitch * 0.32; // gaze stays level
+        rotAxis(p, B.Neck, 1, 0, 0, stabPitch * 0.42);
         rotAxis(p, B.Neck, 0, 1, 0, p.headYaw * 0.42);
         rotAxis(p, B.Neck, 0, 0, 1, -pose.shoulderRoll * 0.2);
-        rotAxis(p, B.Head, 1, 0, 0, p.headPitch * 0.58);
+        rotAxis(p, B.Head, 1, 0, 0, stabPitch * 0.58);
         rotAxis(p, B.Head, 0, 1, 0, p.headYaw * 0.58);
         rotAxis(p, B.Head, 0, 0, 1, -pose.shoulderRoll * 0.28);
       }
@@ -6301,6 +6750,25 @@
         ctrlRingIn.position.x = you.x; ctrlRingIn.position.z = you.z;
         ctrlArrow.position.set(you.x, 2.32 + Math.sin(time * 3.2) * 0.07 + switchFlash * 0.22, you.z);
         ctrlArrow.rotation.y = time * 1.6;
+      }
+      var aimRing = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.42, 32),
+        new THREE.MeshBasicMaterial({ color: 0xd8f34e, transparent: true, opacity: 0,
+          side: THREE.DoubleSide, depthWrite: false }));
+      aimRing.rotation.x = -Math.PI / 2; aimRing.position.y = 0.018; aimRing.renderOrder = 6;
+      scene.add(aimRing);
+      var aimRingT = 0;
+      function showAimRing(x, z) {
+        aimRing.position.x = x; aimRing.position.z = z; aimRingT = 0.75;
+      }
+      var contactTagTimer = null;
+      function showContactTag(q) {
+        var tag = document.getElementById('contactTag');
+        if (!tag) return;
+        tag.textContent = t(q === 'perfect' ? 'contactPerfect'
+          : q === 'stretched' ? 'contactStretched' : 'contactGood');
+        tag.className = 'contact-tag on ' + q;
+        if (contactTagTimer) clearTimeout(contactTagTimer);
+        contactTagTimer = setTimeout(function () { tag.className = 'contact-tag'; }, 950);
       }
       // ================= Ball, trail, particles =================
       var ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 20, 16), new THREE.MeshStandardMaterial({ color: 0xd8f34e, roughness: 0.55 }));
@@ -6388,6 +6856,7 @@
       };
       var energy = 0, smashArmed = false, armT = 0;
       var energyRival = 0, smashArmedRival = false, armTRival = 0; // guest pair (online host sim)
+      var lobArmed = false, lobArmT = 0, lobArmedRival = false, lobArmTRival = 0;
       var serveInfo = null; // {server, box:{x0,x1,z0,z1}, spotX}
       var pendingReason = '';
       // involvement system: who on your team must play the incoming ball
@@ -6449,7 +6918,7 @@
           $('s' + (i + 1) + 'You').textContent = h ? h.you : '';
           $('s' + (i + 1) + 'Rival').textContent = h ? h.rival : '';
         }
-        el.sbInfo.textContent = score.tiebreak ? 'Tie-break' : (t('setWord') + ' ' + (score.sets.you + score.sets.rival + 1) + ' · ' + (netOnline() ? (t('onlineWord') + ' · ' + NET.peerNick) : t('diff_' + diffKey)));
+        el.sbInfo.textContent = score.tiebreak ? 'Tie-break' : (t('setWord') + ' ' + (score.sets.you + score.sets.rival + 1) + ' · ' + (netOnline() ? (t('onlineWord') + ' · ' + NET.peerNick + (NET.rtt ? ' · ' + NET.rtt + ' ms' : '')) : t('diff_' + diffKey)));
       }
 
       // ================= Language switching =================
@@ -6490,6 +6959,9 @@
           n.setAttribute('placeholder', t(n.getAttribute('data-i18n-ph')));
         });
         var cfgB = $('btnSettings'); if (cfgB) cfgB.setAttribute('aria-label', t('settingsBtn'));
+        [['btnNavBack', 'navBack'], ['btnNavHome', 'navHome'], ['btnNavFwd', 'navFwd']].forEach(function (p) {
+          var nb = $(p[0]); if (nb) { nb.setAttribute('aria-label', t(p[1])); nb.title = t(p[1]); }
+        });
         var vtb = $('voiceTestBtn');
         if (vtb) { vtb.setAttribute('aria-label', t('voiceTest')); vtb.title = t('voiceTest'); }
         if (state === 'custom') renderCustom();
@@ -6957,13 +7429,14 @@
         currentMatchId = makeMatchId();
         NET.status = 'busy'; sendPresence();
         score = newScore();
+        pointsPlayed = 0; hideStatsOverlay();
         stats = newMatchStats(); lastShotType = ''; prevShotType = '';
         designated = null; incomingTarget = null; rivalDesignated = null; lastHitter = null;
         matchLostFirstSet = false; lastPointRec = []; lastPointInfo = null; replayReturn = null;
         $('trainingHud').hidden = true; $('trainingEnd').hidden = true;
         if (typeof updatePointButtons === 'function') updatePointButtons();
         if (typeof updateChatButton === 'function') updateChatButton();
-        energy = 0; smashArmed = false; energyRival = 0; smashArmedRival = false; paused = false;
+        energy = 0; smashArmed = false; energyRival = 0; smashArmedRival = false; lobArmed = false; lobArmedRival = false; paused = false;
         el.btnPause.textContent = t('pauseBtn');
         setCustomizing(false); el.scrIntro.hidden = true; el.scrOver.hidden = true; el.scrSelect.hidden = true; el.scrCustom.hidden = true;
         $('scrMenu').hidden = true; $('scrLobby').hidden = true; $('scrInvite').hidden = true;
@@ -6980,22 +7453,142 @@
       // Tap / Space skips it. Online the host runs it and the guest
       // sees the same state through snapshots.
       var presentLights = null;
+      // v5.0.0 cinematic intro, broadcast style: animated PadelDS logo,
+      // stadium exterior at night under floodlights, both pairs walking
+      // out of the tunnel, aerial sweep over the packed court, then the
+      // pairs at the net with broadcast lower-thirds and the 0-0 bug.
+      // One tap / Space / skip button jumps straight to the serve.
+      // Online the host runs the timeline and streams cineT in the
+      // snapshot, so guest and spectators watch the same shots.
+      var cineT = 0, cineDur = 8.2, cineShot = -1, cineVoiced = false;
+      var CINE_CUTS = [0, 1.5, 3.1, 4.9, 6.3, 8.2];
+      function cineReduced() {
+        try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+        catch (e) { return false; }
+      }
+      function cineShotAt(t) {
+        var shot = 0;
+        for (var i = 0; i < CINE_CUTS.length - 1; i++) if (t >= CINE_CUTS[i]) shot = i;
+        return shot;
+      }
+      function setCineLower(kick, title, sub, show) {
+        $('cineKick').textContent = kick || '';
+        $('cineTitle').textContent = title || '';
+        $('cineSub').textContent = sub || '';
+        $('cineOverlay').classList.toggle('show-lower', !!show);
+      }
+      function applyCineShot(shot) {
+        var ov = $('cineOverlay'), v = currentVenue();
+        ov.classList.toggle('shot-logo', shot === 0);
+        var flash = $('cineFlash');
+        flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+        cineExterior.visible = shot <= 1;
+        cineTunnel.visible = shot === 2;
+        var playersIn = shot >= 2;
+        [you, partner, rival, rival2].forEach(function (pl) { pl.root.visible = playersIn; });
+        ballMesh.position.set(0, -5, 0);
+        document.querySelector('.scorebug').style.visibility = shot >= 4 ? '' : 'hidden';
+        if (presentLights) presentLights.forEach(function (sp) {
+          sp.intensity = shot >= 4 ? 260 : 0;
+        });
+        if (shot === 0) setCineLower('', '', '', false);
+        else if (shot === 1) setCineLower(t('cineExterior') + ' · ' + v.tourney,
+          v.city, venueWhere(v) + ' — ' + t('climate_' + currentClimate().kind), true);
+        else if (shot === 2) {
+          setCineLower(t('presentTitle'), t('cineTunnel'),
+            pairShort(teamYouDefs) + '  ·  ' + pairShort(teamRivalDefs), true);
+          if (!netGuest() && !netSpectator()) {
+            myPlayers[0].tx = -2.4; myPlayers[0].tz = 2.1;
+            myPlayers[1].tx = 2.4; myPlayers[1].tz = 2.1;
+            rivalPlayers[0].tx = -2.4; rivalPlayers[0].tz = -2.1;
+            rivalPlayers[1].tx = 2.4; rivalPlayers[1].tz = -2.1;
+          }
+        }
+        else if (shot === 3) {
+          setCineLower(v.tourney, t('cineAerial'),
+            v.city + ' · ' + venueWhere(v), true);
+          if (!netGuest() && !netSpectator()) {
+            [you, partner, rival, rival2].forEach(function (pl) {
+              pl.x += (pl.tx - pl.x) * 0.55; pl.z += (pl.tz - pl.z) * 0.55;
+            });
+          }
+        }
+        else {
+          setCineLower(t('presentTitle') + ' · ' + v.tourney,
+            pairShort(teamYouDefs) + '  VS  ' + pairShort(teamRivalDefs),
+            v.city + ' · ' + venueWhere(v) + ' — ' + t('climate_' + currentClimate().kind), true);
+          if (!netGuest() && !netSpectator()) {
+            myPlayers[0].x = myPlayers[0].tx = -2.4; myPlayers[0].z = myPlayers[0].tz = 2.1;
+            myPlayers[1].x = myPlayers[1].tx = 2.4; myPlayers[1].z = myPlayers[1].tz = 2.1;
+            rivalPlayers[0].x = rivalPlayers[0].tx = -2.4; rivalPlayers[0].z = rivalPlayers[0].tz = -2.1;
+            rivalPlayers[1].x = rivalPlayers[1].tx = 2.4; rivalPlayers[1].z = rivalPlayers[1].tz = -2.1;
+          }
+          myPlayers.concat(rivalPlayers).forEach(function (pl) { pl.celebrateT = 1.9; });
+          if (!cineVoiced) { cineVoiced = true; presentPairNames(); }
+        }
+      }
+      function cineCamera(shot, k) {
+        var e = k * k * (3 - 2 * k); // smoothstep dolly
+        function L(a, b) { return a + (b - a) * e; }
+        var distF = camera.aspect < 0.8 ? 1.9 : camera.aspect < 1.25 ? 1.4 : 1;
+        if (shot === 0) {
+          camera.position.set(80 + L(-15, -10) * distF, L(5.2, 6.6), L(36, 30) * distF);
+          camera.lookAt(80, 8.4, 0);
+        } else if (shot === 1) {
+          camera.position.set(80 + L(19, 11) * distF, L(8.6, 6.2), L(33, 27) * distF);
+          camera.lookAt(80, 7.6, 0);
+        } else if (shot === 2) {
+          // inside the tunnel, behind the pairs, walking out to the light
+          camera.position.set(L(0, 0.6), L(2.05, 2.5), L(15.4, 12.4));
+          camera.lookAt(0, 1.05, 3.5);
+        } else if (shot === 3) {
+          var ang = L(-0.75, 0.3), rad = L(20, 15.5);
+          camera.position.set(Math.sin(ang) * rad, L(17.5, 12), Math.cos(ang) * rad);
+          camera.lookAt(0, 0.3, -0.5);
+        } else {
+          camera.position.set(L(-2.6, 0), L(3.6, 2.75), L(12.6, 10.4));
+          camera.lookAt(0, 1.0, -0.4);
+        }
+      }
+      function cineFrame(dt, remote, alreadyPosed) {
+        cineT += dt;
+        var shot = cineShotAt(Math.min(cineT, cineDur - 0.001));
+        if (shot !== cineShot) { cineShot = shot; applyCineShot(shot); }
+        var k = clamp((cineT - CINE_CUTS[shot]) /
+          Math.max(CINE_CUTS[shot + 1] - CINE_CUTS[shot], 0.01), 0, 1);
+        if (!remote) {
+          [you, partner, rival, rival2].forEach(function (pl) {
+            if (shot >= 2) {
+              movePlayer(pl, dt, 4.5);
+              pl.faceT = pl.z > 0.4 ? Math.PI : (pl.z < -0.4 ? 0 : pl.faceT);
+              if (shot === 2 && pl.tz > 0) pl.faceT = Math.PI;
+              if (shot === 2 && pl.tz < 0) pl.faceT = 0;
+            }
+            posePlayer(pl, dt, time);
+          });
+        } else if (!alreadyPosed) {
+          [you, partner, rival, rival2].forEach(function (pl) { posePlayer(pl, dt, time); });
+        }
+        cineCamera(shot, k);
+        if (!remote && cineT >= cineDur) finishPresentation();
+      }
       function startPresentation() {
         state = 'present';
-        stateT = (soundOn && voiceProfile !== 'off' &&
-          (lang === 'ca' || lang === 'es')) ? 4.2 : 2.6;
-        var v = currentVenue();
-        $('presentKick').textContent = t('presentTitle') + ' · ' + v.tourney;
-        $('presentNames').textContent = pairShort(teamYouDefs) + '  VS  ' + pairShort(teamRivalDefs);
-        $('presentVenue').textContent = v.city + ' · ' + venueWhere(v) + ' — ' + t('climate_' + currentClimate().kind);
-        $('presentOverlay').classList.add('on');
-        $('presentOverlay').setAttribute('aria-hidden', 'false');
-        myPlayers[0].tx = -2.4; myPlayers[0].tz = 2.1;
-        myPlayers[1].tx = 2.4; myPlayers[1].tz = 2.1;
-        rivalPlayers[0].tx = -2.4; rivalPlayers[0].tz = -2.1;
-        rivalPlayers[1].tx = 2.4; rivalPlayers[1].tz = -2.1;
-        myPlayers.forEach(function (pl) { pl.celebrateT = 2.4; });
-        rivalPlayers.forEach(function (pl) { pl.celebrateT = 2.4; });
+        cineT = 0; cineShot = -1; cineVoiced = false;
+        cineDur = cineReduced() ? 3.4 : 8.2;
+        stateT = cineDur;
+        document.body.classList.add('cine');
+        var ov = $('cineOverlay');
+        ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
+        $('presentOverlay').classList.remove('on');
+        // both pairs wait in the tunnel, in line, rackets in hand
+        var spots = [[myPlayers[0], -1.05, 13.2], [rivalPlayers[0], 1.05, 13.2],
+                     [myPlayers[1], -1.05, 14.5], [rivalPlayers[1], 1.05, 14.5]];
+        spots.forEach(function (sp) {
+          sp[0].x = sp[0].tx = sp[1]; sp[0].z = sp[0].tz = sp[2];
+          sp[0].face = sp[0].faceT = Math.PI; sp[0].celebrateT = 0;
+          resetPlayerMotion(sp[0]);
+        });
         if (!presentLights && typeof THREE !== 'undefined') {
           presentLights = [];
           [[-7, 9, 6, 0xfff2c8], [7, 9, -6, 0xcfe6ff]].forEach(function (cfg) {
@@ -7006,10 +7599,9 @@
             presentLights.push(sp);
           });
         }
-        if (presentLights) presentLights.forEach(function (sp) { sp.intensity = 260; });
-        crowdMoment('vitores', 0.7);
+        crowdMoment('vitores', 0.75);
         updateMenuMusic();
-        presentPairNames();
+        cineFrame(0, false);
       }
       // Entering the court: the venue is presented first (sedes
       // sprite, Roger ca / Bernardo es), then the commentators
@@ -7034,11 +7626,19 @@
         if (!clips.length) return;
         setTimeout(function () {
           if (typeof state !== 'undefined' && state !== 'present') return;
-          playVoiceClips(clips, false, 100, false, clips[0].txt, clips[0].s);
-        }, 450);
+          playVoiceClips(clips, true, 100, false, clips[0].txt, clips[0].s,
+            { priority: 3, kind: 'point', ttl: 20000 });
+        }, 120);
       }
       function finishPresentation() {
         if (state !== 'present') return;
+        document.body.classList.remove('cine');
+        var ov = $('cineOverlay');
+        ov.classList.remove('on', 'shot-logo', 'show-lower');
+        ov.setAttribute('aria-hidden', 'true');
+        cineExterior.visible = false; cineTunnel.visible = false;
+        [you, partner, rival, rival2].forEach(function (pl) { pl.root.visible = true; });
+        document.querySelector('.scorebug').style.visibility = '';
         $('presentOverlay').classList.remove('on');
         $('presentOverlay').setAttribute('aria-hidden', 'true');
         if (presentLights) presentLights.forEach(function (sp) { sp.intensity = 0; });
@@ -7084,7 +7684,7 @@
           var d = Math.sqrt((pl.tx - pl.x) * (pl.tx - pl.x) + (pl.tz - pl.z) * (pl.tz - pl.z));
           if (d > maxD) maxD = d;
         });
-        return clamp(0.65 + maxD / 7.5, 1.05, 2.8);
+        return clamp(0.85 + maxD / 7.5, 1.35, 3.0);
       }
       function setupServe(first) {
         var server = currentServer();
@@ -7134,7 +7734,8 @@
         if (marker.visible) marker.position.set((box.x0 + box.x1) / 2, 0.012, (box.z0 + box.z1) / 2);
         updateScorebug();
         if (typeof updatePointButtons === 'function') updatePointButtons();
-        if (score && totalPts() === 0 && state === 'serve') {
+        if (score && state === 'serve' &&
+            (totalPts() === 0 || (voiceQueueIdle() && Math.random() < 0.5))) {
           commentate(server === 'you' ? 'serveYou' : 'serveRival', { name: sp.def.short }, 0);
         }
         // v3.1.4: murmullo with a lone shout from the stands while the
@@ -7271,6 +7872,8 @@
           sub = (winner === 'you' ? pairShort(teamYouDefs) : pairShort(teamRivalDefs)) + ' ' + t('winsSet');
         }
         updateScorebug();
+        pointsPlayed++;
+        if (gameWon || setWon || pointsPlayed % 6 === 0) showStatsOverlay();
         var isMatch = score.sets[winner] >= 2;
         var isError = reason === 'A la xarxa' || reason === 'Fora' || reason === 'Fora · Vidre propi' ||
           reason === 'Fora · Vidre abans del bot' || reason === 'Fora · Reixa' || reason === 'Doble falta';
@@ -7356,15 +7959,15 @@
         })();
         var important = isMatch || gameWon || setWon || spectacular || wasGolden || stats.rally >= 9 || lastShotSmash;
         showBanner(isMatch ? t('match') : big, sub, setWon ? 2100 : 1500);
-        state = 'point'; stateT = setWon ? 2.2 : 1.5;
+        state = 'point'; stateT = setWon ? 2.4 : 1.7;
         // player noises: protest when the point is lost by an error
         // or a doubtful close call, celebration on important points
         var loseTeam = winner === 'you' ? rivalPlayers : myPlayers;
         if (isError && lastHitter && loseTeam.indexOf(lastHitter) >= 0 &&
-            Math.random() < (closeOut ? 0.55 : 0.3)) {
+            Math.random() < (closeOut ? 0.35 : 0.15)) {
           playerShout('queja', lastHitter);
           if (closeOut) stateT += 1.1; // brief pause while they protest to the umpire
-        } else if ((important && Math.random() < 0.85) || Math.random() < 0.1) {
+        } else if ((important && Math.random() < 0.4) || Math.random() < 0.03) {
           var winTeam = winner === 'you' ? myPlayers : rivalPlayers;
           playerShout('vamos', lastHitter && winTeam.indexOf(lastHitter) >= 0 ? lastHitter : winTeam[0]);
         }
@@ -7543,6 +8146,35 @@
           bounces: [], shotsByType: { you: {}, rival: {} } };
       }
       var lastShotType = '', prevShotType = '';
+      var statsOverlayTimer = null, pointsPlayed = 0;
+      function showStatsOverlay() {
+        var box = $('statsOverlay');
+        if (!box || !stats || !score) return;
+        function pct(side) {
+          var f = stats.firstServe[side];
+          return f.total ? Math.round(f.inn / f.total * 100) + '%' : '—';
+        }
+        function srow(label, a, b) {
+          return '<div class="srow"><span>' + escapeHtml(label) + '</span><b class="me">' +
+            a + '</b><b>' + b + '</b></div>';
+        }
+        box.innerHTML = '<h3>' + escapeHtml(t('statsTitle')) + ' · ' +
+          score.games.you + '-' + score.games.rival + '</h3>' +
+          '<div class="shead"><span></span><span>' + escapeHtml(pairShort(teamYouDefs)) +
+          '</span><span>' + escapeHtml(pairShort(teamRivalDefs)) + '</span></div>' +
+          srow(t('statWinners'), stats.winners, stats.winnersRival) +
+          srow(t('statUnforced'), stats.unforced.you, stats.unforced.rival) +
+          srow(t('statFirstServe'), pct('you'), pct('rival')) +
+          srow(t('bestRally'), stats.bestRally, '—') +
+          srow('Smash', stats.smashes, '—');
+        box.classList.add('on'); box.setAttribute('aria-hidden', 'false');
+        if (statsOverlayTimer) clearTimeout(statsOverlayTimer);
+        statsOverlayTimer = setTimeout(hideStatsOverlay, 4600);
+      }
+      function hideStatsOverlay() {
+        var box = $('statsOverlay');
+        if (box) { box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); }
+      }
       function renderMatchStats() {
         var box = $('matchStats');
         if (!box || !stats) return;
@@ -7612,6 +8244,13 @@
         var dYou = distTo(you, tx, tz), dPartner = distTo(partner, tx, tz);
         if (dPartner < dYou - 0.35) ensureControlled(partner, true);
         designated = you;
+        // first-step assist: your player reads the shot and starts moving
+        // toward it, so you are always in the point, never watching it
+        var dNow = distTo(you, tx, tz);
+        if (dNow > 2.1 && !(typeof pointerOn !== 'undefined' && pointerOn)) {
+          you.tx = clamp(you.x + (tx - you.x) * 0.22, -4.55, 4.55);
+          you.tz = clamp(you.z + (tz - you.z) * 0.22, 0.65, 9.55);
+        }
       }
       // If the ball deflects (glass) or you run away from it and your
       // team-mate ends up clearly closer, control follows the ball again.
@@ -7640,7 +8279,12 @@
         // an armed smash is angled out through the side.
         var incomingGlass = !!ball.afterGlass, incomingY = ball.y, incomingZ = ball.z;
         var shotType = '';
-        if (smash) {
+        var lobWanted = human && !smash && (p === you ? lobArmed : lobArmedRival);
+        if (lobWanted) {
+          shotType = 'lob';
+          if (p === you) { lobArmed = false; document.getElementById('btnLob').classList.remove('armed'); }
+          else lobArmedRival = false;
+        } else if (smash) {
           if (incomingY > 2.25 && Math.abs(incomingZ) < 3.4 && Math.abs(ball.x) > 1.5) shotType = 'x4';
           else if (Math.abs(ball.x) > 2.3 || (human && Math.abs(p.vx) > 2.2)) shotType = 'x3';
           else shotType = 'smash';
@@ -7724,6 +8368,16 @@
                 if (score2 > bestScore) { bestScore = score2; tx = cx + ang * 0.35; tz = cz; }
               });
             });
+            if (human) {
+              // aim with your movement: run left/right to angle the shot,
+              // step in for the chiquita, step back to go deep
+              var aimX = clamp(p.tx - p.x, -2.4, 2.4) * sgn2;
+              var aimDepth = clamp((p.tz - p.z) * sgn2, -2.6, 2.6);
+              tx += aimX * 0.62;
+              tz -= sgn2 * aimDepth * 0.55;
+              tz = clamp(tz, -9.2, 9.2);
+              if (Math.abs(tz) < 1.6) tz = -sgn2 * 1.6;
+            }
             tx = clamp(tx, -4.5, 4.5);
             var dY = Math.sqrt(Math.pow(tx - ball.x, 2) + Math.pow(tz - ball.z, 2));
             T = clamp(dY / 16.5, 0.62, 1.3);
@@ -7733,7 +8387,7 @@
             if (Math.random() < 0.5) { tz = (isYou ? -1 : 1) * 0.6; T = 1.0; }
             else { tx = tx > 0 ? 6.4 : -6.4; }
             shotType = '';
-          } else if (shotType === 'bandeja' || shotType === 'vibora' || shotType === 'pared') {
+          } else if (shotType === 'bandeja' || shotType === 'vibora' || shotType === 'pared' || shotType === 'lob') {
             var sgn3 = isYou ? 1 : -1;
             if (shotType === 'bandeja') {
               // controlled slice deep to the feet, skids low off the bounce
@@ -7743,6 +8397,10 @@
               // aggressive side-spin angle into the side glass zone
               var vSign = ball.x >= 0 ? 1 : -1;
               tx = vSign * 4.35; tz = -sgn3 * 5.3; T = 0.55;
+            } else if (shotType === 'lob') {
+              // globo on demand: high and deep to the back glass, buy time
+              tx = clamp(ball.x * 0.4 + (human ? clamp(p.tx - p.x, -2, 2) * 0.5 * sgn3 : 0), -4.0, 4.0);
+              tz = -sgn3 * 8.9; T = 1.5;
             } else {
               // salida de pared: lift it deep and recover the net
               tx = clamp(ball.x * 0.5, -4.0, 4.0);
@@ -7750,6 +8408,23 @@
             }
           }
           sndHit(human ? 1.05 : 0.95);
+        }
+        // contact quality: meeting the ball in front, balanced, is
+        // rewarded with pace and energy; stretched contacts float
+        var contactQ = null;
+        if (human && !smash) {
+          var dhC = distTo(p, ball.x, ball.z);
+          var spdC = Math.sqrt(p.vx * p.vx + p.vz * p.vz);
+          if (dhC < 0.9 && ball.y > 0.45 && ball.y < 1.75 && spdC < 4.6) contactQ = 'perfect';
+          else if (dhC > 1.28 || spdC > 6.4 || ball.y < 0.28) contactQ = 'stretched';
+          else contactQ = 'good';
+          if (contactQ === 'perfect') T *= 0.92;
+          else if (contactQ === 'stretched') {
+            T *= 1.09;
+            tx = clamp(tx + (Math.random() * 2 - 1) * 0.55, -5.1, 5.1);
+          }
+          if (p === you) { showContactTag(contactQ); showAimRing(tx, tz); }
+          else if (netHost()) netQueueEvent({ k: 'contact', q: contactQ, x: -tx, z: -tz });
         }
         T = T / currentClimate().speed;
         var v = ballistic(ball.x, ball.y, ball.z, tx, tz, T);
@@ -7768,8 +8443,8 @@
         }
         lastHitter = p;
         stats.rally++;
-        if (p === you) { stats.userShots++; energy = Math.min(1, energy + 0.16); }
-        else if (human) { stats.guestShots++; stats.rivalShots++; energyRival = Math.min(1, energyRival + 0.16); }
+        if (p === you) { stats.userShots++; energy = Math.min(1, energy + (contactQ === 'perfect' ? 0.24 : 0.16)); }
+        else if (human) { stats.guestShots++; stats.rivalShots++; energyRival = Math.min(1, energyRival + (contactQ === 'perfect' ? 0.24 : 0.16)); }
         else if (isYou) stats.partnerShots++;
         else stats.rivalShots++;
         if (isYou) {
@@ -7790,18 +8465,18 @@
         if (p.swing < 0.44) { p.swing = 0.44; p.swingSoundDone = false; }
         p.lastSwingShot = ball.shotId;
         burst(ball.x, ball.y, ball.z, 0xffffff, smash ? 4 : 5, 1.4);
-        if (smash) { commentate('smash', { name: p.def.short }, 1); if (Math.random() < 0.55) playerShout('grunt', p); }
+        if (smash) { commentate('smash', { name: p.def.short }, 1); if (Math.random() < 0.16) playerShout('grunt', p); }
         if (shotType === 'x3' || shotType === 'x4' || shotType === 'vibora') {
           showBanner(t('shot_' + shotType), p.def.short, 850);
-          if (shotType === 'vibora') commentate('smash', { name: p.def.short }, 1);
+          if (shotType === 'vibora' || shotType === 'x3' || shotType === 'x4') commentate('smash', { name: p.def.short }, 1);
         }
-        else if ((ball.y > 1.9 || stats.rally > 8) && Math.random() < 0.18) playerShout('grunt', p); // grunt synced to impact, only sometimes
-        if (!smash && T >= 1.25 && Math.abs(tz) > 7.5 && Math.random() < 0.55) {
+        else if (ball.y > 1.9 && Math.random() < 0.05) playerShout('grunt', p); // v5.0.1: grunt only on a genuinely strong hit, rarely
+        if (!smash && T >= 1.25 && Math.abs(tz) > 7.5 && Math.random() < 0.18) {
           var mate = isYou ? (p === myPlayers[0] ? myPlayers[1] : myPlayers[0])
                            : (p === rivalPlayers[0] ? rivalPlayers[1] : rivalPlayers[0]);
           playerShout('sube', mate);
         }
-        else if (stats.rally === 10 || stats.rally === 17) commentate('longRally', {}, 1);
+        else if (stats.rally === 7 || stats.rally === 13 || stats.rally === 20) commentate('longRally', {}, 1);
       }
       function canHit(p, isYou) {
         if (!ball.live || ball.dead) return false;
@@ -7878,7 +8553,7 @@
         }
         if (!onReceiverSide && !ball.crossed) { pendingReason = 'Fora'; endPoint(other(ball.shotBy), 'Fora · Vidre propi'); return; }
         if (onReceiverSide && ball.bounces === 0) { pendingReason = 'Fora'; endPoint(other(ball.shotBy), 'Fora · Vidre abans del bot'); }
-        else if (onReceiverSide && ball.bounces >= 1 && ball.live) { ball.afterGlass = true; commentate('glass', {}, 0); }
+        else if (onReceiverSide && ball.bounces >= 1 && ball.live) { ball.afterGlass = true; commentate('glass', {}, 1); }
       }
       function onFenceTouch() {
         sndFence();
@@ -8134,7 +8809,7 @@
       }
       canvas.addEventListener('pointerdown', function (e) {
         ensureAudio();
-        if (state === 'present' && !netGuest()) { finishPresentation(); return; }
+        if (state === 'present') { skipIntro(); return; }
         if (state === 'menu' || state === 'lobby' || state === 'select' || state === 'custom' || state === 'intro' || state === 'over' || state === 'achievements' || state === 'career' || state === 'leagues' || state === 'leagueNew' || state === 'league' || state === 'court' || state === 'trainingMenu' || state === 'trainingEnd' || state === 'ranking' || state === 'tournaments' || state === 'tourneyNew' || state === 'bracket') return;
         // tapping your team-mate swaps control to them
         if ((state === 'serve' || state === 'rally' || state === 'point') && tappedPartner(e)) {
@@ -8150,7 +8825,7 @@
       canvas.addEventListener('pointerup', function () { pointerOn = false; });
       canvas.addEventListener('pointercancel', function () { pointerOn = false; });
       function actionServeOrSmash() {
-        if (state === 'present' && !netGuest()) { finishPresentation(); return; }
+        if (state === 'present') { skipIntro(); return; }
         if (netGuest()) {
           if (state === 'serve' && NET.guestIsServer) netPulse('serve');
           else trySmash();
@@ -8169,6 +8844,7 @@
         keys[code] = true; ensureAudio();
         if (code === KEYMAP.action) actionServeOrSmash();
         else if (code === KEYMAP.smash || code === 'KeyX') trySmash();
+        else if (code === 'KeyL') tryLob();
         else if (code === KEYMAP.pause) togglePause();
         else if (code === KEYMAP.switch) switchControl();
         else if (code === 'Enter') {
@@ -8188,6 +8864,21 @@
         }
       }
       el.btnSmash.addEventListener('click', trySmash);
+      function tryLob() {
+        ensureAudio();
+        if (netGuest()) { if (state === 'rally') netPulse('lob'); return; }
+        if (state === 'rally' && !lobArmed) {
+          lobArmed = true; lobArmT = 2.2;
+          document.getElementById('btnLob').classList.add('armed');
+        }
+      }
+      document.getElementById('btnLob').addEventListener('click', tryLob);
+      function skipIntro() {
+        ensureAudio();
+        if (netGuest()) { netPulse('skipIntro'); return; }
+        if (!netSpectator()) finishPresentation();
+      }
+      $('btnSkipIntro').addEventListener('click', function (e) { e.stopPropagation(); skipIntro(); });
       el.btnServe.addEventListener('click', function () { ensureAudio(); actionServeOrSmash(); });
       $('btnSwitch').addEventListener('click', function () { ensureAudio(); switchControl(); });
       function togglePause() {
@@ -8280,7 +8971,7 @@
         // so a long AI-vs-AI rally locked the game into over a minute of
         // slow motion before the next serve.
         var all = (data && data.length ? data : rec).slice();
-        replayData = all.length > 270 ? all.slice(all.length - 270) : all;
+        replayData = all.length > 210 ? all.slice(all.length - 210) : all;
         replayDur = replayData.length / 60 / 0.4;
         replayT = 0;
         if (replayData.length) {
@@ -8295,12 +8986,24 @@
           });
         }
         state = 'replay';
+        document.body.classList.add('replaying');
+        hideStatsOverlay();
+        var ri = $('replayInfo');
+        if (ri) ri.textContent = lastPointInfo
+          ? ' · ' + (lastPointInfo.winner === 'you' ? lastPointInfo.you : lastPointInfo.rival) +
+            (lastPointInfo.games ? ' · ' + lastPointInfo.games : '')
+          : '';
+        var rf = $('cineFlash');
+        if (rf) { rf.classList.remove('go'); void rf.offsetWidth; rf.classList.add('go'); }
+        replayAngle = -1;
         el.replayTag.classList.add('on');
         el.btnSkip.hidden = false;
         ball.live = false;
       }
+      var replayAngle = -1;
       function endReplay() {
         if (state !== 'replay') return;
+        document.body.classList.remove('replaying');
         el.replayTag.classList.remove('on');
         el.btnSkip.hidden = true;
         replayData = null;
@@ -8317,7 +9020,8 @@
         updatePointButtons();
       }
       function stepReplay(dt) {
-        replayT += dt * 0.4;
+        var prog0 = replayDur > 0 ? replayT / replayDur : 0;
+        replayT += dt * (prog0 < 0.5 ? 0.55 : prog0 < 0.78 ? 0.3 : 0.48); // slow-mo ramp
         if (replayT >= replayDur) { endReplay(); return; }
         var f = replayT * 60;
         var i = Math.floor(f);
@@ -8335,15 +9039,34 @@
           pl.speedNow = Math.sqrt(pl.vx * pl.vx + pl.vz * pl.vz);
           pl.x = nx; pl.z = nz; pl.tx = nx; pl.tz = nz;
           pl.faceT = from[2];
+          if (from[3] != null && from[3] >= 0) {
+            pl.swing = from[3]; pl.swingKind = from[4] || pl.swingKind;
+            pl.swingSoundDone = true;
+          }
         }
         placeReplay(myPlayers[0], a.p, b.p);
         placeReplay(rivalPlayers[0], a.r, b.r);
         placeReplay(myPlayers[1], a.q, b.q);
         placeReplay(rivalPlayers[1], a.s, b.s);
-        // orbiting broadcast camera
-        var ang = -0.5 + replayT * 0.35;
-        camera.position.set(Math.sin(ang) * 11.5, 3.4 + Math.sin(replayT * 0.5) * 0.5, Math.cos(ang) * 11.5);
-        camera.lookAt(ballMesh.position.x * 0.5, 0.8, ballMesh.position.z * 0.5);
+        // broadcast multi-angle: side tracking, low behind-net, orbit
+        var prog = replayDur > 0 ? replayT / replayDur : 0;
+        var angle = prog < 0.45 ? 0 : prog < 0.75 ? 1 : 2;
+        if (angle !== replayAngle) {
+          replayAngle = angle;
+          var rf2 = $('cineFlash');
+          if (rf2 && angle > 0) { rf2.classList.remove('go'); void rf2.offsetWidth; rf2.classList.add('go'); }
+        }
+        if (angle === 0) {
+          camera.position.set(11.8, 3.1, ballMesh.position.z * 0.55 + 2.5);
+          camera.lookAt(ballMesh.position.x * 0.6, 0.85, ballMesh.position.z * 0.6);
+        } else if (angle === 1) {
+          camera.position.set(ballMesh.position.x * 0.35, 2.15, -9.6);
+          camera.lookAt(ballMesh.position.x * 0.7, 0.9, ballMesh.position.z * 0.45);
+        } else {
+          var ang = -0.5 + replayT * 0.35;
+          camera.position.set(Math.sin(ang) * 11.5, 3.4 + Math.sin(replayT * 0.5) * 0.5, Math.cos(ang) * 11.5);
+          camera.lookAt(ballMesh.position.x * 0.5, 0.8, ballMesh.position.z * 0.5);
+        }
       }
 
       // ================= Update =================
@@ -8377,21 +9100,7 @@
           posePlayer(you, dt, time);
           return;
         }
-        if (state === 'present') {
-          [you, partner, rival, rival2].forEach(function (pl) {
-            movePlayer(pl, dt, 3.4);
-            pl.faceT = pl.z > 0 ? Math.PI : 0;
-            posePlayer(pl, dt, time);
-          });
-          ballMesh.position.set(0, 1 + Math.sin(time * 2.1) * 0.12, 0);
-          var pa = Math.sin(time * 0.35) * 2.6;
-          camera.position.x += (pa - camera.position.x) * Math.min(dt * 2, 1);
-          camera.position.y += (4.6 - camera.position.y) * Math.min(dt * 2, 1);
-          camera.position.z += (11.5 - camera.position.z) * Math.min(dt * 2, 1);
-          camera.lookAt(0, 0.7, -0.4);
-          if (!netGuest()) { stateT -= dt; if (stateT <= 0) finishPresentation(); }
-          return;
-        }
+        if (state === 'present') { cineFrame(dt, false); return; }
         if (state === 'menu' || state === 'lobby' || state === 'select' || state === 'intro' || state === 'over' || state === 'ranking' || state === 'tournaments' || state === 'tourneyNew' || state === 'bracket' || state === 'achievements' || state === 'career' || state === 'leagues' || state === 'leagueNew' || state === 'league' || state === 'court' || state === 'trainingMenu' || state === 'trainingEnd') {
           // attract mode: gentle idle, slow camera drift
           you.sway = 0; partner.sway = 0; rival.sway = 0; rival2.sway = 0;
@@ -8439,6 +9148,8 @@
           // energy
           if (energy < 1) energy = Math.min(1, energy + dt / 6);
           if (smashArmed) { armT -= dt; if (armT <= 0) { smashArmed = false; el.btnSmash.classList.remove('armed'); } }
+          if (lobArmed) { lobArmT -= dt; if (lobArmT <= 0) { lobArmed = false; document.getElementById('btnLob').classList.remove('armed'); } }
+          if (lobArmedRival) { lobArmTRival -= dt; if (lobArmTRival <= 0) lobArmedRival = false; }
           if (netHost()) {
             if (energyRival < 1) energyRival = Math.min(1, energyRival + dt / 6);
             if (smashArmedRival) { armTRival -= dt; if (armTRival <= 0) smashArmedRival = false; }
@@ -8486,7 +9197,7 @@
           recTimer += dt;
           if (recTimer > 1 / 60) {
             recTimer = 0;
-            rec.push({ b: [ball.x, ball.y, ball.z], p: [myPlayers[0].x, myPlayers[0].z, myPlayers[0].face], q: [myPlayers[1].x, myPlayers[1].z, myPlayers[1].face], r: [rivalPlayers[0].x, rivalPlayers[0].z, rivalPlayers[0].face], s: [rivalPlayers[1].x, rivalPlayers[1].z, rivalPlayers[1].face] });
+            rec.push({ b: [ball.x, ball.y, ball.z], p: [myPlayers[0].x, myPlayers[0].z, myPlayers[0].face, myPlayers[0].swing, myPlayers[0].swingKind], q: [myPlayers[1].x, myPlayers[1].z, myPlayers[1].face, myPlayers[1].swing, myPlayers[1].swingKind], r: [rivalPlayers[0].x, rivalPlayers[0].z, rivalPlayers[0].face, rivalPlayers[0].swing, rivalPlayers[0].swingKind], s: [rivalPlayers[1].x, rivalPlayers[1].z, rivalPlayers[1].face, rivalPlayers[1].swing, rivalPlayers[1].swingKind] });
             if (rec.length > 60 * 25) rec.shift();
           }
         } else if (state === 'point') {
@@ -8527,6 +9238,12 @@
           }
           camera.lookAt(ball.x * 0.25, 0.32, -0.95);
         }
+        if (aimRingT > 0) {
+          aimRingT -= dt;
+          aimRing.material.opacity = Math.max(aimRingT / 0.75, 0) * 0.9;
+          var arp = 1 + (0.75 - aimRingT) * 0.5;
+          aimRing.scale.set(arp, arp, 1);
+        } else aimRing.material.opacity = 0;
         // trail
         trailIdx = (trailIdx + 1) % trail.length;
         var tr = trail[trailIdx];
@@ -8574,6 +9291,187 @@
         state = 'menu';
         renderMenu();
       }
+      // ================= Global navigation (back / home / forward) =================
+      // Own screen history, visible in the header on every screen --
+      // menus, lists, modals, pause and mid-match. The current place
+      // is detected (open modal > visible screen > live match /
+      // training) and pushed whenever it changes outside nav itself;
+      // back/forward walk that stack and home jumps to the main menu.
+      // Leaving a local match pauses and snapshots it, so forward (or
+      // back) returns to the very same point; leaving an online match
+      // properly leaves it (netLeaveMatch), so there is no forward
+      // back into a match that no longer exists.
+      var NAV_SCREENS = ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments',
+        'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer',
+        'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining',
+        'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'];
+      var navBackStack = [], navFwdStack = [], navPlace = null, navBusy = false;
+      var navMatchState = null, navMatchWasPaused = false, navMatchId = null;
+      function navCurrentPlace() {
+        var modals = ['normesModal', 'settingsModal', 'installModal'];
+        for (var i = 0; i < modals.length; i++)
+          if (!$(modals[i]).hidden) return 'modal:' + modals[i];
+        if (!$('scrInvite').hidden) return 'scrInvite';
+        for (var j = 0; j < NAV_SCREENS.length; j++)
+          if (!$(NAV_SCREENS[j]).hidden) return NAV_SCREENS[j];
+        if (state === 'training' || state === 'trainingEnd') return 'training';
+        if (['serve', 'rally', 'point', 'replay', 'present'].indexOf(state) >= 0) return 'match';
+        return state || 'scrMenu';
+      }
+      function navRefreshButtons() {
+        $('btnNavBack').disabled = !navBackStack.length;
+        $('btnNavFwd').disabled = !navFwdStack.length;
+        $('btnNavHome').disabled = navPlace === 'scrMenu';
+      }
+      function navTrack() {
+        if (navBusy) return;
+        var place = navCurrentPlace();
+        if (place === navPlace) return;
+        if (navPlace === 'match' && place === 'scrOver') navMatchState = null; // finished: no way back in
+        if (navPlace && navPlace !== 'scrInvite') {
+          navBackStack.push(navPlace);
+          if (navBackStack.length > 40) navBackStack.shift();
+          navFwdStack = []; // a fresh move kills the forward trail
+        }
+        navPlace = place;
+        navRefreshButtons();
+      }
+      // Close whatever overlays the place we are leaving; snapshot a
+      // local match/training so it can be resumed exactly as left.
+      function navLeaveCurrent(target) {
+        if (navPlace && navPlace.indexOf('modal:') === 0) {
+          var m = navPlace.slice(6);
+          if (m === 'normesModal') closeNormes();
+          else if (m === 'settingsModal') closeSettings();
+          else closeInstallGuide();
+          return;
+        }
+        if (navPlace === 'scrInvite') { $('btnInviteNo').click(); return; }
+        if (navPlace === 'match' || navPlace === 'training') {
+          if (netOnline()) {
+            navMatchState = null; navMatchId = null;
+            navFwdStack = navFwdStack.filter(function (p) { return p !== 'match'; });
+            netLeaveMatch(true);
+            return;
+          }
+          if (state === 'present') finishPresentation(); // skip cine, land on serve
+          navMatchState = state;
+          navMatchId = currentMatchId;
+          navMatchWasPaused = paused;
+          if (!paused && ['rally', 'serve', 'point', 'training'].indexOf(state) >= 0) {
+            paused = true;
+            el.btnPause.textContent = t('resume');
+            el.banner.classList.remove('show');
+            updateAmbiente();
+          }
+          return;
+        }
+        if (navPlace === 'scrLobby' && target === 'scrMenu') leaveLobbyToMenu();
+        if (navPlace === 'scrCustom') setCustomizing(false);
+      }
+      // Restore a place. Returns false when it no longer applies
+      // (e.g. forward into a finished/left match).
+      function navGo(place) {
+        if (place.indexOf('modal:') === 0) {
+          var m = place.slice(6);
+          if (m === 'normesModal') openNormes();
+          else if (m === 'settingsModal') openSettings();
+          else showInstallGuide();
+          return true;
+        }
+        if (place === 'match' || place === 'training') {
+          // already there (e.g. back from a modal over the match)
+          if (place === 'match' && ['serve', 'rally', 'point', 'replay', 'present'].indexOf(state) >= 0) {
+            hideAllScreens(); return true;
+          }
+          if (place === 'training' && (state === 'training' || state === 'trainingEnd')) {
+            hideAllScreens(); return true;
+          }
+          if (!navMatchState || (place === 'match' && !score)) return false;
+          hideAllScreens();
+          document.querySelector('.scorebug').style.visibility =
+            place === 'match' ? '' : 'hidden';
+          state = navMatchState;
+          if (place === 'training') $('trainingHud').hidden = false;
+          if (!navMatchWasPaused && paused) {
+            paused = false;
+            el.btnPause.textContent = t('pauseBtn');
+            updateAmbiente();
+          }
+          updatePointButtons();
+          return true;
+        }
+        switch (place) {
+          case 'scrMenu': showMenu(); return true;
+          case 'scrLobby': enterLobby(); return true;
+          case 'scrRanking': showRanking(); return true;
+          case 'scrTournaments': showTournaments(); return true;
+          case 'scrTourneyNew': showTourneyNew(); return true;
+          case 'scrBracket': showBracket(currentBracketId); return true;
+          case 'scrAchievements': showAchievements(); return true;
+          case 'scrCareer': showCareer(); return true;
+          case 'scrLeagues': showLeagues(); return true;
+          case 'scrLeagueNew': showLeagueNew(); return true;
+          case 'scrLeague': showLeague(currentLeagueId); return true;
+          case 'scrCourt': showCourt(); return true;
+          case 'scrTraining': showTrainingMenu(); return true;
+          case 'scrSelect':
+            hideAllScreens(); el.scrSelect.hidden = false;
+            document.querySelector('.scorebug').style.visibility = 'hidden';
+            state = 'select'; renderPairCards(); return true;
+          case 'scrCustom':
+            hideAllScreens(); el.scrCustom.hidden = false;
+            document.querySelector('.scorebug').style.visibility = 'hidden';
+            state = 'custom'; setCustomizing(true); renderCustom(); return true;
+          case 'scrIntro': showIntro(); return true;
+          case 'scrOver':
+            if (!score) return false;
+            hideAllScreens(); el.scrOver.hidden = false; state = 'over';
+            updatePointButtons(); return true;
+          default: showMenu(); return true;
+        }
+      }
+      function navMove(target, fromStack, toStack) {
+        navBusy = true;
+        try {
+          var here = navPlace;
+          navLeaveCurrent(target);
+          if (!navGo(target)) { navBusy = false; navTrack(); return false; }
+          if (here && here !== target) toStack.push(here);
+          navPlace = navCurrentPlace();
+        } finally { navBusy = false; }
+        navRefreshButtons();
+        return true;
+      }
+      $('btnNavBack').addEventListener('click', function () {
+        ensureAudio();
+        while (navBackStack.length) {
+          var target = navBackStack.pop();
+          if (target === navPlace) continue;
+          if (navMove(target, navBackStack, navFwdStack)) return;
+        }
+        navRefreshButtons();
+      });
+      $('btnNavFwd').addEventListener('click', function () {
+        ensureAudio();
+        while (navFwdStack.length) {
+          var target = navFwdStack.pop();
+          if (target === navPlace) continue;
+          if (navMove(target, navFwdStack, navBackStack)) return;
+        }
+        navRefreshButtons();
+      });
+      $('btnNavHome').addEventListener('click', function () {
+        ensureAudio();
+        if (navPlace === 'scrMenu') return;
+        navFwdStack = []; // home is a fresh jump; back returns from here
+        navMove('scrMenu', null, navBackStack);
+        navRefreshButtons();
+      });
+      navPlace = navCurrentPlace();
+      navRefreshButtons();
+      setInterval(navTrack, 300);
+
       function renderMenu() {
         var has = !!myNick;
         $('nickBlock').hidden = has;
@@ -8804,7 +9702,7 @@
           if (variant > spriteMax) return;
           loadVoiceSprite(playersSpriteName()).then(function (entry) {
             if (!entry || !soundOn) return;
-            try { playSpriteSlice(entry, type + '_' + variant, audioCtx.currentTime, rate, type === 'grunt' ? 0.75 : 0.9); }
+            try { playSpriteSlice(entry, type + '_' + variant, audioCtx.currentTime, rate, type === 'grunt' ? 0.42 : 0.65); }
             catch (e) { /* subtitle only */ }
           });
         }
@@ -8819,7 +9717,7 @@
           var playFemale = function () {
             loadVoiceSprite('jugadoras').then(function (entry) {
               if (!entry || !soundOn) return;
-              try { playSpriteSlice(entry, fClip, audioCtx.currentTime, rate, type === 'grunt' ? 0.85 : 0.95); }
+              try { playSpriteSlice(entry, fClip, audioCtx.currentTime, rate, type === 'grunt' ? 0.45 : 0.68); }
               catch (e) { /* subtitle only */ }
             });
           };
@@ -8840,7 +9738,7 @@
         if (type === 'grunt') {
           // effort grunt, right on the racket impact, only sometimes
           // (the caller decides); preloaded at match start
-          if (!playSfxClip(path, 0.8, 0, rate, 0)) spriteFallback();
+          if (!playSfxClip(path, 0.45, 0, rate, 0)) spriteFallback();
           return;
         }
         // celebration / protest: never over the commentator. Wait for
@@ -8853,14 +9751,17 @@
             tries++; setTimeout(attempt, 180); return;
           }
           subtitle();
-          var vol = 0.92 * ((typeof voicePlaying !== 'undefined' && voicePlaying) ? 0.4 : 1);
+          var vol = 0.65 * ((typeof voicePlaying !== 'undefined' && voicePlaying) ? 0.4 : 1);
           if (!playSfxClip(path, vol, 0, rate, 0)) spriteFallback();
         })();
       }
       function playerShout(type, player) {
         if (!player || netGuest()) return; // guest hears the host's events
         var now = performance.now();
-        var cooldown = type === 'grunt' ? 900 : 3500;
+        // v5.0.1: long cooldowns (grunt was 900 ms, so '¡Ah!' fired
+        // constantly) and no grunt on top of the commentators
+        if (type === 'grunt' && typeof voicePlaying !== 'undefined' && voicePlaying) return;
+        var cooldown = type === 'grunt' ? 4000 : 6000;
         if (shoutLastAt[type] && now - shoutLastAt[type] < cooldown) return;
         shoutLastAt[type] = now;
         var n = shoutVariantCount(type);
@@ -9207,6 +10108,10 @@
         // guest: first snapshot hides the intro and starts the match view
       }
       function cleanupMatchRoom() {
+        document.body.classList.remove('cine', 'replaying');
+        var co = $('cineOverlay');
+        if (co) { co.classList.remove('on', 'shot-logo', 'show-lower'); co.setAttribute('aria-hidden', 'true'); }
+        if (typeof cineExterior !== 'undefined') { cineExterior.visible = false; cineTunnel.visible = false; }
         $('chatPanel').hidden = true;
         if (NET.match) { try { NET.match.leave(); } catch (e) { /* ignore */ } }
         NET.match = null; NET.matchActions = null;
@@ -11465,6 +12370,8 @@
       }
       function applyGuestInput(data) {
         if (!data) return;
+        if (typeof data.rtt === 'number' && data.rtt > 0) NET.rtt = data.rtt;
+        if (data.pt) netQueueEvent({ k: 'pong', pt: data.pt });
         if (typeof data.tx === 'number') {
           NET.guestInput = { tx: data.tx, tz: data.tz, aim: data.aim || 0, seq: data.seq || 0 };
         }
@@ -11481,6 +12388,10 @@
           togglePause();
         } else if (data.pulse === 'restart') {
           if (score) startMatch();
+        } else if (data.pulse === 'skipIntro') {
+          if (state === 'present') finishPresentation();
+        } else if (data.pulse === 'lob') {
+          if (state === 'rally') { lobArmedRival = true; lobArmTRival = 2.2; }
         }
       }
 
@@ -11488,7 +12399,7 @@
       function makeSnapshot() {
         var order = allPlayersOrder();
         var snap = {
-          state: state, paused: paused, matchId: currentMatchId,
+          state: state, paused: paused, matchId: currentMatchId, cineT: state === 'present' ? cineT : 0,
           players: order.map(function (pl) {
             return { x: pl.x, z: pl.z, face: pl.face, swing: pl.swing, swingKind: pl.swingKind };
           }),
@@ -11545,6 +12456,11 @@
           } else if (ev.k === 'animo') {
             // host's crowd encouragement: same chant / murmur, same player
             crowdAnimoMoment(ev.style, ev.model, ev.delay || 0);
+          } else if (ev.k === 'pong') {
+            NET.rtt = Math.round(performance.now() - ev.pt);
+            if (score) updateScorebug();
+          } else if (ev.k === 'contact') {
+            showContactTag(ev.q); showAimRing(ev.x, ev.z);
           } else if (ev.k === 'banner') {
             showBanner(ev.big, ev.sub, ev.ms);
           } else if (ev.k === 'shout') {
@@ -11586,12 +12502,33 @@
           applyPairSelection();
         }
         if (state === 'present') {
-          $('presentKick').textContent = t('presentTitle');
-          $('presentNames').textContent = pairShort(teamYouDefs) + '  VS  ' + pairShort(teamRivalDefs);
-          $('presentVenue').textContent = currentVenue().city + ' — ' + t('climate_' + currentClimate().kind);
-          $('presentOverlay').classList.add('on');
-          presentPairNames();
-        } else {
+          if (!document.body.classList.contains('cine')) {
+            document.body.classList.add('cine');
+            cineShot = -1; cineVoiced = false;
+            var ov2 = $('cineOverlay');
+            ov2.classList.add('on'); ov2.setAttribute('aria-hidden', 'false');
+            if (!presentLights) {
+              presentLights = [];
+              [[-7, 9, 6, 0xfff2c8], [7, 9, -6, 0xcfe6ff]].forEach(function (cfg) {
+                var sp2 = new THREE.SpotLight(cfg[3], 0, 40, 0.5, 0.55, 1.2);
+                sp2.position.set(cfg[0], cfg[1], cfg[2]);
+                sp2.target.position.set(0, 0.8, 0);
+                scene.add(sp2); scene.add(sp2.target);
+                presentLights.push(sp2);
+              });
+            }
+          }
+          if (typeof snap.cineT === 'number') cineT = snap.cineT;
+          $('presentOverlay').classList.remove('on');
+        } else if (document.body.classList.contains('cine')) {
+          document.body.classList.remove('cine');
+          var ov3 = $('cineOverlay');
+          ov3.classList.remove('on', 'shot-logo', 'show-lower');
+          ov3.setAttribute('aria-hidden', 'true');
+          cineExterior.visible = false; cineTunnel.visible = false;
+          [you, partner, rival, rival2].forEach(function (pl) { pl.root.visible = true; });
+          document.querySelector('.scorebug').style.visibility = '';
+          if (presentLights) presentLights.forEach(function (sp) { sp.intensity = 0; });
           $('presentOverlay').classList.remove('on');
         }
         if (netSpectator()) {
@@ -11643,6 +12580,7 @@
           switchFlash = 1;
         }
         if (snap.score) {
+          var prevGames = score.games.you + score.games.rival;
           score.pts = { you: snap.score.pts.rival, rival: snap.score.pts.you };
           score.games = { you: snap.score.games.rival, rival: snap.score.games.you };
           score.sets = { you: snap.score.sets.rival, rival: snap.score.sets.you };
@@ -11650,6 +12588,7 @@
           score.tiebreak = snap.score.tiebreak;
           score.gameServer = snap.score.gameServer === 'you' ? 'rival' : 'you';
           updateScorebug();
+          if (score.games.you + score.games.rival !== prevGames) showStatsOverlay();
         }
         energy = snap.energyRival || 0;
         smashArmed = !!snap.smashArmedRival;
@@ -11723,9 +12662,20 @@
             }
           });
           var tb = targets.ball;
-          ball.x += (tb.x - ball.x) * Math.min(dt * 22, 1);
-          ball.y += (tb.y - ball.y) * Math.min(dt * 22, 1);
-          ball.z += (tb.z - ball.z) * Math.min(dt * 22, 1);
+          // extrapolate with real ball physics, then blend to the
+          // authoritative snapshot: no rubber-banding at 45 Hz
+          if (tb.live) {
+            ball.vy = (ball.vy || 0) - GRAV * dt;
+            ball.x += (tb.vx || 0) * dt;
+            ball.y += ball.vy * dt;
+            ball.z += (tb.vz || 0) * dt;
+            if (ball.y < BALL_R) ball.y = BALL_R;
+          }
+          ball.x += (tb.x - ball.x) * Math.min(dt * 18, 1);
+          ball.y += (tb.y - ball.y) * Math.min(dt * 18, 1);
+          ball.z += (tb.z - ball.z) * Math.min(dt * 18, 1);
+          ball.vx = tb.vx; ball.vz = tb.vz;
+          if (Math.abs((ball.vy || 0) - (tb.vy || 0)) > 3) ball.vy = tb.vy;
           ball.live = tb.live;
           ballMesh.position.set(ball.x, ball.y, ball.z);
           ballMesh.rotation.x += dt * 6; ballMesh.rotation.z += dt * 3;
@@ -11734,7 +12684,7 @@
           recTimer += dt;
           if (recTimer > 1 / 60) {
             recTimer = 0;
-            rec.push({ b: [ball.x, ball.y, ball.z], p: [myPlayers[0].x, myPlayers[0].z, myPlayers[0].face], q: [myPlayers[1].x, myPlayers[1].z, myPlayers[1].face], r: [rivalPlayers[0].x, rivalPlayers[0].z, rivalPlayers[0].face], s: [rivalPlayers[1].x, rivalPlayers[1].z, rivalPlayers[1].face] });
+            rec.push({ b: [ball.x, ball.y, ball.z], p: [myPlayers[0].x, myPlayers[0].z, myPlayers[0].face, myPlayers[0].swing, myPlayers[0].swingKind], q: [myPlayers[1].x, myPlayers[1].z, myPlayers[1].face, myPlayers[1].swing, myPlayers[1].swingKind], r: [rivalPlayers[0].x, rivalPlayers[0].z, rivalPlayers[0].face, rivalPlayers[0].swing, rivalPlayers[0].swingKind], s: [rivalPlayers[1].x, rivalPlayers[1].z, rivalPlayers[1].face, rivalPlayers[1].swing, rivalPlayers[1].swingKind] });
             if (rec.length > 60 * 25) rec.shift();
           }
         }
@@ -11745,6 +12695,7 @@
         posePlayer(partner, dt, time);
         posePlayer(rival, dt, time);
         posePlayer(rival2, dt, time);
+        if (state === 'present') { cineFrame(dt, true, true); return; }
         var cx = you.x * 0.38 + ball.x * 0.1;
         camera.position.x += (cx - camera.position.x) * Math.min(dt * 3.2, 1);
         camera.position.y += (7.25 - camera.position.y) * Math.min(dt * 3.2, 1);
@@ -11777,7 +12728,7 @@
         }
         if (netHost() && NET.phase === 'match' && NET.matchActions) {
           NET.snapTimer += dt;
-          if (NET.snapTimer >= 1 / 30) {
+          if (NET.snapTimer >= 1 / 45) {
             NET.snapTimer = 0;
             safeSend(NET.matchActions.snap, makeSnapshot()); // broadcast: guest + spectators
           }
@@ -11786,9 +12737,12 @@
             performance.now() - NET.lastSnapAt > 10000) exitSpectator(true);
         if (netGuest() && NET.phase === 'match' && NET.matchActions) {
           NET.inputTimer += dt;
-          if (NET.inputTimer >= 1 / 30) {
+          if (NET.inputTimer >= 1 / 45) {
             NET.inputTimer = 0;
-            safeSend(NET.matchActions.input, { tx: you.tx, tz: you.tz, aim: aimShift, seq: NET.guestServeSeq }, NET.peerId);
+            NET.pingTimer = (NET.pingTimer || 0) + 1 / 45;
+            var pingPayload = { tx: you.tx, tz: you.tz, aim: aimShift, seq: NET.guestServeSeq, rtt: NET.rtt || 0 };
+            if (NET.pingTimer > 2) { NET.pingTimer = 0; pingPayload.pt = performance.now(); }
+            safeSend(NET.matchActions.input, pingPayload, NET.peerId);
           }
           if (NET.lastSnapAt && performance.now() - NET.lastSnapAt > 8000) peerDisconnected();
         }
