@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=5.1.2" />
-    <title>PadelDS v5.1.5 · Joc Arcade</title>
+    <title>PadelDS v5.1.7 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -1075,27 +1075,8 @@
       .cine-flash { position:absolute; inset:0; background:#fff; opacity:0; z-index:4; pointer-events:none; }
       .cine-flash.go { animation:cineFlash .32s ease-out; }
       @keyframes cineFlash { 0%{opacity:0} 18%{opacity:.85} 100%{opacity:0} }
-      .cine-logo { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column;
-        align-items:center; justify-content:center; text-align:center; opacity:0; }
-      .cine-overlay.shot-logo .cine-logo { animation:cineLogo 1.55s cubic-bezier(.2,.8,.2,1) both; }
-      @keyframes cineLogo {
-        0%{opacity:0; transform:scale(1.14); filter:blur(10px)}
-        35%{opacity:1; transform:scale(1); filter:blur(0)}
-        82%{opacity:1} 100%{opacity:0; transform:scale(.985)} }
-      .cine-logo .mark { position:relative; font-size:clamp(2.6rem,11vw,5.6rem); font-weight:900;
-        letter-spacing:.04em; text-transform:uppercase; line-height:.95; color:#fff;
-        text-shadow:0 6px 34px rgba(0,0,0,.75); padding:0 .18em;
-        width:fit-content; max-width:96vw; white-space:nowrap; }
-      .cine-logo .mark .ds { color:var(--coral); }
-      .cine-logo .mark::after { content:""; position:absolute; top:-20%; bottom:-20%; width:34%;
-        left:-45%; transform:skewX(-18deg);
-        background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
-        animation:cineSweep 1.15s .25s ease-out both; }
-      @keyframes cineSweep { to { left:115%; } }
-      .cine-logo .rule { width:min(420px,72vw); height:4px; margin:14px 0 10px;
-        background:linear-gradient(90deg,transparent,var(--yellow),transparent); }
-      .cine-logo .sub { font-weight:900; letter-spacing:.42em; text-transform:uppercase;
-        font-size:clamp(.62rem,2.4vw,.85rem); color:#dbe7f4; text-shadow:0 2px 12px #000; }
+      /* v5.1.7: no HTML logo overlay over the pavilion shot -- the
+         illuminated marquee on the facade is the only PadelDS sign. */
       .cine-live { position:absolute; top:calc(7.5% + 12px); right:14px; z-index:6;
         display:flex; align-items:center; gap:7px; background:rgba(5,9,15,.72);
         border:1px solid rgba(255,255,255,.25); padding:5px 10px; border-radius:4px;
@@ -1124,9 +1105,7 @@
       body.cine .commentary { display:none !important; }
       @media (prefers-reduced-motion: reduce) {
         .cine-overlay, .cine-lower, .cine-bar { transition:none; }
-        .cine-overlay.shot-logo .cine-logo, .cine-logo .mark::after,
         .cine-flash.go, .cine-live i { animation:none; }
-        .cine-overlay.shot-logo .cine-logo { opacity:1; }
       }
       /* in-match broadcast stat overlay */
       .stats-overlay { position:absolute; right:10px; bottom:64px; z-index:9; width:min(330px,calc(100% - 20px));
@@ -1203,7 +1182,7 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <link rel="manifest" href="manifest.webmanifest?v=5.1.5"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <link rel="manifest" href="manifest.webmanifest?v=5.1.7"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body>
     <div class="wrap">
       <header>
@@ -1212,7 +1191,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.1.5</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.1.7</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1264,7 +1243,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.1.5</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.1.7</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1345,7 +1324,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.1.5</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.1.7</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1355,7 +1334,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.5</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.7</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1376,7 +1355,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.5</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.7</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1400,7 +1379,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.5</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.7</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1418,7 +1397,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.1.5</p>
+          <p class="kick">PadelDS · v5.1.7</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1429,7 +1408,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.1.5</p>
+          <p class="kick">PadelDS · v5.1.7</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1443,7 +1422,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.1.5</p>
+          <p class="kick">PadelDS · v5.1.7</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1454,7 +1433,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.1.5</p>
+          <p class="kick">PadelDS · v5.1.7</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1476,7 +1455,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.1.5</p>
+          <p class="kick">PadelDS · v5.1.7</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1496,7 +1475,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.1.5</p>
+          <p class="kick">PadelDS · v5.1.7</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1506,7 +1485,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.1.5</p>
+          <p class="kick">PadelDS · v5.1.7</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1652,7 +1631,6 @@
         <div class="cine-overlay" id="cineOverlay" aria-hidden="true">
           <div class="cine-bar top"></div><div class="cine-bar bot"></div>
           <div class="cine-flash" id="cineFlash"></div>
-          <div class="cine-logo"><div class="mark">Padel<span class="ds">DS</span></div><div class="rule"></div><div class="sub">Premier Padel</div></div>
           <div class="cine-live"><i></i><span data-i18n="liveTag">Directe</span></div>
           <div class="cine-lower"><p class="kick" id="cineKick"></p><p class="title" id="cineTitle"></p><p class="sub" id="cineSub"></p></div>
           <button class="cine-skip" id="btnSkipIntro" type="button" data-i18n="skipIntro">Omet la intro</button>
@@ -1720,7 +1698,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.1.5</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.1.7</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1892,7 +1870,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.1.5', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v5.1.7', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -1938,14 +1916,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.1.5', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.1.7', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.1.5', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.1.7', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2090,7 +2068,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.1.5', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v5.1.7', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2136,14 +2114,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.1.5', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.1.7', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.1.5', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.1.7', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2287,7 +2265,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.1.5', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v5.1.7', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2333,14 +2311,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.1.5', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.1.7', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.1.5', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.1.7', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -3717,7 +3695,7 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '5.1.4';
+      var APP_VERSION = '5.1.7';
       // v4.0.0 real commentator voices (ElevenLabs): Roger + Eli in
       // Catalan, Bernardo + Eli in Spanish, George + Eli in English.
       var VOICE_MODELS = {
@@ -4659,8 +4637,13 @@
         var femaleMatch = !!(typeof teamYouDefs !== 'undefined' && teamYouDefs &&
           teamYouDefs[0] && teamYouDefs[0].female);
         var femaleOnly = ['0:26', '0:35', '4:25', '4:27', '13:26'];
-        var maleOnly = ['4:7', '4:8', '6:4', '7:8',
-          '13:22', '13:23', '13:24', '13:25'];
+        // v5.1.6: also set aside from women's matches the two
+        // masculine-form clips "Semblaven morts i mira!" (0:18;
+        // es "¡Parecían muertos y mira!") and "El company és
+        // esquerrà, compte" (13:12; es "El compañero es zurdo,
+        // ojo"). English has no dialogue banks, so no en clip.
+        var maleOnly = ['0:18', '4:7', '4:8', '6:4', '7:8',
+          '13:12', '13:22', '13:23', '13:24', '13:25'];
         if (femaleMatch && maleOnly.indexOf(key) >= 0) return false;
         if (femaleMatch && lang === 'es' && key === '0:9') return false; // "los ha dejado clavados"
         if (!femaleMatch && femaleOnly.indexOf(key) >= 0) return false;
@@ -6027,44 +6010,193 @@
       var cineTunnel = new THREE.Group(); cineTunnel.visible = false;
       var cineSignMat = new THREE.MeshBasicMaterial({ fog: false, toneMapped: false });
       var cineTunnelSignMat = new THREE.MeshBasicMaterial({ fog: false, toneMapped: false });
+      // v5.1.7: ONE PadelDS sign in the whole intro -- a long
+      // illuminated horizontal marquee over the pavilion entrance,
+      // channel-letter logo lockup (glowing ball + PADEL in white,
+      // DS in coral), never a square badge. The HTML logo overlay
+      // that duplicated it on the same shot is gone, and the tunnel
+      // mouth now carries the venue city instead of a second brand
+      // sign, so the logo appears exactly once, as the arena sign.
       function drawCineSigns(v) {
-        var tex = canvasTex(1536, 512, function (g, w, h) {
-          var gr = g.createLinearGradient(0, 0, 0, h);
-          gr.addColorStop(0, '#101c2c'); gr.addColorStop(0.7, '#0a1420'); gr.addColorStop(1, '#060b12');
-          g.fillStyle = gr; g.fillRect(0, 0, w, h);
-          // lit windows / hospitality boxes
-          for (var r = 0; r < 4; r++) for (var c = 0; c < 46; c++) {
-            var lit = Math.random() < 0.72;
-            g.fillStyle = lit ? (Math.random() < 0.25 ? '#ffe9b0' : '#bcd8f2') : '#16222f';
-            g.globalAlpha = lit ? 0.5 + Math.random() * 0.5 : 1;
-            g.fillRect(36 + c * 32, 196 + r * 44, 20, 26);
+        var tex = canvasTex(2048, 682, function (g, w, h) {
+          function chamfer(x, y, cw, ch, cut) {
+            g.beginPath();
+            g.moveTo(x + cut, y); g.lineTo(x + cw - cut, y);
+            g.lineTo(x + cw, y + cut); g.lineTo(x + cw, y + ch - cut);
+            g.lineTo(x + cw - cut, y + ch); g.lineTo(x + cut, y + ch);
+            g.lineTo(x, y + ch - cut); g.lineTo(x, y + cut);
+            g.closePath();
           }
+          // ---- facade shell: dark arena panels at night ----
+          var gr = g.createLinearGradient(0, 0, 0, h);
+          gr.addColorStop(0, '#182a42'); gr.addColorStop(0.55, '#0d1a2c');
+          gr.addColorStop(1, '#060d17');
+          g.fillStyle = gr; g.fillRect(0, 0, w, h);
+          g.fillStyle = 'rgba(255,255,255,0.045)';
+          g.beginPath(); g.moveTo(0, h); g.lineTo(w * 0.42, 0);
+          g.lineTo(w * 0.62, 0); g.lineTo(w * 0.2, h); g.closePath(); g.fill();
+          g.strokeStyle = 'rgba(190,215,245,0.07)'; g.lineWidth = 2;
+          for (var sx = 128; sx < w; sx += 170) {
+            g.beginPath(); g.moveTo(sx, 34); g.lineTo(sx, h); g.stroke();
+          }
+          // roofline light strip in the venue accent
+          g.save(); g.shadowColor = v.accent; g.shadowBlur = 18;
+          g.fillStyle = v.accent; g.fillRect(0, 12, w, 5); g.restore();
+          g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(0, 25, w, 2);
+          // ---- glass hospitality wings, ordered mullion grid ----
+          function glassWing(x0) {
+            var gw = 500, gy = 306, gh = 306;
+            var gg = g.createLinearGradient(0, gy, 0, gy + gh);
+            gg.addColorStop(0, '#1d3552'); gg.addColorStop(1, '#0a1626');
+            g.fillStyle = gg; g.fillRect(x0, gy, gw, gh);
+            for (var r = 0; r < 3; r++) for (var c = 0; c < 6; c++) {
+              var lit = ((c * 7 + r * 11 + (x0 > w / 2 ? 3 : 0)) % 5) !== 0;
+              var warm = ((c + r * 2) % 3) === 0;
+              g.fillStyle = lit
+                ? (warm ? 'rgba(255,222,150,0.82)' : 'rgba(178,214,248,0.66)')
+                : 'rgba(16,30,48,0.9)';
+              g.fillRect(x0 + 14 + c * 81, gy + 14 + r * 100, 66, 84);
+            }
+            g.strokeStyle = 'rgba(160,195,235,0.35)'; g.lineWidth = 3;
+            g.strokeRect(x0 + 1.5, gy + 1.5, gw - 3, gh - 3);
+            g.fillStyle = v.accent; g.globalAlpha = 0.85;
+            g.fillRect(x0, gy + gh + 8, gw, 4); g.globalAlpha = 1;
+          }
+          glassWing(64); glassWing(w - 564);
+          // pillar light strips flanking the entrance
+          [644, w - 644].forEach(function (px) {
+            g.save(); g.shadowColor = v.accent; g.shadowBlur = 16;
+            g.fillStyle = v.accent; g.fillRect(px - 3, 306, 6, 330); g.restore();
+          });
+          // ---- entrance: canopy + warm glass doors ----
+          var eg = g.createRadialGradient(w / 2, h, 30, w / 2, h, 520);
+          eg.addColorStop(0, 'rgba(255,226,160,0.55)');
+          eg.addColorStop(1, 'rgba(255,226,160,0)');
+          g.fillStyle = eg; g.fillRect(w / 2 - 540, h - 360, 1080, 360);
+          chamfer(w / 2 - 368, 330, 736, 40, 16);
+          g.fillStyle = '#0a1524'; g.fill();
+          g.strokeStyle = 'rgba(190,215,245,0.4)'; g.lineWidth = 2; g.stroke();
+          g.save(); g.shadowColor = v.accent; g.shadowBlur = 20;
+          g.fillStyle = v.accent; g.fillRect(w / 2 - 334, 368, 668, 5); g.restore();
+          var dg = g.createLinearGradient(0, 376, 0, h);
+          dg.addColorStop(0, '#ffedb8'); dg.addColorStop(0.55, '#f2c877');
+          dg.addColorStop(1, '#a96f2c');
+          g.fillStyle = dg; g.fillRect(w / 2 - 288, 376, 576, h - 376);
+          g.fillStyle = 'rgba(70,42,10,0.55)';
+          g.fillRect(w / 2 - 288, 438, 576, 6); // transom
+          for (var d = 0; d <= 4; d++) g.fillRect(w / 2 - 288 + d * 144 - 4, 376, 8, h - 376);
+          g.fillStyle = 'rgba(255,255,255,0.35)';
+          for (var hd = 0; hd < 4; hd++) {
+            g.fillRect(w / 2 - 288 + hd * 144 + 62, 520, 5, 74);
+            g.fillRect(w / 2 - 288 + hd * 144 + 77, 520, 5, 74);
+          }
+          g.strokeStyle = '#081120'; g.lineWidth = 6;
+          g.strokeRect(w / 2 - 288, 376, 576, h - 376);
+          g.save(); g.shadowColor = '#ffd98a'; g.shadowBlur = 16;
+          g.fillStyle = '#ffe6ae'; g.fillRect(w / 2 - 324, h - 12, 648, 6); g.restore();
+          // ---- the marquee: one long horizontal illuminated sign ----
+          var mx = 264, my = 56, mw = w - 528, mh = 216;
+          chamfer(mx, my, mw, mh, 38);
+          var mg = g.createLinearGradient(mx, my, mx + mw, my + mh);
+          mg.addColorStop(0, '#0c1a2e'); mg.addColorStop(0.5, '#071120');
+          mg.addColorStop(1, '#0d1e34');
+          g.fillStyle = mg; g.fill();
+          g.save(); g.shadowColor = v.accent; g.shadowBlur = 26;
+          g.strokeStyle = v.accent; g.lineWidth = 4; g.stroke(); g.restore();
+          chamfer(mx + 12, my + 12, mw - 24, mh - 24, 30);
+          g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 2; g.stroke();
+          // logo lockup: glowing ball with speed streaks + wordmark,
+          // PADEL and DS measured and set contiguously as one word
+          var fs = 160;
+          g.textAlign = 'left'; g.textBaseline = 'middle';
+          function setFont() { g.font = '900 ' + fs + 'px Archivo, sans-serif'; }
+          setFont();
+          while (g.measureText('PADELDS').width > 1010 && fs > 90) { fs -= 6; setFont(); }
+          var padelW = g.measureText('PADEL').width;
+          var textW = padelW + g.measureText('DS').width;
+          var ballR = 54, lockW = ballR * 2 + 42 + textW;
+          var startX = w / 2 - lockW / 2, midY = my + 104;
+          g.save();
+          g.translate(w / 2, 0); g.transform(1, 0, -0.055, 1, 0, 0);
+          g.translate(-w / 2, 0);
+          // speed streaks behind the ball
+          g.strokeStyle = v.accent; g.lineCap = 'round';
+          [-32, 0, 32].forEach(function (dy, i) {
+            g.globalAlpha = 0.9 - i * 0.22; g.lineWidth = 8 - i;
+            g.beginPath();
+            g.moveTo(startX - 118 + i * 26, midY + dy);
+            g.lineTo(startX - 18, midY + dy); g.stroke();
+          });
           g.globalAlpha = 1;
-          // main sign
-          g.textAlign = 'center'; g.textBaseline = 'middle';
-          g.fillStyle = '#ffffff'; g.font = '900 118px Archivo, sans-serif';
-          g.fillText('PADEL', w / 2 - 118, 92);
-          g.fillStyle = '#ff5d47'; g.fillText('DS', w / 2 + 252, 92);
-          g.fillStyle = v.accent; g.fillRect(w / 2 - 330, 158, 660, 6);
-          g.font = '800 40px Archivo, sans-serif'; g.fillStyle = '#dbe7f4';
-          g.fillText((v.city + ' · ' + v.tourney).toUpperCase(), w / 2, 452);
-          // entrance glow
-          var eg = g.createRadialGradient(w / 2, h, 20, w / 2, h, 330);
-          eg.addColorStop(0, 'rgba(255,233,176,0.95)'); eg.addColorStop(1, 'rgba(255,233,176,0)');
-          g.fillStyle = eg; g.fillRect(w / 2 - 340, h - 190, 680, 190);
-          g.fillStyle = '#0a1420'; g.fillRect(w / 2 - 120, h - 128, 240, 128);
-          g.fillStyle = 'rgba(255,240,200,0.9)'; g.fillRect(w / 2 - 108, h - 116, 216, 116);
+          // the ball
+          var bcx = startX + ballR;
+          g.save(); g.shadowColor = '#d9f24e'; g.shadowBlur = 42;
+          var bg = g.createRadialGradient(bcx - 18, midY - 20, 8, bcx, midY, ballR);
+          bg.addColorStop(0, '#f4ffb0'); bg.addColorStop(0.55, '#d9f24e');
+          bg.addColorStop(1, '#9fc41e');
+          g.fillStyle = bg;
+          g.beginPath(); g.arc(bcx, midY, ballR, 0, Math.PI * 2); g.fill();
+          g.restore();
+          g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 6;
+          g.beginPath(); g.arc(bcx - ballR * 0.95, midY, ballR * 0.82, -1.05, 1.05); g.stroke();
+          g.beginPath(); g.arc(bcx + ballR * 0.95, midY, ballR * 0.82, Math.PI - 1.05, Math.PI + 1.05); g.stroke();
+          // channel letters with neon halo
+          var tx = startX + ballR * 2 + 42;
+          var wg = g.createLinearGradient(0, midY - fs * 0.42, 0, midY + fs * 0.42);
+          wg.addColorStop(0, '#ffffff'); wg.addColorStop(1, '#bcd6f5');
+          var cg = g.createLinearGradient(0, midY - fs * 0.42, 0, midY + fs * 0.42);
+          cg.addColorStop(0, '#ff8a66'); cg.addColorStop(1, '#ff3f2a');
+          for (var pass = 0; pass < 2; pass++) {
+            g.save();
+            g.shadowBlur = pass === 0 ? 34 : 12;
+            g.shadowColor = 'rgba(190,220,255,0.95)';
+            g.fillStyle = wg; g.fillText('PADEL', tx, midY + 4);
+            g.shadowColor = 'rgba(255,93,71,0.95)';
+            g.fillStyle = cg; g.fillText('DS', tx + padelW, midY + 4);
+            g.restore();
+          }
+          g.restore();
+          // venue line under the wordmark, inside the same sign
+          var sub = (v.city + ' · ' + v.tourney).toUpperCase();
+          var sfs = 37;
+          g.font = '800 ' + sfs + 'px Archivo, sans-serif';
+          try { g.letterSpacing = '9px'; } catch (e) {}
+          while (g.measureText(sub).width > mw - 460 && sfs > 22) {
+            sfs -= 3; g.font = '800 ' + sfs + 'px Archivo, sans-serif';
+          }
+          var subW = g.measureText(sub).width, subY = my + mh - 38;
+          g.strokeStyle = v.accent; g.lineWidth = 3; g.globalAlpha = 0.9;
+          g.beginPath(); g.moveTo(w / 2 - subW / 2 - 120, subY);
+          g.lineTo(w / 2 - subW / 2 - 34, subY); g.stroke();
+          g.beginPath(); g.moveTo(w / 2 + subW / 2 + 34, subY);
+          g.lineTo(w / 2 + subW / 2 + 120, subY); g.stroke();
+          g.globalAlpha = 1;
+          g.textAlign = 'center'; g.fillStyle = '#e6effa';
+          g.save(); g.shadowColor = 'rgba(190,220,255,0.8)'; g.shadowBlur = 10;
+          g.fillText(sub, w / 2, subY + 2); g.restore();
+          try { g.letterSpacing = '0px'; } catch (e) {}
         });
         if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
         if (cineSignMat.map) cineSignMat.map.dispose();
         cineSignMat.map = tex; cineSignMat.needsUpdate = true;
+        // tunnel mouth: the venue city, NOT a second PadelDS sign
         var tt = canvasTex(1024, 160, function (g, w, h) {
-          g.fillStyle = '#070d16'; g.fillRect(0, 0, w, h);
-          g.fillStyle = v.accent; g.fillRect(0, h - 10, w, 10);
+          var tg = g.createLinearGradient(0, 0, 0, h);
+          tg.addColorStop(0, '#0c1a2e'); tg.addColorStop(1, '#060d17');
+          g.fillStyle = tg; g.fillRect(0, 0, w, h);
+          g.fillStyle = v.accent; g.fillRect(0, 0, w, 5); g.fillRect(0, h - 8, w, 8);
+          drawFlag(g, 36, 40, 118, 78, v.flag);
+          drawFlag(g, w - 154, 40, 118, 78, v.flag);
+          var city = v.city.toUpperCase(), cfs = 84;
           g.textAlign = 'center'; g.textBaseline = 'middle';
-          g.font = '900 84px Archivo, sans-serif'; g.fillStyle = '#ffffff';
-          g.fillText('PADEL', w / 2 - 86, h / 2 - 4);
-          g.fillStyle = '#ff5d47'; g.fillText('DS', w / 2 + 196, h / 2 - 4);
+          try { g.letterSpacing = '10px'; } catch (e) {}
+          g.font = '900 ' + cfs + 'px Archivo, sans-serif';
+          while (g.measureText(city).width > w - 380 && cfs > 36) {
+            cfs -= 6; g.font = '900 ' + cfs + 'px Archivo, sans-serif';
+          }
+          g.save(); g.shadowColor = 'rgba(190,220,255,0.9)'; g.shadowBlur = 18;
+          g.fillStyle = '#ffffff'; g.fillText(city, w / 2, h / 2 + 2); g.restore();
+          try { g.letterSpacing = '0px'; } catch (e) {}
         });
         if (THREE.SRGBColorSpace) tt.colorSpace = THREE.SRGBColorSpace;
         if (cineTunnelSignMat.map) cineTunnelSignMat.map.dispose();
@@ -6120,13 +6252,22 @@
           beam.position.set(px * 0.62, 12, 7.5); beam.rotation.z = px > 0 ? 0.62 : -0.62;
           beam.rotation.x = 0.32; cineExterior.add(beam);
         });
-        // flags + plaza light strips
-        [-14, -7, 7, 14].forEach(function (px, i) {
-          box(0.14, 9, 0.14, MAT.frame, px, 4.5, 12, cineExterior, false);
+        // pennant flags + plaza light strips (v5.1.7: triangular
+        // pennants on visible poles at the plaza edges -- the old
+        // flat rectangles floated over the entrance like a glitch)
+        var poleMat = new THREE.MeshStandardMaterial({ color: 0x9db4cc, roughness: 0.4, metalness: 0.6 });
+        var pennant = new THREE.Shape();
+        pennant.moveTo(0, 0); pennant.lineTo(2.7, -0.42); pennant.lineTo(0, -0.9);
+        pennant.closePath();
+        var pennantGeo = new THREE.ShapeGeometry(pennant);
+        [-19, -12.5, 12.5, 19].forEach(function (px, i) {
+          box(0.16, 9.4, 0.16, poleMat, px, 4.7, 12, cineExterior, false);
           var fm = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: false, toneMapped: false,
             color: [0xffc93c, 0xff5d47, 0x2f7fe0, 0x0ea47a][i] });
-          var fl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.4), fm);
-          fl.position.set(px + 1.25, 8.1, 12); cineExterior.add(fl);
+          var fl = new THREE.Mesh(pennantGeo, fm);
+          fl.position.set(px + 0.08, 9.25, 12);
+          if (px > 0) fl.scale.x = -1; // pennants stream away from the doors
+          cineExterior.add(fl);
         });
         var stripMat = new THREE.MeshBasicMaterial({ color: 0xffc93c, fog: false, toneMapped: false });
         [-9, 9].forEach(function (px) {
@@ -7751,8 +7892,10 @@
       // Tap / Space skips it. Online the host runs it and the guest
       // sees the same state through snapshots.
       var presentLights = null;
-      // v5.0.0 cinematic intro, broadcast style: animated PadelDS logo,
-      // stadium exterior at night under floodlights, both pairs walking
+      // v5.0.0 cinematic intro, broadcast style: stadium exterior at
+      // night under floodlights (v5.1.7: the single illuminated
+      // PadelDS marquee over the entrance is the only logo in the
+      // intro -- no overlay duplicate), both pairs walking
       // out of the tunnel, aerial sweep over the packed court, then the
       // pairs at the net with broadcast lower-thirds and the 0-0 bug.
       // One tap / Space / skip button jumps straight to the serve.
@@ -7777,7 +7920,6 @@
       }
       function applyCineShot(shot) {
         var ov = $('cineOverlay'), v = currentVenue();
-        ov.classList.toggle('shot-logo', shot === 0);
         var flash = $('cineFlash');
         flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
         cineExterior.visible = shot <= 1;
@@ -7955,7 +8097,7 @@
         if (state !== 'present') return;
         document.body.classList.remove('cine');
         var ov = $('cineOverlay');
-        ov.classList.remove('on', 'shot-logo', 'show-lower');
+        ov.classList.remove('on', 'show-lower');
         ov.setAttribute('aria-hidden', 'true');
         cineExterior.visible = false; cineTunnel.visible = false;
         [you, partner, rival, rival2].forEach(function (pl) { pl.root.visible = true; });
@@ -10585,7 +10727,7 @@
       function cleanupMatchRoom() {
         document.body.classList.remove('cine', 'replaying');
         var co = $('cineOverlay');
-        if (co) { co.classList.remove('on', 'shot-logo', 'show-lower'); co.setAttribute('aria-hidden', 'true'); }
+        if (co) { co.classList.remove('on', 'show-lower'); co.setAttribute('aria-hidden', 'true'); }
         if (typeof cineExterior !== 'undefined') { cineExterior.visible = false; cineTunnel.visible = false; }
         $('chatPanel').hidden = true;
         if (NET.match) { try { NET.match.leave(); } catch (e) { /* ignore */ } }
@@ -13004,7 +13146,7 @@
         } else if (document.body.classList.contains('cine')) {
           document.body.classList.remove('cine');
           var ov3 = $('cineOverlay');
-          ov3.classList.remove('on', 'shot-logo', 'show-lower');
+          ov3.classList.remove('on', 'show-lower');
           ov3.setAttribute('aria-hidden', 'true');
           cineExterior.visible = false; cineTunnel.visible = false;
           [you, partner, rival, rival2].forEach(function (pl) { pl.root.visible = true; });
