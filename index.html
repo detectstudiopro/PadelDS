@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=5.1.2" />
-    <title>PadelDS v5.1.2 · Joc Arcade</title>
+    <title>PadelDS v5.1.3 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -556,9 +556,10 @@
       /* ---------- Action row ---------- */
       .actions {
         display: flex; align-items: stretch; gap: 10px; margin-top: 8px; flex: 0 0 auto;
+        flex-wrap: wrap;
       }
       .smash-box {
-        flex: 1; display: flex; align-items: center; gap: 12px;
+        flex: 1 1 130px; display: flex; align-items: center; gap: 12px;
         background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px;
       }
       .smash-meter { flex: 1; }
@@ -581,6 +582,30 @@
         font-size: 1.05rem; padding: 14px 22px; border-radius: 12px;
       }
       .btn.serve[hidden] { display: none; }
+      /* v5.1.3: the big HIT button -- returning the ball is the
+         player's own action, always visible during the match */
+      .btn.hit {
+        flex: 1.35 1 140px; min-height: 74px; border-radius: 16px;
+        background: linear-gradient(180deg, #ffe08a, var(--yellow));
+        color: #191104; border: 3px solid #fff3c4;
+        font-size: 1.3rem; font-weight: 900; letter-spacing: .04em;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      .btn.hit.now { animation: pulse .55s ease-in-out infinite alternate;
+        outline: 4px solid var(--coral); }
+      .btn.hit.armed { background: var(--coral); color: #fff; border-color: #ffb3a6; }
+      @media (prefers-reduced-motion: reduce) { .btn.hit.now { animation: none; } }
+      .play-help {
+        position: absolute; left: 50%; bottom: 12px; z-index: 9;
+        transform: translateX(-50%); width: min(560px, calc(100% - 20px));
+        background: rgba(7,13,22,.92); border: 2px solid var(--yellow);
+        color: #fff; border-radius: 14px; padding: 10px 14px;
+        font-size: .95rem; font-weight: 700; line-height: 1.35;
+        text-align: center; pointer-events: none;
+      }
+      .play-help b { color: var(--yellow); display: block; font-size: 1rem;
+        letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+      .play-help[hidden] { display: none; }
 
       /* ---------- Normes (modal) ---------- */
       .btn.normes { background: var(--yellow); border-color: #ffe08a; color: #191104; }
@@ -682,6 +707,7 @@
         .smash-box { flex-direction:column; align-items:stretch; padding:16px; gap:14px; }
         .btn.serve { width:100%; padding:16px; }
         .btn.smash { width:100%; height:92px; min-height:92px; border-radius:16px; font-size:1.15rem; }
+        .btn.hit { width:100%; height:104px; min-height:104px; font-size:1.5rem; flex:0 0 auto; }
         .controls { grid-area:side2; flex-direction:column; flex-wrap:nowrap; justify-content:flex-end; margin-top:0; gap:9px; }
         .controls .btn { width:100%; padding:13px; font-size:.95rem; min-height:50px; }
         .screen h2 { font-size:2.6rem; }
@@ -1125,7 +1151,9 @@
         .smash-box { padding:7px 9px; gap:8px; min-width:0; }
         .smash-meter .label { font-size:.6rem; letter-spacing:.08em; }
         .btn.serve { padding:11px 13px; font-size:.92rem; }
-        .btn.lob, .btn.smash { width:62px; height:62px; min-height:62px; font-size:.72rem; }
+        .btn.lob, .btn.smash { width:58px; height:68px; min-height:68px; font-size:.68rem; }
+        .btn.hit { min-height:68px; font-size:1.12rem; flex-basis:118px; }
+        .play-help { font-size:.86rem; bottom:8px; padding:8px 10px; }
       }
       /* clean menu language: flat rows, one accent, court visible */
       .screen { background:linear-gradient(90deg,rgba(4,8,14,.9) 0%,rgba(4,8,14,.72) 52%,rgba(4,8,14,.34) 100%); }
@@ -1160,7 +1188,7 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <link rel="manifest" href="manifest.webmanifest?v=5.1.2"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <link rel="manifest" href="manifest.webmanifest?v=5.1.3"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body>
     <div class="wrap">
       <header>
@@ -1169,7 +1197,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.1.2</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.1.3</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1221,7 +1249,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.1.2</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.1.3</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1302,7 +1330,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.1.2</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.1.3</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1312,7 +1340,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.3</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1333,7 +1361,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.3</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1357,7 +1385,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.3</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1375,7 +1403,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.1.2</p>
+          <p class="kick">PadelDS · v5.1.3</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1386,7 +1414,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.1.2</p>
+          <p class="kick">PadelDS · v5.1.3</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1400,7 +1428,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.1.2</p>
+          <p class="kick">PadelDS · v5.1.3</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1411,7 +1439,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.1.2</p>
+          <p class="kick">PadelDS · v5.1.3</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1433,7 +1461,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.1.2</p>
+          <p class="kick">PadelDS · v5.1.3</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1453,7 +1481,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.1.2</p>
+          <p class="kick">PadelDS · v5.1.3</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1463,7 +1491,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.1.2</p>
+          <p class="kick">PadelDS · v5.1.3</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1616,6 +1644,7 @@
         </div>
         <div class="stats-overlay" id="statsOverlay" aria-hidden="true"></div>
         <div class="contact-tag" id="contactTag" aria-hidden="true"></div>
+        <div class="play-help" id="playHelp" hidden><b data-i18n="playHelpTitle">Com jugar</b><span data-i18n="playHelpText">Arrossega el dit per moure't i apuntar. Quan la pilota vingui cap a tu, prem COLPEJA per tornar-la.</span></div>
         <div class="spectator-bar" id="spectatorBar" hidden>
           <span class="live-dot" aria-hidden="true"></span>
           <span id="spectatorText"></span>
@@ -1632,6 +1661,7 @@
           </div>
           <button class="btn serve" id="btnServe" type="button" hidden data-i18n="serveBtn">Serveix</button>
         </div>
+        <button class="btn hit" id="btnHit" type="button" data-i18n="hitBtn">COLPEJA</button>
         <button class="btn lob" id="btnLob" type="button" data-i18n="lobBtn">GLOBO</button>
         <button class="btn smash" id="btnSmash" type="button">SMASH</button>
       </div>
@@ -1676,7 +1706,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.1.2</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.1.3</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1848,7 +1878,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.1.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v5.1.3', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -1894,14 +1924,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.1.2', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.1.3', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.1.2', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.1.3', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -1961,7 +1991,7 @@
           winText: 's\'imposen a', loseText: 's\'enduen el partit. La revenja, quan vulguis.',
           bestRally: 'Millor intercanvi', shots: 'cops', winners: 'Cops guanyadors',
           canvasLabel: 'Partit de pàdel 3D de dobles: mou el jugador marcat amb l\'anell groc arrossegant el dit, i toca el company per canviar de jugador.',
-          tagMove: 'Mou-te', textMove: 'Arrossega el dit (o el ratolí) per la pista per moure el jugador per la teva meitat. Amb teclat: fletxes o W A S D. La colpejada és automàtica quan la pilota és a l\'abast.',
+          tagMove: 'Mou-te', textMove: 'Arrossega el dit (o el ratolí) per la pista per moure el jugador per la teva meitat. Amb teclat: fletxes o W A S D. Prem el botó gran COLPEJA quan la pilota vingui cap a tu per tornar-la: el teu jugador anirà a buscar-la. Arrossegant cap a un costat apuntes el cop cap allà.',
           tagPartner: 'Parella', textPartner: 'Es juga en dobles, 2 contra 2. Controles el jugador marcat amb l\'anell groc i la fletxa. Quan els rivals colpegen, el control passa automàticament al jugador de la teva parella més proper a la pilota, i el company s\'aparta i cobreix l\'altra banda sense robar-te les pilotes. Els rivals adrecen la majoria de cops cap a tu. També pots canviar manualment tocant el company, amb el botó «Canvia de jugador» o la tecla C.',
           tagServe: 'Servei', textServe: 'Servei per sota, en diagonal, i la pilota ha de botar dins el quadre de servei contrari. Si falla, segon servei; dues faltes seguides, punt per al rival. Si toca la xarxa i entra, és «let» i es repeteix.',
           tagWalls: 'Parets', textWalls: 'La pilota només pot botar una vegada a terra. Després del bot pot tocar el vidre i continua en joc; si toca el vidre abans de botar, o toca la reixa, és fora. El fons del teu costat és obert, sense vidre.',
@@ -2035,7 +2065,7 @@
           sharedTitle: 'Quadre compartit', sharedText: 'Comparteix el codi perquè els amics vegin el mateix quadre o lliga. Si el servidor no respon, queda guardat en aquest dispositiu.', sharedCode: 'Codi', sharedJoin: 'Uneix-t\'hi amb un codi', sharedJoinPh: 'Ex.: PDS-AB12CD', sharedCopy: 'Copia el codi', sharedCopied: 'Codi copiat', sharedLocal: 'Guardat en aquest dispositiu (sense sincronitzar)', sharedSynced: 'Sincronitzat amb els amics', sharedNotFound: 'No s\'ha trobat cap quadre amb aquest codi.',
           climateLabel: 'Clima', climate_wind: 'Vent del Cantàbric: la pilota es desvia de costat', climate_night: 'Nit amb focus: pista ràpida i llum de gala', climate_heat: 'Calor: la pilota bota més viva', climate_rain: 'Humitat: la pilota bota més baixa i lenta', climate_altitude: 'Altitud: la pilota vola més ràpida', climate_indoor: 'Interior: condicions perfectes, sense vent', climate_mild: 'Condicions suaus, sense efecte a la pilota',
           adaptiveLabel: 'IA adaptativa', adaptiveUp: 'La IA puja de nivell segons els teus resultats', adaptiveDown: 'La IA baixa de nivell segons els teus resultats', adaptiveSame: 'La IA s\'adapta als teus resultats', adaptiveOff: 'IA adaptativa desactivada',
-          presentTitle: 'Presentació de parelles', skipIntro: 'Omet la intro', lobBtn: 'GLOBO', contactPerfect: 'Contacte perfecte', contactGood: 'Bon contacte', contactStretched: 'Forçat', cineExterior: 'Nit de Premier Padel', cineTunnel: 'Surten les parelles', cineAerial: 'La pista central', replayPoint: 'Repetició del punt', musicLabel: 'Música i ambient del menú', musicVol: 'Volum de la música',
+          presentTitle: 'Presentació de parelles', skipIntro: 'Omet la intro', lobBtn: 'GLOBO', hitBtn: 'COLPEJA', playHelpTitle: 'Com jugar', playHelpText: 'Arrossega el dit per moure\'t i apuntar. Quan la pilota vingui cap a tu, prem COLPEJA per tornar-la.', contactPerfect: 'Contacte perfecte', contactGood: 'Bon contacte', contactStretched: 'Forçat', cineExterior: 'Nit de Premier Padel', cineTunnel: 'Surten les parelles', cineAerial: 'La pista central', replayPoint: 'Repetició del punt', musicLabel: 'Música i ambient del menú', musicVol: 'Volum de la música',
           accessTitle: 'Accessibilitat i rendiment', leftyLabel: 'Mode esquerrà', leftySub: 'SMASH i controls a l\'altra banda', bigBtnsLabel: 'Botons grans', bigBtnsSub: 'Controls més grans i fàcils de tocar', qualityLabel: 'Qualitat gràfica', quality_auto: 'Automàtica', quality_high: 'Alta', quality_medium: 'Mitjana', quality_low: 'Baixa (mòbils fluixos)', adaptiveToggle: 'Dificultat adaptativa de la IA', adaptiveSub: 'Puja o baixa segons els resultats del teu nick',
           reasons: { 'Doble falta': 'Doble falta', 'Doble bot': 'Doble bot', 'A la xarxa': 'A la xarxa', 'Retorna de vidre': 'Retorna de vidre', 'Fora': 'Fora', 'Fora · Vidre propi': 'Fora · Vidre propi', 'Fora · Vidre abans del bot': 'Fora · Vidre abans del bot', 'La pilota mor a la reixa': 'La pilota mor a la reixa', 'Fora · Reixa': 'Fora · Reixa', 'Fora de la pista · Punt': 'Fora de la pista · Punt', 'Falta de servei': 'Falta de servei' }
         },
@@ -2046,7 +2076,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.1.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v5.1.3', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2092,14 +2122,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.1.2', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.1.3', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.1.2', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.1.3', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2159,7 +2189,7 @@
           winText: 'se imponen a', loseText: 'se llevan el partido. La revancha, cuando quieras.',
           bestRally: 'Mejor intercambio', shots: 'golpes', winners: 'Golpes ganadores',
           canvasLabel: 'Partido de pádel 3D de dobles: mueve al jugador marcado con el anillo amarillo arrastrando el dedo, y toca al compañero para cambiar de jugador.',
-          tagMove: 'Muévete', textMove: 'Arrastra el dedo (o el ratón) por la pista para mover al jugador por tu mitad. Con teclado: flechas o W A S D (configurables en Configuración). Espacio: saque/golpe, Shift o X: smash, C: cambiar de jugador, P: pausa. El golpeo es automático cuando la pelota está a tu alcance.',
+          tagMove: 'Muévete', textMove: 'Arrastra el dedo (o el ratón) por la pista para mover al jugador por tu mitad. Con teclado: flechas o W A S D (configurables en Configuración). Espacio: saque/golpe, Shift o X: smash, C: cambiar de jugador, P: pausa. Pulsa el botón grande GOLPEA cuando la pelota venga hacia ti para devolverla: tu jugador irá a buscarla. Arrastrando hacia un lado apuntas el golpe hacia allí.',
           tagPartner: 'Pareja', textPartner: 'Se juega en dobles, 2 contra 2. Controlas al jugador marcado con el anillo amarillo y la flecha. Cuando los rivales golpean, el control pasa automáticamente al jugador de tu pareja más cercano a la pelota, y el compañero se aparta y cubre el otro lado sin robarte las pelotas. Los rivales dirigen la mayoría de golpes hacia ti. También puedes cambiar manualmente tocando al compañero, con el botón «Cambiar de jugador» o la tecla C.',
           tagServe: 'Servicio', textServe: 'Servicio por abajo, en diagonal, y la pelota debe botar dentro del cuadro de servicio contrario. Si falla, segundo servicio; dos faltas seguidas, punto para el rival. Si toca la red y entra, es «let» y se repite.',
           tagWalls: 'Paredes', textWalls: 'La pelota solo puede botar una vez en el suelo. Después del bote puede tocar el cristal y sigue en juego; si toca el cristal antes de botar, o toca la reja, es fuera. El fondo de tu lado está abierto, sin cristal.',
@@ -2232,7 +2262,7 @@
           sharedTitle: 'Cuadro compartido', sharedText: 'Comparte el código para que tus amigos vean el mismo cuadro o liga. Si el servidor no responde, queda guardado en este dispositivo.', sharedCode: 'Código', sharedJoin: 'Únete con un código', sharedJoinPh: 'Ej.: PDS-AB12CD', sharedCopy: 'Copiar el código', sharedCopied: 'Código copiado', sharedLocal: 'Guardado en este dispositivo (sin sincronizar)', sharedSynced: 'Sincronizado con tus amigos', sharedNotFound: 'No se ha encontrado ningún cuadro con ese código.',
           climateLabel: 'Clima', climate_wind: 'Viento del Cantábrico: la pelota se desvía de lado', climate_night: 'Noche con focos: pista rápida y luz de gala', climate_heat: 'Calor: la pelota bota más viva', climate_rain: 'Humedad: la pelota bota más baja y lenta', climate_altitude: 'Altitud: la pelota vuela más rápida', climate_indoor: 'Interior: condiciones perfectas, sin viento', climate_mild: 'Condiciones suaves, sin efecto en la pelota',
           adaptiveLabel: 'IA adaptativa', adaptiveUp: 'La IA sube de nivel según tus resultados', adaptiveDown: 'La IA baja de nivel según tus resultados', adaptiveSame: 'La IA se adapta a tus resultados', adaptiveOff: 'IA adaptativa desactivada',
-          presentTitle: 'Presentación de parejas', skipIntro: 'Saltar la intro', lobBtn: 'GLOBO', contactPerfect: 'Contacto perfecto', contactGood: 'Buen contacto', contactStretched: 'Forzado', cineExterior: 'Noche de Premier Padel', cineTunnel: 'Salen las parejas', cineAerial: 'La pista central', replayPoint: 'Repetición del punto', musicLabel: 'Música y ambiente del menú', musicVol: 'Volumen de la música',
+          presentTitle: 'Presentación de parejas', skipIntro: 'Saltar la intro', lobBtn: 'GLOBO', hitBtn: 'GOLPEA', playHelpTitle: 'Cómo jugar', playHelpText: 'Arrastra el dedo para moverte y apuntar. Cuando la pelota venga hacia ti, pulsa GOLPEA para devolverla.', contactPerfect: 'Contacto perfecto', contactGood: 'Buen contacto', contactStretched: 'Forzado', cineExterior: 'Noche de Premier Padel', cineTunnel: 'Salen las parejas', cineAerial: 'La pista central', replayPoint: 'Repetición del punto', musicLabel: 'Música y ambiente del menú', musicVol: 'Volumen de la música',
           accessTitle: 'Accesibilidad y rendimiento', leftyLabel: 'Modo zurdo', leftySub: 'SMASH y controles al otro lado', bigBtnsLabel: 'Botones grandes', bigBtnsSub: 'Controles más grandes y fáciles de tocar', qualityLabel: 'Calidad gráfica', quality_auto: 'Automática', quality_high: 'Alta', quality_medium: 'Media', quality_low: 'Baja (móviles flojos)', adaptiveToggle: 'Dificultad adaptativa de la IA', adaptiveSub: 'Sube o baja según los resultados de tu nick',
           reasons: { 'Doble falta': 'Doble falta', 'Doble bot': 'Doble bote', 'A la xarxa': 'A la red', 'Retorna de vidre': 'Vuelve del cristal', 'Fora': 'Fuera', 'Fora · Vidre propi': 'Fuera · Cristal propio', 'Fora · Vidre abans del bot': 'Fuera · Cristal antes del bote', 'La pilota mor a la reixa': 'La pelota muere en la reja', 'Fora · Reixa': 'Fuera · Reja', 'Fora de la pista · Punt': 'Fuera de la pista · Punto', 'Falta de servei': 'Falta de servicio' }
         },
@@ -2243,7 +2273,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.1.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v5.1.3', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2289,14 +2319,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.1.2', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.1.3', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.1.2', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.1.3', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2356,7 +2386,7 @@
           winText: 'beat', loseText: 'take the match. Revenge, whenever you want it.',
           bestRally: 'Longest rally', shots: 'shots', winners: 'Winners',
           canvasLabel: '3D padel doubles match: drag your finger to move the player marked with the yellow ring, and tap your partner to switch players.',
-          tagMove: 'Move', textMove: 'Drag your finger (or the mouse) across the court to move your player around your half. On a keyboard: arrow keys or W A S D (rebindable in Settings). Space: serve/hit, Shift or X: smash, C: switch player, P: pause. Shots are automatic when the ball is in reach.',
+          tagMove: 'Move', textMove: 'Drag your finger (or the mouse) across the court to move your player around your half. On a keyboard: arrow keys or W A S D (rebindable in Settings). Space: serve/hit, Shift or X: smash, C: switch player, P: pause. Press the big HIT button when the ball comes to you to return it: your player will go and meet it. Dragging to one side aims the shot that way.',
           tagPartner: 'Your pair', textPartner: 'Padel is doubles, 2 vs 2. You control the player marked with the yellow ring and arrow. When the rivals hit, control passes automatically to whichever of your pair is closest to the ball, and your partner steps aside and covers the other side without stealing your balls. The rivals aim most of their shots at you. You can also switch manually by tapping your partner, with the "Switch player" button or the C key.',
           tagServe: 'Serve', textServe: 'Underarm serve, diagonally, and the ball must bounce inside the opposite service box. A miss means a second serve; two faults in a row give the point to the rivals. If it clips the net and drops in, it is a let and the serve is replayed.',
           tagWalls: 'Walls', textWalls: 'The ball may only bounce once on the ground. After the bounce it can touch the glass and stays in play; glass before the bounce, or the fence, is out. The back of your side is open, with no glass.',
@@ -2429,7 +2459,7 @@
           sharedTitle: 'Shared bracket', sharedText: 'Share the code so friends see the same bracket or league. If the server does not answer, it stays saved on this device.', sharedCode: 'Code', sharedJoin: 'Join with a code', sharedJoinPh: 'E.g. PDS-AB12CD', sharedCopy: 'Copy code', sharedCopied: 'Code copied', sharedLocal: 'Saved on this device (not synced)', sharedSynced: 'Synced with your friends', sharedNotFound: 'No bracket found with that code.',
           climateLabel: 'Weather', climate_wind: 'Cantabrian wind: the ball drifts sideways', climate_night: 'Night under floodlights: fast court, gala light', climate_heat: 'Heat: the ball bounces livelier', climate_rain: 'Damp air: the ball bounces lower and slower', climate_altitude: 'Altitude: the ball flies faster', climate_indoor: 'Indoors: perfect conditions, no wind', climate_mild: 'Mild conditions, no effect on the ball',
           adaptiveLabel: 'Adaptive AI', adaptiveUp: 'The AI levels up with your results', adaptiveDown: 'The AI levels down with your results', adaptiveSame: 'The AI adapts to your results', adaptiveOff: 'Adaptive AI off',
-          presentTitle: 'Pair presentation', skipIntro: 'Skip intro', lobBtn: 'LOB', contactPerfect: 'Perfect contact', contactGood: 'Good contact', contactStretched: 'Stretched', cineExterior: 'Premier Padel night', cineTunnel: 'The pairs walk out', cineAerial: 'Centre court', replayPoint: 'Point replay', musicLabel: 'Menu music and ambience', musicVol: 'Music volume',
+          presentTitle: 'Pair presentation', skipIntro: 'Skip intro', lobBtn: 'LOB', hitBtn: 'HIT', playHelpTitle: 'How to play', playHelpText: 'Drag your finger to move and aim. When the ball comes to you, press HIT to return it.', contactPerfect: 'Perfect contact', contactGood: 'Good contact', contactStretched: 'Stretched', cineExterior: 'Premier Padel night', cineTunnel: 'The pairs walk out', cineAerial: 'Centre court', replayPoint: 'Point replay', musicLabel: 'Menu music and ambience', musicVol: 'Music volume',
           accessTitle: 'Accessibility and performance', leftyLabel: 'Left-handed mode', leftySub: 'SMASH and controls on the other side', bigBtnsLabel: 'Big buttons', bigBtnsSub: 'Larger, easier-to-tap controls', qualityLabel: 'Graphics quality', quality_auto: 'Automatic', quality_high: 'High', quality_medium: 'Medium', quality_low: 'Low (weak phones)', adaptiveToggle: 'Adaptive AI difficulty', adaptiveSub: 'Rises or falls with your nick results',
           reasons: { 'Doble falta': 'Double fault', 'Doble bot': 'Double bounce', 'A la xarxa': 'Into the net', 'Retorna de vidre': 'Back off the glass', 'Fora': 'Out', 'Fora · Vidre propi': 'Out · Own glass', 'Fora · Vidre abans del bot': 'Out · Glass before the bounce', 'La pilota mor a la reixa': 'The ball dies on the fence', 'Fora · Reixa': 'Out · Fence', 'Fora de la pista · Punt': 'Out of the court · Point', 'Falta de servei': 'Service fault' }
         }
@@ -2720,7 +2750,10 @@
       // when the app is visible again AND the user touches it.
       var audioHalted = false;
       function haltAllAudio() {
-        if (audioHalted) return;
+        // v5.1.3: idempotent -- every hide/blur/pagehide pauses
+        // everything again, even if a previous halt already ran
+        // (a crowd clip started after the first halt must not
+        // survive the second one).
         audioHalted = true;
         try { if (typeof stopVoiceClips === 'function') stopVoiceClips(); } catch (e) { /* ignore */ }
         try { if (typeof stopCrowdClip === 'function') stopCrowdClip(); } catch (e) { /* ignore */ }
@@ -2887,7 +2920,7 @@
       // Play a decoded clip; returns false when it is not ready yet
       // (the caller then plays the synthesised fallback right away).
       function playSfxClip(path, vol, pan, rate, ringSec) {
-        if (!soundOn || !audioCtx) return false;
+        if (!soundOn || audioHalted || !audioCtx) return false;
         var buf = sfxBuffers[path];
         if (!buf) { loadSfxClip(path); return false; }
         try {
@@ -2944,7 +2977,7 @@
       // element is created and preloaded as soon as audio exists,
       // so it is ready before the first serve.
       var ambienteTimer = null, ambienteMissing = false;
-      var AMBIENTE_VOL = 0.03; // v5.1.2: a little quieter, voices lead
+      var AMBIENTE_VOL = 0.03; // v5.1.3: a little quieter, voices lead
       var AMBIENTE_DUCK = 0.45; // ducked bed stays clearly audible
       // Smooth volume ramp for HTMLAudio elements (crowd clips,
       // music file): exponential approach, no instant steps.
@@ -3444,7 +3477,7 @@
         playCrowdClipCurrent(kind, intensity);
       }
       function playCrowdClipCurrent(kind, intensity) {
-        if (!soundOn) return;
+        if (!soundOn || audioHalted) return; // v5.1.3: never start while halted
         ensureAudio();
         var v = Math.max(0.15, Math.min(1, intensity || 0.5));
         var variants = (CROWD_CLIPS[kind] || CROWD_CLIPS.aplausos).filter(function (id) {
@@ -3496,7 +3529,23 @@
       }
       // One crowd reaction, shared online: the host queues it in the
       // snapshot so the guest hears the same applause / cheers / ohhh.
+      // v5.1.3: the collective "ohhh" was firing on every first-serve
+      // fault and every error point -- Albert: "se repite más que el
+      // ajo". Now it is a rare reaction: only a genuinely big miss
+      // (intensity >= 0.75), at most once every 2 minutes, and even
+      // then only sometimes. Everything else gets applause instead.
+      var lastOhhhAt = -1e9;
       function crowdMoment(kind, intensity) {
+        if (kind === 'ohhh') {
+          var nowOh = Date.now();
+          if ((intensity || 0) < 0.75 || nowOh - lastOhhhAt < 120000 ||
+              Math.random() > 0.35) {
+            kind = 'aplausos';
+            intensity = Math.min(intensity || 0.4, 0.42);
+          } else {
+            lastOhhhAt = nowOh;
+          }
+        }
         if (!NET.applyingRemote) netQueueEvent({ k: 'crowd', clip: kind, a: intensity });
         playCrowdClip(kind, intensity);
       }
@@ -3529,11 +3578,15 @@
         if (!map) return;
         var txt = (JUDGE_TEXT[lang] || JUDGE_TEXT.es)[kind];
         if (txt && typeof showShout === 'function') showShout(txt);
-        if (!soundOn) return;
+        if (!soundOn || audioHalted) return;
         ensureAudio();
         if (!audioCtx) return;
         var id = lang === 'ca' ? map.ca
           : (typeof duoCombo !== 'undefined' && duoCombo === 'ff' ? map.f : map.m);
+        // v5.1.3: the Catalan umpire clip is Roger's voice; in an
+        // Eli+Eli match he would be a third commentator appearing
+        // from nowhere, so there the call is subtitle-only.
+        if (lang === 'ca' && typeof duoCombo !== 'undefined' && duoCombo === 'ff') return;
         playSfxClip('assets/voices/juez/' + id + '.mp3', 0.8, 0, 1, 0);
       }
       function judgeCall(kind) {
@@ -3576,7 +3629,7 @@
         return animoGain;
       }
       function playCrowdAnimo(style, model) {
-        if (!soundOn) return;
+        if (!soundOn || audioHalted) return;
         if (style !== 'cantico' && style !== 'murmullo') return;
         if (ANIMO_PLAYERS.indexOf(model) < 0) return;
         var clipLang = (typeof lang !== 'undefined' && lang === 'ca') ? 'ca' : 'es';
@@ -3650,7 +3703,7 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '5.1.2';
+      var APP_VERSION = '5.1.3';
       // v4.0.0 real commentator voices (ElevenLabs): Roger + Eli in
       // Catalan, Bernardo + Eli in Spanish, George + Eli in English.
       var VOICE_MODELS = {
@@ -3727,14 +3780,26 @@
       var commBags = {}, commLastVariant = {};
       function pickDuo(force) {
         if (duoLocked && !force) return; // same duo all match long
+        // v5.1.3 hard lock: once a match is live (serve/rally/point/
+        // replay), NOTHING redraws the pair -- not a stray selector
+        // event, not a replay, not a dialogue. Only starting a new
+        // match (state present/menu/intro/over) may draw again.
+        if (force && duoLocked && typeof state !== 'undefined' &&
+            (state === 'serve' || state === 'rally' || state === 'point' ||
+             state === 'replay') && !pickDuo._allowLive) return;
         // v5.1.2: chosen pair, or a random draw when 'random'
+        // v5.1.3: in Catalan the random draw is Roger + Jordi, the
+        // two Catalan voices -- Eli's Catalan carries a Spanish
+        // accent, which Albert flagged. Eli-ca only speaks when he
+        // explicitly picks a pair with her in the selector.
         duoCombo = (duoChoice === 'mf' || duoChoice === 'mm' || duoChoice === 'ff')
           ? duoChoice
-          : ['mm', 'ff', 'mf'][Math.floor(Math.random() * 3)];
+          : (lang === 'ca' ? 'mm'
+             : ['mm', 'ff', 'mf'][Math.floor(Math.random() * 3)]);
         duoTurn = Math.floor(Math.random() * 2);
         duoLeadGender = duoCombo === 'ff' ? 'f' : 'm';
+        duoLocked = true; // before rendering, so the selector shows both names
         if (typeof renderVoiceOptions === 'function') renderVoiceOptions();
-        duoLocked = true;
         duoPoints = 0; duoLastDialogue = '';
         duoDialogueBag = []; duoDialogueUsed = {}; duoReplicaBags = {};
         commBags = {}; commLastVariant = {};
@@ -4089,8 +4154,24 @@
       // priority queue and starts only after the current one has
       // fully ended. Only an explicit user action (voice sample
       // tap, language/sound switch) may stop speech.
+      // v5.1.3: a clip recorded for another language must NEVER sound
+      // in this one (Catalan commentary with Spanish clips was the
+      // accent Albert heard). Sprite names carry their language:
+      // ca-*/es-*/en-*, dialogos[N]-ca|es, nombres-ca|es-*, sedes-ca|es.
+      function spriteLangOk(name) {
+        if (!name) return true;
+        var m = /^(ca|es|en)-/.exec(name) ||
+          /^(?:dialogos\d*|nombres|sedes)-(ca|es)(?:-|$)/.exec(name);
+        if (!m) return true; // animos / jugadoras: language-neutral banks
+        return m[1] === lang;
+      }
       function playVoiceClips(clips, interrupt, delay, force, txt, spriteName, opts) {
         if (!soundOn || audioHalted || voiceProfile === 'off' || !clips || !clips.length) return false;
+        if (spriteName && !spriteLangOk(spriteName)) return false;
+        clips = clips.filter(function (c) {
+          return !(c && typeof c === 'object' && c.s && !spriteLangOk(c.s));
+        });
+        if (!clips.length) return false;
         opts = opts || {};
         if (force) stopVoiceClips();
         else if (voicePlaying ||
@@ -4803,7 +4884,14 @@
           o.textContent = pair[1];
           sel.appendChild(o);
         });
-        sel.value = duoChoice;
+        // v5.1.3: during a live match the selector shows the pair
+        // actually calling it; a different choice made mid-match is
+        // saved and applies from the next match.
+        var liveNow = typeof state !== 'undefined' &&
+          (state === 'serve' || state === 'rally' || state === 'point' ||
+           state === 'replay');
+        sel.value = (liveNow && duoLocked && duoChoice !== 'off')
+          ? duoCombo : duoChoice;
       }
 
       // ================= Three setup =================
@@ -6993,6 +7081,12 @@
       var energy = 0, smashArmed = false, armT = 0;
       var energyRival = 0, smashArmedRival = false, armTRival = 0; // guest pair (online host sim)
       var lobArmed = false, lobArmT = 0, lobArmedRival = false, lobArmTRival = 0;
+      // v5.1.3 manual hitting: the player returns the ball himself
+      // with the big HIT button (or Space). Pressing arms a generous
+      // contact window and sends his player to intercept; there is
+      // no silent auto-hit for the controlled player any more.
+      var hitArmedT = 0, hitArmGuestT = 0, guestAssistT = 0;
+      var manualHits = 0, aimDragX = 0;
       var serveInfo = null; // {server, box:{x0,x1,z0,z1}, spotX}
       var pendingReason = '';
       // involvement system: who on your team must play the incoming ball
@@ -7252,15 +7346,20 @@
           return;
         }
         if (voiceProfile === 'off') voiceProfile = 'mEnergy';
-        pickDuo(true); // chosen pair applies now, locked for the match
+        // v5.1.3: choosing a pair mid-match applies from the NEXT
+        // match; the pair calling this match never changes under
+        // the player. Outside a match it applies immediately.
+        var liveMatch = (state === 'serve' || state === 'rally' ||
+          state === 'point' || state === 'replay');
+        if (!liveMatch) pickDuo(true);
         renderVoiceOptions();
-        speakVoiceSample(); // hear both voices of the pair
+        if (!liveMatch) speakVoiceSample(); // hear both voices of the pair
       });
       $('voiceTestBtn').addEventListener('click', function () {
         if (duoChoice === 'off' || voiceProfile === 'off') {
           duoChoice = 'random'; voiceProfile = 'mEnergy';
           try { window.localStorage.setItem('padelds-duo', duoChoice); } catch (e) { /* session only */ }
-          pickDuo(true);
+          if (!duoLocked) pickDuo(true); // never redraw a locked pair
           renderVoiceOptions();
         }
         speakVoiceSample();
@@ -7272,7 +7371,7 @@
       // player you start controlling (shirt, shorts, shoes, racket).
       var myPairIdx = 0, rivalPairIdx = 1, starterIdx = 0; // starterIdx: 0/1 within my pair
       var customKit = null; // null = the starter's real kit
-      var customFace = null; // v5.1.2 slow 360 turn angle in the kit room
+      var customFace = null; // v5.1.3 slow 360 turn angle in the kit room
       var customTab = 'shirt';
       function kitCssYou() { return customKit && customKit.shirt != null ? hexCss(customKit.shirt) : teamYouDefs[0].css; }
       function defaultKit(def) {
@@ -7568,7 +7667,9 @@
       }
       function startMatch() {
         ensureAudio();
+        pickDuo._allowLive = true;
         pickDuo(true); // two commentators, drawn once and locked for this match
+        pickDuo._allowLive = false;
         if (typeof preloadVoiceSprites === 'function') preloadVoiceSprites();
         preloadCourtSfx(); // real pala/cristal/reja/bote + player noises ready for point one
         currentMatchId = makeMatchId();
@@ -7582,6 +7683,7 @@
         if (typeof updatePointButtons === 'function') updatePointButtons();
         if (typeof updateChatButton === 'function') updateChatButton();
         energy = 0; smashArmed = false; energyRival = 0; smashArmedRival = false; lobArmed = false; lobArmedRival = false; paused = false;
+        hitArmedT = 0; hitArmGuestT = 0; guestAssistT = 0;
         el.btnPause.textContent = t('pauseBtn');
         setCustomizing(false); el.scrIntro.hidden = true; el.scrOver.hidden = true; el.scrSelect.hidden = true; el.scrCustom.hidden = true;
         $('scrMenu').hidden = true; $('scrLobby').hidden = true; $('scrInvite').hidden = true;
@@ -7668,7 +7770,7 @@
             rivalPlayers[0].x = rivalPlayers[0].tx = -2.4; rivalPlayers[0].z = rivalPlayers[0].tz = -2.1;
             rivalPlayers[1].x = rivalPlayers[1].tx = 2.4; rivalPlayers[1].z = rivalPlayers[1].tz = -2.1;
           }
-          myPlayers.concat(rivalPlayers).forEach(function (pl) { pl.celebrateT = 0; }); // presented standing, no cheer (v5.1.2)
+          myPlayers.concat(rivalPlayers).forEach(function (pl) { pl.celebrateT = 0; }); // presented standing, no cheer (v5.1.3)
           if (!cineVoiced) { cineVoiced = true; presentPairNames(); }
         }
       }
@@ -7987,7 +8089,7 @@
       }
       function serveFault() {
         sndWhistle();
-        if (ball.serveNum === 1) crowdMoment('ohhh', 0.38);
+        if (ball.serveNum === 1) crowdMoment('aplausos', 0.3); // v5.1.3: no ohhh on a first-serve fault
         // umpire: "¡Red!"/"¡Xarxa!" into the net, "¡Falta!" otherwise,
         // "¡Doble falta!" on the second
         var netFault = ball.netCord || (!ball.crossed && Math.abs(ball.z) < 2.4);
@@ -8547,6 +8649,10 @@
               var aimX = clamp(p.tx - p.x, -2.4, 2.4) * sgn2;
               var aimDepth = clamp((p.tz - p.z) * sgn2, -2.6, 2.6);
               tx += aimX * 0.62;
+              // v5.1.3: where you drag is where you aim (mirrored guest)
+              if (p === you) tx += aimDragX * 1.5;
+              else if (netHost() && NET.guestInput && typeof NET.guestInput.aimX === 'number')
+                tx -= NET.guestInput.aimX * 1.5;
               tz -= sgn2 * aimDepth * 0.55;
               tz = clamp(tz, -9.2, 9.2);
               if (Math.abs(tz) < 1.6) tz = -sgn2 * 1.6;
@@ -8668,6 +8774,24 @@
         var onSide = isYou ? ball.z > -0.5 : ball.z < 0.5;
         var maxH = ((isYou && smashArmed) || (!isYou && smashArmedRival)) ? 3.1 : 2.45;
         return onSide && dh < 1.5 && ball.y > 0.1 && ball.y < maxH;
+      }
+
+      // v5.1.3: contact for a manual HIT press -- much more generous
+      // than the AI reach, so pressing as the ball arrives (or a
+      // touch early) always returns it.
+      function manualContact(p, isYou) {
+        if (!ball.live || ball.dead || ball.serveShot) return false;
+        if (ball.shotBy === (isYou ? 'you' : 'rival')) return false;
+        var onSide = isYou ? ball.z > -0.6 : ball.z < 0.6;
+        if (!onSide || ball.y < 0.08 || ball.y > 2.95) return false;
+        return distTo(p, ball.x, ball.z) < 2.35;
+      }
+      function updatePlayHelp() {
+        var h = document.getElementById('playHelp');
+        if (!h) return;
+        var show = manualHits < 3 &&
+          (state === 'serve' || state === 'rally') && !paused;
+        if (h.hidden === show) h.hidden = !show;
       }
 
       // ================= Ball adjudication =================
@@ -8909,9 +9033,16 @@
           // (mirrored into host coordinates); their partner yields/covers
           var gp = guestPlayer();
           var gOther = gp === rivalPlayers[0] ? rivalPlayers[1] : rivalPlayers[0];
-          gp.tx = clamp(-NET.guestInput.tx, -4.55, 4.55);
-          gp.tz = clamp(-NET.guestInput.tz, -9.55, -0.65);
-          movePlayer(gp, dt, 7.4);
+          if (guestAssistT > 0 && ball.live && ball.shotBy === 'you') {
+            // guest pressed HIT: run him to the intercept, like local
+            var gpr = predictFor(-1);
+            gp.tx = clamp(gpr.x, -4.55, 4.55);
+            gp.tz = clamp(gpr.z + 0.45, -9.55, -0.65);
+          } else {
+            gp.tx = clamp(-NET.guestInput.tx, -4.55, 4.55);
+            gp.tz = clamp(-NET.guestInput.tz, -9.55, -0.65);
+          }
+          movePlayer(gp, dt, guestAssistT > 0 ? 8.6 : 7.4);
           gp.faceT = Math.atan2(ball.x - gp.x, ball.z - gp.z);
           var incoming = ball.live && ball.shotBy === 'you';
           var cx2 = clamp(-gp.x * 1.05, -3.2, 3.2); // guest's partner covers his own half
@@ -8965,6 +9096,7 @@
       }
       function pointerTarget(e) {
         var p = canvasPos(e);
+        aimDragX = clamp((p.fx - 0.5) * 2, -1, 1); // drag side = shot aim
         // screen fraction -> court: x across, z depth (top of screen = net, bottom = baseline)
         you.tx = clamp((p.fx - 0.5) * 11.5, -4.55, 4.55);
         you.tz = clamp(0.7 + p.fy * 9.3, 0.65, 9.55);
@@ -9001,14 +9133,46 @@
       canvas.addEventListener('pointercancel', function () { pointerOn = false; });
       function actionServeOrSmash() {
         if (state === 'present') { skipIntro(); return; }
+        tryHit();
+      }
+      // v5.1.3: THE way to return a ball. Big HIT button / Space.
+      // Serve if it is your serve; otherwise arm the swing and run
+      // to intercept the incoming ball (unless you are dragging,
+      // which is you positioning/aiming yourself).
+      function tryHit() {
+        ensureAudio();
+        if (state === 'present') { skipIntro(); return; }
         if (netGuest()) {
-          if (state === 'serve' && NET.guestIsServer) netPulse('serve');
-          else trySmash();
+          if (state === 'serve' && NET.guestIsServer) { netPulse('serve'); return; }
+          if (state === 'rally') {
+            var bh = document.getElementById('btnHit');
+            if (bh) { bh.classList.add('armed');
+              setTimeout(function () { bh.classList.remove('armed'); }, 500); }
+            if (you.swing < 0) { you.swing = 0; you.swingKind = 'drive'; you.swingSoundDone = false; }
+            netPulse('hit');
+          }
           return;
         }
-        if (state === 'serve' && serveInfo && serveInfo.serverPlayer === you) doServe();
-        else trySmash();
+        if (state === 'serve' && serveInfo && serveInfo.serverPlayer === you) { doServe(); return; }
+        if (state !== 'rally' || paused) return;
+        hitArmedT = 1.0;
+        var btn = document.getElementById('btnHit');
+        if (btn) btn.classList.add('armed');
+        if (you.swing < 0) { you.swing = 0; you.swingKind = 'drive'; you.swingSoundDone = false; }
+        if (ball.live && ball.shotBy === 'rival' && !pointerOn) {
+          var pr = predictFor(1);
+          you.tx = clamp(pr.x, -4.55, 4.55);
+          you.tz = clamp(pr.z - 0.45, 0.65, 9.55);
+        }
       }
+      (function wireHitButton() {
+        var btn = document.getElementById('btnHit');
+        if (!btn) return;
+        btn.addEventListener('pointerdown', function (e) {
+          e.preventDefault(); tryHit();
+        });
+        btn.addEventListener('click', function (e) { e.preventDefault(); });
+      })();
       window.addEventListener('keydown', function (e) {
         var code = e.code;
         var tag = (e.target && e.target.tagName) || '';
@@ -9331,6 +9495,7 @@
           }
           movePlayer(you, dt, (typeof pointerOn !== 'undefined' && pointerOn) ? 7.4 : 8.4);
           moveAIToTargets(dt, 8.0); // jog into formation before the serve
+          updatePlayHelp();
         } else if (state === 'rally') {
           // energy
           if (energy < 1) energy = Math.min(1, energy + dt / 6);
@@ -9341,6 +9506,11 @@
             if (energyRival < 1) energyRival = Math.min(1, energyRival + dt / 6);
             if (smashArmedRival) { armTRival -= dt; if (armTRival <= 0) smashArmedRival = false; }
           }
+          if (hitArmedT > 0) { hitArmedT -= dt;
+            if (hitArmedT <= 0) { var bh2 = document.getElementById('btnHit');
+              if (bh2) bh2.classList.remove('armed'); } }
+          if (hitArmGuestT > 0) hitArmGuestT -= dt;
+          if (guestAssistT > 0) guestAssistT -= dt;
           stepBall(dt);
           if (state === 'rally') {
             reevaluateIncoming();
@@ -9372,13 +9542,31 @@
                 }
               });
             }
-            if (canHit(you, true)) executeHit(you, true);
+            // v5.1.3: YOU return your balls with the HIT button.
+            // Your AI partner still plays his own; the rivals theirs.
+            // Online, the guest likewise returns his with HIT.
+            var gpHit = netHost() ? guestPlayer() : null;
+            if (hitArmedT > 0 && manualContact(you, true)) {
+              hitArmedT = 0; manualHits++; updatePlayHelp();
+              var bh3 = document.getElementById('btnHit');
+              if (bh3) bh3.classList.remove('armed');
+              executeHit(you, true);
+            }
             else if (canHit(partner, true)) executeHit(partner, true);
-            else if (rivalDesignated && canHit(rivalDesignated, false)) { aiErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; partnerErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; executeHit(rivalDesignated, false); }
-            else if (canHit(rival, false)) { aiErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; partnerErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; executeHit(rival, false); }
-            else if (canHit(rival2, false)) { aiErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; partnerErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; executeHit(rival2, false); }
+            else if (gpHit && hitArmGuestT > 0 && manualContact(gpHit, false)) {
+              hitArmGuestT = 0; guestAssistT = 0;
+              executeHit(gpHit, false);
+            }
+            else if (rivalDesignated && rivalDesignated !== gpHit && canHit(rivalDesignated, false)) { aiErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; partnerErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; executeHit(rivalDesignated, false); }
+            else if (rival !== gpHit && canHit(rival, false)) { aiErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; partnerErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; executeHit(rival, false); }
+            else if (rival2 !== gpHit && canHit(rival2, false)) { aiErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; partnerErrX = (Math.random() * 2 - 1) * diff.aiErr * 0.3; executeHit(rival2, false); }
+            // the HIT button lights up when the ball is coming to you
+            var bhNow = document.getElementById('btnHit');
+            if (bhNow) bhNow.classList.toggle('now',
+              !!(ball.live && ball.shotBy === 'rival' && designated === you && ball.z > -2.5));
+            updatePlayHelp();
           }
-          movePlayer(you, dt, 7.4);
+          movePlayer(you, dt, hitArmedT > 0 ? 8.6 : 7.4);
           updateAI(dt);
           // record for replay
           recTimer += dt;
@@ -9879,7 +10067,7 @@
             if (txt) showShout(whoShort + ': ' + txt);
           }
         }
-        if (!soundOn) { subtitle(); return; }
+        if (!soundOn || audioHalted) { subtitle(); return; }
         ensureAudio();
         if (!audioCtx) { subtitle(); return; }
         var rate = 0.93 + ((playerIdx || 0) % 4) * 0.045 + Math.random() * 0.03;
@@ -12565,14 +12753,15 @@
       function netPulse(type) {
         if (!netGuest()) return;
         safeSend(NET.matchActions && NET.matchActions.input,
-          { tx: you.tx, tz: you.tz, aim: aimShift, seq: NET.guestServeSeq, pulse: type }, NET.peerId);
+          { tx: you.tx, tz: you.tz, aim: aimShift, aimX: aimDragX, seq: NET.guestServeSeq, pulse: type }, NET.peerId);
       }
       function applyGuestInput(data) {
         if (!data) return;
         if (typeof data.rtt === 'number' && data.rtt > 0) NET.rtt = data.rtt;
         if (data.pt) netQueueEvent({ k: 'pong', pt: data.pt });
         if (typeof data.tx === 'number') {
-          NET.guestInput = { tx: data.tx, tz: data.tz, aim: data.aim || 0, seq: data.seq || 0 };
+          NET.guestInput = { tx: data.tx, tz: data.tz, aim: data.aim || 0,
+            aimX: typeof data.aimX === 'number' ? data.aimX : 0, seq: data.seq || 0 };
         }
         if (!data.pulse || NET.phase !== 'match') return;
         if (data.pulse === 'serve') {
@@ -12591,6 +12780,8 @@
           if (state === 'present') finishPresentation();
         } else if (data.pulse === 'lob') {
           if (state === 'rally') { lobArmedRival = true; lobArmTRival = 2.2; }
+        } else if (data.pulse === 'hit') {
+          if (state === 'rally') { hitArmGuestT = 1.0; guestAssistT = 1.0; }
         }
       }
 
@@ -12685,7 +12876,9 @@
         if (!score) score = newScore();
         if (snap.matchId && snap.matchId !== currentMatchId) {
           currentMatchId = snap.matchId;
+          pickDuo._allowLive = true;
           pickDuo(true); // new match on the host: new locked duo here too
+          pickDuo._allowLive = false;
         }
         hideAllScreens();
         document.querySelector('.scorebug').style.visibility = '';
@@ -12890,6 +13083,10 @@
         el.meterFill.style.width = Math.round(energy * 100) + '%';
         el.meterFill.classList.toggle('full', energy >= 1);
         el.btnSmash.classList.toggle('ready', energy >= 1 && !smashArmed && state === 'rally');
+        var bhG = document.getElementById('btnHit');
+        if (bhG) bhG.classList.toggle('now',
+          !!(state === 'rally' && ball.live && ball.vz > 1 && ball.z > -2.5));
+        updatePlayHelp();
         posePlayer(you, dt, time);
         posePlayer(partner, dt, time);
         posePlayer(rival, dt, time);
@@ -12939,7 +13136,7 @@
           if (NET.inputTimer >= 1 / 45) {
             NET.inputTimer = 0;
             NET.pingTimer = (NET.pingTimer || 0) + 1 / 45;
-            var pingPayload = { tx: you.tx, tz: you.tz, aim: aimShift, seq: NET.guestServeSeq, rtt: NET.rtt || 0 };
+            var pingPayload = { tx: you.tx, tz: you.tz, aim: aimShift, aimX: aimDragX, seq: NET.guestServeSeq, rtt: NET.rtt || 0 };
             if (NET.pingTimer > 2) { NET.pingTimer = 0; pingPayload.pt = performance.now(); }
             safeSend(NET.matchActions.input, pingPayload, NET.peerId);
           }
