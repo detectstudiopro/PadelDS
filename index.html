@@ -12715,5 +12715,5 @@
       document.addEventListener('DOMContentLoaded', function () { setTimeout(__init, 10); });
     } else { setTimeout(__init, 10); }
     </script>
-  </body>
+  <script>addEventListener('pagehide',function(){document.querySelectorAll('audio').forEach(function(a){a.pause()})});document.addEventListener('visibilitychange',function(){if(document.hidden)document.querySelectorAll('audio').forEach(function(a){a.pause()})});</script></body>
 </html>
