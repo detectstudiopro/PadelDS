@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
-    <link rel="manifest" href="manifest.webmanifest?v=5.1.2" />
-    <title>PadelDS v5.2.0 · Joc Arcade</title>
+    <link rel="manifest" href="manifest.webmanifest?v=5.2.1" />
+    <title>PadelDS v5.2.1 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -74,7 +74,7 @@
       .wrap {
         height: 100vh; height: 100dvh; width: 100%;
         display: flex; flex-direction: column;
-        padding: 8px 10px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 8px));
+        padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 8px));
         overflow: hidden;
       }
 
@@ -202,6 +202,7 @@
       }
       .sb .nm .dot.off { background: transparent; box-shadow: none; }
       .sb .set { color: var(--ink-soft); font-weight: 700; font-size: .8rem; text-align: center; min-width: 20px; }
+      .sb td.set:empty { display: none; } /* v5.2.1: no empty set columns squeezing the bug */
       .sb .gm { font-weight: 900; font-size: 1rem; text-align: center; min-width: 26px; background: rgba(255,255,255,.07); }
       .sb .pt { font-weight: 900; font-size: 1rem; text-align: center; min-width: 34px; color: var(--yellow); }
       .sb tr + tr td { border-top: 1px solid rgba(255,255,255,.09); }
@@ -1141,7 +1142,7 @@
       .contact-tag.on { opacity:1; transform:translate(-50%,0); }
       .contact-tag.perfect { border-color:var(--yellow); color:var(--yellow); }
       .contact-tag.stretched { border-color:var(--coral); color:#ffb3a6; }
-      /* ---------- v5.2.0: full-screen court during the point ----------
+      /* ---------- v5.2.1: full-screen court during the point ----------
          Approved samples: the court owns the screen; only the small
          scorebug, language pill, big HIT pill and GLOBO/SMASH circles
          float over it. Secondary controls (rules, pause, restart,
@@ -1219,6 +1220,35 @@
         body.in-match .controls { top:164px; }
         .glass-tag { top:112px; font-size:.72rem; }
       }
+      /* ---------- v5.2.1: scorebug below the safe area ----------
+         Full-screen court on iPhone: the Dynamic Island, clock and
+         battery draw OVER the top of the stage, and the scorebug at
+         top:6px sat underneath them (only "GALÁN / CHINGO…" showed,
+         cut). The whole top HUD now starts below
+         env(safe-area-inset-top): scorebug first and whole, then the
+         nav rail / language pill under it, then the ☰ menu. The 44px
+         floor on phones covers webviews that report a 0 inset while
+         still drawing under the island. */
+      :root { --safe-top: env(safe-area-inset-top, 0px); --hud-top: calc(var(--safe-top) + 8px); }
+      @media (max-width:640px) { :root { --hud-top: calc(max(var(--safe-top), 44px) + 8px); } }
+      body.in-match .scorebug {
+        top: var(--hud-top); z-index: 78;
+        left: calc(env(safe-area-inset-left, 0px) + 8px);
+        right: calc(env(safe-area-inset-right, 0px) + 8px);
+      }
+      body.cine .scorebug { top: max(calc(7.5% + 10px), var(--hud-top)); }
+      body.in-match header { top: calc(var(--hud-top) + 60px); left: calc(env(safe-area-inset-left, 0px) + 6px); }
+      body.in-match .langswitch { top: calc(var(--hud-top) + 60px); right: calc(env(safe-area-inset-right, 0px) + 8px); }
+      body.in-match #btnMatchMenu { top: calc(var(--hud-top) + 112px); right: calc(env(safe-area-inset-right, 0px) + 8px); }
+      body.in-match .controls { top: calc(var(--hud-top) + 164px); right: calc(env(safe-area-inset-right, 0px) + 8px); }
+      body.in-match .glass-tag { top: calc(var(--hud-top) + 112px); }
+      @media (max-width:640px) {
+        body.in-match header { top: calc(var(--hud-top) + 56px); }
+        body.in-match .langswitch { top: calc(var(--hud-top) + 56px); }
+        body.in-match #btnMatchMenu { top: calc(var(--hud-top) + 106px); }
+        body.in-match .controls { top: calc(var(--hud-top) + 158px); }
+        body.in-match .glass-tag { top: calc(var(--hud-top) + 106px); }
+      }
       /* lob button */
       .btn.lob { background:#173a5e; border-color:#3f7fbf; color:#eaf4ff; border-radius:50%;
         width:74px; height:74px; min-height:74px; padding:0; font-size:.8rem; flex:0 0 auto; }
@@ -1266,7 +1296,7 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <link rel="manifest" href="manifest.webmanifest?v=5.2.0"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  </head>
   <body class="no-subs">
     <div class="wrap">
       <header>
@@ -1275,7 +1305,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.2.0</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.2.1</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1327,7 +1357,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.2.0</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.2.1</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1408,7 +1438,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.2.0</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.2.1</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1418,7 +1448,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.1</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1439,7 +1469,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.1</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1463,7 +1493,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.1</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1481,7 +1511,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.2.0</p>
+          <p class="kick">PadelDS · v5.2.1</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1492,7 +1522,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.2.0</p>
+          <p class="kick">PadelDS · v5.2.1</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1506,7 +1536,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.2.0</p>
+          <p class="kick">PadelDS · v5.2.1</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1517,7 +1547,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.2.0</p>
+          <p class="kick">PadelDS · v5.2.1</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1539,7 +1569,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.2.0</p>
+          <p class="kick">PadelDS · v5.2.1</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1559,7 +1589,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.2.0</p>
+          <p class="kick">PadelDS · v5.2.1</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1569,7 +1599,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.2.0</p>
+          <p class="kick">PadelDS · v5.2.1</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1785,7 +1815,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.2.0</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.2.1</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1961,7 +1991,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.2.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v5.2.1', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -2007,14 +2037,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.2.0', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.2.1', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.2.0', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.2.1', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2159,7 +2189,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.2.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v5.2.1', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2205,14 +2235,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.2.0', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.2.1', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.2.0', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.2.1', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2356,7 +2386,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.2.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v5.2.1', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2402,14 +2432,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.2.0', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.2.1', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.2.0', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.2.1', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2813,7 +2843,7 @@
       var HX = CW / 2, HZ = CL / 2;      // half extents
       var SERV_Z = 6.95;                 // service line distance from net
       var GLASS_H = 3, WALL_H = 4;
-      var BALL_R = 0.15; // v5.2.0: bigger, readable ball (samples)
+      var BALL_R = 0.15; // v5.2.1: bigger, readable ball (samples)
       var GRAV = 13.5;
       var NET_H = function (x) { return 0.88 + 0.045 * Math.pow(Math.abs(x) / HX, 2); };
 
@@ -3809,7 +3839,7 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '5.1.8';
+      var APP_VERSION = '5.2.1';
       // v4.0.0 real commentator voices (ElevenLabs): Roger + Eli in
       // Catalan, Bernardo + Eli in Spanish, George + Eli in English.
       var VOICE_MODELS = {
@@ -4223,20 +4253,22 @@
       function pumpVoiceQueue() {
         if (voicePlaying || !soundOn || voiceProfile === 'off') return;
         var now = Date.now();
-        voiceQueue = voiceQueue.filter(function (q) { return now - q.at < q.ttl; });
+        // v5.2.1 synchronisation: a line about the point that just
+        // ended (dialogue / point / game announcement) must START
+        // between points; if the next rally has already begun it is
+        // dropped, never held and spoken over a different point.
+        // A rally call (glass) is the mirror image: only mid-rally.
+        voiceQueue = voiceQueue.filter(function (q) {
+          if (now - q.at >= q.ttl) return false;
+          if (typeof state !== 'undefined' && q.dropIfRally && state === 'rally') return false;
+          if (typeof state !== 'undefined' && q.onlyRally && state !== 'rally') return false;
+          return true;
+        });
         for (var i = 0; i < voiceQueue.length; i++) {
           var q = voiceQueue[i];
-          // dialogues start between points, never mid-rally; only a
-          // big announcement queued behind one may pass it, loose
-          // colour lines wait their turn behind the conversation
-          if (q.kind === 'dialogue' && typeof state !== 'undefined' && state === 'rally') {
-            var bigAt = -1;
-            for (var k = i + 1; k < voiceQueue.length; k++) {
-              if (voiceQueue[k].priority >= 3) { bigAt = k; break; }
-            }
-            if (bigAt < 0) return;
-            i = bigAt; q = voiceQueue[i];
-          }
+          // v5.2.1: dialogues were already filtered above -- one
+          // that could not start between points is gone, so the
+          // queue simply plays in order from here.
           voiceQueue.splice(i, 1);
           if (q.txt) {
             var bar = document.getElementById('commentary');
@@ -4297,6 +4329,7 @@
             clips: clips.slice(), txt: txt || '', sprite: spriteName,
             priority: opts.priority != null ? opts.priority : (interrupt ? 3 : 1),
             kind: opts.kind || 'rally',
+            dropIfRally: !!opts.dropIfRally, onlyRally: !!opts.onlyRally,
             ttl: opts.ttl || 9000, at: Date.now()
           });
         }
@@ -4747,7 +4780,296 @@
       // and the Catalan clips that say "xiqueta" (wrong word; the
       // shot is a copet als peus) never play in Catalan, whatever
       // the match -- the subtitle alone cannot fix the audio.
-      function dialogueAllowed(bank, n) {
+      // ================= v5.2.1: commentary only about real facts =================
+      // Albert, 15-12: "aunque estén parados los locutores dicen
+      // cosas sin sentido, como x3. Están jugando por el centro.
+      // Esto es grave. Lo que dicen tiene que ir acorde a lo que
+      // han hecho los jugadores."
+      // Root causes fixed here:
+      //  1. After EVERY point a dialogue was drawn at random from
+      //     all 247, most of which assert something specific (x3,
+      //     víbora, salida de pared, bola de partido, fisio, cambio
+      //     de zapatillas, Barcelona/Roma/París, Coello/Tapia…)
+      //     whether or not it had just happened.
+      //  2. A long-pause filler started a random dialogue after 8 s
+      //     of silence while the players stood waiting for the
+      //     serve. That filler is GONE: standing = silence.
+      //  3. A dialogue could be held in the queue for 45 s and start
+      //     over a later point. Now it must start between points
+      //     (9 s TTL, dropped if the next rally begins first).
+      // Every dialogue is now classified below: either it needs a
+      // real fact tag from the point that just ended (DIALOGUE_TAGS)
+      // or it is pure commentator banter that claims nothing about
+      // the match (DIALOGUE_GENERIC). Anything in neither list --
+      // physio, shoe change, video review, timeout, trophy, new
+      // balls, dormilona, bajada, rulo… things this game does not
+      // simulate -- NEVER plays again.
+      var DIALOGUE_TAGS = {
+        '0:1': 'centre', '0:2': 'bandeja', '0:3': 'vibora', '0:4': 'glass',
+        '0:5': 'porta', '0:6': 'x3', '0:7': 'x4', '0:8': 'lobDeep',
+        '0:9': 'chiquita', '0:12': 'defence', '0:13': 'attack',
+        '0:15': 'serveWide', '0:16': 'secondServeWin', '0:17': 'breakPoint',
+        '0:18': 'comeback', '0:19': 'tiebreak', '0:20': 'crowd',
+        '0:21': 'tired', '0:22': 'closeCall', '0:23': 'firstServeHot',
+        '0:24': 'crowd', '0:25': 'heat', '0:33': 'longRally',
+        '0:34': 'error', '0:35': 'celebration', '0:36': 'matchEnd',
+        '1:1': 'welcome', '1:2': 'centre', '1:3': 'spectacular',
+        '1:4': 'closeCall', '1:5': 'tired', '1:6': 'crowd',
+        '1:7': 'tiebreak', '1:8': 'comeback', '1:9': 'secondServeWide',
+        '1:10': 'bandeja', '1:11': 'vibora', '1:12': 'matchEnd',
+        '3:2': 'cornerWinner', '3:3': 'venue:barcelona', '3:4': 'venue:roma',
+        '3:5': 'venue:paris', '3:10': 'heat', '3:11': 'wind',
+        '3:12': 'slowCourt', '3:13': 'fastCourt', '3:18': 'pressure',
+        '3:19': 'comeback', '3:20': 'matchPoint', '3:21': 'golden',
+        '3:23': 'serveBody', '3:24': 'returnAttack', '3:25': 'lob',
+        '3:26': 'counterAttack', '3:27': 'glass', '3:28': 'pared',
+        '3:29': 'x3Repeat', '3:31': 'chiquita', '3:33': 'vibora',
+        '3:34': 'bandeja', '3:35': 'smash',
+        '4:1': 'finalsVenue', '4:5': 'rain', '4:6': 'cantico',
+        '4:10': 'streak12', '4:13': 'welcome', '4:27': 'leftyFemale',
+        '4:30': 'defence', '4:31': 'netCordIn', '4:32': 'error',
+        '4:33': 'celebration', '4:36': 'finalsMatchEnd',
+        '5:1': 'surprise', '5:2': 'cleanLong', '5:3': 'serveGood',
+        '5:4': 'glass', '5:5': 'chiquita',
+        '5:7': 'defence', '5:8': 'netWinner', '5:9': 'lobDeep',
+        '5:10': 'error', '5:11': 'comeback', '5:12': 'longRally',
+        '5:13': 'netCordAny', '5:17': 'pressureCrowd', '5:18': 'lowDefence',
+        '5:19': 'bodyShot',
+        '6:1': 'finalsVenue', '6:2': 'finalsPressure', '6:3': 'cantico',
+        '6:4': 'matchEnd', '6:5': 'matchEnd',
+        '7:2': 'glassReturn', '7:3': 'let',
+        '7:4': 'doubleFault', '7:5': 'golden', '7:6': 'tiebreak',
+        '7:7': 'setPoint', '7:8': 'matchEnd', '7:9': 'glass',
+        '7:11': 'vibora', '7:12': 'bandeja', '7:13': 'x4', '7:14': 'lob',
+        '7:15': 'chiquita', '7:17': 'counterAttack', '7:18': 'celebration',
+        '7:20': 'matchEnd',
+        '8:2': 'venue:barcelona', '8:7': 'matchEnd',
+        '9:3': 'smash', '9:7': 'closeCall', '9:12': 'rain',
+        '9:15': 'longRally', '9:18': 'bandeja', '9:19': 'vibora',
+        '10:1': 'lob', '10:2': 'chiquita', '10:3': 'porta',
+        '10:4': 'netCordAny', '10:5': 'serveGood', '10:6': 'glass',
+        '10:7': 'golden', '10:8': 'tiebreak',
+        '10:12': 'replayPoint', '10:16': ['x3', 'x4', 'porta'],
+        '10:17': 'smash', '10:18': 'gameEnd',
+        '11:4': 'monday',
+        '13:4': 'welcome', '13:7': 'blueCourt', '13:9': 'welcome',
+        '13:12': 'lefty', '13:13': 'glass2', '13:16': 'fenceWinner',
+        '13:17': 'netError', '13:22': 'player:coello', '13:23': 'player:tapia',
+        '13:24': 'player:lebron', '13:25': 'pair:galan-chingotto',
+        '13:26': 'pair:triay-brea', '13:28': ['x3', 'x4']
+      };
+      // Pure banter between the two commentators: coffee, WhatsApp,
+      // reserving a court, padel history… Claims nothing about this
+      // point, this score, these players or this venue, so it can
+      // colour the pause between points (and only there, sparingly).
+      var DIALOGUE_GENERIC = {};
+      ['0:14', '3:1', '4:2', '4:3', '4:9', '8:1', '8:5',
+       '9:2', '9:4', '9:5', '9:6', '9:8', '9:9', '9:11', '9:16', '9:17',
+       '10:10', '10:13', '10:19', '11:1', '11:2', '11:3', '11:5',
+       '13:2', '13:3', '13:18', '13:21', '13:27', '13:29'
+      ].forEach(function (k) { DIALOGUE_GENERIC[k] = true; });
+      // ---- real facts of the point in play ----
+      var pointFacts = null, lastPointTags = [], lastPointTagsAt = 0;
+      var pointStreak = { side: '', n: 0 }, lastGenericDialogueAtPoint = -99;
+      function resetPointFacts(server) {
+        pointFacts = { shots: [], glassTouches: 0, glassHits: 0,
+          glassHitSides: {}, netCord: false, let: false, faults: 0,
+          serveNum: 1, serveBounceX: null, serveBody: false,
+          server: server || null, pre: null };
+        if (typeof score !== 'undefined' && score && server) {
+          var recv = server === 'you' ? 'rival' : 'you';
+          var gp = null;
+          ['you', 'rival'].forEach(function (sd) {
+            var op = sd === 'you' ? 'rival' : 'you';
+            var can = score.tiebreak
+              ? (score.pts[sd] >= 6 && score.pts[sd] > score.pts[op])
+              : (score.pts[sd] >= 3 && score.pts[sd] > score.pts[op]);
+            if (can) gp = sd;
+          });
+          var sp = null, mp = null;
+          if (gp) {
+            var gop = gp === 'you' ? 'rival' : 'you';
+            if (score.tiebreak || (score.games[gp] >= 5 && score.games[gp] > score.games[gop])) sp = gp;
+            if (sp && score.sets[gp] >= 1) mp = gp;
+          }
+          pointFacts.pre = {
+            pts: { you: score.pts.you, rival: score.pts.rival },
+            games: { you: score.games.you, rival: score.games.rival },
+            sets: { you: score.sets.you, rival: score.sets.rival },
+            tiebreak: !!score.tiebreak, gameServer: score.gameServer,
+            breakPoint: !score.tiebreak && score.pts[recv] >= 3 &&
+              score.pts[recv] > score.pts[server],
+            gamePointFor: gp, setPointFor: sp, matchPointFor: mp,
+            golden: !score.tiebreak && score.pts.you >= 3 &&
+              score.pts.you === score.pts.rival
+          };
+          pointFacts.pre.pressure = !!(pointFacts.pre.breakPoint || gp ||
+            pointFacts.pre.golden ||
+            (score.tiebreak && (score.pts.you >= 5 || score.pts.rival >= 5)));
+        }
+      }
+      function recordShotFact(f) {
+        if (!pointFacts) resetPointFacts(null);
+        pointFacts.shots.push(f);
+        if (f.incomingGlass) {
+          pointFacts.glassHits++;
+          pointFacts.glassHitSides[f.side] = true;
+        }
+      }
+      // Tags describing ONLY what really happened in the point that
+      // just ended, computed in endPoint before any commentary.
+      function computePointTags(o) {
+        var tags = {}, f = pointFacts || { shots: [] };
+        var pre = f.pre || {};
+        function add(t) { if (t) tags[t] = true; }
+        if (pointStreak.side === o.winner) pointStreak.n++;
+        else { pointStreak.side = o.winner; pointStreak.n = 1; }
+        if (pointStreak.n >= 12) add('streak12');
+        var types = {}, centreN = 0, angleShot = false;
+        f.shots.forEach(function (sh) {
+          types[sh.type] = (types[sh.type] || 0) + 1;
+          if (Math.abs(sh.tx) <= 1.7) centreN++;
+          if (sh.type === 'x3' || sh.type === 'x4' || sh.type === 'vibora') angleShot = true;
+          if (sh.lobLike) types.lob = (types.lob || 0) + 1;
+          if (sh.type === 'lob' && Math.abs(sh.tz) >= 8.6) add('lobDeep');
+          if (sh.lobLike && Math.abs(sh.tz) >= 8.6) add('lobDeep');
+          if (sh.short) add('chiquita');
+          if (sh.body) add('bodyShot');
+          if (sh.low) add('lowDefence');
+        });
+        ['x3', 'x4', 'smash', 'vibora', 'bandeja', 'lob', 'pared'].forEach(function (t) {
+          if (types[t]) add(t);
+        });
+        if (typeof lastShotSmash !== 'undefined' && lastShotSmash) add('smash');
+        if (types.x3 && typeof stats !== 'undefined' && stats && stats.shotsByType &&
+            ((stats.shotsByType.you.x3 || 0) + (stats.shotsByType.rival.x3 || 0)) >= 2) add('x3Repeat');
+        // playing through the centre: most shots landed central and
+        // nobody opened the angle with x3/x4/víbora
+        if (f.shots.length >= 4 && !angleShot && centreN / f.shots.length >= 0.65) add('centre');
+        var rally = (typeof stats !== 'undefined' && stats) ? stats.rally : f.shots.length;
+        if (rally >= 9) add('longRally');
+        if (f.glassHits >= 1) add('glass');
+        if (f.glassHits >= 1 && f.glassTouches >= 2) add('glass2');
+        if (rally >= 8 || (f.glassHits >= 1 && rally >= 5)) add('defence');
+        if (f.glassHitSides && f.glassHitSides[o.winner] && o.winnerShot) add('counterAttack');
+        var attacking = (types.smash || 0) + (types.x3 || 0) + (types.x4 || 0) +
+          (types.vibora || 0) + (types.bandeja || 0);
+        if (attacking >= 2 || (o.winnerShot && attacking >= 1)) add('attack');
+        var last = f.shots[f.shots.length - 1];
+        if (o.winnerShot && last && last.swing === 'volley') add('netWinner');
+        if (o.winnerShot && last && Math.abs(last.tx) >= 3.3 && Math.abs(last.tz) >= 7.2) add('cornerWinner');
+        if (rally >= 7 && o.winnerShot) add('cleanLong');
+        if (o.reason === 'Fora de la pista · Punt') add('porta');
+        if (o.reason === 'Retorna de vidre') add('glassReturn');
+        if (o.reason === 'La pilota mor a la reixa') add('fenceWinner');
+        if (o.reason === 'A la xarxa') add('netError');
+        if (o.reason === 'Doble falta') add('doubleFault');
+        if (o.isError && !o.attackingPrev) add('error');
+        if (o.closeOut) add('closeCall');
+        if (f.netCord) {
+          add('netCordAny');
+          if (typeof ball !== 'undefined' && ball.shotBy === o.winner) add('netCordIn');
+        }
+        if (o.reason === 'A la xarxa') add('netCordAny');
+        if (f.let) add('let');
+        if (f.server && rally === 0 && o.winner === f.server) add('serveGood');
+        if (f.serveBounceX != null && Math.abs(f.serveBounceX) >= 3.1) {
+          add('serveWide');
+          if (f.serveNum === 2) add('secondServeWide');
+        }
+        if (f.serveBody) add('serveBody');
+        if (f.server && f.serveNum === 2 && o.winner === f.server) add('secondServeWin');
+        if (f.server && o.winner !== f.server && rally <= 2 && o.winnerShot) add('returnAttack');
+        if (pre.breakPoint) add('breakPoint');
+        if (pre.setPointFor) add('setPoint');
+        if (pre.matchPointFor) add('matchPoint');
+        if (pre.golden || o.wasGolden) add('golden');
+        if (pre.tiebreak || (typeof score !== 'undefined' && score && score.tiebreak)) add('tiebreak');
+        if (o.gameWon && typeof score !== 'undefined' && score && score.tiebreak) add('tiebreak');
+        if (pre.pressure) add('pressure');
+        if (o.gameWon) add('gameEnd');
+        if (o.gameWon && pre.gameServer && o.winner !== pre.gameServer && !pre.tiebreak) add('break');
+        if (o.setWon) add('setWon');
+        if (o.isMatch) add('matchEnd');
+        if (o.setWon || o.isMatch) add('celebration');
+        if (typeof animoLastStyle !== 'undefined' && animoLastStyle === 'cantico' &&
+            Date.now() - animoLastAt < 3000) add('cantico');
+        if (o.spectacular) add('spectacular');
+        if (o.spectacular || o.gameWon || o.setWon || o.isMatch) add('crowd');
+        if ((o.spectacular || o.gameWon || o.setWon || o.wasGolden || rally >= 9) && !o.isMatch) add('replayPoint');
+        if (pre.pressure && (o.spectacular || o.gameWon || o.setWon)) add('pressureCrowd');
+        if (typeof pointsPlayed !== 'undefined' && pointsPlayed >= 36) add('tired');
+        if (typeof stats !== 'undefined' && stats && stats.firstServe) {
+          ['you', 'rival'].forEach(function (sd) {
+            var fs = stats.firstServe[sd];
+            if (fs && fs.total >= 8 && fs.inn / fs.total >= 0.75) add('firstServeHot');
+          });
+        }
+        // comeback: the pair that was trailing in games/sets levelled
+        // or took the game/set with this point
+        if (pre.games && typeof score !== 'undefined' && score) {
+          var wop = o.winner === 'you' ? 'rival' : 'you';
+          var wasDown = (pre.games[wop] - pre.games[o.winner] >= 2) ||
+            (pre.sets && pre.sets[wop] > pre.sets[o.winner]);
+          if (wasDown && (o.gameWon || o.setWon ||
+              score.games[o.winner] >= score.games[wop])) add('comeback');
+          if ((o.setWon || o.isMatch) && typeof teamYouDefs !== 'undefined' &&
+              teamYouDefs && teamRivalDefs) {
+            var rankYou = teamYouDefs[0].rank + teamYouDefs[1].rank;
+            var rankRival = teamRivalDefs[0].rank + teamRivalDefs[1].rank;
+            var winRank = o.winner === 'you' ? rankYou : rankRival;
+            var loseRank = o.winner === 'you' ? rankRival : rankYou;
+            if (winRank - loseRank >= 4) add('surprise');
+          }
+        }
+        return Object.keys(tags);
+      }
+      // True context of this match (venue, climate, who is playing):
+      // a Barcelona line only in Barcelona, a Coello line only with
+      // Coello on court, heat only at a heat venue, and so on.
+      function dialogueContextTags() {
+        var tags = [];
+        try {
+          var v = (typeof currentVenue === 'function') ? currentVenue() : null;
+          if (v && v.id) {
+            tags.push('venue:' + v.id);
+            if (v.id === 'barcelona') tags.push('finalsVenue');
+            var turf = String(v.turf || '');
+            var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(turf);
+            if (m && parseInt(m[3], 16) > parseInt(m[1], 16) + 40 &&
+                parseInt(m[3], 16) >= parseInt(m[2], 16)) tags.push('blueCourt');
+          }
+          var cl = (typeof currentClimate === 'function') ? currentClimate() : null;
+          if (cl) {
+            if (cl.kind === 'heat' || cl.kind === 'wind' || cl.kind === 'rain') tags.push(cl.kind);
+            if (cl.bounce <= 0.94) tags.push('slowCourt');
+            if (cl.bounce >= 1.05) tags.push('fastCourt');
+          }
+          if (typeof teamYouDefs !== 'undefined' && teamYouDefs && teamRivalDefs) {
+            [teamYouDefs, teamRivalDefs].forEach(function (defs) {
+              defs.forEach(function (d) {
+                tags.push('player:' + d.slug);
+                if (d.lefty) tags.push('lefty');
+                if (d.lefty && d.female) tags.push('leftyFemale');
+              });
+              tags.push('pair:' + defs[0].slug + '-' + defs[1].slug);
+            });
+          }
+          if (new Date().getDay() === 1) tags.push('monday');
+          if (tags.indexOf('finalsVenue') >= 0 &&
+              lastPointTags.indexOf('matchEnd') >= 0) tags.push('finalsMatchEnd');
+          if (tags.indexOf('finalsVenue') >= 0 &&
+              (lastPointTags.indexOf('matchPoint') >= 0 ||
+               lastPointTags.indexOf('setPoint') >= 0)) tags.push('finalsPressure');
+        } catch (e) { /* context is best-effort; point tags still rule */ }
+        return tags;
+      }
+      function freshPointTags() {
+        // stale tags (online guest, long pause, next point already
+        // under way) must never justify a line about "that" point
+        return (Date.now() - lastPointTagsAt < 20000) ? lastPointTags : [];
+      }
+      function dialogueAllowed(bank, n, tags) {
         var key = bank + ':' + n;
         if (lang === 'ca' && ['0:9', '3:31', '7:15', '10:2'].indexOf(key) >= 0) return false;
         var femaleMatch = !!(typeof teamYouDefs !== 'undefined' && teamYouDefs &&
@@ -4763,12 +5085,20 @@
         if (femaleMatch && maleOnly.indexOf(key) >= 0) return false;
         if (femaleMatch && lang === 'es' && key === '0:9') return false; // "los ha dejado clavados"
         if (!femaleMatch && femaleOnly.indexOf(key) >= 0) return false;
-        return true;
+        // v5.2.1 fact gate: generic banter always fits; a dialogue
+        // that asserts something needs that exact fact among the
+        // tags of the point that just ended / this match's context.
+        // Unclassified dialogues never play.
+        if (DIALOGUE_GENERIC[key]) return true;
+        var need = DIALOGUE_TAGS[key];
+        if (!need || !tags || !tags.length) return false;
+        var needs = Array.isArray(need) ? need : [need];
+        return needs.some(function (t) { return tags.indexOf(t) >= 0; });
       }
-      function playDialogue(bank, n) {
+      function playDialogue(bank, n, tags) {
         if (!soundOn || voiceProfile === 'off') return false;
         if (lang !== 'ca' && lang !== 'es') return false;
-        if (!dialogueAllowed(bank, n)) return false;
+        if (!dialogueAllowed(bank, n, tags)) return false;
         var bankTexts = { 0: DIALOGUES, 1: DIALOGUES1, 3: DIALOGUES3,
           4: DIALOGUES4, 5: DIALOGUES5, 6: DIALOGUES6, 7: DIALOGUES7,
           8: DIALOGUES8, 9: DIALOGUES9, 10: DIALOGUES10,
@@ -4779,10 +5109,10 @@
         var id = 'dialogo_' + (n < 10 ? '0' : '') + n;
         return (function attempt() {
           if (!soundOn || voiceProfile === 'off') return false;
-          // v5.0.1: queued behind the point line (priority 2) and
-          // held through the next rally if needed, instead of the
-          // old retry loop that aborted the moment play resumed --
-          // which was almost always, so jokes/gossip never aired.
+          // Queued behind the factual point line if one is speaking;
+          // v5.2.1: it must START between points (9 s TTL, dropped
+          // if the next rally begins) -- never held over a later
+          // point it does not describe.
           // Two clips (a -> b); bank 13 adds a third (c, the
           // first commentator teasing back), chained the same way.
           var clips = texts[n - 1].map(function (txt, ci) {
@@ -4823,7 +5153,7 @@
               txt: DIALOGUES12[lang][replica - 1] });
           }
           var accepted = playVoiceClips(clips, true, 150, false, texts[n - 1][0], sprite,
-            { priority: 2, kind: 'dialogue', ttl: 45000 });
+            { priority: 2, kind: 'dialogue', ttl: 9000, dropIfRally: true });
           if (accepted && replica) {
             duoReplicaBags[lang + ':' + (((n - 1) % 3 === 1) ? 'f' : 'm')].shift();
             duoLastReplica = lang + ':' + replica;
@@ -4831,90 +5161,158 @@
           return accepted;
         })();
       }
-      function dialoguePool() {
+      function dialoguePool(tags) {
         // Every bank cycles mm / ff / mf every three dialogues;
-        // dialogos1 adds 12 more man+woman ones. Pool per duo:
-        // 81 (mm), 80 (ff) or 86 (mf); 247 dialogues/lang.
+        // dialogos1 adds 12 more man+woman ones. v5.2.1: the pool
+        // is filtered by the fact gate for these tags, so a dialogue
+        // about an x3 is not even a candidate unless an x3 happened.
         var want = duoCombo === 'mm' ? 0 : duoCombo === 'ff' ? 1 : 2;
         var pool = [];
         [[0, 36], [3, 36], [4, 36], [5, 20], [6, 6], [7, 20], [8, 7],
            [9, 20], [10, 20], [11, 5], [13, 29]]
           .forEach(function (bs) {
             for (var n = 1; n <= bs[1]; n++)
-              if ((n - 1) % 3 === want && dialogueAllowed(bs[0], n)) pool.push([bs[0], n]);
+              if ((n - 1) % 3 === want && dialogueAllowed(bs[0], n, tags)) pool.push([bs[0], n]);
           });
-        if (duoCombo === 'mf') for (var m = 1; m <= 12; m++) if (dialogueAllowed(1, m)) pool.push([1, m]);
+        if (duoCombo === 'mf') for (var m = 1; m <= 12; m++) if (dialogueAllowed(1, m, tags)) pool.push([1, m]);
         return pool;
       }
       function markDialogueUsed(bank, n) {
         duoDialogueUsed[lang + ':' + bank + ':' + n] = true;
-        duoDialogueBag = duoDialogueBag.filter(function (d) {
-          return !(d[0] === bank && d[1] === n);
-        });
         duoLastDialogue = bank + ':' + n;
       }
-      function randomDialogue() {
-        // v5.1.1: one shuffled bag with every dialogue of this duo
-        // (80+ per language). Nothing repeats in the match until
-        // the whole bag has aired; only then is it reshuffled,
-        // keeping the last one from coming straight back.
-        if (!duoDialogueBag.length) {
-          var pool = dialoguePool().filter(function (d) {
+      // Pick one dialogue that fits what really happened.
+      // pointTags: facts of the point that just ended (preferred).
+      // allTags: pointTags + true match context (venue/players/…).
+      // allowGeneric: pure banter may colour this pause.
+      // Returns 'event' | 'generic' | false. No-repeat within the
+      // match until the fitting candidates run out, then reuse
+      // (never the same one twice in a row).
+      function randomDialogue(pointTags, allTags, allowGeneric) {
+        pointTags = pointTags || [];
+        allTags = allTags || pointTags;
+        var pool = dialoguePool(allTags);
+        function kindOf(d) {
+          var key = d[0] + ':' + d[1];
+          if (DIALOGUE_GENERIC[key]) return 'generic';
+          var need = DIALOGUE_TAGS[key];
+          var needs = Array.isArray(need) ? need : [need];
+          return needs.some(function (t) { return pointTags.indexOf(t) >= 0; })
+            ? 'event' : 'context';
+        }
+        var groups = { event: [], context: [], generic: [] };
+        pool.forEach(function (d) { groups[kindOf(d)].push(d); });
+        // Prefer the most specific true fact: an x3 point gets the
+        // x3 dialogue, not a generic "attacking" or crowd one; a
+        // víbora gets the víbora line, and so on down the list.
+        var SPECIFIC = ['x3Repeat', 'x3', 'x4', 'porta', 'doubleFault',
+          'let', 'matchEnd', 'golden', 'tiebreak', 'matchPoint',
+          'setPoint', 'breakPoint', 'vibora', 'bandeja', 'pared',
+          'glass2', 'glass', 'glassReturn', 'fenceWinner', 'netError',
+          'error', 'chiquita', 'lobDeep', 'lob', 'smash', 'centre',
+          'cornerWinner', 'netWinner', 'returnAttack', 'counterAttack',
+          'serveGood', 'secondServeWide', 'serveWide', 'serveBody',
+          'secondServeWin', 'closeCall', 'netCordIn', 'comeback',
+          'surprise', 'streak12', 'longRally', 'defence', 'attack',
+          'spectacular', 'crowd', 'cantico', 'celebration',
+          'pressureCrowd', 'pressure', 'cleanLong', 'bodyShot',
+          'lowDefence', 'netCordAny', 'replayPoint', 'gameEnd',
+          'tired', 'firstServeHot'];
+        for (var si = 0; si < SPECIFIC.length; si++) {
+          var stag = SPECIFIC[si];
+          if (pointTags.indexOf(stag) < 0) continue;
+          var specific = groups.event.filter(function (d) {
+            var need = DIALOGUE_TAGS[d[0] + ':' + d[1]];
+            var needs = Array.isArray(need) ? need : [need];
+            return needs.indexOf(stag) >= 0;
+          });
+          if (specific.length) { groups.event = specific; break; }
+        }
+        function unused(list) {
+          return list.filter(function (d) {
             return !duoDialogueUsed[lang + ':' + d[0] + ':' + d[1]];
           });
-          if (!pool.length) {
-            var last = duoLastDialogue;
-            duoDialogueUsed = {};
-            pool = dialoguePool().filter(function (d) {
-              return d[0] + ':' + d[1] !== last;
-            });
-          }
-          for (var i = pool.length - 1; i > 0; i--) {
-            var j = Math.floor(Math.random() * (i + 1));
-            var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
-          }
-          duoDialogueBag = pool;
         }
-        if (!duoDialogueBag.length) return false;
-        var pick = duoDialogueBag[0];
-        if (!playDialogue(pick[0], pick[1])) return false; // stays in the bag
-        duoDialogueBag.shift();
-        duoDialogueUsed[lang + ':' + pick[0] + ':' + pick[1]] = true;
-        duoLastDialogue = pick[0] + ':' + pick[1];
-        return true;
+        function pickFrom(list) {
+          if (!list.length) return null;
+          var fresh = unused(list);
+          var cand = fresh.length ? fresh : list.filter(function (d) {
+            return d[0] + ':' + d[1] !== duoLastDialogue;
+          });
+          if (!cand.length) cand = list;
+          return cand[Math.floor(Math.random() * cand.length)];
+        }
+        // 1) a dialogue about this point; 2) sparing generic banter;
+        // 3) a true-context line (this venue / these players).
+        var order = [];
+        if (groups.event.length) order.push(['event', groups.event]);
+        if (allowGeneric && groups.generic.length &&
+            (!groups.event.length || Math.random() < 0.22)) {
+          order.unshift(['generic', groups.generic]);
+        } else if (allowGeneric && groups.generic.length) {
+          order.push(['generic', groups.generic]);
+        }
+        // True-context colour (this venue / these players) only in
+        // the sparing colour slot -- never as a substitute for
+        // commenting the ordinary point that just happened.
+        if (allowGeneric && groups.context.length && Math.random() < 0.5) {
+          order.push(['context', groups.context]);
+        }
+        for (var i = 0; i < order.length; i++) {
+          var pick = pickFrom(order[i][1]);
+          if (pick && playDialogue(pick[0], pick[1], allTags)) {
+            markDialogueUsed(pick[0], pick[1]);
+            return order[i][0] === 'event' ? 'event' : 'generic';
+          }
+        }
+        return false;
       }
-      // v5.1.1: the conversation IS the commentary. After every
-      // point the duo talks (one whole a -> b [-> c] dialogue from
-      // the no-repeat bag); key moments keep their short factual
-      // line first and the dialogue follows it in the queue. If a
-      // dialogue is already queued/playing, the request simply
-      // does not consume a new one from the bag.
+      // v5.2.1: the duo converses about the point that just ended.
+      // An event dialogue when something notable really happened;
+      // generic banter at most every fourth ordinary point (the
+      // factual point line covers the rest, see commentate); true
+      // context lines (venue/players) now and then. Nothing at all
+      // while the players stand waiting for the serve: there is no
+      // filler any more, and a queued dialogue that cannot start
+      // before the next rally is dropped by the queue.
       function maybeDialogue(key) {
-        if (lang !== 'ca' && lang !== 'es') return;
+        if (lang !== 'ca' && lang !== 'es') return false;
+        var pointTags = freshPointTags();
+        var allTags = pointTags.concat(dialogueContextTags());
         if (key === 'welcome') {
-          if (duoCombo === 'mf') {
-            if (playDialogue(1, 1)) markDialogueUsed(1, 1);
-          } else randomDialogue();
-          return;
+          var wTags = ['welcome'].concat(dialogueContextTags());
+          if (duoCombo === 'mf' && !duoDialogueUsed[lang + ':1:1'] &&
+              playDialogue(1, 1, wTags)) { markDialogueUsed(1, 1); return true; }
+          return !!randomDialogue(['welcome'], wTags, true);
         }
         if (key === 'tiebreak') {
-          // the tie-break dialogue of THIS duo (mm 19 / ff 20 / mf 1:7)
+          // the tie-break dialogue of THIS duo (mm 19 / ff 20 / mf 1:7),
+          // only because a tie-break really is starting
           var tb = duoCombo === 'mf' ? [1, 7] : [0, duoCombo === 'ff' ? 20 : 19];
           if (!duoDialogueUsed[lang + ':' + tb[0] + ':' + tb[1]] &&
-              playDialogue(tb[0], tb[1])) markDialogueUsed(tb[0], tb[1]);
-          else randomDialogue();
-          return;
+              playDialogue(tb[0], tb[1], allTags)) { markDialogueUsed(tb[0], tb[1]); return true; }
+          return !!randomDialogue(pointTags, allTags, false);
         }
         if (key === 'matchWin' || key === 'matchLose') {
-          if (duoCombo === 'mf') {
-            if (playDialogue(1, 12)) markDialogueUsed(1, 12);
-          } else randomDialogue();
-          return;
+          if (duoCombo === 'mf' && !duoDialogueUsed[lang + ':1:12'] &&
+              playDialogue(1, 12, allTags)) { markDialogueUsed(1, 12); return true; }
+          return !!randomDialogue(pointTags, allTags, true);
         }
-        if (/^(game|set|point|winner|error|deuce|advantage)/.test(key)) {
+        if (/^(game|set|deuce|advantage)/.test(key)) {
           duoPoints++;
-          if (!randomDialogue()) pumpVoiceQueue(); // start the held one now
+          var gPlayed = randomDialogue(pointTags, allTags, true);
+          if (gPlayed === 'generic') lastGenericDialogueAtPoint = duoPoints;
+          if (!gPlayed) pumpVoiceQueue();
+          return !!gPlayed;
         }
+        if (/^(point|winner|error)/.test(key)) {
+          duoPoints++;
+          var allowGeneric = duoPoints - lastGenericDialogueAtPoint >= 4;
+          var played = randomDialogue(pointTags, allTags, allowGeneric);
+          if (played === 'generic') lastGenericDialogueAtPoint = duoPoints;
+          return !!played;
+        }
+        return false;
       }
       // priority: 2 = point/game/match, 1 = notable rally call,
       // 0 = colour. v5.0.1: short cooldowns (was 7 s / 9 s, which
@@ -4927,17 +5325,17 @@
         priority = priority || 0;
         // the guest hears the same events and applies the same rules
         if (typeof netQueueCommentary === 'function') netQueueCommentary(key, data, priority);
-        // v5.1.1: no more short repetitive play-by-play. Serve,
-        // fault/let (the umpire already calls them), smash and
-        // long-rally shouts are gone; in ca/es an ordinary point is
-        // not announced with the same phrase every time -- the duo
-        // converses instead. English has no dialogue banks, so it
-        // keeps the point line (shuffle-bag variants).
+        // Serve, fault/let (the umpire already calls them), smash
+        // and long-rally shouts stay gone. v5.2.1: in ca/es a point
+        // is commented by a dialogue ONLY when one fits what really
+        // happened (or sparing generic banter); otherwise the duo
+        // says the factual point line -- who won it, what the score
+        // is -- instead of inventing an x3 that never happened.
         if (/^(serveYou|serveRival|fault|let|smash|longRally)$/.test(key)) return;
         if ((lang === 'ca' || lang === 'es') &&
             /^(pointYou|pointRival|winnerYou|errorYou|errorRival)$/.test(key)) {
-          maybeDialogue(key);
-          return;
+          if (maybeDialogue(key)) return;
+          // no fitting dialogue: fall through to the factual line
         }
         // rare colour only: a glass recovery at most every 50 s,
         // deuce/advantage announced at most every 40 s (the duo
@@ -4970,25 +5368,21 @@
           commentatorSpriteName(gender), {
             priority: (priority >= 2 || key === 'welcome') ? 3 : priority,
             kind: (priority >= 2 || key === 'welcome') ? 'point' : (priority === 1 ? 'rally' : 'colour'),
-            ttl: priority >= 2 ? 15000 : (priority === 1 ? 6000 : 3500)
+            // v5.2.1: point/game/welcome lines are about the moment
+            // that just passed -- dropped if the next rally is
+            // already under way; the glass call only mid-rally.
+            dropIfRally: priority >= 2 || key === 'welcome',
+            onlyRally: key === 'glass',
+            ttl: priority >= 2 ? 10000 : (priority === 1 ? 5000 : 3500)
           });
         if (priority >= 1) maybeDialogue(key);
       }
-      // v5.0.1 long-pause filler: if the duo has been silent for a
-      // while between points (waiting for the human serve, change
-      // of ends, replay), they fill it with a dialogue; also
-      // releases a dialogue held through a rally when the pause
-      // comes and nothing else is speaking.
-      setInterval(function () {
-        if (!soundOn || voiceProfile === 'off' || voicePlaying) return;
-        if (typeof paused !== 'undefined' && paused) return;
-        if (voiceQueue.length) { pumpVoiceQueue(); return; }
-        if (typeof state === 'undefined' || (state !== 'serve' && state !== 'point')) return;
-        if (typeof currentMatchId === 'undefined' || !currentMatchId) return;
-        if (lang !== 'ca' && lang !== 'es') return; // no dialogue banks in English
-        if (Date.now() - lastVoiceEndAt < 8000) return;
-        randomDialogue();
-      }, 2500);
+      // v5.2.1: NO long-pause filler. The old interval started a
+      // random dialogue after 8 s of silence while the players
+      // stood waiting for the serve -- exactly the nonsense Albert
+      // flagged. Standing still = the commentators say nothing.
+      // Queued lines are pumped when the current one ends, at the
+      // end of the point and when the serve is set up.
       function renderVoiceOptions() {
         var sel = document.getElementById('voiceSel');
         if (!sel) return;
@@ -5955,7 +6349,7 @@
         scene.add(m); return m;
       }
       // back wall on the rival side (s = -1): glass + mesh above.
-      // v5.2.0: the user's back glass exists too (salida de cristal),
+      // v5.2.1: the user's back glass exists too (salida de cristal),
       // drawn very faint with just its frame rails, because the
       // camera looks through it; physics below treats it as glass
       // up to WALL_H so a lob to the back wall rebounds into play.
@@ -7275,7 +7669,7 @@
       function showContactTag(q) {
         var tag = document.getElementById('contactTag');
         if (!tag) return;
-        // v5.2.0 timing grades share the chip: perfect/early/late
+        // v5.2.1 timing grades share the chip: perfect/early/late
         tag.textContent = t(q === 'perfect' ? 'timingPerfect'
           : q === 'early' ? 'timingEarly'
           : q === 'late' ? 'timingLate'
@@ -7292,7 +7686,7 @@
       ballMesh.add(seam);
 
       var trail = [];
-      for (var ti = 0; ti < 26; ti++) { // v5.2.0 longer ball trail
+      for (var ti = 0; ti < 26; ti++) { // v5.2.1 longer ball trail
         var sm = new THREE.SpriteMaterial({ map: softTex, color: 0xd8f34e, transparent: true, opacity: 0, depthWrite: false });
         var spr = new THREE.Sprite(sm); spr.scale.set(0.3, 0.3, 1); scene.add(spr);
         trail.push({ spr: spr, x: 0, y: -5, z: 0 });
@@ -7323,7 +7717,7 @@
       var marker = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.44, 28), new THREE.MeshBasicMaterial({ color: 0xffc93c, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
       marker.rotation.x = -Math.PI / 2; marker.position.y = 0.012; marker.visible = false; scene.add(marker);
 
-      // ================= v5.2.0 ball readability =================
+      // ================= v5.2.1 ball readability =================
       // Bounce ring (where it will bounce, closing as it nears),
       // cyan glass-exit ring (salida de cristal), shrinking timing
       // ring around the ball (yellow = get ready, green = hit now,
@@ -7584,7 +7978,7 @@
       // GOLPEA/HIT in the rally, dimmed while you wait for the
       // rival's serve or between points. Called on every state
       // change and every frame, so the label can never lag behind.
-      // v5.2.0: during serve/rally/point/replay the court owns the
+      // v5.2.1: during serve/rally/point/replay the court owns the
       // screen (body.in-match); leaving the match restores the chrome
       function syncMatchChrome() {
         var inMatch = state === 'serve' || state === 'rally' ||
@@ -7606,6 +8000,18 @@
             afterGlass: ball.afterGlass, serveShot: ball.serveShot },
           you: { x: you.x, z: you.z }, designatedYou: designated === you,
           hitArmedT: hitArmedT, lastTimingGrade: lastTimingGrade,
+          lastPointTags: lastPointTags.slice(),
+          pointShots: pointFacts ? pointFacts.shots.map(function (sh) { return sh.type; }) : [],
+          voiceQueue: voiceQueue.map(function (q) { return q.kind; }),
+          voicePlaying: voicePlaying,
+          scorebug: (function () {
+            var sb = document.querySelector('.scorebug');
+            if (!sb) return null;
+            var r = sb.getBoundingClientRect();
+            return { top: r.top, left: r.left, right: r.right, bottom: r.bottom,
+              width: r.width, height: r.height,
+              visibility: sb.style.visibility || getComputedStyle(sb).visibility };
+          })(),
           score: score ? { pts: score.pts, games: score.games } : null };
       };
       function syncMainButton() {
@@ -8199,6 +8605,8 @@
         score = newScore();
         pointsPlayed = 0; hideStatsOverlay();
         stats = newMatchStats(); lastShotType = ''; prevShotType = '';
+        pointStreak = { side: '', n: 0 }; lastPointTags = []; lastPointTagsAt = 0;
+        lastGenericDialogueAtPoint = -99; resetPointFacts(null);
         designated = null; incomingTarget = null; rivalDesignated = null; lastHitter = null;
         matchLostFirstSet = false; lastPointRec = []; lastPointInfo = null; replayReturn = null;
         $('trainingHud').hidden = true; $('trainingEnd').hidden = true;
@@ -8524,6 +8932,7 @@
         ball.serveNum = 1;
         ball.live = false; ball.dead = false; ball.serveShot = false;
         stats.rally = 0;
+        resetPointFacts(server); // v5.2.1: facts of THIS point start clean
         applyServeFormation();
         var humanServe = sp === you;
         var guestServe = netHost() && rivalPlayers.indexOf(sp) >= 0;
@@ -8532,6 +8941,7 @@
         marker.visible = humanServe;
         if (marker.visible) marker.position.set((box.x0 + box.x1) / 2, 0.012, (box.z0 + box.z1) / 2);
         updateScorebug();
+        pumpVoiceQueue(); // a between-points line may start now, before the serve
         if (typeof updatePointButtons === 'function') updatePointButtons();
         if (score && state === 'serve' &&
             (totalPts() === 0 || (voiceQueueIdle() && Math.random() < 0.5))) {
@@ -8596,6 +9006,7 @@
         ball.live = true; ball.dead = false;
         ball.shotBy = server; ball.crossed = false; ball.bounces = 0;
         ball.serveShot = true; ball.netCord = false;
+        if (pointFacts) { pointFacts.serveNum = ball.serveNum; pointFacts.server = server; }
         ball.afterGlass = false; ball.curve = 0; ball.skid = 0.94;
         prevShotType = lastShotType; lastShotType = 'serve';
         if (ball.serveNum === 1 && stats) stats.firstServe[server].total++;
@@ -8612,6 +9023,7 @@
         rec = []; recTimer = 0;
       }
       function serveFault() {
+        if (pointFacts) pointFacts.faults++;
         sndWhistle();
         if (ball.serveNum === 1) crowdMoment('aplausos', 0.3); // v5.1.3: no ohhh on a first-serve fault
         // umpire: "¡Red!"/"¡Xarxa!" into the net, "¡Falta!" otherwise,
@@ -8742,6 +9154,14 @@
         } else if (reason === 'A la xarxa' && Math.random() < 0.35) {
           judgeCall('red');
         }
+        // v5.2.1: tag ONLY what really happened in this point,
+        // before a single commentary word is chosen from it
+        lastPointTags = computePointTags({ winner: winner, reason: reason,
+          isError: isError, closeOut: closeOut, spectacular: spectacular,
+          gameWon: gameWon, setWon: setWon, isMatch: isMatch,
+          wasGolden: wasGolden, attackingPrev: attackingPrev,
+          winnerShot: winnerShot });
+        lastPointTagsAt = Date.now();
         (function commentary() {
           var pair = pairShort(winner === 'you' ? teamYouDefs : teamRivalDefs);
           var scoreTxt = score.tiebreak || gameWon || setWon
@@ -8781,6 +9201,7 @@
         }
         saveLastPoint(winner, reason);
         if (isMatch) { state = 'point'; stateT = 2.4; pendingMatchEnd = true; }
+        pumpVoiceQueue(); // between-points dialogue starts now or not at all
       }
       var pendingReplay = false, pendingMatchEnd = false, lastShotSmash = false;
       var matchLostFirstSet = false, achCheckedMatchId = null;
@@ -9271,6 +9692,19 @@
         if (p.swing < 0.44) { p.swing = 0.44; p.swingSoundDone = false; }
         p.lastSwingShot = ball.shotId;
         burst(ball.x, ball.y, ball.z, 0xffffff, smash ? 4 : 5, 1.4);
+        // v5.2.1: record what this shot really was, for commentary
+        recordShotFact({ type: lastShotType, side: side, tx: tx, tz: tz,
+          swing: p.swingKind, incomingGlass: incomingGlass,
+          lobLike: !smash && T >= 1.25 && Math.abs(tz) > 7.5,
+          short: Math.abs(tz) >= 1.4 && Math.abs(tz) <= 3.6 && !smash,
+          low: incomingY < 0.35,
+          body: (isYou ? rivalPlayers : myPlayers).some(function (op) {
+            return Math.abs(op.x - tx) < 0.85 && Math.abs(op.z - tz) < 0.85;
+          }) });
+        // the glass call only once the ball has REALLY been played
+        // off the glass (before, it fired on the glass touch itself,
+        // even when nobody reached it and the point died)
+        if (shotType === 'pared') commentate('glass', {}, 1);
         if (smash) { commentate('smash', { name: p.def.short }, 1); if (Math.random() < 0.16) playerShout('grunt', p); }
         if (shotType === 'x3' || shotType === 'x4' || shotType === 'vibora') {
           showBanner(t('shot_' + shotType), p.def.short, 850);
@@ -9375,7 +9809,14 @@
           var b = serveInfo.box;
           var inBox = ball.x >= b.x0 && ball.x <= b.x1 && ball.z >= Math.min(b.z0, b.z1) && ball.z <= Math.max(b.z0, b.z1);
           if (sideSign === other(serveInfo.server) && inBox) {
+            if (pointFacts) {
+              pointFacts.serveBounceX = ball.x;
+              var rcv = serveInfo.receiver;
+              pointFacts.serveBody = !!(rcv && Math.abs(rcv.x - ball.x) < 0.9 &&
+                Math.abs(rcv.z - ball.z) < 2.6);
+            }
             if (ball.netCord) {
+              if (pointFacts) pointFacts.let = true;
               showBanner('Let', t('letSub'), 1300);
               judgeCall('let');
               ball.live = false;
@@ -9413,7 +9854,7 @@
         }
         if (!onReceiverSide && !ball.crossed) { pendingReason = 'Fora'; endPoint(other(ball.shotBy), 'Fora · Vidre propi'); return; }
         if (onReceiverSide && ball.bounces === 0) { pendingReason = 'Fora'; endPoint(other(ball.shotBy), 'Fora · Vidre abans del bot'); }
-        else if (onReceiverSide && ball.bounces >= 1 && ball.live) { ball.afterGlass = true; commentate('glass', {}, 1); }
+        else if (onReceiverSide && ball.bounces >= 1 && ball.live) { ball.afterGlass = true; if (pointFacts) pointFacts.glassTouches++; }
       }
       function onFenceTouch() {
         sndFence();
@@ -9440,6 +9881,7 @@
                 if (ball.serveShot) ball.netCord = true;
                 if (ball.y > nh - 0.07 && Math.abs(ball.vz) > 6) {
                   ball.vz *= 0.22; ball.vx *= 0.6; ball.crossed = true; sndNet();
+                  if (pointFacts && !ball.serveShot) pointFacts.netCord = true;
                 } else {
                   ball.vz = -ball.vz * 0.16; ball.vx *= 0.5; ball.z = pz; sndNet();
                   burst(ball.x, ball.y, 0, 0xffffff, 4, 1);
@@ -9456,7 +9898,7 @@
             onGroundBounce();
             if (!ball.live) break;
           }
-          // back glass / mesh on both sides. v5.2.0: the user's back
+          // back glass / mesh on both sides. v5.2.1: the user's back
           // glass is playable (salida de cristal) — glass up to
           // WALL_H on the camera side, glass + mesh on the rival side.
           if (Math.abs(ball.z) >= HZ - BALL_R && Math.sign(ball.vz) === Math.sign(ball.z)) {
@@ -9816,13 +10258,14 @@
         if (state !== 'rally' && state !== 'serve' && state !== 'point') return;
         if (netGuest()) { netPulse('pause'); return; }
         paused = !paused;
+        if (paused) stopVoiceClips(); // v5.2.1: no commentary over a frozen court
         updateAmbiente(); // murmur stops while paused, resumes with play
         el.btnPause.textContent = paused ? t('resume') : t('pauseBtn');
         if (paused) showBanner(t('pauseBig'), t('pauseSub'), 60000);
         else el.banner.classList.remove('show');
       }
       el.btnPause.addEventListener('click', function () { ensureAudio(); togglePause(); });
-      // v5.2.0 ☰ match menu: secondary controls over the full-screen court
+      // v5.2.1 ☰ match menu: secondary controls over the full-screen court
       (function wireMatchMenu() {
         var btn = document.getElementById('btnMatchMenu');
         if (!btn) return;
@@ -10258,6 +10701,7 @@
         });
       }
       function showMenu() {
+        stopVoiceClips(); // v5.2.1: match commentary never talks over the menu
         if (typeof restoreSavedCourt === 'function') restoreSavedCourt();
         hideAllScreens();
         $('scrMenu').hidden = false;
@@ -13743,7 +14187,7 @@
         var h = canvas.clientHeight || 600;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
-        camera.fov = camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 46); // v5.2.0 full-screen court
+        camera.fov = camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 46); // v5.2.1 full-screen court
         camera.updateProjectionMatrix();
         if (typeof state !== 'undefined' && state === 'custom') updateCustomFrame();
       }
