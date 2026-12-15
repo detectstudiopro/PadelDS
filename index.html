@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=5.1.2" />
-    <title>PadelDS v5.1.8 · Joc Arcade</title>
+    <title>PadelDS v5.2.0 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -1141,6 +1141,84 @@
       .contact-tag.on { opacity:1; transform:translate(-50%,0); }
       .contact-tag.perfect { border-color:var(--yellow); color:var(--yellow); }
       .contact-tag.stretched { border-color:var(--coral); color:#ffb3a6; }
+      /* ---------- v5.2.0: full-screen court during the point ----------
+         Approved samples: the court owns the screen; only the small
+         scorebug, language pill, big HIT pill and GLOBO/SMASH circles
+         float over it. Secondary controls (rules, pause, restart,
+         sound, switch, chat) live in the ☰ menu; global navigation
+         stays reachable as a slim rail under the scorebug. */
+      .contact-tag { font-size:.95rem; padding:9px 18px; bottom:24%; z-index:12; }
+      .contact-tag.perfect { background:#18d97e; border-color:#baffdc; color:#04240f; }
+      .contact-tag.early { background:#ff8a1e; border-color:#ffd9ae; color:#2a1400; }
+      .contact-tag.late { background:#ff3b30; border-color:#ffc4c0; color:#fff; }
+      .glass-tag { position:absolute; left:50%; top:118px; z-index:12;
+        transform:translate(-50%,-6px); background:rgba(4,32,44,.92);
+        border:2px solid #22d3ee; color:#a5f3fc; font-weight:900;
+        letter-spacing:.12em; text-transform:uppercase; font-size:.8rem;
+        padding:8px 16px; border-radius:99px; opacity:0; pointer-events:none;
+        transition:opacity .18s ease,transform .18s ease; white-space:nowrap; }
+      .glass-tag.on { opacity:1; transform:translate(-50%,0); }
+      @media (prefers-reduced-motion: reduce) { .glass-tag, .contact-tag { transition:none; } }
+      #btnMatchMenu { display:none; }
+      body.in-match .wrap { padding:0; max-width:none; display:block; }
+      body.in-match .stage { height:100vh; height:100dvh; border:0; border-radius:0; }
+      body.in-match .credit { display:none; }
+      body.in-match header { position:fixed; left:6px; top:66px; z-index:80; margin:0; }
+      body.in-match header > *:not(.globalnav) { display:none !important; }
+      body.in-match .globalnav { flex-direction:column; gap:5px; }
+      body.in-match .globalnav button { min-width:36px; min-height:36px;
+        background:rgba(7,13,22,.78); border-color:rgba(255,255,255,.28); }
+      body.in-match #btnMatchMenu { display:flex; align-items:center; justify-content:center;
+        position:absolute; top:118px; right:8px; z-index:75; width:44px; height:44px;
+        min-height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.3);
+        background:rgba(7,13,22,.82); color:var(--ink); font-size:1.25rem; font-weight:900;
+        cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+      body.in-match.match-menu #btnMatchMenu { background:var(--yellow); color:#191104; }
+      body.in-match .actions { position:fixed; left:50%; transform:translateX(-50%);
+        bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width:min(680px, calc(100vw - 14px)); margin:0; z-index:72;
+        flex-direction:row; flex-wrap:nowrap; align-items:stretch; pointer-events:none; }
+      body.in-match .actions > * { pointer-events:auto; }
+      body.in-match .smash-box { flex:0 0 56px; flex-direction:column;
+        justify-content:center; gap:5px; background:rgba(13,22,36,.82);
+        border-color:rgba(255,255,255,.22); padding:7px 8px; }
+      body.in-match .smash-meter { width:100%; }
+      body.in-match .smash-meter .label { font-size:.44rem; letter-spacing:0;
+        text-align:center; margin-bottom:4px; }
+      @media (min-width:1024px) {
+        body.in-match .smash-box { flex-basis:118px; }
+        body.in-match .smash-meter .label { font-size:.66rem; }
+      }
+      body.in-match .btn.hit { flex:1.5 1 150px; width:auto; height:auto;
+        min-height:66px; border-radius:99px; font-size:1.35rem; }
+      body.in-match .btn.hit.perfect { background:linear-gradient(180deg,#5cf2a4,#18d97e);
+        border-color:#baffdc; color:#04240f; }
+      body.in-match .btn.lob, body.in-match .btn.smash { width:66px; height:66px;
+        min-height:66px; border-radius:50%; font-size:.72rem; }
+      body.in-match .controls { position:fixed; top:170px; right:8px; z-index:74;
+        width:min(216px, calc(100vw - 16px)); margin:0; padding:10px;
+        flex-direction:column; flex-wrap:nowrap; justify-content:flex-start; gap:8px;
+        background:rgba(7,13,22,.94); border:1px solid rgba(255,255,255,.24);
+        border-radius:14px; box-shadow:0 18px 44px rgba(0,0,0,.55);
+        visibility:hidden; opacity:0; pointer-events:none;
+        transition:opacity .16s ease, visibility .16s; }
+      body.in-match.match-menu .controls { visibility:visible; opacity:1; pointer-events:auto; }
+      body.in-match .controls .btn { width:100%; min-height:48px; font-size:.95rem; }
+      /* replay skip stays one tap away, outside the ☰ panel */
+      body.in-match.replaying #btnSkip { position:fixed; right:12px; z-index:76;
+        bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width:auto; visibility:visible; opacity:1; pointer-events:auto; }
+      body.in-match .play-help { bottom:calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      body.in-match .commentary { bottom:calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      @media (max-width:640px) {
+        body.in-match .smash-box { flex-basis:52px; }
+        body.in-match .btn.hit { min-height:62px; font-size:1.22rem; }
+        body.in-match .btn.lob, body.in-match .btn.smash { width:60px; height:60px; min-height:60px; }
+        body.in-match header { top:60px; }
+        body.in-match #btnMatchMenu { top:112px; }
+        body.in-match .controls { top:164px; }
+        .glass-tag { top:112px; font-size:.72rem; }
+      }
       /* lob button */
       .btn.lob { background:#173a5e; border-color:#3f7fbf; color:#eaf4ff; border-radius:50%;
         width:74px; height:74px; min-height:74px; padding:0; font-size:.8rem; flex:0 0 auto; }
@@ -1188,7 +1266,7 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <link rel="manifest" href="manifest.webmanifest?v=5.1.8"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
+  <link rel="manifest" href="manifest.webmanifest?v=5.2.0"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="theme-color" content="#04122e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PadelDS"></head>
   <body class="no-subs">
     <div class="wrap">
       <header>
@@ -1197,7 +1275,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.1.8</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.2.0</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1249,7 +1327,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.1.8</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.2.0</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1330,7 +1408,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.1.8</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.2.0</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1340,7 +1418,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.8</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.0</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1361,7 +1439,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.8</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.0</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1385,7 +1463,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.1.8</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.0</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1403,7 +1481,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.1.8</p>
+          <p class="kick">PadelDS · v5.2.0</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1414,7 +1492,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.1.8</p>
+          <p class="kick">PadelDS · v5.2.0</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1428,7 +1506,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.1.8</p>
+          <p class="kick">PadelDS · v5.2.0</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1439,7 +1517,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.1.8</p>
+          <p class="kick">PadelDS · v5.2.0</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1461,7 +1539,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.1.8</p>
+          <p class="kick">PadelDS · v5.2.0</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1481,7 +1559,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.1.8</p>
+          <p class="kick">PadelDS · v5.2.0</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1491,7 +1569,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.1.8</p>
+          <p class="kick">PadelDS · v5.2.0</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1643,6 +1721,8 @@
         </div>
         <div class="stats-overlay" id="statsOverlay" aria-hidden="true"></div>
         <div class="contact-tag" id="contactTag" aria-hidden="true"></div>
+        <div class="glass-tag" id="glassTag" aria-hidden="true"></div>
+        <button type="button" id="btnMatchMenu" aria-label="Menú" aria-expanded="false">&#9776;</button>
         <div class="play-help" id="playHelp" hidden><button class="play-help-close" id="btnPlayHelpClose" type="button" aria-label="Tanca l'ajuda">✕</button><b data-i18n="playHelpTitle">Com jugar</b><span data-i18n="playHelpText">Arrossega el dit per moure't i apuntar. Quan la pilota vingui cap a tu, prem COLPEJA per tornar-la.</span></div>
         <div class="spectator-bar" id="spectatorBar" hidden>
           <span class="live-dot" aria-hidden="true"></span>
@@ -1705,7 +1785,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.1.8</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.2.0</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1881,7 +1961,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.1.8', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v5.2.0', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -1927,14 +2007,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.1.8', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.2.0', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.1.8', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.2.0', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2068,7 +2148,7 @@
           sharedTitle: 'Quadre compartit', sharedText: 'Comparteix el codi perquè els amics vegin el mateix quadre o lliga. Si el servidor no respon, queda guardat en aquest dispositiu.', sharedCode: 'Codi', sharedJoin: 'Uneix-t\'hi amb un codi', sharedJoinPh: 'Ex.: PDS-AB12CD', sharedCopy: 'Copia el codi', sharedCopied: 'Codi copiat', sharedLocal: 'Guardat en aquest dispositiu (sense sincronitzar)', sharedSynced: 'Sincronitzat amb els amics', sharedNotFound: 'No s\'ha trobat cap quadre amb aquest codi.',
           climateLabel: 'Clima', climate_wind: 'Vent del Cantàbric: la pilota es desvia de costat', climate_night: 'Nit amb focus: pista ràpida i llum de gala', climate_heat: 'Calor: la pilota bota més viva', climate_rain: 'Humitat: la pilota bota més baixa i lenta', climate_altitude: 'Altitud: la pilota vola més ràpida', climate_indoor: 'Interior: condicions perfectes, sense vent', climate_mild: 'Condicions suaus, sense efecte a la pilota',
           adaptiveLabel: 'IA adaptativa', adaptiveUp: 'La IA puja de nivell segons els teus resultats', adaptiveDown: 'La IA baixa de nivell segons els teus resultats', adaptiveSame: 'La IA s\'adapta als teus resultats', adaptiveOff: 'IA adaptativa desactivada',
-          presentTitle: 'Presentació de parelles', skipIntro: 'Omet la intro', lobBtn: 'GLOBO', hitBtn: 'COLPEJA', playHelpTitle: 'Com jugar', playHelpClose: 'Tanca l\'ajuda', playHelpText: 'Arrossega el dit per moure\'t i apuntar. Quan la pilota vingui cap a tu, prem COLPEJA per tornar-la.', contactPerfect: 'Contacte perfecte', contactGood: 'Bon contacte', contactStretched: 'Forçat', cineExterior: 'Nit de Premier Padel', cineTunnel: 'Surten les parelles', cineAerial: 'La pista central', replayPoint: 'Repetició del punt', musicLabel: 'Música i ambient del menú', musicVol: 'Volum de la música',
+          presentTitle: 'Presentació de parelles', skipIntro: 'Omet la intro', lobBtn: 'GLOBO', hitBtn: 'COLPEJA', playHelpTitle: 'Com jugar', playHelpClose: 'Tanca l\'ajuda', playHelpText: 'Arrossega per moure\'t i apuntar. Anell verd = prem COLPEJA ara. Si va al vidre, espera que surti i colpeja després.', contactPerfect: 'Contacte perfecte', contactGood: 'Bon contacte', contactStretched: 'Forçat', timingPerfect: '¡Perfecte!', timingEarly: 'Massa aviat', timingLate: 'Massa tard', glassWait: 'Vidre · espera i colpeja', matchMenuBtn: 'Menú del partit', cineExterior: 'Nit de Premier Padel', cineTunnel: 'Surten les parelles', cineAerial: 'La pista central', replayPoint: 'Repetició del punt', musicLabel: 'Música i ambient del menú', musicVol: 'Volum de la música',
           accessTitle: 'Accessibilitat i rendiment', subsLabel: 'Subtítols dels locutors', subsSub: 'Mostra el text del que diuen (útil amb el mòbil en silenci)', leftyLabel: 'Mode esquerrà', leftySub: 'SMASH i controls a l\'altra banda', bigBtnsLabel: 'Botons grans', bigBtnsSub: 'Controls més grans i fàcils de tocar', qualityLabel: 'Qualitat gràfica', quality_auto: 'Automàtica', quality_high: 'Alta', quality_medium: 'Mitjana', quality_low: 'Baixa (mòbils fluixos)', adaptiveToggle: 'Dificultat adaptativa de la IA', adaptiveSub: 'Puja o baixa segons els resultats del teu nick',
           reasons: { 'Doble falta': 'Doble falta', 'Doble bot': 'Doble bot', 'A la xarxa': 'A la xarxa', 'Retorna de vidre': 'Retorna de vidre', 'Fora': 'Fora', 'Fora · Vidre propi': 'Fora · Vidre propi', 'Fora · Vidre abans del bot': 'Fora · Vidre abans del bot', 'La pilota mor a la reixa': 'La pilota mor a la reixa', 'Fora · Reixa': 'Fora · Reixa', 'Fora de la pista · Punt': 'Fora de la pista · Punt', 'Falta de servei': 'Falta de servei' }
         },
@@ -2079,7 +2159,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.1.8', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v5.2.0', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2125,14 +2205,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.1.8', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.2.0', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.1.8', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.2.0', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2265,7 +2345,7 @@
           sharedTitle: 'Cuadro compartido', sharedText: 'Comparte el código para que tus amigos vean el mismo cuadro o liga. Si el servidor no responde, queda guardado en este dispositivo.', sharedCode: 'Código', sharedJoin: 'Únete con un código', sharedJoinPh: 'Ej.: PDS-AB12CD', sharedCopy: 'Copiar el código', sharedCopied: 'Código copiado', sharedLocal: 'Guardado en este dispositivo (sin sincronizar)', sharedSynced: 'Sincronizado con tus amigos', sharedNotFound: 'No se ha encontrado ningún cuadro con ese código.',
           climateLabel: 'Clima', climate_wind: 'Viento del Cantábrico: la pelota se desvía de lado', climate_night: 'Noche con focos: pista rápida y luz de gala', climate_heat: 'Calor: la pelota bota más viva', climate_rain: 'Humedad: la pelota bota más baja y lenta', climate_altitude: 'Altitud: la pelota vuela más rápida', climate_indoor: 'Interior: condiciones perfectas, sin viento', climate_mild: 'Condiciones suaves, sin efecto en la pelota',
           adaptiveLabel: 'IA adaptativa', adaptiveUp: 'La IA sube de nivel según tus resultados', adaptiveDown: 'La IA baja de nivel según tus resultados', adaptiveSame: 'La IA se adapta a tus resultados', adaptiveOff: 'IA adaptativa desactivada',
-          presentTitle: 'Presentación de parejas', skipIntro: 'Saltar la intro', lobBtn: 'GLOBO', hitBtn: 'GOLPEA', playHelpTitle: 'Cómo jugar', playHelpClose: 'Cerrar la ayuda', playHelpText: 'Arrastra el dedo para moverte y apuntar. Cuando la pelota venga hacia ti, pulsa GOLPEA para devolverla.', contactPerfect: 'Contacto perfecto', contactGood: 'Buen contacto', contactStretched: 'Forzado', cineExterior: 'Noche de Premier Padel', cineTunnel: 'Salen las parejas', cineAerial: 'La pista central', replayPoint: 'Repetición del punto', musicLabel: 'Música y ambiente del menú', musicVol: 'Volumen de la música',
+          presentTitle: 'Presentación de parejas', skipIntro: 'Saltar la intro', lobBtn: 'GLOBO', hitBtn: 'GOLPEA', playHelpTitle: 'Cómo jugar', playHelpClose: 'Cerrar la ayuda', playHelpText: 'Arrastra para moverte y apuntar. Anillo verde = pulsa GOLPEA ahora. Si va al cristal, espera a que salga y golpea después.', contactPerfect: 'Contacto perfecto', contactGood: 'Buen contacto', contactStretched: 'Forzado', timingPerfect: '¡Perfecto!', timingEarly: 'Pronto', timingLate: 'Tarde', glassWait: 'Cristal · espera y golpea', matchMenuBtn: 'Menú del partido', cineExterior: 'Noche de Premier Padel', cineTunnel: 'Salen las parejas', cineAerial: 'La pista central', replayPoint: 'Repetición del punto', musicLabel: 'Música y ambiente del menú', musicVol: 'Volumen de la música',
           accessTitle: 'Accesibilidad y rendimiento', subsLabel: 'Subtítulos de los locutores', subsSub: 'Muestra el texto de lo que dicen (útil con el móvil en silencio)', leftyLabel: 'Modo zurdo', leftySub: 'SMASH y controles al otro lado', bigBtnsLabel: 'Botones grandes', bigBtnsSub: 'Controles más grandes y fáciles de tocar', qualityLabel: 'Calidad gráfica', quality_auto: 'Automática', quality_high: 'Alta', quality_medium: 'Media', quality_low: 'Baja (móviles flojos)', adaptiveToggle: 'Dificultad adaptativa de la IA', adaptiveSub: 'Sube o baja según los resultados de tu nick',
           reasons: { 'Doble falta': 'Doble falta', 'Doble bot': 'Doble bote', 'A la xarxa': 'A la red', 'Retorna de vidre': 'Vuelve del cristal', 'Fora': 'Fuera', 'Fora · Vidre propi': 'Fuera · Cristal propio', 'Fora · Vidre abans del bot': 'Fuera · Cristal antes del bote', 'La pilota mor a la reixa': 'La pelota muere en la reja', 'Fora · Reixa': 'Fuera · Reja', 'Fora de la pista · Punt': 'Fuera de la pista · Punto', 'Falta de servei': 'Falta de servicio' }
         },
@@ -2276,7 +2356,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.1.8', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v5.2.0', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2322,14 +2402,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.1.8', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.2.0', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.1.8', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.2.0', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2462,7 +2542,7 @@
           sharedTitle: 'Shared bracket', sharedText: 'Share the code so friends see the same bracket or league. If the server does not answer, it stays saved on this device.', sharedCode: 'Code', sharedJoin: 'Join with a code', sharedJoinPh: 'E.g. PDS-AB12CD', sharedCopy: 'Copy code', sharedCopied: 'Code copied', sharedLocal: 'Saved on this device (not synced)', sharedSynced: 'Synced with your friends', sharedNotFound: 'No bracket found with that code.',
           climateLabel: 'Weather', climate_wind: 'Cantabrian wind: the ball drifts sideways', climate_night: 'Night under floodlights: fast court, gala light', climate_heat: 'Heat: the ball bounces livelier', climate_rain: 'Damp air: the ball bounces lower and slower', climate_altitude: 'Altitude: the ball flies faster', climate_indoor: 'Indoors: perfect conditions, no wind', climate_mild: 'Mild conditions, no effect on the ball',
           adaptiveLabel: 'Adaptive AI', adaptiveUp: 'The AI levels up with your results', adaptiveDown: 'The AI levels down with your results', adaptiveSame: 'The AI adapts to your results', adaptiveOff: 'Adaptive AI off',
-          presentTitle: 'Pair presentation', skipIntro: 'Skip intro', lobBtn: 'LOB', hitBtn: 'HIT', playHelpTitle: 'How to play', playHelpClose: 'Close help', playHelpText: 'Drag your finger to move and aim. When the ball comes to you, press HIT to return it.', contactPerfect: 'Perfect contact', contactGood: 'Good contact', contactStretched: 'Stretched', cineExterior: 'Premier Padel night', cineTunnel: 'The pairs walk out', cineAerial: 'Centre court', replayPoint: 'Point replay', musicLabel: 'Menu music and ambience', musicVol: 'Music volume',
+          presentTitle: 'Pair presentation', skipIntro: 'Skip intro', lobBtn: 'LOB', hitBtn: 'HIT', playHelpTitle: 'How to play', playHelpClose: 'Close help', playHelpText: 'Drag to move and aim. Green ring = press HIT now. If it goes to the glass, wait for it to come out, then hit.', contactPerfect: 'Perfect contact', contactGood: 'Good contact', contactStretched: 'Stretched', timingPerfect: 'Perfect!', timingEarly: 'Early', timingLate: 'Late', glassWait: 'Glass · wait, then hit', matchMenuBtn: 'Match menu', cineExterior: 'Premier Padel night', cineTunnel: 'The pairs walk out', cineAerial: 'Centre court', replayPoint: 'Point replay', musicLabel: 'Menu music and ambience', musicVol: 'Music volume',
           accessTitle: 'Accessibility and performance', subsLabel: 'Commentator subtitles', subsSub: 'Show what they say as text (handy with the phone on silent)', leftyLabel: 'Left-handed mode', leftySub: 'SMASH and controls on the other side', bigBtnsLabel: 'Big buttons', bigBtnsSub: 'Larger, easier-to-tap controls', qualityLabel: 'Graphics quality', quality_auto: 'Automatic', quality_high: 'High', quality_medium: 'Medium', quality_low: 'Low (weak phones)', adaptiveToggle: 'Adaptive AI difficulty', adaptiveSub: 'Rises or falls with your nick results',
           reasons: { 'Doble falta': 'Double fault', 'Doble bot': 'Double bounce', 'A la xarxa': 'Into the net', 'Retorna de vidre': 'Back off the glass', 'Fora': 'Out', 'Fora · Vidre propi': 'Out · Own glass', 'Fora · Vidre abans del bot': 'Out · Glass before the bounce', 'La pilota mor a la reixa': 'The ball dies on the fence', 'Fora · Reixa': 'Out · Fence', 'Fora de la pista · Punt': 'Out of the court · Point', 'Falta de servei': 'Service fault' }
         }
@@ -2733,7 +2813,7 @@
       var HX = CW / 2, HZ = CL / 2;      // half extents
       var SERV_Z = 6.95;                 // service line distance from net
       var GLASS_H = 3, WALL_H = 4;
-      var BALL_R = 0.11;
+      var BALL_R = 0.15; // v5.2.0: bigger, readable ball (samples)
       var GRAV = 13.5;
       var NET_H = function (x) { return 0.88 + 0.045 * Math.pow(Math.abs(x) / HX, 2); };
 
@@ -4963,8 +5043,8 @@
       scene.fog = new THREE.Fog(0x0a1420, 30, 62);
 
       var camera = new THREE.PerspectiveCamera(42, 4 / 5, 0.1, 120);
-      camera.position.set(0, 7.4, 14.6);
-      camera.lookAt(0, 0.4, -1.2);
+      camera.position.set(0, 8.4, 15.6);
+      camera.lookAt(0, 0.2, 0.2);
 
       // TV-broadcast lighting: arena environment reflections (generated
       // equirect of floodlight banks), a hard key light with soft shadows,
@@ -5874,9 +5954,11 @@
         m.position.set(x, y, z); m.rotation.y = rotY || 0; m.renderOrder = 4;
         scene.add(m); return m;
       }
-      // back wall: ONLY on the rival side (s = -1). The camera side (user's
-      // side, s = +1) stays fully open — no glass, no mesh, no frame — so
-      // the view and play are clean from behind the player.
+      // back wall on the rival side (s = -1): glass + mesh above.
+      // v5.2.0: the user's back glass exists too (salida de cristal),
+      // drawn very faint with just its frame rails, because the
+      // camera looks through it; physics below treats it as glass
+      // up to WALL_H so a lob to the back wall rebounds into play.
       [-1].forEach(function (s) {
         glassPanel(CW, GLASS_H, 0, GLASS_H / 2, s * HZ, 0);
         chainPanel(CW, WALL_H - GLASS_H, 0, GLASS_H + (WALL_H - GLASS_H) / 2, s * HZ, 0, 26, 3);
@@ -5884,6 +5966,13 @@
         box(CW + 0.3, 0.12, 0.12, MAT.frame, 0, GLASS_H, s * HZ, scene, false);
         for (var i = -2; i <= 2; i++) box(0.14, WALL_H, 0.14, MAT.frame, i * 2.5, WALL_H / 2, s * HZ, scene, true);
       });
+      (function userBackGlass() {
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(CW, WALL_H),
+          new THREE.MeshPhysicalMaterial({ color: 0xbfe6ff, roughness: 0.05, metalness: 0,
+            transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false }));
+        m.position.set(0, WALL_H / 2, HZ); m.renderOrder = 5; scene.add(m);
+        // no frame rails on the camera side: they would cross the view
+      })();
       // side walls: glass near the backs (|z| 7..10), mesh towards the net
       [-1, 1].forEach(function (sx) {
         [-1, 1].forEach(function (sz) {
@@ -7186,12 +7275,16 @@
       function showContactTag(q) {
         var tag = document.getElementById('contactTag');
         if (!tag) return;
-        tag.textContent = t(q === 'perfect' ? 'contactPerfect'
+        // v5.2.0 timing grades share the chip: perfect/early/late
+        tag.textContent = t(q === 'perfect' ? 'timingPerfect'
+          : q === 'early' ? 'timingEarly'
+          : q === 'late' ? 'timingLate'
           : q === 'stretched' ? 'contactStretched' : 'contactGood');
         tag.className = 'contact-tag on ' + q;
         if (contactTagTimer) clearTimeout(contactTagTimer);
-        contactTagTimer = setTimeout(function () { tag.className = 'contact-tag'; }, 950);
+        contactTagTimer = setTimeout(function () { tag.className = 'contact-tag'; }, 1100);
       }
+      var lastTimingGrade = null;
       // ================= Ball, trail, particles =================
       var ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 20, 16), new THREE.MeshStandardMaterial({ color: 0xd8f34e, roughness: 0.55 }));
       ballMesh.castShadow = true; scene.add(ballMesh);
@@ -7199,7 +7292,7 @@
       ballMesh.add(seam);
 
       var trail = [];
-      for (var ti = 0; ti < 16; ti++) {
+      for (var ti = 0; ti < 26; ti++) { // v5.2.0 longer ball trail
         var sm = new THREE.SpriteMaterial({ map: softTex, color: 0xd8f34e, transparent: true, opacity: 0, depthWrite: false });
         var spr = new THREE.Sprite(sm); spr.scale.set(0.3, 0.3, 1); scene.add(spr);
         trail.push({ spr: spr, x: 0, y: -5, z: 0 });
@@ -7229,6 +7322,184 @@
       // serve target marker
       var marker = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.44, 28), new THREE.MeshBasicMaterial({ color: 0xffc93c, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
       marker.rotation.x = -Math.PI / 2; marker.position.y = 0.012; marker.visible = false; scene.add(marker);
+
+      // ================= v5.2.0 ball readability =================
+      // Bounce ring (where it will bounce, closing as it nears),
+      // cyan glass-exit ring (salida de cristal), shrinking timing
+      // ring around the ball (yellow = get ready, green = hit now,
+      // red = late) and a blob shadow for depth judgement.
+      function flatRing(rIn, rOut, color) {
+        var m = new THREE.Mesh(new THREE.RingGeometry(rIn, rOut, 40),
+          new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: 0,
+            side: THREE.DoubleSide, depthWrite: false }));
+        m.rotation.x = -Math.PI / 2; m.position.y = 0.024; m.renderOrder = 7;
+        scene.add(m); return m;
+      }
+      var bounceRing = flatRing(0.34, 0.46, 0x18d97e);
+      var bounceRingClose = flatRing(0.44, 0.52, 0x18d97e);
+      var ballShadow = new THREE.Mesh(new THREE.CircleGeometry(0.24, 24),
+        new THREE.MeshBasicMaterial({ color: 0x04101c, transparent: true, opacity: 0, depthWrite: false }));
+      ballShadow.rotation.x = -Math.PI / 2; ballShadow.position.y = 0.015; ballShadow.renderOrder = 5;
+      scene.add(ballShadow);
+      var timingRing = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 44),
+        new THREE.MeshBasicMaterial({ color: 0xffc93c, transparent: true, opacity: 0,
+          side: THREE.DoubleSide, depthWrite: false, depthTest: false }));
+      timingRing.renderOrder = 20; scene.add(timingRing);
+
+      // Simulate the incoming ball (gravity, wind, curve, bounce,
+      // back/side glass) to find its bounce, glass rebound and the
+      // intercept point a player should meet it at.
+      function predictBallPath() {
+        var x = ball.x, y = ball.y, z = ball.z;
+        var vx = ball.vx, vy = ball.vy, vz = ball.vz, curve = ball.curve || 0;
+        var clim = currentClimate();
+        var bounce = null, glass = null, intercept = null, t = 0, pz = z;
+        for (var i = 0; i < 160; i++) {
+          var dt = 1 / 60; t += dt; pz = z;
+          vy -= GRAV * dt;
+          if (clim.wind) vx += clim.wind * dt * (y > 0.35 ? 1 : 0.35);
+          if (curve) { vx += curve * dt; curve *= Math.max(0, 1 - dt * 1.6); }
+          x += vx * dt; y += vy * dt; z += vz * dt;
+          if (y <= BALL_R && vy < 0) {
+            y = BALL_R;
+            if (!bounce) bounce = { x: x, z: z, t: t };
+            else break; // second bounce: point would be over
+            vy = -vy * 0.78 * clim.bounce; vx *= 0.94; vz *= 0.94;
+            if (Math.abs(vy) < 0.7) vy = 0.7;
+          }
+          if (Math.abs(z) >= HZ - BALL_R && Math.sign(vz) === Math.sign(z)) {
+            var gh = z > 0 ? WALL_H : GLASS_H;
+            if (y < gh) {
+              if (!glass && bounce && bounce.z > 7.2) glass = { x: x, y: y, z: z, t: t };
+              vz = -vz * 0.72; z = Math.sign(z) * (HZ - BALL_R);
+            } else break;
+          }
+          if (Math.abs(x) >= HX - BALL_R && Math.sign(vx) === Math.sign(x)) {
+            if (Math.abs(z) > 7 && y < GLASS_H) {
+              if (!glass && bounce && (bounce.z > 7.2 || Math.abs(bounce.x) > 3.9)) glass = { x: x, y: y, z: z, t: t };
+              vx = -vx * 0.72; x = Math.sign(x) * (HX - BALL_R);
+            } else break;
+          }
+          if (!intercept && glass && t > glass.t + 0.1 &&
+              ((Math.abs(glass.z) > 9 && Math.abs(z) < HZ - 2.1) ||
+               (Math.abs(glass.x) > 4.8 && Math.abs(x) < HX - 1.5) ||
+               t > glass.t + 0.45)) {
+            intercept = { x: x, z: z, t: t };
+          } else if (!intercept && bounce && !glass && bounce.z < 7.4 &&
+              t > bounce.t + 0.16 && y > 0.5 && y < 1.85) {
+            intercept = { x: x, z: z, t: t };
+          }
+          if (intercept && glass) break;
+        }
+        return { bounce: bounce, glass: glass, intercept: intercept };
+      }
+      // Seconds until the ideal contact, discounted by how far the
+      // controlled player still has to run: pressing while running
+      // to a far ball is on time, not early.
+      function timingEta(pred) {
+        if (!pred) return null;
+        var tHit = pred.intercept ? pred.intercept.t
+          : (pred.bounce ? pred.bounce.t + 0.3 : null);
+        if (tHit == null) return null;
+        var ix = pred.intercept ? pred.intercept.x : pred.bounce.x;
+        var iz = pred.intercept ? pred.intercept.z : pred.bounce.z;
+        var run = Math.min(distTo(you, ix, iz) / 8.6, 0.6);
+        return tHit - run * 0.6;
+      }
+      function timingGrade(pred) {
+        if (!ball.live || ball.shotBy !== 'rival' || state !== 'rally') return null;
+        if (ball.serveShot) return (pred && pred.bounce && pred.bounce.t < 0.18) ? 'perfect' : 'early';
+        // ball already past you and no glass to save it: late
+        if (ball.z > you.z + 0.85 && ball.vz > 0.5 &&
+            !(pred && pred.glass && !ball.afterGlass)) return 'late';
+        var eta = timingEta(pred);
+        if (eta == null) return null;
+        // pressing before the glass rebound is early: wait for it
+        if (pred.glass && !ball.afterGlass && pred.glass.t > 0.22) return 'early';
+        if (eta > 0.55) return 'early';
+        if (eta < 0.06) return 'late';
+        return 'perfect';
+      }
+      function updateBallFx(dt) {
+        // trail (longer and brighter than v5.1.x: the ball must read)
+        trailIdx = (trailIdx + 1) % trail.length;
+        var tr = trail[trailIdx];
+        tr.x = ballMesh.position.x; tr.y = ballMesh.position.y; tr.z = ballMesh.position.z;
+        for (var i = 0; i < trail.length; i++) {
+          var age = (trailIdx - i + trail.length) % trail.length;
+          var tt = trail[i];
+          tt.spr.position.set(tt.x, tt.y, tt.z);
+          var sc = Math.max(0.46 - age * 0.015, 0.03);
+          tt.spr.scale.set(sc, sc, 1);
+          tt.spr.material.opacity = ball.live ? Math.max(0.5 - age * 0.02, 0) : 0;
+        }
+        for (var j = 0; j < parts.length; j++) {
+          var pt = parts[j];
+          if (pt.life <= 0) { pt.spr.material.opacity = 0; continue; }
+          pt.life -= dt;
+          pt.spr.position.x += pt.vx * dt; pt.spr.position.y += pt.vy * dt; pt.spr.position.z += pt.vz * dt;
+          pt.vy -= 5 * dt;
+          pt.spr.material.opacity = Math.min(pt.life * 1.6, 0.85);
+        }
+        // blob shadow under the ball
+        ballShadow.position.x = ballMesh.position.x;
+        ballShadow.position.z = ballMesh.position.z;
+        var shS = 1 + Math.max(ballMesh.position.y, 0) * 0.16;
+        ballShadow.scale.set(shS, shS, 1);
+        ballShadow.material.opacity = ball.live || state === 'rally' || state === 'serve'
+          ? Math.max(0.42 - ballMesh.position.y * 0.07, 0.12) : 0;
+        // incoming-ball rings
+        var incoming = ball.live && ball.shotBy === 'rival' && state === 'rally';
+        var pred = incoming ? predictBallPath() : null;
+        var glassPending = !!(pred && pred.glass && pred.glass.z > 0 && !ball.afterGlass);
+        var glassLive = !!(incoming && (glassPending || ball.afterGlass));
+        var gtag = document.getElementById('glassTag');
+        if (gtag) {
+          if (glassLive) gtag.textContent = t('glassWait');
+          gtag.classList.toggle('on', glassLive && (designated === you || netGuest()));
+        }
+        var ringPt = null, ringT = null, ringColor = 0x18d97e;
+        if (incoming && pred.glass && (glassPending || ball.afterGlass)) {
+          ringPt = pred.intercept || pred.glass;
+          ringT = pred.intercept ? pred.intercept.t : pred.glass.t;
+          ringColor = 0x22d3ee; // salida de cristal: meet it after the glass
+        } else if (incoming && pred.bounce && ball.bounces === 0) {
+          ringPt = pred.bounce; ringT = pred.bounce.t;
+        }
+        if (ringPt) {
+          bounceRing.position.x = bounceRingClose.position.x = ringPt.x;
+          bounceRing.position.z = bounceRingClose.position.z = ringPt.z;
+          bounceRing.material.color.set(ringColor);
+          bounceRingClose.material.color.set(ringColor);
+          bounceRing.material.opacity = 0.95;
+          var close = 1 + Math.min(Math.max(ringT, 0), 1.1) * 1.5;
+          bounceRingClose.scale.set(close, close, 1);
+          bounceRingClose.material.opacity = 0.85;
+        } else {
+          bounceRing.material.opacity = 0;
+          bounceRingClose.material.opacity = 0;
+        }
+        // timing ring around the ball + controlled-player ring colour
+        var eta = incoming ? timingEta(pred) : null;
+        var mine = designated === you || netGuest();
+        var btn = document.getElementById('btnHit');
+        if (incoming && mine && eta != null && eta < 1.15 && !ball.serveShot) {
+          var col = glassPending ? 0x22d3ee
+            : (eta > 0.55 ? 0xffc93c : (eta >= 0.06 ? 0x18d97e : 0xff3b30));
+          timingRing.position.copy(ballMesh.position);
+          timingRing.lookAt(camera.position);
+          var rs = 0.3 + Math.min(Math.max(eta, 0), 1.15) * 0.68;
+          timingRing.scale.set(rs, rs, 1);
+          timingRing.material.color.set(col);
+          timingRing.material.opacity = 0.95;
+          ctrlRing.material.color.set(col);
+          if (btn) btn.classList.toggle('perfect', col === 0x18d97e);
+        } else {
+          timingRing.material.opacity = 0;
+          ctrlRing.material.color.set(0xffc93c);
+          if (btn) btn.classList.remove('perfect');
+        }
+      }
 
       // ================= Game state =================
       var state = 'menu'; // menu | lobby | select | custom | intro | serve | rally | point | replay | over
@@ -7313,6 +7584,30 @@
       // GOLPEA/HIT in the rally, dimmed while you wait for the
       // rival's serve or between points. Called on every state
       // change and every frame, so the label can never lag behind.
+      // v5.2.0: during serve/rally/point/replay the court owns the
+      // screen (body.in-match); leaving the match restores the chrome
+      function syncMatchChrome() {
+        var inMatch = state === 'serve' || state === 'rally' ||
+          state === 'point' || state === 'replay';
+        if (document.body.classList.contains('in-match') === inMatch) return;
+        document.body.classList.toggle('in-match', inMatch);
+        if (!inMatch) {
+          document.body.classList.remove('match-menu');
+          var mm = document.getElementById('btnMatchMenu');
+          if (mm) mm.setAttribute('aria-expanded', 'false');
+        }
+        setTimeout(resize, 30);
+      }
+      // read-only state hook for point-by-point verification
+      window.__padeldsState = function () {
+        return { state: state, paused: paused,
+          ball: { x: ball.x, y: ball.y, z: ball.z, vx: ball.vx, vy: ball.vy, vz: ball.vz,
+            live: ball.live, shotBy: ball.shotBy, bounces: ball.bounces,
+            afterGlass: ball.afterGlass, serveShot: ball.serveShot },
+          you: { x: you.x, z: you.z }, designatedYou: designated === you,
+          hitArmedT: hitArmedT, lastTimingGrade: lastTimingGrade,
+          score: score ? { pts: score.pts, games: score.games } : null };
+      };
       function syncMainButton() {
         var btn = el.btnHit;
         if (!btn) return;
@@ -7416,7 +7711,7 @@
         var cfgB = $('btnSettings'); if (cfgB) cfgB.setAttribute('aria-label', t('settingsBtn'));
         var phc = $('btnPlayHelpClose');
         if (phc) { phc.setAttribute('aria-label', t('playHelpClose')); phc.title = t('playHelpClose'); }
-        [['btnNavBack', 'navBack'], ['btnNavHome', 'navHome'], ['btnNavFwd', 'navFwd']].forEach(function (p) {
+        [['btnNavBack', 'navBack'], ['btnNavHome', 'navHome'], ['btnNavFwd', 'navFwd'], ['btnMatchMenu', 'matchMenuBtn']].forEach(function (p) {
           var nb = $(p[0]); if (nb) { nb.setAttribute('aria-label', t(p[1])); nb.title = t(p[1]); }
         });
         var vtb = $('voiceTestBtn');
@@ -8934,7 +9229,7 @@
             T *= 1.09;
             tx = clamp(tx + (Math.random() * 2 - 1) * 0.55, -5.1, 5.1);
           }
-          if (p === you) { showContactTag(contactQ); showAimRing(tx, tz); }
+          if (p === you) { showAimRing(tx, tz); } // timing chip already shown at press
           else if (netHost()) netQueueEvent({ k: 'contact', q: contactQ, x: -tx, z: -tz });
         }
         T = T / currentClimate().speed;
@@ -9161,9 +9456,12 @@
             onGroundBounce();
             if (!ball.live) break;
           }
-          // back glass / mesh — rival side only; the user's back side is open
-          if (ball.z < 0 && Math.abs(ball.z) >= HZ - BALL_R && Math.sign(ball.vz) === Math.sign(ball.z)) {
-            if (ball.y < GLASS_H) { onGlassTouch(Math.sign(ball.z)); ball.vz = -ball.vz * 0.72; ball.z = Math.sign(ball.z) * (HZ - BALL_R); }
+          // back glass / mesh on both sides. v5.2.0: the user's back
+          // glass is playable (salida de cristal) — glass up to
+          // WALL_H on the camera side, glass + mesh on the rival side.
+          if (Math.abs(ball.z) >= HZ - BALL_R && Math.sign(ball.vz) === Math.sign(ball.z)) {
+            var backGlassH = ball.z > 0 ? WALL_H : GLASS_H;
+            if (ball.y < backGlassH) { onGlassTouch(Math.sign(ball.z)); ball.vz = -ball.vz * 0.72; ball.z = Math.sign(ball.z) * (HZ - BALL_R); }
             else if (ball.y < WALL_H) { onFenceTouch(); ball.vz = -ball.vz * 0.2; ball.z = Math.sign(ball.z) * (HZ - BALL_R); }
           }
           // side glass (|z|>7) / side fence
@@ -9241,22 +9539,40 @@
       // reactively and points between AI players barely ever resolved.
       function predictFor(sideSign) {
         var bx = ball.x, bz = ball.z, bvx = ball.vx, bvz = ball.vz, bvy = ball.vy, by = ball.y;
-        var cross = null;
-        for (var i = 0; i < 70; i++) {
+        var cross = null, bouncedDeep = false, glassHit = false, glassWall = null;
+        for (var i = 0; i < 90; i++) {
           var sdt = 0.05;
           bvy -= GRAV * sdt; bx += bvx * sdt; by += bvy * sdt; bz += bvz * sdt;
           if (by <= BALL_R && bvy < 0) {
             by = BALL_R; bvy = -bvy * 0.78; bvx *= 0.94; bvz *= 0.94;
             if ((sideSign > 0 && bz > 0) || (sideSign < 0 && bz < 0)) {
-              // first bounce on the receiver's side: meet the ball shortly
-              // after the bounce, while it is still up and moving in
-              return { x: bx + bvx * 0.32, z: clamp(bz + bvz * 0.32, -HZ + 0.6, HZ - 0.6) };
+              if (Math.abs(bz) < 7.4 && !glassHit) {
+                // first bounce on the receiver's side: meet the ball shortly
+                // after the bounce, while it is still up and moving in
+                return { x: bx + bvx * 0.32, z: clamp(bz + bvz * 0.32, -HZ + 0.6, HZ - 0.6) };
+              }
+              bouncedDeep = true; // deep: salida de cristal, wait for the glass
             }
           }
-          if (bz < 0 && Math.abs(bz) >= HZ - BALL_R) { bvz = -bvz * 0.72; bz = -(HZ - BALL_R); } // rival back glass
-          if (Math.abs(bx) >= HX - BALL_R && Math.abs(bz) > 7) { bvx = -bvx * 0.72; bx = Math.sign(bx) * (HX - BALL_R); }
+          if (Math.abs(bz) >= HZ - BALL_R && Math.sign(bvz) === Math.sign(bz)) {
+            var gh = bz > 0 ? WALL_H : GLASS_H;
+            if (by < gh) {
+              bvz = -bvz * 0.72; bz = Math.sign(bz) * (HZ - BALL_R);
+              if (Math.sign(bz) === sideSign) { glassHit = true; glassWall = 'back'; }
+            }
+          }
+          if (Math.abs(bx) >= HX - BALL_R && Math.abs(bz) > 7) {
+            bvx = -bvx * 0.72; bx = Math.sign(bx) * (HX - BALL_R);
+            if (Math.sign(bz) === sideSign) { glassHit = true; glassWall = 'side'; }
+          }
+          // after the glass: intercept as it comes back into court
+          if (glassHit && ((glassWall === 'back' && Math.abs(bz) < HZ - 2.0) ||
+              (glassWall === 'side' && Math.abs(bx) < HX - 1.6))) {
+            return { x: bx, z: clamp(bz, -HZ + 0.6, HZ - 0.6) };
+          }
           if (!cross && (sideSign > 0 ? bz > 0.7 : bz < -0.7)) cross = { x: bx, z: bz };
         }
+        if (bouncedDeep || glassHit) return { x: bx, z: clamp(bz, -HZ + 0.6, HZ - 0.6) };
         // no bounce on the receiver's side (volley or a ball that dies):
         // fall back to the net-crossing point, as before
         return cross || { x: bx, z: bz };
@@ -9413,6 +9729,8 @@
         if (netGuest()) {
           if (state === 'serve' && NET.guestIsServer) { netPulse('serve'); return; }
           if (state === 'rally') {
+            var gGrade = timingGrade(predictBallPath());
+            if (gGrade) { lastTimingGrade = gGrade; showContactTag(gGrade); }
             var bh = document.getElementById('btnHit');
             if (bh) { bh.classList.add('armed');
               setTimeout(function () { bh.classList.remove('armed'); }, 500); }
@@ -9424,7 +9742,13 @@
         }
         if (state === 'serve' && serveInfo && serveInfo.serverPlayer === you) { doServe(); return; }
         if (state !== 'rally' || paused) return;
-        hitArmedT = 1.0;
+        var pred = (ball.live && ball.shotBy === 'rival') ? predictBallPath() : null;
+        var grade = timingGrade(pred);
+        if (grade) { lastTimingGrade = grade; showContactTag(grade); }
+        // pressing for a salida de cristal keeps the swing armed
+        // until the ball comes off the glass
+        hitArmedT = (pred && pred.glass && !ball.afterGlass)
+          ? Math.max(1.0, Math.min(2.2, pred.glass.t + 0.9)) : 1.0;
         var btn = document.getElementById('btnHit');
         if (btn) btn.classList.add('armed');
         if (you.swing < 0) { you.swing = 0; you.swingKind = 'drive'; you.swingSoundDone = false; }
@@ -9498,6 +9822,23 @@
         else el.banner.classList.remove('show');
       }
       el.btnPause.addEventListener('click', function () { ensureAudio(); togglePause(); });
+      // v5.2.0 ☰ match menu: secondary controls over the full-screen court
+      (function wireMatchMenu() {
+        var btn = document.getElementById('btnMatchMenu');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          ensureAudio();
+          var open = document.body.classList.toggle('match-menu');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        var controls = document.querySelector('.controls');
+        if (controls) controls.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('button')) {
+            document.body.classList.remove('match-menu');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      })();
       // ---- Normes modal ----
       var normesModal = $('normesModal');
       var normesWasPaused = false;
@@ -9683,6 +10024,7 @@
         if (audioCtx && (time * 2 | 0) !== update._musicTick) { update._musicTick = time * 2 | 0; updateMenuMusic(); }
         if (shake > 0) shake = Math.max(0, shake - dt * 1.4);
         updateCtrlMarker(dt);
+        syncMatchChrome();
         if (paused) return;
 
         if (state === 'custom') {
@@ -9719,7 +10061,7 @@
           you.jumpY = 0; you.root.position.y = 0; // grounded, always
           return;
         }
-        if (state === 'present') { cineFrame(dt, false); return; }
+        if (state === 'present') { updateBallFx(dt); cineFrame(dt, false); return; }
         if (state === 'menu' || state === 'lobby' || state === 'select' || state === 'intro' || state === 'over' || state === 'ranking' || state === 'tournaments' || state === 'tourneyNew' || state === 'bracket' || state === 'achievements' || state === 'career' || state === 'leagues' || state === 'leagueNew' || state === 'league' || state === 'court' || state === 'trainingMenu' || state === 'trainingEnd') {
           // attract mode: gentle idle, slow camera drift
           you.sway = 0; partner.sway = 0; rival.sway = 0; rival2.sway = 0;
@@ -9734,9 +10076,10 @@
           camera.position.set(Math.sin(a) * 6, 6.0, 14.2);
           camera.lookAt(0, 0.4, -0.6);
           posePlayer(you, dt, time); posePlayer(partner, dt, time); posePlayer(rival, dt, time); posePlayer(rival2, dt, time);
+          updateBallFx(dt); // rings/trail clear outside the rally
           return;
         }
-        if (state === 'replay') { stepReplay(dt); posePlayer(you, dt, time); posePlayer(partner, dt, time); posePlayer(rival, dt, time); posePlayer(rival2, dt, time); return; }
+        if (state === 'replay') { stepReplay(dt); updateBallFx(dt); posePlayer(you, dt, time); posePlayer(partner, dt, time); posePlayer(rival, dt, time); posePlayer(rival2, dt, time); return; }
         if (state === 'training') { trainingUpdate(dt); return; }
         if ((netGuest() || netSpectator()) && NET.phase === 'match') { guestUpdate(dt); return; }
 
@@ -9810,6 +10153,13 @@
                 }
               });
             }
+            if (hitArmedT > 0 && ball.live && ball.shotBy === 'rival' &&
+                designated === you && !pointerOn) {
+              var prArm = predictFor(1);
+              you.tx = clamp(prArm.x, -4.55, 4.55);
+              you.tz = clamp(prArm.z - 0.35, 0.65, 9.55);
+              if (ball.afterGlass) hitArmedT = Math.max(hitArmedT, 0.65);
+            }
             // v5.1.3: YOU return your balls with the HIT button.
             // Your AI partner still plays his own; the rivals theirs.
             // Online, the guest likewise returns his with HIT.
@@ -9871,8 +10221,8 @@
 
         // dynamic camera behind the player
         if (state !== 'replay') {
-          var cx = you.x * 0.38 + ball.x * 0.1;
-          var cz = 14.35, cy = 7.25;
+          var cx = clamp(you.x * 0.62 + ball.x * 0.28, -3.1, 3.1);
+          var cz = 15.6, cy = 8.4;
           camera.position.x += (cx - camera.position.x) * Math.min(dt * 3.2, 1);
           camera.position.y += (cy - camera.position.y) * Math.min(dt * 3.2, 1);
           camera.position.z += (cz - camera.position.z) * Math.min(dt * 3.2, 1);
@@ -9880,7 +10230,7 @@
             camera.position.x += (Math.random() * 2 - 1) * shake * 0.14;
             camera.position.y += (Math.random() * 2 - 1) * shake * 0.1;
           }
-          camera.lookAt(ball.x * 0.25, 0.32, -0.95);
+          camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.2, 0.2);
         }
         if (aimRingT > 0) {
           aimRingT -= dt;
@@ -9888,27 +10238,7 @@
           var arp = 1 + (0.75 - aimRingT) * 0.5;
           aimRing.scale.set(arp, arp, 1);
         } else aimRing.material.opacity = 0;
-        // trail
-        trailIdx = (trailIdx + 1) % trail.length;
-        var tr = trail[trailIdx];
-        tr.x = ballMesh.position.x; tr.y = ballMesh.position.y; tr.z = ballMesh.position.z;
-        for (var i = 0; i < trail.length; i++) {
-          var age = (trailIdx - i + trail.length) % trail.length;
-          var tt = trail[i];
-          tt.spr.position.set(tt.x, tt.y, tt.z);
-          var sc = Math.max(0.3 - age * 0.016, 0.02);
-          tt.spr.scale.set(sc, sc, 1);
-          tt.spr.material.opacity = ball.live ? Math.max(0.34 - age * 0.024, 0) : 0;
-        }
-        // particles
-        for (var j = 0; j < parts.length; j++) {
-          var pt = parts[j];
-          if (pt.life <= 0) { pt.spr.material.opacity = 0; continue; }
-          pt.life -= dt;
-          pt.spr.position.x += pt.vx * dt; pt.spr.position.y += pt.vy * dt; pt.spr.position.z += pt.vz * dt;
-          pt.vy -= 5 * dt;
-          pt.spr.material.opacity = Math.min(pt.life * 1.6, 0.85);
-        }
+        updateBallFx(dt); // trail, particles, bounce/timing rings, glass tag
       }
 
 
@@ -12809,11 +13139,12 @@
         }
         posePlayer(you, dt, time);
         posePlayer(rival, dt, time);
-        var cx = you.x * 0.38 + ball.x * 0.1;
+        updateBallFx(dt);
+        var cx = clamp(you.x * 0.62 + ball.x * 0.28, -3.1, 3.1);
         camera.position.x += (cx - camera.position.x) * Math.min(dt * 3.2, 1);
-        camera.position.y += (7.25 - camera.position.y) * Math.min(dt * 3.2, 1);
-        camera.position.z += (14.35 - camera.position.z) * Math.min(dt * 3.2, 1);
-        camera.lookAt(ball.x * 0.25, 0.32, -0.95);
+        camera.position.y += (8.4 - camera.position.y) * Math.min(dt * 3.2, 1);
+        camera.position.z += (15.6 - camera.position.z) * Math.min(dt * 3.2, 1);
+        camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.2, 0.2);
       }
 
       // ---- Quick chat (lobby + online match, existing P2P channels) ----
@@ -13065,7 +13396,8 @@
           }),
           ctrlHost: myPlayers.indexOf(you),
           ctrlGuest: rivalPlayers.indexOf(guestPlayer()),
-          ball: { x: ball.x, y: ball.y, z: ball.z, vx: ball.vx, vy: ball.vy, vz: ball.vz, live: ball.live },
+          ball: { x: ball.x, y: ball.y, z: ball.z, vx: ball.vx, vy: ball.vy, vz: ball.vz, live: ball.live,
+            shotBy: ball.shotBy, bounces: ball.bounces, afterGlass: ball.afterGlass, serveShot: ball.serveShot },
           energyRival: energyRival, smashArmedRival: smashArmedRival,
           pairs: [myPairIdx, rivalPairIdx], cat: pairCategory,
           stats: { bestRally: stats.bestRally, smashes: stats.smashes,
@@ -13120,7 +13452,7 @@
             NET.rtt = Math.round(performance.now() - ev.pt);
             if (score) updateScorebug();
           } else if (ev.k === 'contact') {
-            showContactTag(ev.q); showAimRing(ev.x, ev.z);
+            showAimRing(ev.x, ev.z); // guest saw his timing grade at press
           } else if (ev.k === 'banner') {
             showBanner(ev.big, ev.sub, ev.ms);
           } else if (ev.k === 'shout') {
@@ -13200,7 +13532,9 @@
               return { x: pl.x, z: pl.z, face: pl.face, swing: pl.swing, swingKind: pl.swingKind };
             }),
             ball: { x: snap.ball.x, y: snap.ball.y, z: snap.ball.z,
-              vx: snap.ball.vx, vy: snap.ball.vy, vz: snap.ball.vz, live: snap.ball.live }
+              vx: snap.ball.vx, vy: snap.ball.vy, vz: snap.ball.vz, live: snap.ball.live,
+              shotBy: snap.ball.shotBy, bounces: snap.ball.bounces,
+              afterGlass: snap.ball.afterGlass, serveShot: snap.ball.serveShot }
           };
           if (snap.score) {
             score.pts = { you: snap.score.pts.you, rival: snap.score.pts.rival };
@@ -13233,7 +13567,9 @@
         NET.snapTargets = {
           players: [mir(snap.players[2]), mir(snap.players[3]), mir(snap.players[0]), mir(snap.players[1])],
           ball: { x: -snap.ball.x, y: snap.ball.y, z: -snap.ball.z,
-            vx: -snap.ball.vx, vy: snap.ball.vy, vz: -snap.ball.vz, live: snap.ball.live }
+            vx: -snap.ball.vx, vy: snap.ball.vy, vz: -snap.ball.vz, live: snap.ball.live,
+            shotBy: snap.ball.shotBy === 'you' ? 'rival' : (snap.ball.shotBy === 'rival' ? 'you' : snap.ball.shotBy),
+            bounces: snap.ball.bounces, afterGlass: snap.ball.afterGlass, serveShot: snap.ball.serveShot }
         };
         if (myPlayers.indexOf(you) !== snap.ctrlGuest) {
           var keepTx = you.tx, keepTz = you.tz;
@@ -13338,6 +13674,8 @@
           ball.y += (tb.y - ball.y) * Math.min(dt * 18, 1);
           ball.z += (tb.z - ball.z) * Math.min(dt * 18, 1);
           ball.vx = tb.vx; ball.vz = tb.vz;
+          ball.shotBy = tb.shotBy; ball.bounces = tb.bounces || 0;
+          ball.afterGlass = !!tb.afterGlass; ball.serveShot = !!tb.serveShot;
           if (Math.abs((ball.vy || 0) - (tb.vy || 0)) > 3) ball.vy = tb.vy;
           ball.live = tb.live;
           ballMesh.position.set(ball.x, ball.y, ball.z);
@@ -13364,30 +13702,12 @@
         posePlayer(rival, dt, time);
         posePlayer(rival2, dt, time);
         if (state === 'present') { cineFrame(dt, true, true); return; }
-        var cx = you.x * 0.38 + ball.x * 0.1;
+        var cx = clamp(you.x * 0.62 + ball.x * 0.28, -3.1, 3.1);
         camera.position.x += (cx - camera.position.x) * Math.min(dt * 3.2, 1);
-        camera.position.y += (7.25 - camera.position.y) * Math.min(dt * 3.2, 1);
-        camera.position.z += (14.35 - camera.position.z) * Math.min(dt * 3.2, 1);
-        camera.lookAt(ball.x * 0.25, 0.32, -0.95);
-        trailIdx = (trailIdx + 1) % trail.length;
-        var tr = trail[trailIdx];
-        tr.x = ballMesh.position.x; tr.y = ballMesh.position.y; tr.z = ballMesh.position.z;
-        for (var i = 0; i < trail.length; i++) {
-          var age = (trailIdx - i + trail.length) % trail.length;
-          var tt = trail[i];
-          tt.spr.position.set(tt.x, tt.y, tt.z);
-          var sc = Math.max(0.3 - age * 0.016, 0.02);
-          tt.spr.scale.set(sc, sc, 1);
-          tt.spr.material.opacity = ball.live ? Math.max(0.34 - age * 0.024, 0) : 0;
-        }
-        for (var j = 0; j < parts.length; j++) {
-          var pt = parts[j];
-          if (pt.life <= 0) { pt.spr.material.opacity = 0; continue; }
-          pt.life -= dt;
-          pt.spr.position.x += pt.vx * dt; pt.spr.position.y += pt.vy * dt; pt.spr.position.z += pt.vz * dt;
-          pt.vy -= 5 * dt;
-          pt.spr.material.opacity = Math.min(pt.life * 1.6, 0.85);
-        }
+        camera.position.y += (8.4 - camera.position.y) * Math.min(dt * 3.2, 1);
+        camera.position.z += (15.6 - camera.position.z) * Math.min(dt * 3.2, 1);
+        camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.2, 0.2);
+        updateBallFx(dt);
       }
       function netTick(dt) {
         if (NET.lobby) {
@@ -13423,7 +13743,7 @@
         var h = canvas.clientHeight || 600;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
-        camera.fov = camera.aspect < 0.8 ? 56 : (camera.aspect < 1.25 ? 48 : 41);
+        camera.fov = camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 46); // v5.2.0 full-screen court
         camera.updateProjectionMatrix();
         if (typeof state !== 'undefined' && state === 'custom') updateCustomFrame();
       }
