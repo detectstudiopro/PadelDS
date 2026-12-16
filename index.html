@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
-    <link rel="manifest" href="manifest.webmanifest?v=5.2.2" />
-    <title>PadelDS v5.2.2 · Joc Arcade</title>
+    <link rel="manifest" href="manifest.webmanifest?v=5.3.0" />
+    <title>PadelDS v5.3.0 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -251,6 +251,17 @@
         text-shadow: 0 2px 8px rgba(0,0,0,.8);
       }
 
+      .break-ui{position:absolute;inset:0;display:none;pointer-events:none;z-index:30}
+      .break-ui.show{display:block}
+      .break-top{position:absolute;top:calc(var(--hud-top,8px) + 114px);left:56px;background:rgba(4,18,46,.88);border:1px solid rgba(255,255,255,.25);border-left:5px solid var(--yellow);border-radius:8px;padding:7px 12px;text-align:left;color:#fff;width:min(380px,calc(100vw - 124px))}
+      .break-top b{display:block;font-size:clamp(.92rem,3vw,1.15rem);letter-spacing:.1em;text-transform:uppercase}
+      .break-top span{color:var(--yellow);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
+      .break-clock{font-variant-numeric:tabular-nums}
+      .break-bar{height:5px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:8px;overflow:hidden}
+      .break-bar i{display:block;height:100%;background:var(--yellow);width:0}
+      #btnSkipBreak{position:absolute;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:auto;background:rgba(4,18,46,.92);color:#fff;border:2px solid var(--yellow);border-radius:999px;padding:14px 22px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+      body.breaking .actions{display:none !important}
+      .break-fade{position:absolute;inset:0;background:#04122e;opacity:0;pointer-events:none}
       .replay-tag {
         position: absolute; left: 10px; bottom: 12px;
         display: none; align-items: center; gap: 8px;
@@ -1305,7 +1316,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.2.2</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.3.0</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1342,6 +1353,7 @@
 
         <div class="banner" id="banner"><span class="big" id="bannerBig"></span><span class="sub" id="bannerSub"></span></div>
         <div class="commentary" id="commentary" aria-live="polite"><span class="live-tag" data-i18n="liveTag">Directe</span><span class="comm-text" id="commText"></span></div>
+        <div class="break-ui" id="breakUI"><div class="break-fade" id="breakFade"></div><div class="break-top"><b id="breakTitle">Descans</b><span id="breakCaption"></span> <span class="break-clock" id="breakClock"></span><div class="break-bar"><i id="breakBar"></i></div></div><button type="button" id="btnSkipBreak">Salta el descans ⏭</button></div>
         <div class="replay-tag" id="replayTag"><span class="rec"></span><span data-i18n="replay">Repetició · Càmera lenta</span><span id="replayInfo"></span></div>
 
         <!-- Language switcher inside the game: this compact pill shows
@@ -1357,7 +1369,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.2.2</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.3.0</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1438,7 +1450,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.2.2</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.3.0</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1448,7 +1460,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.3.0</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1469,7 +1481,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.3.0</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1493,7 +1505,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.2.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.3.0</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1511,7 +1523,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.2.2</p>
+          <p class="kick">PadelDS · v5.3.0</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1522,7 +1534,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.2.2</p>
+          <p class="kick">PadelDS · v5.3.0</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1536,7 +1548,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.2.2</p>
+          <p class="kick">PadelDS · v5.3.0</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1547,7 +1559,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.2.2</p>
+          <p class="kick">PadelDS · v5.3.0</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1569,7 +1581,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.2.2</p>
+          <p class="kick">PadelDS · v5.3.0</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1589,7 +1601,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.2.2</p>
+          <p class="kick">PadelDS · v5.3.0</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1599,7 +1611,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.2.2</p>
+          <p class="kick">PadelDS · v5.3.0</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1815,7 +1827,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.2.2</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.3.0</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -1981,8 +1993,8 @@
       var LANGS = {
         ca: {
           liveTag: 'Directe', voiceLabel: 'Parella de locutors', voice_random: 'Aleatori', langLabel: 'Idioma',
-          voice_mEnergy: 'Roger · enèrgic', voice_mCalm: 'Roger · tranquil',
-          voice_fEnergy: 'Eli · enèrgica', voice_fCalm: 'Eli · tranquil·la', voice_off: 'Sense locutors',
+          voice_mEnergy: 'Joan · enèrgic', voice_mCalm: 'Joan · tranquil',
+          voice_fEnergy: 'Núria · enèrgica', voice_fCalm: 'Núria · tranquil·la', voice_off: 'Sense locutors',
           voiceSample: 'Hola, benvinguts a la pista central. Comença el partit, i us l\'explicaré punt a punt, amb tota l\'emoció fins al final.',
           voiceAdapted: 'to adaptat',
           voiceFallbackMale: 'En aquest dispositiu no hi ha una veu masculina en català. Faig servir la veu disponible amb el to adaptat.',
@@ -1991,7 +2003,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.2.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v5.3.0', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -2037,14 +2049,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.2.2', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.3.0', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.2.2', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.3.0', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2189,7 +2201,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.2.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v5.3.0', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2235,14 +2247,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.2.2', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.3.0', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.2.2', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.3.0', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2386,7 +2398,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.2.2', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v5.3.0', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2432,14 +2444,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.2.2', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.3.0', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.2.2', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.3.0', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -3722,7 +3734,10 @@
         // v5.1.3: the Catalan umpire clip is Roger's voice; in a
         // two-women match he would be a third commentator appearing
         // from nowhere, so there the call is subtitle-only.
-        if (lang === 'ca' && typeof duoCombo !== 'undefined' && duoCombo === 'ff') return;
+        // v5.3.0: same with Joan + Núria -- Roger only umpires the
+        // Roger + Jordi pair he belongs to.
+        if (lang === 'ca' && typeof duoCombo !== 'undefined' &&
+            (duoCombo === 'ff' || duoCombo === 'mf')) return;
         playSfxClip('assets/voices/juez/' + id + '.mp3', 0.8, 0, 1, 0);
       }
       function judgeCall(kind) {
@@ -3839,9 +3854,12 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '5.2.2';
-      // v4.0.0 real commentator voices (ElevenLabs): Roger + Eli in
-      // Catalan, Bernardo + Eli in Spanish, George + Eli in English.
+      var APP_VERSION = '5.3.0';
+      // v4.0.0 real commentator voices (ElevenLabs): Bernardo + Eli
+      // in Spanish, George + Eli in English. v5.3.0 Catalan: the mixed
+      // pair is Joan Ferrer + Núria (Catalan-native, no Spanish
+      // accent); the manual two-men pair stays Roger + Jordi. The ca
+      // entry below is the two-men pair's lead voice (Roger).
       var VOICE_MODELS = {
         ca: { m: { id: 'roger', model: 'Roger' }, f: { id: 'eli', model: 'Eli' } },
         es: { m: { id: 'bernardo', model: 'Bernardo' }, f: { id: 'eli', model: 'Eli' } },
@@ -3876,9 +3894,17 @@
       } catch (e) { /* session only */ }
       function duoPairLabel(combo) {
         var models = VOICE_MODELS[lang] || VOICE_MODELS.ca;
+        if (lang === 'ca' && combo === 'mf') return 'Joan + Núria';
         if (combo === 'mm') return models.m.model + ' + Jordi';
         // never 'Eli + Eli': an ff combo is not offered (v5.1.5)
         return models.m.model + ' + ' + models.f.model; // mf
+      }
+      // v5.3.0: Catalan mixed pair = Joan + Núria. Effective combo is
+      // the locked match duo (duoCombo), never a mid-match selector
+      // change; the sample button passes its combo explicitly.
+      function caMixedDuo(combo) {
+        var c = combo || (typeof duoCombo !== 'undefined' ? duoCombo : 'mf');
+        return lang === 'ca' && c === 'mf';
       }
       var voiceManifest = null;
       try {
@@ -3886,10 +3912,12 @@
           .then(function (m) { voiceManifest = m; }).catch(function () { /* subtitles still work */ });
       } catch (e) { /* no fetch: subtitles still work */ }
 
-      function commentatorSpriteName(gender) {
+      function commentatorSpriteName(gender, combo) {
         var prof = VOICE_PROFILES[voiceProfile];
         if (!prof) return null;
-        var v = (VOICE_MODELS[lang] || VOICE_MODELS.ca)[gender || prof.gender];
+        var g = gender || prof.gender;
+        if (caMixedDuo(combo)) return g === 'f' ? 'ca-nuria' : 'ca-joan';
+        var v = (VOICE_MODELS[lang] || VOICE_MODELS.ca)[g];
         return lang + '-' + v.id;
       }
       // Player-name clips (all 28 players + every real pair) recorded
@@ -3898,6 +3926,7 @@
         if (lang !== 'ca' && lang !== 'es') return null;
         var prof = VOICE_PROFILES[voiceProfile];
         var g = gender || (prof ? prof.gender : 'm');
+        if (caMixedDuo()) return 'nombres-ca-' + (g === 'f' ? 'nuria' : 'joan');
         var v = VOICE_MODELS[lang][g];
         return 'nombres-' + lang + '-' + v.id;
       }
@@ -3932,13 +3961,13 @@
             (state === 'serve' || state === 'rally' || state === 'point' ||
              state === 'replay') && !pickDuo._allowLive) return;
         // v5.1.2: chosen pair, or a random draw when 'random'
-        // v5.1.3: in Catalan the random draw is Roger + Jordi, the
-        // two Catalan voices -- Eli's Catalan carries a Spanish
-        // accent, which Albert flagged. Eli-ca only speaks when he
-        // explicitly picks a pair with her in the selector.
+        // v5.3.0: in Catalan the random draw is Joan + Núria, the
+        // Catalan-native mixed pair (Eli's Catalan carried a Spanish
+        // accent, which Albert flagged). Roger + Jordi stays as the
+        // manual two-men option in the selector.
         duoCombo = (duoChoice === 'mf' || duoChoice === 'mm')
           ? duoChoice
-          : (lang === 'ca' ? 'mm'
+          : (lang === 'ca' ? 'mf'
              : ['mm', 'mf'][Math.floor(Math.random() * 2)]);
         duoTurn = Math.floor(Math.random() * 2);
         duoLeadGender = duoCombo === 'ff' ? 'f' : 'm';
@@ -3948,20 +3977,23 @@
         duoDialogueBag = []; duoDialogueUsed = {}; duoReplicaBags = {};
         commBags = {}; commLastVariant = {};
         if (lang === 'ca' || lang === 'es') {
-          loadVoiceSprite('dialogos-' + lang);
-          loadVoiceSprite('dialogos3-' + lang);
-          loadVoiceSprite('dialogos4-' + lang);
-          loadVoiceSprite('dialogos5-' + lang);
-          loadVoiceSprite('dialogos6-' + lang);
-          loadVoiceSprite('dialogos7-' + lang);
-          loadVoiceSprite('dialogos8-' + lang);
-          loadVoiceSprite('dialogos9-' + lang);
-          loadVoiceSprite('dialogos10-' + lang);
-          loadVoiceSprite('dialogos11-' + lang);
-          loadVoiceSprite('dialogos12-' + lang); // mocking replies after jokes
-          loadVoiceSprite('dialogos13-' + lang); // three-line dialogues
-          loadVoiceSprite('sedes-' + lang); // venue presentation
-          if (duoCombo === 'mf') loadVoiceSprite('dialogos1-' + lang);
+          // v5.3.0: Joan + Núria dialogues live in *-ca-jn sprites;
+          // the mm/ff banks keep their original sprites untouched.
+          var jn = caMixedDuo() ? '-jn' : '';
+          loadVoiceSprite('dialogos-' + lang + jn);
+          loadVoiceSprite('dialogos3-' + lang + jn);
+          loadVoiceSprite('dialogos4-' + lang + jn);
+          loadVoiceSprite('dialogos5-' + lang + jn);
+          loadVoiceSprite('dialogos6-' + lang + jn);
+          loadVoiceSprite('dialogos7-' + lang + jn);
+          loadVoiceSprite('dialogos8-' + lang + jn);
+          loadVoiceSprite('dialogos9-' + lang + jn);
+          loadVoiceSprite('dialogos10-' + lang + jn);
+          loadVoiceSprite('dialogos11-' + lang + jn);
+          loadVoiceSprite('dialogos12-' + lang + jn); // mocking replies after jokes
+          loadVoiceSprite('dialogos13-' + lang + jn); // three-line dialogues
+          loadVoiceSprite(caMixedDuo() ? 'sedes-ca-joan' : 'sedes-' + lang); // venue presentation
+          if (duoCombo === 'mf') loadVoiceSprite('dialogos1-' + lang + jn);
           loadVoiceSprite(nombresSpriteName('m'));
           loadVoiceSprite(nombresSpriteName('f'));
         }
@@ -3998,12 +4030,25 @@
           return entry.promise;
         }
         var base = 'assets/voices/' + name;
+        // v5.3.0: the Joan + Núria sprites (and the rebuilt
+        // dialogos3-ca) ship as base64 text (<name>.b64.txt) because
+        // the deploy connector only pushes UTF-8 files, same trick as
+        // the player GLBs. Decoded here to the same MP3 bytes.
+        var b64 = /^(ca-(joan|nuria)|nombres-ca-(joan|nuria)|sedes-ca-joan|dialogos\d*-ca-jn|dialogos3-ca)$/.test(name);
         entry.promise = Promise.all([
           fetch(base + '.json?v=' + APP_VERSION).then(function (r) {
             if (!r.ok) throw new Error('offsets ' + r.status);
             return r.json();
           }),
-          fetch(base + '.mp3?v=' + APP_VERSION).then(function (r) {
+          b64 ? fetch(base + '.b64.txt?v=' + APP_VERSION).then(function (r) {
+            if (!r.ok) throw new Error('sprite ' + r.status);
+            return r.text();
+          }).then(function (txt) {
+            var bin = atob(txt.replace(/\s+/g, ''));
+            var bytes = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes.buffer;
+          }) : fetch(base + '.mp3?v=' + APP_VERSION).then(function (r) {
             if (!r.ok) throw new Error('sprite ' + r.status);
             return r.arrayBuffer();
           })
@@ -4433,13 +4478,13 @@
         var combo = (duoChoice === 'mf' || duoChoice === 'mm')
           ? duoChoice : duoCombo;
         var lead = 'm';
-        var clips = [{ s: commentatorSpriteName(lead), c: 'sample',
+        var clips = [{ s: commentatorSpriteName(lead, combo), c: 'sample',
           txt: duoPairLabel(combo) + ' · ' + sample }];
         if (combo === 'mf') {
-          clips.push({ s: commentatorSpriteName('f'), c: 'sample',
+          clips.push({ s: commentatorSpriteName('f', combo), c: 'sample',
             txt: duoPairLabel(combo) + ' · ' + sample });
         }
-        playVoiceClips(clips, true, 0, true, sample, commentatorSpriteName(lead));
+        playVoiceClips(clips, true, 0, true, sample, commentatorSpriteName(lead, combo));
       }
       var commTimer = null, lastCommAt = 0, lastCommKey = '';
       // Broadcast phrases, written to be spoken: complete little sentences
@@ -4450,7 +4495,7 @@
           welcome: [
             'Benvinguts a la pista central. {you}, contra {rival}. Que comenci l\'espectacle!',
             'Ambient de gala a la pista central: {you}, davant de {rival}. Això promet!',
-            'Ja hi som. {you} contra {rival}, i la pista plena fins a la bandera.'
+            'Ja hi som. {you} contra {rival}, i la pista plena de gom a gom.'
           ],
           serveYou: [
             'Al servei, {name}. Tothom pendent de la primera pilota.',
@@ -4458,14 +4503,14 @@
             'És el torn de {name} al servei. A veure com l\'obre.'
           ],
           serveRival: [
-            'Al servei, {name}. Cal estar molt atent a la resta.',
+            'Al servei, {name}. Cal estar molt atent a la restada.',
             'Serveix {name}. Ull viu, que ve forta.',
             'Torn de servei per a {name}. Preparats per restar.'
           ],
           fault: [
             'Falta. No ha entrat, i ara ve el segon servei.',
             'Se li escapa el servei. Segona oportunitat.',
-            'Falta clara. Respira, i a per el segon.'
+            'Falta clara. Respira, i a pel segon.'
           ],
           let: [
             'Let. Toca la xarxa, però entra, així que es repeteix el servei.',
@@ -4739,15 +4784,15 @@
       var DIALOGUES1 = {"ca": [["Bona nit! Quina pista, quina afició! Com ho veus?", "Espectacular! Avui tindrem un partit de traca!"], ["Estan jugant molt pel centre, oi?", "Sí, i quan obren l'angle, fan molt de mal!"], ["Has vist això?! Quin puntàs!", "Increïble! La grada encara està dempeus!"], ["Aquesta bola... era dins o fora?", "Jo la veig dins, però l'àrbitre mana!"], ["Se'ls nota cansats, les cames pesen.", "Doncs encara corren com si res!"], ["Escolta la grada, quina festa!", "Això empeny qualsevol parella!"], ["Tie-break! Nervis d'acer, eh?", "Cada bola val or, ara sí!"], ["Qui ho havia de dir, quina remuntada!", "No donis mai una parella per morta!"], ["Quin servei més fi, sempre al vidre.", "I el segon, encara més valent!"], ["Quina safata, cau morta al racó!", "De manual, per ensenyar a les escoles!"], ["Quina víbora! No hi arriba ningú!", "Endimoniada, quin efecte més dolent!"], ["Això s'acaba, quin espectacle!", "Gràcies a tothom, fins al pròxim partit!"]], "es": [["¡Buenas noches! ¡Qué pista y qué afición! ¿Cómo lo ves?", "¡Espectacular! ¡Hoy tendremos un partidazo!"], ["Están jugando mucho por el centro, ¿verdad?", "¡Sí, y cuando abren el ángulo hacen mucho daño!"], ["¿¡Has visto eso?! ¡Qué puntazo!", "¡Increíble! ¡La grada sigue de pie!"], ["Esa bola... ¿era dentro o fuera?", "Yo la veo dentro, ¡pero manda el árbitro!"], ["Se les nota cansados, las piernas pesan.", "¡Pues aún corren como si nada!"], ["¡Escucha la grada, qué fiesta!", "¡Esto empuja a cualquier pareja!"], ["¡Tie-break! Nervios de acero, ¿eh?", "¡Cada bola vale oro, ahora sí!"], ["¡Quién lo iba a decir, qué remontada!", "¡Nunca des a una pareja por muerta!"], ["Qué saque más fino, siempre al cristal.", "¡Y el segundo, aún más valiente!"], ["¡Qué bandeja, cae muerta en el rincón!", "¡De manual, para enseñar en las escuelas!"], ["¡Qué víbora! ¡No llega nadie!", "¡Endemoniada, qué efecto más venenoso!"], ["Esto se acaba, ¡qué espectáculo!", "¡Gracias a todos, hasta el próximo partido!"]]};
       // v4.0.3: dialogos3 + dialogos4 banks (36 each, same
       // mm / ff / mf cycle), subtitles without emotion tags.
-      var DIALOGUES3 = {"ca": [["Recordes aquell punt de l'any passat?", "Com oblidar-lo, va ser màgic!"], ["Aquesta bola tenia GPS, eh?", "I amb destinació al racó!"], ["Barcelona sempre respon, oi?", "El Palau Sant Jordi és únic!"], ["Roma i el Foro Itàlico, quin escenari.", "Història pura del pàdel!"], ["París, Roland Garros, quina joia.", "Aquí cada punt pesa doble."], ["Aquesta rivalitat ja és clàssica.", "I mai decepciona, mai!"], ["Aquesta jove promesa espanta!", "El futur ja és aquí!"], ["La veterana mana amb la mirada.", "Quin respecte imposa!"], ["Mira els nens de la grada!", "Futurs campions, segur!"], ["Quina calor fa avui, eh?", "La bola corre el doble."], ["El vent mou la bola, compte.", "Doncs la controlen de meravella!"], ["Pista lenta, punts llargs.", "Aquí guanya la paciència!"], ["Pista ràpida, tot vola!", "Reflexos o res, amic."], ["Boles gastades, joc més lent.", "Ara veurem més defensa!"], ["Quina pala més potent porta!", "El carboni fa la seva feina."], ["Canvi de sabatilles, relliscava.", "Bona decisió, seguretat total!"], ["El fisio treballa a la banqueta.", "Esperem que torni sencer."], ["Cap fred, clau en aquests punts.", "La ment també juga!"], ["Remuntades així fan història!", "De zero a herois!"], ["Bola de partit, silenci total.", "No respira ni la grada..."], ["Punt d'or, tot o res!", "Quin coratge el d'aquest punt!"], ["Super tie-break, deu punts de foc.", "Aquí no hi ha marge!"], ["Servei al cos, bona idea.", "Li treu tot l'angle!"], ["Quin resto més agressiu!", "Li ha robat la xarxa!"], ["Globus defensiu, a respirar.", "I recupera la posició!"], ["Contraatac fulminant!", "De defensa a atac en un segon!"], ["Defensa de vidre impecable.", "Sembla que hi visqui!"], ["Sortida de paret espectacular!", "L'ha tret de la màniga!"], ["Un altre per tres!", "Avui no perdona ni una!"], ["Dormilona amb molta intenció...", "I entra, quina picardia!"], ["Copet als peus, perfecte!", "No pot aixecar-la, impossible."], ["Baixada amb efecte, brutal!", "La bola s'escapa sola!"], ["Víbora al racó, letal!", "Aquesta no té resposta."], ["Safata profunda, molt ben pensada.", "Control absolut del punt!"], ["Remat pla, sense pietat!", "Ha passat com un míssil!"], ["Quina comunicació de parella!", "Es parlen cada bola, així sí!"]], "es": [["¿Recuerdas aquel punto del año pasado?", "¡Cómo olvidarlo, fue mágico!"], ["Esa bola llevaba GPS, ¿eh?", "¡Y destino a la esquina!"], ["Barcelona siempre responde, ¿eh?", "¡El Palau Sant Jordi es único!"], ["Roma y el Foro Itálico, qué escenario.", "¡Historia pura del pádel!"], ["París, Roland Garros, qué joya.", "Aquí cada punto pesa doble."], ["Esta rivalidad ya es clásica.", "¡Y nunca decepciona, nunca!"], ["¡Esta joven promesa asusta!", "¡El futuro ya está aquí!"], ["La veterana manda con la mirada.", "¡Qué respeto impone!"], ["¡Mira los niños de la grada!", "¡Futuros campeones, seguro!"], ["Qué calor hace hoy, ¿eh?", "La bola corre el doble."], ["El viento mueve la bola, ojo.", "¡Pues la controlan de maravilla!"], ["Pista lenta, puntos largos.", "¡Aquí gana la paciencia!"], ["¡Pista rápida, todo vuela!", "Reflejos o nada, amigo."], ["Bolas gastadas, juego más lento.", "¡Ahora veremos más defensa!"], ["¡Qué pala más potente lleva!", "El carbono hace su trabajo."], ["Cambio de zapatillas, resbalaba.", "¡Buena decisión, seguridad total!"], ["El fisio trabaja en el banquillo.", "Esperemos que vuelva entero."], ["Cabeza fría, clave en estos puntos.", "¡La mente también juega!"], ["¡Remontadas así hacen historia!", "¡De cero a héroes!"], ["Bola de partido, silencio total.", "No respira ni la grada..."], ["¡Punto de oro, todo o nada!", "¡Qué coraje el de este punto!"], ["Super tie-break, diez puntos de fuego.", "¡Aquí no hay margen!"], ["Saque al cuerpo, buena idea.", "¡Le quita todo el ángulo!"], ["¡Qué resto más agresivo!", "¡Le ha robado la red!"], ["Globo defensivo, a respirar.", "¡Y recupera la posición!"], ["¡Contraataque fulminante!", "¡De defensa a ataque en un segundo!"], ["Defensa de cristal impecable.", "¡Parece que viva ahí!"], ["¡Salida de pared espectacular!", "¡La ha sacado de la manga!"], ["¡Otro por tres!", "¡Hoy no perdona ni una!"], ["Dormilona con mucha intención...", "¡Y entra, qué picardía!"], ["¡Chiquita a los pies, perfecto!", "No puede levantarla, imposible."], ["¡Bajada con efecto, brutal!", "¡La bola se escapa sola!"], ["¡Víbora a la esquina, letal!", "Esa no tiene respuesta."], ["Bandeja profunda, muy bien pensada.", "¡Control absoluto del punto!"], ["¡Remate plano, sin piedad!", "¡Ha pasado como un misil!"], ["¡Qué comunicación de pareja!", "¡Se hablan cada bola, así sí!"]]};
-      var DIALOGUES4 = {"ca": [["Ja es respira final!", "Concentració màxima, segur."], ["Tant viatge cansa, eh?", "Però cada ciutat enamora!"], ["Cada seu, un plat estrella!", "I la grada ho celebra tot!"], ["Quin fred a la pista avui...", "La bola gairebé no bota."], ["Humitat alta, bola pesada.", "Doncs a treballar cada punt!"], ["La grada canta sense parar!", "Això empeny qualsevol parella!"], ["Entra amb el peu dret...", "Rituals de campió, amic!"], ["Tres bots i servei.", "Sempre igual, sempre concentrat!"], ["El pàdel va néixer a Acapulco!", "I mira fins on ha arribat!"], ["Dotze punts seguits!", "Quina ratxa!"], ["Pala nova, sensacions noves!", "A veure si li dona control."], ["El grip nou es nota, oi?", "Ni una bola se li escapa!"], ["Escalfament seriós.", "Surt a pista ja endollat!"], ["Instruccions clares a banqueta.", "Ho té claríssim!"], ["Toalla, aigua i a seguir!", "Trenta segons de respir."], ["Els petits demanen fotos!", "Inspiren molt!"], ["Quantes parelles a la grada!", "El pàdel és cosa de dos!"], ["Silenci, demana l'àrbitre.", "Respecte absolut a la pista."], ["Revisió de vídeo, tensió!", "I la bola era bona!"], ["Temps mort, bona pausa.", "Cal trencar el ritme rival!"], ["Canvi de pala ara.", "Busca més potència, clar!"], ["Es toca el turmell, compte.", "Esperem que no sigui res."], ["Quin retorn de lesió!", "La grada s'aixeca!"], ["Debut en un Major!", "Nervis, però talent sobra."], ["Últim torneig, llegenda...", "Gràcies per tant, campiona!"], ["Germans de parella!", "Es coneixen mirant-se!"], ["Angles impossibles de l'esquerrana.", "Quin avantatge a la xarxa!"], ["Amb aquesta alçada ho tanca tot!", "Globus perfecte o res."], ["Petit però rapidíssim!", "Arriba a totes, impressionant!"], ["Defensa heroica!", "La grada embogeix!"], ["La bola toca la xarxa i cau...", "Dins! Quina sort, quina sort!"], ["Error no forçat, quina llàstima.", "A oblidar-lo i a seguir!"], ["Abraçada de parella, quin moment!", "Aquest punt val or!"], ["L'onada recorre el pavelló!", "Quin ambient més espectacular!"], ["Final anticipada, això.", "Dues parelles de gràcia!"], ["El títol està en joc, senyors!", "Ningú vol marxar d'aquí."]], "es": [["¡¡Ya se respira final!", "Concentración máxima, seguro."], ["Tanto viaje cansa, ¿eh?", "¡Pero cada ciudad enamora!"], ["¡Cada sede, un plato estrella!", "¡Y la grada lo celebra todo!"], ["Qué frío en la pista hoy...", "La bola casi no bota."], ["Humedad alta, bola pesada.", "¡Pues a trabajar cada punto!"], ["¡La grada canta sin parar!", "¡Eso empuja a cualquier pareja!"], ["Entra con el pie derecho...", "¡Rituales de campeón, amigo!"], ["Tres botes y saque.", "¡Siempre igual, siempre concentrado!"], ["¡El pádel nació en Acapulco!", "¡Y mira hasta dónde ha llegado!"], ["¡¡Doce puntos seguidos!", "¡¡Qué racha!"], ["¡Pala nueva, sensaciones nuevas!", "A ver si le da control."], ["El grip nuevo se nota, ¿eh?", "¡Ni una bola se le escapa!"], ["Calentamiento serio.", "¡Sale a pista ya enchufado!"], ["Instrucciones claras en banquillo.", "¡¡Lo tiene clarísimo!"], ["¡Toalla, agua y a seguir!", "Treinta segundos de respiro."], ["¡¡Los pequeños piden fotos!", "¡¡Inspiran mucho!"], ["¡Cuántas parejas en la grada!", "¡El pádel es cosa de dos!"], ["Silencio, pide el árbitro.", "Respeto absoluto en la pista."], ["Revisión de vídeo, ¡tensión!", "¡Y la bola era buena!"], ["Tiempo muerto, buena pausa.", "¡Hay que romper el ritmo rival!"], ["Cambio de pala ahora.", "¡Busca más potencia, claro!"], ["Se toca el tobillo, cuidado.", "Esperemos que no sea nada."], ["¡¡Qué regreso de lesión!", "¡¡La grada se levanta!"], ["¡¡Debut en un Major!", "Nervios, pero talento sobra."], ["Último torneo, leyenda...", "¡Gracias por tanto, campeona!"], ["¡¡Hermanos de pareja!", "¡¡Se conocen mirándose!"], ["Ángulos imposibles de la zurda.", "¡Qué ventaja en la red!"], ["¡¡Con esa altura lo cierra todo!", "Globo perfecto o nada."], ["¡Pequeño pero rapidísimo!", "¡Llega a todas, impresionante!"], ["¡¡Defensa heroica!", "¡¡La grada enloquece!"], ["La bola toca la red y cae...", "¡Dentro! ¡Qué suerte, qué suerte!"], ["Error no forzado, qué lástima.", "¡A olvidarlo y a seguir!"], ["¡Abrazo de pareja, qué momento!", "¡Este punto vale oro!"], ["¡La ola recorre el pabellón!", "¡Qué ambiente más espectacular!"], ["Final anticipada, esto.", "¡¡Dos parejas de gracia!"], ["¡El título está en juego, señores!", "Nadie quiere marcharse de aquí."]]};
+      var DIALOGUES3 = {"ca": [["Recordes aquell punt de l'any passat?", "Com oblidar-lo, va ser màgic!"], ["Aquesta bola tenia GPS, eh?", "I amb destinació al racó!"], ["Barcelona sempre respon, oi?", "El Palau Sant Jordi és únic!"], ["Roma i el Foro Itàlico, quin escenari.", "Història pura del pàdel!"], ["París, Roland Garros, quina joia.", "Aquí cada punt pesa doble."], ["Aquesta rivalitat ja és clàssica.", "I sempre ens dona espectacle!"], ["Aquesta jove promesa espanta!", "El futur ja és aquí!"], ["La veterana mana amb la mirada.", "Quin respecte imposa!"], ["Mira els nens de la grada!", "Futurs campions, segur!"], ["Quina calor fa avui, eh?", "La bola corre el doble."], ["El vent mou la bola, compte.", "Doncs la controlen de meravella!"], ["Pista lenta, punts llargs.", "Aquí guanya la paciència!"], ["Pista ràpida, tot vola!", "Reflexos o res, amic."], ["Boles gastades, joc més lent.", "Ara veurem més defensa!"], ["Quina pala més potent porta!", "El carboni fa la seva feina."], ["Canvi de sabatilles, relliscava.", "Bona decisió, seguretat total!"], ["El fisio treballa a la banqueta.", "Esperem que torni sencer."], ["Cap fred, clau en aquests punts.", "La ment també juga!"], ["Remuntades així fan història!", "Han passat de perdre a guanyar!"], ["Bola de partit, silenci total.", "No respira ni la grada..."], ["Punt d'or, tot o res!", "Quin coratge el d'aquest punt!"], ["Super tie-break, deu punts de foc.", "Aquí no hi ha marge!"], ["Servei al cos, bona idea.", "Li treu tot l'angle!"], ["Quina restada més agressiva!", "Li ha robat la xarxa!"], ["Globus defensiu, a respirar.", "I recupera la posició!"], ["Contraatac fulminant!", "De defensa a atac en un segon!"], ["Defensa de vidre impecable.", "Sembla que hi visqui!"], ["Sortida de paret espectacular!", "L'ha tret de la màniga!"], ["Un altre per tres!", "Avui no perdona ni una!"], ["Dormilona amb molta intenció...", "I entra, quina picardia!"], ["Copet als peus, perfecte!", "No pot aixecar-la, impossible."], ["Baixada amb efecte, brutal!", "La bola s'escapa sola!"], ["Víbora al racó, letal!", "Aquesta no té resposta."], ["Safata profunda, molt ben pensada.", "Control absolut del punt!"], ["Remat pla, sense pietat!", "Ha passat com un míssil!"], ["Quina comunicació de parella!", "Es parlen cada bola, així sí!"]], "es": [["¿Recuerdas aquel punto del año pasado?", "¡Cómo olvidarlo, fue mágico!"], ["Esa bola llevaba GPS, ¿eh?", "¡Y destino a la esquina!"], ["Barcelona siempre responde, ¿eh?", "¡El Palau Sant Jordi es único!"], ["Roma y el Foro Itálico, qué escenario.", "¡Historia pura del pádel!"], ["París, Roland Garros, qué joya.", "Aquí cada punto pesa doble."], ["Esta rivalidad ya es clásica.", "¡Y nunca decepciona, nunca!"], ["¡Esta joven promesa asusta!", "¡El futuro ya está aquí!"], ["La veterana manda con la mirada.", "¡Qué respeto impone!"], ["¡Mira los niños de la grada!", "¡Futuros campeones, seguro!"], ["Qué calor hace hoy, ¿eh?", "La bola corre el doble."], ["El viento mueve la bola, ojo.", "¡Pues la controlan de maravilla!"], ["Pista lenta, puntos largos.", "¡Aquí gana la paciencia!"], ["¡Pista rápida, todo vuela!", "Reflejos o nada, amigo."], ["Bolas gastadas, juego más lento.", "¡Ahora veremos más defensa!"], ["¡Qué pala más potente lleva!", "El carbono hace su trabajo."], ["Cambio de zapatillas, resbalaba.", "¡Buena decisión, seguridad total!"], ["El fisio trabaja en el banquillo.", "Esperemos que vuelva entero."], ["Cabeza fría, clave en estos puntos.", "¡La mente también juega!"], ["¡Remontadas así hacen historia!", "¡De cero a héroes!"], ["Bola de partido, silencio total.", "No respira ni la grada..."], ["¡Punto de oro, todo o nada!", "¡Qué coraje el de este punto!"], ["Super tie-break, diez puntos de fuego.", "¡Aquí no hay margen!"], ["Saque al cuerpo, buena idea.", "¡Le quita todo el ángulo!"], ["¡Qué resto más agresivo!", "¡Le ha robado la red!"], ["Globo defensivo, a respirar.", "¡Y recupera la posición!"], ["¡Contraataque fulminante!", "¡De defensa a ataque en un segundo!"], ["Defensa de cristal impecable.", "¡Parece que viva ahí!"], ["¡Salida de pared espectacular!", "¡La ha sacado de la manga!"], ["¡Otro por tres!", "¡Hoy no perdona ni una!"], ["Dormilona con mucha intención...", "¡Y entra, qué picardía!"], ["¡Chiquita a los pies, perfecto!", "No puede levantarla, imposible."], ["¡Bajada con efecto, brutal!", "¡La bola se escapa sola!"], ["¡Víbora a la esquina, letal!", "Esa no tiene respuesta."], ["Bandeja profunda, muy bien pensada.", "¡Control absoluto del punto!"], ["¡Remate plano, sin piedad!", "¡Ha pasado como un misil!"], ["¡Qué comunicación de pareja!", "¡Se hablan cada bola, así sí!"]]};
+      var DIALOGUES4 = {"ca": [["Ja es respira final!", "Concentració màxima, segur."], ["Tant viatge cansa, eh?", "Però cada ciutat enamora!"], ["Cada seu, un plat estrella!", "I la grada ho celebra tot!"], ["Quin fred a la pista avui...", "La bola gairebé no bota."], ["Humitat alta, bola pesada.", "Doncs a treballar cada punt!"], ["La grada canta sense parar!", "Això empeny qualsevol parella!"], ["Entra amb el peu dret...", "Rituals de campió, amic!"], ["Tres bots i servei.", "Sempre igual, sempre concentrat!"], ["El pàdel va néixer a Acapulco!", "I mira fins on ha arribat!"], ["Dotze punts seguits!", "Quina ratxa!"], ["Pala nova, sensacions noves!", "A veure si li dona control."], ["El grip nou es nota, oi?", "Ni una bola se li escapa!"], ["Escalfament seriós.", "Surt a pista ja endollat!"], ["Instruccions clares a banqueta.", "Ho té claríssim!"], ["Tovallola, aigua i a seguir!", "Trenta segons de respir."], ["Els petits demanen fotos!", "Inspiren molt!"], ["Quantes parelles a la grada!", "El pàdel és cosa de dos!"], ["Silenci, demana l'àrbitre.", "Respecte absolut a la pista."], ["Revisió de vídeo, tensió!", "I la bola era bona!"], ["Temps mort, bona pausa.", "Cal trencar el ritme rival!"], ["Canvi de pala ara.", "Busca més potència, clar!"], ["Es toca el turmell, compte.", "Esperem que no sigui res."], ["Quin retorn de lesió!", "La grada s'aixeca!"], ["Debut en un Major!", "Nervis, però talent sobra."], ["Últim torneig, llegenda...", "Gràcies per tant, campiona!"], ["Germans de parella!", "Es coneixen mirant-se!"], ["Angles impossibles de l'esquerrana.", "Quin avantatge a la xarxa!"], ["Amb aquesta alçada ho tanca tot!", "Globus perfecte o res."], ["Petit però rapidíssim!", "Arriba a totes, impressionant!"], ["Defensa heroica!", "La grada embogeix!"], ["La bola toca la xarxa i cau...", "Dins! Quina sort, quina sort!"], ["Error no forçat, quina llàstima.", "A oblidar-lo i a seguir!"], ["Abraçada de parella, quin moment!", "Aquest punt val or!"], ["L'onada recorre el pavelló!", "Quin ambient més espectacular!"], ["Final anticipada, això.", "Dues parelles de gràcia!"], ["El títol està en joc, senyors!", "Ningú vol marxar d'aquí."]], "es": [["¡¡Ya se respira final!", "Concentración máxima, seguro."], ["Tanto viaje cansa, ¿eh?", "¡Pero cada ciudad enamora!"], ["¡Cada sede, un plato estrella!", "¡Y la grada lo celebra todo!"], ["Qué frío en la pista hoy...", "La bola casi no bota."], ["Humedad alta, bola pesada.", "¡Pues a trabajar cada punto!"], ["¡La grada canta sin parar!", "¡Eso empuja a cualquier pareja!"], ["Entra con el pie derecho...", "¡Rituales de campeón, amigo!"], ["Tres botes y saque.", "¡Siempre igual, siempre concentrado!"], ["¡El pádel nació en Acapulco!", "¡Y mira hasta dónde ha llegado!"], ["¡¡Doce puntos seguidos!", "¡¡Qué racha!"], ["¡Pala nueva, sensaciones nuevas!", "A ver si le da control."], ["El grip nuevo se nota, ¿eh?", "¡Ni una bola se le escapa!"], ["Calentamiento serio.", "¡Sale a pista ya enchufado!"], ["Instrucciones claras en banquillo.", "¡¡Lo tiene clarísimo!"], ["¡Toalla, agua y a seguir!", "Treinta segundos de respiro."], ["¡¡Los pequeños piden fotos!", "¡¡Inspiran mucho!"], ["¡Cuántas parejas en la grada!", "¡El pádel es cosa de dos!"], ["Silencio, pide el árbitro.", "Respeto absoluto en la pista."], ["Revisión de vídeo, ¡tensión!", "¡Y la bola era buena!"], ["Tiempo muerto, buena pausa.", "¡Hay que romper el ritmo rival!"], ["Cambio de pala ahora.", "¡Busca más potencia, claro!"], ["Se toca el tobillo, cuidado.", "Esperemos que no sea nada."], ["¡¡Qué regreso de lesión!", "¡¡La grada se levanta!"], ["¡¡Debut en un Major!", "Nervios, pero talento sobra."], ["Último torneo, leyenda...", "¡Gracias por tanto, campeona!"], ["¡¡Hermanos de pareja!", "¡¡Se conocen mirándose!"], ["Ángulos imposibles de la zurda.", "¡Qué ventaja en la red!"], ["¡¡Con esa altura lo cierra todo!", "Globo perfecto o nada."], ["¡Pequeño pero rapidísimo!", "¡Llega a todas, impresionante!"], ["¡¡Defensa heroica!", "¡¡La grada enloquece!"], ["La bola toca la red y cae...", "¡Dentro! ¡Qué suerte, qué suerte!"], ["Error no forzado, qué lástima.", "¡A olvidarlo y a seguir!"], ["¡Abrazo de pareja, qué momento!", "¡Este punto vale oro!"], ["¡La ola recorre el pabellón!", "¡Qué ambiente más espectacular!"], ["Final anticipada, esto.", "¡¡Dos parejas de gracia!"], ["¡El título está en juego, señores!", "Nadie quiere marcharse de aquí."]]};
       // v4.0.3: dialogos5 (20) + dialogos6 (6) + dialogos7 (20) +
       // dialogos8 (7) banks, same mm / ff / mf cycle; subtitles
       // without emotion tags. VENUE_INTRO: the 24 venue presentations
       // (sedes-<lang> sprite, Roger ca / Bernardo es) keyed by venue
       // id -> [clip slug, ca subtitle, es subtitle].
       var DIALOGUES5 = {"ca": [["Quina sorpresa aquest resultat!", "Ningú s'ho esperava, ningú!"], ["Regularitat, aquesta és la clau.", "Punt a punt, sense regalar res!"], ["Servei que puja com un ascensor!", "Impossible de restar, això!"], ["Defensa contra la paret, brutal!", "Sembla fàcil i no ho és gens."], ["Canvi de ritme sobtat...", "I la bola queda morta!"], ["Ovació dempeus del públic!", "S'ho han guanyat, i tant!"], ["Parella compacta, sense forats.", "No passa ni l'aire!"], ["Atac decidit a la xarxa!", "I tanca el punt com un mur!"], ["Globus mil·limètric al fons...", "Precisió de cirurgià!"], ["Error rival, punt de regal.", "Cal aprofitar-ho, eh?"], ["Remuntada en aquest set!", "Quina fe hi tenen!"], ["Punt etern, quin desgast...", "I el guanya la paciència!"], ["La xarxa avui somriu a uns...", "I fa plorar els altres!"], ["Boles noves, joc més viu!", "A veure qui s'hi adapta abans."], ["Canvi de costat, a respirar.", "I a tornar-hi amb tot!"], ["L'entrenador fa gestos clars!", "La parella ho entén al vol."], ["Silenci absolut abans del servei...", "I esclata tot el pavelló!"], ["Defensa arran de terra!", "Com l'ha aixecada, mare meva!"], ["Atac al cos, sense espai!", "No ha pogut ni moure la pala."], ["Es parlen cada bola!", "Així es guanyen els partits!"]], "es": [["¡Qué sorpresa este resultado!", "¡Nadie se lo esperaba, nadie!"], ["Regularidad, esa es la clave.", "¡Punto a punto, sin regalar nada!"], ["¡Saque que sube como un ascensor!", "¡Imposible de restar, eso!"], ["¡Defensa contra la pared, brutal!", "Parece fácil y no lo es nada."], ["Cambio de ritmo repentino...", "¡Y la bola queda muerta!"], ["¡Ovación en pie del público!", "¡Se lo han ganado, y tanto!"], ["Pareja compacta, sin agujeros.", "¡No pasa ni el aire!"], ["¡Ataque decidido en la red!", "¡Y cierra el punto como un muro!"], ["Globo milimétrico al fondo...", "¡Precisión de cirujano!"], ["Error rival, punto de regalo.", "Hay que aprovecharlo, ¿eh?"], ["¡Remontada en este set!", "¡Qué fe tienen!"], ["Punto eterno, qué desgaste...", "¡Y lo gana la paciencia!"], ["La red hoy sonríe a unos...", "¡Y hace llorar a los otros!"], ["¡Bolas nuevas, juego más vivo!", "A ver quién se adapta antes."], ["Cambio de lado, a respirar.", "¡Y a volver con todo!"], ["¡El entrenador hace gestos claros!", "La pareja lo entiende al vuelo."], ["Silencio absoluto antes del saque...", "¡Y estalla todo el pabellón!"], ["¡Defensa a ras de suelo!", "¡Cómo la ha levantado, madre mía!"], ["¡Ataque al cuerpo, sin espacio!", "No ha podido ni mover la pala."], ["¡Se hablan cada bola!", "¡Así se ganan los partidos!"]]};
-      var DIALOGUES6 = {"ca": [["Ambient de Finals, senyors!", "Això és el millor del pàdel!"], ["El campionat es decideix avui.", "Quina pressió més bonica!"], ["El públic canta els noms!", "Pels de pell de gallina!"], ["Últim punt, tothom dempeus...", "I campions, campions!"], ["Abraçada final a la xarxa.", "Respecte i espectacle, sempre."], ["Aixequen el trofeu!", "Una nit per recordar!"]], "es": [["¡Ambiente de Finals, señores!", "¡Esto es lo mejor del pádel!"], ["El campeonato se decide hoy.", "¡Qué presión más bonita!"], ["¡El público canta los nombres!", "¡Piel de gallina!"], ["Último punto, todos en pie...", "¡Y campeones, campeones!"], ["Abrazo final en la red.", "Respeto y espectáculo, siempre."], ["¡Levantan el trofeo!", "¡Una noche para recordar!"]]};
+      var DIALOGUES6 = {"ca": [["Ambient de Finals, senyors!", "Això és el millor del pàdel!"], ["El campionat es decideix avui.", "Quina pressió més bonica!"], ["El públic canta els noms!", "Pell de gallina!"], ["Últim punt, tothom dempeus...", "I campions, campions!"], ["Abraçada final a la xarxa.", "Respecte i espectacle, sempre."], ["Aixequen el trofeu!", "Una nit per recordar!"]], "es": [["¡Ambiente de Finals, señores!", "¡Esto es lo mejor del pádel!"], ["El campeonato se decide hoy.", "¡Qué presión más bonita!"], ["¡El público canta los nombres!", "¡Piel de gallina!"], ["Último punto, todos en pie...", "¡Y campeones, campeones!"], ["Abrazo final en la red.", "Respeto y espectáculo, siempre."], ["¡Levantan el trofeo!", "¡Una noche para recordar!"]]};
       var DIALOGUES7 = {"ca": [["Ha sortit per la porta!", "I la torna des de fora!"], ["Contra la paret i dins!", "Això només ho fa un geni."], ["Servei a la xarxa, let.", "Respira, que hi ha segon servei."], ["Doble falta, quin cop dur.", "Cal oblidar-ho de seguida."], ["Punt d'or, tot o res!", "La grada no respira..."], ["Tie-break, nervis d'acer.", "Cada punt és una final!"], ["Bola de set!", "Quina tensió al pavelló!"], ["Bola de partit, silenci.", "I la tanca, campions!"], ["Defensa de vidre impossible!", "Sembla que hi visqui, sí."], ["Baixada de paret brutal!", "La bola s'escapa sola!"], ["Víbora al racó, letal!", "Sense resposta possible."], ["Safata profunda al fons.", "Control absolut, quin domini!"], ["Remat per quatre!", "La bola ni torna, espectacle!"], ["Globus defensiu, a respirar.", "I recupera la xarxa!"], ["Copet als peus, perfecte!", "No la pot aixecar, impossible."], ["Dormilona vora la xarxa...", "I entra, quina picardia!"], ["Contraatac a la xarxa!", "De defensa a atac, fulminant!"], ["Abraçada de parella, quin moment!", "Aquest punt val or!"], ["Tothom dempeus al pavelló!", "Quin ambient, mare meva!"], ["Última bola del partit...", "I s'acaba, quin final!"]], "es": [["¡Ha salido por la puerta!", "¡Y la devuelve desde fuera!"], ["¡Contra la pared y dentro!", "Eso solo lo hace un genio."], ["Saque a la red, let.", "Respira, que hay segundo saque."], ["Doble falta, qué golpe duro.", "Hay que olvidarlo enseguida."], ["¡Punto de oro, todo o nada!", "La grada no respira..."], ["Tie-break, nervios de acero.", "¡Cada punto es una final!"], ["¡Bola de set!", "¡Qué tensión en el pabellón!"], ["Bola de partido, silencio.", "¡Y la cierra, campeones!"], ["¡Defensa de cristal imposible!", "Parece que viva ahí, sí."], ["¡Bajada de pared brutal!", "¡La bola se escapa sola!"], ["¡Víbora a la esquina, letal!", "Sin respuesta posible."], ["Bandeja profunda al fondo.", "¡Control absoluto, qué dominio!"], ["¡Remate por cuatro!", "¡La bola ni vuelve, espectáculo!"], ["Globo defensivo, a respirar.", "¡Y recupera la red!"], ["¡Chiquita a los pies, perfecta!", "No la puede levantar, imposible."], ["Dormilona junto a la red...", "¡Y entra, qué picardía!"], ["¡Contraataque en la red!", "¡De defensa a ataque, fulminante!"], ["¡Abrazo de pareja, qué momento!", "¡Este punto vale oro!"], ["¡Todos en pie en el pabellón!", "¡Qué ambiente, madre mía!"], ["Última bola del partido...", "¡Y se acaba, qué final!"]]};
       var DIALOGUES8 = {"ca": [["Quin circuit el de 2026!", "Vint-i-quatre seus de somni!"], ["La final, a Barcelona!", "El Palau Sant Jordi bull!"], ["Les joves promeses apreten!", "El futur ja truca a la porta."], ["Els veterans no fallen mai.", "Experiència que val or!"], ["Parelles de veritat, com sempre!", "Així és el pàdel professional!"], ["Famílies senceres a la grada!", "El pàdel és de tothom!"], ["Gràcies per venir, afició!", "Ens veiem a la propera seu!"]], "es": [["¡Qué circuito el de 2026!", "¡Veinticuatro sedes de sueño!"], ["¡La final, en Barcelona!", "¡El Palau Sant Jordi hierve!"], ["¡Las jóvenes promesas aprietan!", "El futuro ya llama a la puerta."], ["Los veteranos no fallan nunca.", "¡Experiencia que vale oro!"], ["¡Parejas de verdad, como siempre!", "¡Así es el pádel profesional!"], ["¡Familias enteras en la grada!", "¡El pádel es de todos!"], ["¡Gracias por venir, afición!", "¡Nos vemos en la próxima sede!"]]};
       // v4.0.5: dialogos9 (20) + dialogos10 (20) + dialogos11 (5)
@@ -4767,7 +4812,7 @@
       // a (first commentator) -> b (the other, laughing) -> c
       // (first again, teasing back). Same mm / ff / mf cycle;
       // subtitles without emotion tags.
-      var DIALOGUES13 = {"ca": [["Quin overgrip més nou porta!", "Avui no se li escapa ni la pala!", "Tu el canvies cada any, eh?"], ["Reservar pista aquí és una guerra.", "Pitjor que la final!", "Tu reserves i després no vens, lladre."], ["El grup de WhatsApp treu fum!", "Tres-cents missatges!", "I tu sense respondre, com sempre."], ["La moneda del sorteig decideix.", "Cara, jo guanyo; creu, tu perds.", "Així perds sempre, amic."], ["Munyequera nova, quina elegància!", "Sembla que vagi a un casament!", "Tu, amb la de fa deu anys."], ["Beguda isotònica a la banqueta.", "Jo amb aigua de l'aixeta i prou!", "Per això se't puja el bessó."], ["Quina moqueta blava més bonica!", "Sembla una piscina sense aigua!", "Tu hi nedaries amb pala i tot."], ["El fotògraf no para de disparar.", "Que em tregui guapo, si us plau!", "A tu ni amb filtre, company."], ["Quin escalfament més seriós!", "Jo escalfo només mirant-los!", "Per això et trenques aviat."], ["Porta genollera a cada genoll.", "Dues genolleres, zero excuses!", "Tu portes excuses de sobres, eh?"], ["Obre el tub, quin soroll!", "Psst! Música per a les orelles!", "Tu els obres com xampany."], ["El company és esquerrà, compte.", "Dos revessos al mig, quin caos!", "Tu al mig sempre fas nosa."], ["Doble paret i la torna!", "Coneix la pista, aquesta!", "La teva coneix només la xarxa."], ["Contraparet de manual!", "L'ha tret de la màniga!", "Tu de la màniga treus excuses."], ["Quin rulo més fi!", "Gira com una baldufa!", "Els teus, cap a fora sempre."], ["Ganxo a la reixa, perfecte!", "Ni un pescador!", "Tu pesques només refredats."], ["Bola morta a la xarxa...", "Ha mort de vergonya, pobra!", "Com els teus acudits, oi?"], ["Quins llums LED més potents!", "Fins l'última fila!", "A tu se't veu la calba, company."], ["Protector de pala ben posat.", "Com nova de trinca!", "La teva sembla de la guerra, eh?"], ["Sona l'himne, tothom dempeus!", "Jo el canto fatal, aviso!", "Pitjor: desafines amb ganes."], ["Saps que el pàdel va néixer a Acapulco, el 1969?", "Corcuera i la seva paret famosa!", "Tu encara jugues com el 1969, eh?"], ["Coello és esquerrà, quin avantatge!", "El revés al mig, tot seu!", "Tu amb les dues mans falles igual."], ["Tapia fa màgia amb la pala!", "La bola li obeeix com un gosset!", "A tu la bola ni et saluda, company."], ["Lebrón té caràcter, eh, molt caràcter.", "Quan s'enfada, puja el nivell!", "Tu t'enfades i baixes, al revés."], ["Galán i Chingotto, quina defensa!", "No cau una bola, ni una!", "Les teves cauen totes, sense excepció."], ["Triay i Brea, parella de luxe!", "Des que van juntes, tot finals!", "Tu ni amb parella nova guanyes."], ["Els canvis de parella, quin culebró!", "Cada temporada, parelles noves!", "A tu ningú et vol de parella, eh?"], ["Per tres! I de vegades per quatre!", "La bola surt de la pista volant!", "Les teves surten, però de la xarxa no."], ["A Suècia el pàdel és una febre!", "Pistes per tot arreu, fins i tot amb neu!", "Tu amb fred no surts de casa, oi?"]], "es": [["¡Qué overgrip más nuevo lleva!", "¡Hoy no se le escapa ni la pala!", "Tú lo cambias cada año, ¿eh?"], ["Reservar pista aquí es una guerra.", "¡Peor que la final!", "Tú reservas y luego no vienes, ladrón."], ["¡El grupo de WhatsApp echa humo!", "¡Trescientos mensajes!", "Y tú sin responder, como siempre."], ["La moneda del sorteo decide.", "Cara, yo gano; cruz, tú pierdes.", "Así pierdes siempre, amigo."], ["¡Muñequera nueva, qué elegancia!", "¡Parece que vaya a una boda!", "Tú, con la de hace diez años."], ["Bebida isotónica en el banquillo.", "¡Yo con agua del grifo y listo!", "Por eso se te sube el gemelo."], ["¡Qué moqueta azul más bonita!", "¡Parece una piscina sin agua!", "Tú nadarías con pala y todo."], ["El fotógrafo no para de disparar.", "¡Que me saque guapo, por favor!", "A ti ni con filtro, compañero."], ["¡Qué calentamiento más serio!", "¡Yo caliento solo mirándolos!", "Por eso te rompes pronto."], ["Lleva rodillera en cada rodilla.", "¡Dos rodilleras, cero excusas!", "Tú llevas excusas de sobra, ¿eh?"], ["¡Abre el tubo, qué sonido!", "¡Psst! ¡Música para los oídos!", "Tú los abres como champán."], ["El compañero es zurdo, ojo.", "¡Dos reveses al medio, qué caos!", "Tú en el medio siempre estorbas."], ["¡Doble pared y la devuelve!", "¡Conoce la pista, esa!", "La tuya conoce solo la red."], ["¡Contrapared de manual!", "¡La ha sacado de la manga!", "Tú de la manga sacas excusas."], ["¡Qué rulo más fino!", "¡Gira como una peonza!", "Los tuyos, hacia fuera siempre."], ["¡Gancho a la reja, perfecto!", "¡Ni un pescador!", "Tú pescas solo resfriados."], ["Bola muerta en la red...", "¡Ha muerto de vergüenza, pobre!", "Como tus chistes, ¿verdad?"], ["¡Qué luces LED más potentes!", "¡Hasta la última fila!", "A ti se te ve la calva, compañero."], ["Protector de pala bien puesto.", "¡La pala, como nueva!", "La tuya parece de la guerra, ¿eh?"], ["¡Suena el himno, todos de pie!", "¡Yo lo canto fatal, aviso!", "Peor: desafinas con ganas."], ["¿Sabes que el pádel nació en Acapulco, en 1969?", "¡Corcuera y su pared famosa!", "Tú aún juegas como en 1969, ¿eh?"], ["¡Coello es zurdo, qué ventaja!", "¡El revés al medio, todo suyo!", "Tú con las dos manos fallas igual."], ["¡Tapia hace magia con la pala!", "¡La bola le obedece como un perrito!", "A ti la bola ni te saluda, compañero."], ["Lebrón tiene carácter, eh, mucho carácter.", "¡Cuando se enfada, sube el nivel!", "Tú te enfadas y bajas, al revés."], ["¡Galán y Chingotto, qué defensa!", "¡No cae una bola, ni una!", "Las tuyas caen todas, sin excepción."], ["¡Triay y Brea, pareja de lujo!", "¡Desde que van juntas, todo finales!", "Tú ni con pareja nueva ganas."], ["¡Los cambios de pareja, qué culebrón!", "¡Cada temporada, parejas nuevas!", "A ti nadie te quiere de pareja, ¿eh?"], ["¡Por tres! ¡Y a veces por cuatro!", "¡La bola sale de la pista volando!", "Las tuyas salen, pero de la red no."], ["¡En Suecia el pádel es una fiebre!", "¡Pistas por todas partes, hasta con nieve!", "Tú con frío no sales de casa, ¿eh?"]]};
+      var DIALOGUES13 = {"ca": [["Quin overgrip més nou porta!", "Avui no se li escapa ni la pala!", "Tu el canvies cada any, eh?"], ["Reservar pista aquí és una guerra.", "Pitjor que la final!", "Tu reserves i després no vens, lladre."], ["El grup de WhatsApp treu fum!", "Tres-cents missatges!", "I tu sense respondre, com sempre."], ["La moneda del sorteig decideix.", "Cara, jo guanyo; creu, tu perds.", "Així perds sempre, amic."], ["Munyequera nova, quina elegància!", "Sembla que vagi a un casament!", "Tu, amb la de fa deu anys."], ["Beguda isotònica a la banqueta.", "Jo amb aigua de l'aixeta i prou!", "Per això se't puja el bessó."], ["Quina moqueta blava més bonica!", "Sembla una piscina sense aigua!", "Tu hi nedaries amb pala i tot."], ["El fotògraf no para de disparar.", "Que em tregui guapo, si us plau!", "A tu ni amb filtre, company."], ["Quin escalfament més seriós!", "Jo escalfo només mirant-los!", "Per això et trenques aviat."], ["Porta genollera a cada genoll.", "Dues genolleres, zero excuses!", "Tu portes excuses de sobres, eh?"], ["Obre el tub, quin soroll!", "Psst! Música per a les orelles!", "Tu els obres com xampany."], ["El company és esquerrà, compte.", "Dos revessos al mig, quin caos!", "Tu al mig sempre fas nosa."], ["Doble paret i la torna!", "Coneix la pista, aquesta!", "La teva coneix només la xarxa."], ["Contraparet de manual!", "L'ha tret de la màniga!", "Tu de la màniga treus excuses."], ["Quin rulo més fi!", "Gira com una baldufa!", "Els teus, cap a fora sempre."], ["Ganxo a la reixa, perfecte!", "Ni un pescador!", "Tu pesques només refredats."], ["Bola morta a la xarxa...", "Ha mort de vergonya, pobra!", "Com els teus acudits, oi?"], ["Quines llums LED més potents!", "Fins a l'última fila!", "A tu se't veu la calba, company."], ["Protector de pala ben posat.", "Com nova de trinca!", "La teva sembla de la guerra, eh?"], ["Sona l'himne, tothom dempeus!", "Jo el canto fatal, aviso!", "Pitjor: desafines amb ganes."], ["Saps que el pàdel va néixer a Acapulco, el 1969?", "Corcuera i la seva paret famosa!", "Tu encara jugues com el 1969, eh?"], ["Coello és esquerrà, quin avantatge!", "El revés al mig, tot seu!", "Tu amb les dues mans falles igual."], ["Tapia fa màgia amb la pala!", "La bola li obeeix com un gosset!", "A tu la bola ni et saluda, company."], ["Lebrón té caràcter, eh, molt caràcter.", "Quan s'enfada, puja el nivell!", "Tu t'enfades i baixes, al revés."], ["Galán i Chingotto, quina defensa!", "No cau una bola, ni una!", "Les teves cauen totes, sense excepció."], ["Triay i Brea, parella de luxe!", "Des que van juntes, tot finals!", "Tu ni amb parella nova guanyes."], ["Els canvis de parella, quin culebró!", "Cada temporada, parelles noves!", "A tu ningú et vol de parella, eh?"], ["Per tres! I de vegades per quatre!", "La bola surt de la pista volant!", "Les teves surten, però de la xarxa no."], ["A Suècia el pàdel és una febre!", "Pistes per tot arreu, fins i tot amb neu!", "Tu amb fred no surts de casa, oi?"]], "es": [["¡Qué overgrip más nuevo lleva!", "¡Hoy no se le escapa ni la pala!", "Tú lo cambias cada año, ¿eh?"], ["Reservar pista aquí es una guerra.", "¡Peor que la final!", "Tú reservas y luego no vienes, ladrón."], ["¡El grupo de WhatsApp echa humo!", "¡Trescientos mensajes!", "Y tú sin responder, como siempre."], ["La moneda del sorteo decide.", "Cara, yo gano; cruz, tú pierdes.", "Así pierdes siempre, amigo."], ["¡Muñequera nueva, qué elegancia!", "¡Parece que vaya a una boda!", "Tú, con la de hace diez años."], ["Bebida isotónica en el banquillo.", "¡Yo con agua del grifo y listo!", "Por eso se te sube el gemelo."], ["¡Qué moqueta azul más bonita!", "¡Parece una piscina sin agua!", "Tú nadarías con pala y todo."], ["El fotógrafo no para de disparar.", "¡Que me saque guapo, por favor!", "A ti ni con filtro, compañero."], ["¡Qué calentamiento más serio!", "¡Yo caliento solo mirándolos!", "Por eso te rompes pronto."], ["Lleva rodillera en cada rodilla.", "¡Dos rodilleras, cero excusas!", "Tú llevas excusas de sobra, ¿eh?"], ["¡Abre el tubo, qué sonido!", "¡Psst! ¡Música para los oídos!", "Tú los abres como champán."], ["El compañero es zurdo, ojo.", "¡Dos reveses al medio, qué caos!", "Tú en el medio siempre estorbas."], ["¡Doble pared y la devuelve!", "¡Conoce la pista, esa!", "La tuya conoce solo la red."], ["¡Contrapared de manual!", "¡La ha sacado de la manga!", "Tú de la manga sacas excusas."], ["¡Qué rulo más fino!", "¡Gira como una peonza!", "Los tuyos, hacia fuera siempre."], ["¡Gancho a la reja, perfecto!", "¡Ni un pescador!", "Tú pescas solo resfriados."], ["Bola muerta en la red...", "¡Ha muerto de vergüenza, pobre!", "Como tus chistes, ¿verdad?"], ["¡Qué luces LED más potentes!", "¡Hasta la última fila!", "A ti se te ve la calva, compañero."], ["Protector de pala bien puesto.", "¡La pala, como nueva!", "La tuya parece de la guerra, ¿eh?"], ["¡Suena el himno, todos de pie!", "¡Yo lo canto fatal, aviso!", "Peor: desafinas con ganas."], ["¿Sabes que el pádel nació en Acapulco, en 1969?", "¡Corcuera y su pared famosa!", "Tú aún juegas como en 1969, ¿eh?"], ["¡Coello es zurdo, qué ventaja!", "¡El revés al medio, todo suyo!", "Tú con las dos manos fallas igual."], ["¡Tapia hace magia con la pala!", "¡La bola le obedece como un perrito!", "A ti la bola ni te saluda, compañero."], ["Lebrón tiene carácter, eh, mucho carácter.", "¡Cuando se enfada, sube el nivel!", "Tú te enfadas y bajas, al revés."], ["¡Galán y Chingotto, qué defensa!", "¡No cae una bola, ni una!", "Las tuyas caen todas, sin excepción."], ["¡Triay y Brea, pareja de lujo!", "¡Desde que van juntas, todo finales!", "Tú ni con pareja nueva ganas."], ["¡Los cambios de pareja, qué culebrón!", "¡Cada temporada, parejas nuevas!", "A ti nadie te quiere de pareja, ¿eh?"], ["¡Por tres! ¡Y a veces por cuatro!", "¡La bola sale de la pista volando!", "Las tuyas salen, pero de la red no."], ["¡En Suecia el pádel es una fiebre!", "¡Pistas por todas partes, hasta con nieve!", "Tú con frío no sales de casa, ¿eh?"]]};
       var duoLastReplica = '';
       var VENUE_INTRO = {"riad": ["riad", "Benvinguts a Riad! P1 al desert, obre la temporada!", "¡Bienvenidos a Riad! P1 en el desierto, abre la temporada!"], "gijon": ["gijon", "Benvinguts a Gijón! P2 davant del Cantàbric!", "¡Bienvenidos a Gijón! P2 frente al Cantábrico!"], "cancun": ["cancun", "Benvinguts a Cancún! P2 amb olor de mar Carib!", "¡Bienvenidos a Cancún! P2 con olor a mar Caribe!"], "miami": ["miami", "Benvinguts a Miami! P1 a la ciutat del sol!", "¡Bienvenidos a Miami! P1 en la ciudad del sol!"], "newgiza": ["newgiza", "Benvinguts a Newgiza! P2 amb les piràmides al fons!", "¡Bienvenidos a Newgiza! P2 con las pirámides al fondo!"], "brussels": ["bruselas", "Benvinguts a Bruselas! P2 al cor d'Europa!", "¡Bienvenidos a Bruselas! P2 en el corazón de Europa!"], "asuncion": ["asuncion", "Benvinguts a Asunción! P2, passió paraguaiana!", "¡Bienvenidos a Asunción! P2, pasión paraguaya!"], "buenosaires": ["buenos-aires", "Benvinguts a Buenos Aires! P1, tango i pàdel!", "¡Bienvenidos a Buenos Aires! P1, tango y pádel!"], "roma": ["roma", "Benvinguts a Roma! Major al Foro Itálico!", "¡Bienvenidos a Roma! Major en el Foro Itálico!"], "valencia": ["valencia", "Benvinguts a Valencia! P1 vora el Mediterrani!", "¡Bienvenidos a Valencia! P1 junto al Mediterráneo!"], "valladolid": ["valladolid", "Benvinguts a Valladolid! P2 a plena Castella!", "¡Bienvenidos a Valladolid! P2 en plena Castilla!"], "bordeaux": ["burdeos", "Benvinguts a Burdeos! P2 entre vinyes i rius!", "¡Bienvenidos a Burdeos! P2 entre viñas y ríos!"], "malaga": ["malaga", "Benvinguts a Málaga! P1 a la Costa del Sol!", "¡Bienvenidos a Málaga! P1 en la Costa del Sol!"], "pretoria": ["pretoria", "Benvinguts a Pretoria! P1, debut a Sud-àfrica!", "¡Bienvenidos a Pretoria! P1, debut en Sudáfrica!"], "london": ["londres", "Benvinguts a Londres! P1 vora el Tàmesi!", "¡Bienvenidos a Londres! P1 junto al Támesis!"], "madrid": ["madrid", "Benvinguts a Madrid! P1 a la capital!", "¡Bienvenidos a Madrid! P1 en la capital!"], "paris": ["paris", "Benvinguts a París! Major a Roland Garros!", "¡Bienvenidos a París! Major en Roland Garros!"], "rotterdam": ["roterdam", "Benvinguts a Róterdam! P2 entre canals!", "¡Bienvenidos a Róterdam! P2 entre canales!"], "dusseldorf": ["dusseldorf", "Benvinguts a Düsseldorf! P2 vora el Rin!", "¡Bienvenidos a Düsseldorf! P2 junto al Rin!"], "milan": ["milan", "Benvinguts a Milán! P1, capital de la moda!", "¡Bienvenidos a Milán! P1, capital de la moda!"], "kuwait": ["kuwait", "Benvinguts a Kuwait! Major al Golf Pèrsic!", "¡Bienvenidos a Kuwait! Major en el Golfo Pérsico!"], "dubai": ["dubai", "Benvinguts a Dubái! P1 entre gratacels!", "¡Bienvenidos a Dubái! P1 entre rascacielos!"], "acapulco": ["acapulco", "Benvinguts a Acapulco! Major on va néixer el pàdel!", "¡Bienvenidos a Acapulco! Major donde nació el pádel!"], "barcelona": ["barcelona", "Benvinguts a Barcelona! Finals al Palau Sant Jordi!", "¡Bienvenidos a Barcelona! Finals en el Palau Sant Jordi!"]};
       // Play one two-commentator dialogue (a -> b, bank 13
@@ -5103,7 +5148,8 @@
           11: DIALOGUES11, 13: DIALOGUES13 }[bank] || DIALOGUES;
         var texts = bankTexts[lang];
         if (!texts || !texts[n - 1]) return false;
-        var sprite = (bank ? 'dialogos' + bank + '-' : 'dialogos-') + lang;
+        var sprite = (bank ? 'dialogos' + bank + '-' : 'dialogos-') + lang +
+          (caMixedDuo() ? '-jn' : '');
         var id = 'dialogo_' + (n < 10 ? '0' : '') + n;
         return (function attempt() {
           if (!soundOn || voiceProfile === 'off') return false;
@@ -5145,7 +5191,7 @@
               duoReplicaBags[rKey] = rBag;
             }
             replica = rBag[0];
-            clips.push({ s: 'dialogos12-' + lang,
+            clips.push({ s: 'dialogos12-' + lang + (caMixedDuo() ? '-jn' : ''),
               c: 'dialogo_' + (replica < 10 ? '0' : '') + replica,
               txt: DIALOGUES12[lang][replica - 1] });
           }
@@ -6334,6 +6380,15 @@
       var turf = new THREE.Mesh(new THREE.PlaneGeometry(CW, CL), turfMat);
       turf.rotation.x = -Math.PI / 2; turf.receiveShadow = true; scene.add(turf);
 
+      var chainPanels = [], chainFaded = false;
+      function setChainFaded(on) {
+        if (chainFaded === on) return;
+        chainFaded = on;
+        // opacity below the material's alphaTest discards the mesh
+        // texels entirely: the bench camera sees the players, not a
+        // chain-link grid. Restored exactly when the break ends.
+        chainPanels.forEach(function (m) { m.material.opacity = on ? 0.2 : 1; });
+      }
       function glassPanel(w, h, x, y, z, rotY) {
         var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), MAT.glass);
         m.position.set(x, y, z); m.rotation.y = rotY || 0; m.renderOrder = 5;
@@ -6343,7 +6398,7 @@
         var t = chainTex.clone(); t.needsUpdate = true; t.repeat.set(rx, ry);
         var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.7, color: 0xdfe8f0 }));
         m.position.set(x, y, z); m.rotation.y = rotY || 0; m.renderOrder = 4;
-        scene.add(m); return m;
+        scene.add(m); chainPanels.push(m); return m;
       }
       // back wall on the rival side (s = -1): glass + mesh above.
       // v5.2.1: the user's back glass exists too (salida de cristal),
@@ -7358,6 +7413,15 @@
         targetPose.rDown -= breath * 0.012 * settle;
         targetPose.lDown -= breath * 0.012 * settle;
         targetPose.lElbow -= breath * 0.014 * settle;
+        if (typeof state !== 'undefined' && state === 'break' && p.breakSit > 0) {
+          var drink = Math.max(0, Math.sin(tNow * 1.4 + p.breathPhase * 2));
+          targetPose.crouch = 0.4 + p.breakSit * 0.8;
+          targetPose.spinePitch = 0.12 - drink * 0.18 * p.breakSit;
+          targetPose.lDown = 0.7 - drink * 1.15 * p.breakSit; // free hand: bottle/banana to mouth
+          targetPose.lFwd = 0.25 + drink * 0.55 * p.breakSit;
+          targetPose.lElbow = 0.5 + drink * 1.5 * p.breakSit;
+          targetPose.rDown = 0.75; targetPose.rElbow = 0.35;
+        }
         if (p.def.lefty) {
           // poses are authored for a right-handed racket arm; mirror
           // them so Coello / Augsburger / Josemaría hit with the left
@@ -7464,7 +7528,7 @@
         var latAcc = p.ax * -fwdZ + p.az * fwdX;
         var fwdAcc = p.ax * fwdX + p.az * fwdZ;
         var gaitBob = Math.sin(p.gaitPhase * Math.PI * 4) * 0.005 * p.runAmt;
-        p.root.position.set(p.x, p.jumpY + gaitBob, p.z);
+        p.root.position.set(p.x, p.jumpY + gaitBob - (p.breakSit || 0) * 0.32, p.z);
         p.root.rotation.y = p.face;
         if (p.model) {
           var targetLeanZ = clamp(lateral * 0.019 + latAcc * 0.0045, -0.14, 0.14);
@@ -7507,6 +7571,9 @@
         armAmt *= 1 - (p.cheerAmt || 0) * 0.9; // Cheer clip owns the arms
         var legAmt = swingActive ? 0.46
           : p.ready * (1 - smooth01(1.35, 3.4, p.animSpeed) * 0.9);
+        var sitAmt = (typeof state !== 'undefined' && state === 'break')
+          ? (p.breakSit || 0) : 0;
+        if (sitAmt > 0) { armAmt = Math.max(armAmt, sitAmt); legAmt = Math.max(legAmt, sitAmt); }
         var crouch = pose.crouch * legAmt;
         var split = inPlay && p.ready > 0.35 && !swingActive && p.animSpeed < 1.6
           ? (Math.sin(tNow * 4.55 + p.breathPhase) * 0.5 + 0.5) * p.ready : 0;
@@ -7534,6 +7601,14 @@
         rotAxis(p, B.LeftLeg, 1, 0, 0, clamp(0.46 * crouch, 0, 0.5));
         rotAxis(p, B.RightFoot, 1, 0, 0, -0.17 * crouch);
         rotAxis(p, B.LeftFoot, 1, 0, 0, -0.17 * crouch);
+        if (sitAmt > 0) {
+          rotAxis(p, B.RightUpLeg, 1, 0, 0, -0.85 * sitAmt);
+          rotAxis(p, B.LeftUpLeg, 1, 0, 0, -0.85 * sitAmt);
+          rotAxis(p, B.RightLeg, 1, 0, 0, 0.72 * sitAmt);
+          rotAxis(p, B.LeftLeg, 1, 0, 0, 0.72 * sitAmt);
+          rotAxis(p, B.RightFoot, 1, 0, 0, 0.2 * sitAmt);
+          rotAxis(p, B.LeftFoot, 1, 0, 0, 0.2 * sitAmt);
+        }
         // torso: shot rotation + counter-rotation toward the ball, spread
         // over the three spine joints
         var torsoAmt = swingActive ? 1 : clamp(0.25 + p.ready * 0.75, 0, 1);
@@ -7979,7 +8054,9 @@
       // screen (body.in-match); leaving the match restores the chrome
       function syncMatchChrome() {
         var inMatch = state === 'serve' || state === 'rally' ||
-          state === 'point' || state === 'replay';
+          state === 'point' || state === 'replay' || state === 'break';
+        document.body.classList.toggle('breaking', state === 'break');
+        if (state !== 'break' && typeof setChainFaded === 'function') setChainFaded(false);
         if (document.body.classList.contains('in-match') === inMatch) return;
         document.body.classList.toggle('in-match', inMatch);
         if (!inMatch) {
@@ -8804,7 +8881,8 @@
             venueTxt = lang === 'ca' ? intro[1] : intro[2];
             // the venue sprite is the male commentator: only play it
             // when he is one of this match's two voices
-            if (duoHasGender('m')) clips.push({ s: 'sedes-' + lang, c: intro[0],
+            if (duoHasGender('m')) clips.push({
+              s: caMixedDuo() ? 'sedes-ca-joan' : 'sedes-' + lang, c: intro[0],
               txt: venueTxt });
           }
         }
@@ -9079,6 +9157,14 @@
           big = 'Set';
           sub = (winner === 'you' ? pairShort(teamYouDefs) : pairShort(teamRivalDefs)) + ' ' + t('winsSet');
         }
+        // v5.3.0 changeover per rules (offline; online keeps flow)
+        if (!netOnline() && score.sets[winner] < 2) {
+          if (setWon) pendingBreak = { kind: 'set', sideChange: (score.history[score.history.length-1].you + score.history[score.history.length-1].rival) % 2 === 1 };
+          else if (gameWon && (score.games.you + score.games.rival) % 2 === 1)
+            pendingBreak = { kind: 'game', sideChange: true };
+          else if (score.tiebreak && (score.pts.you + score.pts.rival) % 6 === 0 && (score.pts.you + score.pts.rival) > 0)
+            pendingBreak = { kind: 'tiebreak', sideChange: true };
+        }
         updateScorebug();
         pointsPlayed++;
         if (gameWon || setWon || pointsPlayed % 6 === 0) showStatsOverlay();
@@ -9202,6 +9288,221 @@
       }
       var pendingReplay = false, pendingMatchEnd = false, lastShotSmash = false;
       var matchLostFirstSet = false, achCheckedMatchId = null;
+
+      // ===== v5.3.0 break scenes (changeover) =====
+      // Padel rules: change ends after odd games, longer rest at set
+      // end, change ends every 6 points in the tie-break. Video-like
+      // cutscene: walk to bench, sit, water/isotonic/banana/towel,
+      // cross to the other side. Full playback or skip button.
+      var pendingBreak = null, breakInfo = null;
+      var breakProps = null;
+      var breakLook = new THREE.Vector3(0, 0.2, 0.2);
+      function breakTexts() {
+        return lang === 'es' ? { title:'Descanso', side:'Cambio de lado', set:'Descanso entre sets', tb:'Cambio de lado · Tie-break',
+          walk:'Los jugadores van al banquillo', drink:'Agua, isotónica, plátano y toalla', cross:'Cruzan al otro lado de la pista', ready:'De vuelta a la pista', skip:'Saltar descanso ⏭' }
+        : lang === 'en' ? { title:'Break', side:'Change of ends', set:'Break between sets', tb:'Change of ends · Tie-break',
+          walk:'Players head to the bench', drink:'Water, isotonic, banana and towel', cross:'Crossing to the other end', ready:'Back on court', skip:'Skip break ⏭' }
+        : { title:'Descans', side:'Canvi de costat', set:'Descans entre sets', tb:'Canvi de costat · Tie-break',
+          walk:'Els jugadors van a la banqueta', drink:'Aigua, isotònica, plàtan i tovallola', cross:'Creuen a l\u2019altre costat de la pista', ready:'De tornada a la pista', skip:'Salta el descans ⏭' };
+      }
+      function ensureBreakProps() {
+        if (breakProps) return breakProps;
+        var g = new THREE.Group();
+        function bench(x, z, ry) {
+          var b = new THREE.Group();
+          var seat = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 0.55),
+            new THREE.MeshStandardMaterial({ color: 0x123a7a, roughness: 0.6 }));
+          seat.position.y = 0.48; b.add(seat);
+          var back = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.55, 0.09),
+            new THREE.MeshStandardMaterial({ color: 0x0b2a5e, roughness: 0.6 }));
+          back.position.set(0, 0.82, -0.26); b.add(back);
+          [-1.1, 1.1].forEach(function (lx) {
+            var leg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.48, 0.5),
+              new THREE.MeshStandardMaterial({ color: 0x222831 }));
+            leg.position.set(lx, 0.24, 0); b.add(leg);
+          });
+          // cooler + towels on the bench
+          var cooler = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.42, 0.4),
+            new THREE.MeshStandardMaterial({ color: 0xe8f2ff, roughness: 0.4 }));
+          cooler.position.set(1.55, 0.21, 0); b.add(cooler);
+          var lid = new THREE.Mesh(new THREE.BoxGeometry(0.57, 0.09, 0.42),
+            new THREE.MeshStandardMaterial({ color: 0x1e90d6 }));
+          lid.position.set(1.55, 0.46, 0); b.add(lid);
+          [-0.85, 0.85].forEach(function (tx, i) {
+            var towel = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.34),
+              new THREE.MeshStandardMaterial({ color: i ? 0xffc93c : 0xffffff, roughness: 0.95 }));
+            towel.position.set(tx, 0.57, 0.05); towel.rotation.y = i ? 0.3 : -0.2; b.add(towel);
+          });
+          b.position.set(x, 0, z); b.rotation.y = ry; g.add(b); return b;
+        }
+        bench(-6.15, 1.7, Math.PI / 2); bench(-6.15, -1.7, Math.PI / 2);
+        var items = [];
+        for (var i = 0; i < 4; i++) {
+          var holder = new THREE.Group();
+          if (i % 2 === 0) { // bottle: water (blue) / isotonic (orange)
+            var body = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.24, 12),
+              new THREE.MeshStandardMaterial({ color: i === 0 ? 0x35b6ff : 0xff8a1e, roughness: 0.25, transparent: true, opacity: 0.9 }));
+            var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.06, 10),
+              new THREE.MeshStandardMaterial({ color: 0xffffff }));
+            cap.position.y = 0.15; holder.add(body); holder.add(cap);
+            var label = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.09, 12),
+              new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }));
+            label.position.y = -0.02; holder.add(label);
+          } else { // banana: curved yellow tube
+            var curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.11,0,0),
+              new THREE.Vector3(-0.04,-0.05,0), new THREE.Vector3(0.05,-0.04,0), new THREE.Vector3(0.12,0.03,0)]);
+            holder.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.028, 8),
+              new THREE.MeshStandardMaterial({ color: 0xffd83c, roughness: 0.55 })));
+          }
+          holder.scale.setScalar(1.18); // readable in the bench close-up
+          holder.visible = false; g.add(holder); items.push(holder);
+        }
+        g.visible = false; scene.add(g);
+        breakProps = { group: g, items: items };
+        return breakProps;
+      }
+      function startBreak(info) {
+        breakInfo = info; state = 'break';
+        breakInfo.t = 0; breakInfo.switched = false;
+        breakLook.set(0, 0.2, 0.2);
+        setChainFaded(true);
+        breakInfo.dur = info.kind === 'set' ? 14 : info.kind === 'tiebreak' ? 6.5 : 11;
+        ensureBreakProps().group.visible = true;
+        var all = myPlayers.concat(rivalPlayers);
+        breakInfo.bench = [
+          [-6.0, 1.05], [-6.0, 2.35], [-6.0, -1.05], [-6.0, -2.35]];
+        // cross in front of the benches, not through them
+        breakInfo.cross = [
+          [-5.45, -1.05], [-5.45, -2.35], [-5.45, 1.05], [-5.45, 2.35]];
+        all.forEach(function (pl) { pl.celebrateT = 0; pl.breakSit = 0; pl.swing = -1; });
+        ballMesh.visible = false;
+        var tx = breakTexts(), ui = $('breakUI');
+        $('breakTitle').textContent = info.kind === 'set' ? tx.set : info.kind === 'tiebreak' ? tx.tb : tx.title + ' · ' + tx.side;
+        $('btnSkipBreak').textContent = tx.skip;
+        $('breakFade').style.opacity = 0;
+        ui.classList.add('show'); syncMainButton();
+      }
+      function endBreak() {
+        if (!breakInfo) return;
+        breakInfo = null; pendingBreak = null;
+        setChainFaded(false);
+        document.body.classList.remove('breaking');
+        $('breakUI').classList.remove('show');
+        if (breakProps) { breakProps.group.visible = false;
+          breakProps.items.forEach(function (i) { i.visible = false; }); }
+        myPlayers.concat(rivalPlayers).forEach(function (pl) { pl.breakSit = 0; });
+        ballMesh.visible = true;
+        setupServe();
+      }
+      function updateBreak(dt) {
+        if (!breakInfo) return;
+        breakInfo.t += dt;
+        var t = breakInfo.t, dur = breakInfo.dur, tx = breakTexts();
+        var all = myPlayers.concat(rivalPlayers);
+        var tb = breakInfo.kind === 'tiebreak';
+        var walkEnd = tb ? 0 : 2.6, sitEnd = tb ? 0 : dur - 3.2;
+        var phase = t < walkEnd ? 'walk' : t < sitEnd ? 'drink' : t < dur - 0.5 ? 'cross' : 'ready';
+        $('breakCaption').textContent = tx[phase];
+        var rest = breakInfo.kind === 'set' ? 120 : 90;
+        var clock = Math.max(0, Math.round(rest * (1 - t / dur)));
+        $('breakClock').textContent = '· ' + Math.floor(clock / 60) + ':' + ('0' + clock % 60).slice(-2);
+        $('breakBar').style.width = Math.min(100, t / dur * 100) + '%';
+        all.forEach(function (pl, i) {
+          var target = phase === 'walk' || phase === 'drink' ? breakInfo.bench[i]
+            : (breakInfo.sideChange || tb) ? breakInfo.cross[i] : breakInfo.bench[i];
+          var dx = target[0] - pl.x, dz = target[1] - pl.z;
+          var dist = Math.sqrt(dx * dx + dz * dz);
+          var sitting = phase === 'drink' && dist < 0.25;
+          pl.breakSit += ((sitting ? 1 : 0) - pl.breakSit) * Math.min(dt * 2.2, 1);
+          if (dist > 0.08 && !sitting) {
+            // v5.3.0 visual check: at 2.6 m/s nobody reached the
+            // bench inside the walk window nor crossed the 12 m
+            // between benches inside the cross window (fade +
+            // teleport). Brisk walk to the bench, jog across.
+            var spMax = phase === 'cross' || phase === 'ready' ? 4.6 : 3.6;
+            var sp = Math.min(spMax, 0.9 + dist * 0.9);
+            pl.vx = dx / dist * sp; pl.vz = dz / dist * sp;
+            pl.x += pl.vx * dt; pl.z += pl.vz * dt;
+            pl.faceT = Math.atan2(dx, dz); pl.speedNow = sp;
+          } else {
+            pl.vx = 0; pl.vz = 0; pl.speedNow = 0;
+            pl.faceT = Math.PI / 2; // both benches face the court
+          }
+          // bottle/banana rises to the mouth while seated
+          var item = breakProps.items[i];
+          item.visible = phase === 'drink' && pl.breakSit > 0.35;
+          if (item.visible) {
+            var lift = Math.max(0, Math.sin(time * 1.4 + pl.breathPhase * 2));
+            var fx = Math.sin(pl.face), fz = Math.cos(pl.face);
+            item.position.set(pl.x + fx * (0.37 - lift * 0.14), 0.88 + lift * 0.34, pl.z + fz * (0.37 - lift * 0.14));
+            item.rotation.set(-lift * 1.05, pl.face, 0.25);
+          }
+        });
+        // Broadcast break camera (Albert: "como con vídeos
+        // mientras beben agua, bebidas isotónicas, comen"): a
+        // close bench shot from inside the court, front-side
+        // diagonal so both seated players, cooler/towels and the
+        // bottle/banana rising to the mouth actually read; a
+        // fade cut halfway through the drink phase to the other
+        // bench; then a tracking shot following your pair as
+        // they cross. Telephoto fov for the bench, restored by
+        // the match camera when play resumes.
+        var aspect = camera.aspect || 1;
+        var portrait = aspect < 0.8;
+        function benchShot(side, push) {
+          // 0 = your pair (west bench, z+), 1 = rivals (west, z-)
+          var cz = side === 0 ? 1.7 : -1.7;
+          var k = (portrait ? 1.07 : aspect < 1.25 ? 0.98 : 0.88) * push;
+          return {
+            pos: [-6 + 3.7 * k, 0.88 + 0.9 * k, cz + (side === 0 ? 3.45 : -3.45) * k],
+            look: [-6.05, 0.86, cz * 0.95],
+            fov: portrait ? 50 : aspect < 1.25 ? 44 : 40
+          };
+        }
+        var shot, fade = 0;
+        if (phase === 'walk' || phase === 'drink') {
+          var switchT = walkEnd + (sitEnd - walkEnd) * 0.52;
+          var side = (phase === 'drink' && t >= switchT) ? 1 : 0;
+          var segStart = side === 0 ? 0 : switchT;
+          var segEnd = side === 0 ? switchT : sitEnd;
+          var segK = segEnd > segStart ? Math.min(1, Math.max(0, (t - segStart) / (segEnd - segStart))) : 0;
+          shot = benchShot(side, 1.05 - 0.11 * segK); // slow push-in
+          if (phase === 'drink' && Math.abs(t - switchT) < 0.4)
+            fade = 1 - Math.abs(t - switchT) / 0.4;
+          if (side === 1 && !breakInfo.switched) {
+            // cut under the fade: snap to the rivals' bench
+            breakInfo.switched = true;
+            camera.position.set(shot.pos[0], shot.pos[1], shot.pos[2]);
+            breakLook.set(shot.look[0], shot.look[1], shot.look[2]);
+            camera.fov = shot.fov; camera.updateProjectionMatrix();
+          }
+        } else {
+          // crossing: track your pair to the other side, rivals
+          // pass through the same frame
+          var mz = (myPlayers[0].z + myPlayers[1].z) / 2;
+          shot = {
+            pos: [portrait ? -2.1 : -1.2, portrait ? 2.7 : 2.5, portrait ? 8.2 : 8.4],
+            look: [-5.3, 0.85, mz * 0.7],
+            fov: portrait ? 56 : aspect < 1.25 ? 50 : 46
+          };
+        }
+        if (t > dur - 0.45) fade = Math.max(fade, (t - (dur - 0.45)) / 0.45);
+        $('breakFade').style.opacity = String(Math.min(1, fade));
+        var camK = 1 - Math.exp(-dt * 2.1);
+        camera.position.x += (shot.pos[0] - camera.position.x) * camK;
+        camera.position.y += (shot.pos[1] - camera.position.y) * camK;
+        camera.position.z += (shot.pos[2] - camera.position.z) * camK;
+        breakLook.x += (shot.look[0] - breakLook.x) * camK;
+        breakLook.y += (shot.look[1] - breakLook.y) * camK;
+        breakLook.z += (shot.look[2] - breakLook.z) * camK;
+        camera.lookAt(breakLook.x, breakLook.y, breakLook.z);
+        var newFov = camera.fov + (shot.fov - camera.fov) * camK;
+        if (Math.abs(newFov - camera.fov) > 0.01) {
+          camera.fov = newFov; camera.updateProjectionMatrix();
+        }
+        if (t >= dur) endBreak();
+      }
+      window.__padeldsBreak = { start: startBreak, end: endBreak, info: function () { return breakInfo; } };
       function endMatch() {
         state = 'over';
         if (NET.role === 'spectator') {
@@ -10298,7 +10599,8 @@
       $('btnCloseNormes2').addEventListener('click', closeNormes);
       normesModal.addEventListener('click', function (e) { if (e.target === normesModal) closeNormes(); });
       window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !normesModal.hidden) closeNormes(); });
-      $('btnRestart').addEventListener('click', function () { ensureAudio(); if (netGuest()) { netPulse('restart'); return; } if (score) startMatch(); });
+      $('btnSkipBreak').addEventListener('click', function () { if (state === 'break') endBreak(); });
+        $('btnRestart').addEventListener('click', function () { ensureAudio(); if (netGuest()) { netPulse('restart'); return; } if (score) startMatch(); });
       $('btnSound').addEventListener('click', function () {
         soundOn = !soundOn;
         this.textContent = soundOn ? t('soundOn') : t('soundOff');
@@ -10389,7 +10691,7 @@
         ball.live = false;
       }
       var replayAngle = -1;
-      function endReplay() {
+      function endReplay() { if (pendingBreak && !pendingMatchEnd) { var pb2 = pendingBreak; pendingBreak = null; el.replayTag.classList.remove('on'); startBreak(pb2); return; }
         if (state !== 'replay') return;
         document.body.classList.remove('replaying');
         el.replayTag.classList.remove('on');
@@ -10633,6 +10935,8 @@
             rec.push({ b: [ball.x, ball.y, ball.z], p: [myPlayers[0].x, myPlayers[0].z, myPlayers[0].face, myPlayers[0].swing, myPlayers[0].swingKind], q: [myPlayers[1].x, myPlayers[1].z, myPlayers[1].face, myPlayers[1].swing, myPlayers[1].swingKind], r: [rivalPlayers[0].x, rivalPlayers[0].z, rivalPlayers[0].face, rivalPlayers[0].swing, rivalPlayers[0].swingKind], s: [rivalPlayers[1].x, rivalPlayers[1].z, rivalPlayers[1].face, rivalPlayers[1].swing, rivalPlayers[1].swingKind] });
             if (rec.length > 60 * 25) rec.shift();
           }
+        } else if (state === 'break') {
+          updateBreak(dt);
         } else if (state === 'point') {
           movePlayer(you, dt, 5); updateAI(dt);
           // let the dead ball fall and settle, no adjudication
@@ -10643,8 +10947,9 @@
           ballMesh.position.set(ball.x, ball.y, ball.z);
           stateT -= dt;
           if (stateT <= 0) {
-            if (pendingMatchEnd) { pendingMatchEnd = false; endMatch(); }
+            if (pendingMatchEnd) { pendingMatchEnd = false; pendingBreak = null; endMatch(); }
             else if (pendingReplay) { pendingReplay = false; startReplay(); }
+            else if (pendingBreak) { var pb = pendingBreak; pendingBreak = null; startBreak(pb); }
             else setupServe();
           }
         }
@@ -10660,7 +10965,12 @@
         posePlayer(rival2, dt, time);
 
         // dynamic camera behind the player
-        if (state !== 'replay') {
+        if (state !== 'replay' && state !== 'break') {
+          var matchFov = camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 46);
+          if (Math.abs(camera.fov - matchFov) > 0.01) {
+            camera.fov += (matchFov - camera.fov) * Math.min(dt * 3.2, 1);
+            camera.updateProjectionMatrix();
+          }
           var cx = clamp(you.x * 0.62 + ball.x * 0.28, -3.1, 3.1);
           var cz = 15.6, cy = 8.4;
           camera.position.x += (cx - camera.position.x) * Math.min(dt * 3.2, 1);
@@ -14184,7 +14494,8 @@
         var h = canvas.clientHeight || 600;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
-        camera.fov = camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 46); // v5.2.1 full-screen court
+        if (!(typeof state !== 'undefined' && state === 'break'))
+          camera.fov = camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 46); // v5.2.1 full-screen court
         camera.updateProjectionMatrix();
         if (typeof state !== 'undefined' && state === 'custom') updateCustomFrame();
       }
