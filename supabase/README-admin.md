@@ -5,7 +5,7 @@ Edge Function `admin-api` en Supabase. Las claves secretas nunca están en la p�
 viven en los secrets de Supabase. Solo puede entrar tu cuenta.
 
 Dirección final del panel (cuando se despliegue a GitHub):
-`https://detectstudiopro.github.io/PadelDS/admin/`
+`https://padelds.duckdns.org/admin/`
 
 ## 1. Crear tu usuario de administrador (Supabase Auth)
 
@@ -45,7 +45,7 @@ envía desde servidores de Supabase con IP variable.
 
 ## 4. Probar
 
-1. Abre el panel: `https://detectstudiopro.github.io/PadelDS/admin/`
+1. Abre el panel: `https://padelds.duckdns.org/admin/`
    (en el iPhone: Safari → Compartir → Añadir a pantalla de inicio, y queda
    como app «PadelDS Admin» con su icono).
 2. Inicia sesión con `detect.studio.pro@gmail.com` y la contraseña del paso 1.

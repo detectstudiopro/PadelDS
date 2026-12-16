@@ -41,9 +41,9 @@
         document.head.appendChild(touch);
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    
+    
+    <link href="fonts/google.css" rel="stylesheet">
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -1307,7 +1307,9 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
   </head>
   <body class="no-subs">
     <div class="wrap">
@@ -11523,8 +11525,8 @@
       function loadTrystero() {
         if (NET.lib) return Promise.resolve(NET.lib);
         if (NET.libPromise) return NET.libPromise;
-        NET.libPromise = import('https://esm.run/trystero@0.27.0')
-          .catch(function () { return import('https://esm.run/@trystero-p2p/mqtt@0.27.0'); })
+        NET.libPromise = import('./vendor/trystero-nostr-0.27.0.js')
+          .catch(function () { return import('./vendor/trystero-mqtt-0.27.0.js'); })
           .then(function (m) { NET.lib = m; return m; })
           .catch(function (err) { NET.libPromise = null; throw err; });
         return NET.libPromise;

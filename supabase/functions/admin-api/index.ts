@@ -10,8 +10,8 @@
 const ADMIN_EMAIL = "detect.studio.pro@gmail.com";
 const FROM_NAME = "PadelDS · DetectStudio";
 const FROM_EMAIL = "detect.studio.pro@gmail.com";
-const ICON_URL = "https://detectstudiopro.github.io/PadelDS/icons/icon-512.png";
-const GAME_URL = "https://detectstudiopro.github.io/PadelDS/";
+const ICON_URL = "https://padelds.duckdns.org/icons/icon-512.png";
+const GAME_URL = "https://padelds.duckdns.org/";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -219,7 +219,7 @@ ${bodyHtml}${rankingHtml}${button}
 </td></tr>
 <tr><td style="padding:20px 34px 28px;border-top:1px solid #e3ebfa;">
 <p style="margin:0 0 8px;font-size:12px;line-height:1.5;color:#7a89a8;">${FOOTER[lang]}</p>
-<p style="margin:0;font-size:12px;color:#7a89a8;">by DetectStudio · <a href="${GAME_URL}" style="color:#0b2a5b;">detectstudiopro.github.io/PadelDS</a></p>
+<p style="margin:0;font-size:12px;color:#7a89a8;">by DetectStudio · <a href="${GAME_URL}" style="color:#0b2a5b;">padelds.duckdns.org</a></p>
 </td></tr>
 </table></td></tr></table></body></html>`;
 }

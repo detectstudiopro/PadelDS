@@ -220,8 +220,8 @@ const SUPABASE_URL = "https://nyxrcbmakzrvisfgdttw.supabase.co";
 const PUBLISHABLE_KEY = "sb_publishable_eLjXAV_ps06Z7BoDJY71ew_37hrc451";
 const ADMIN_EMAIL = "detect.studio.pro@gmail.com";
 const API_URL = SUPABASE_URL + "/functions/v1/admin-api";
-const GAME_URL = "https://detectstudiopro.github.io/PadelDS/";
-const ICON_URL = "https://detectstudiopro.github.io/PadelDS/icons/icon-512.png";
+const GAME_URL = "https://padelds.duckdns.org/";
+const ICON_URL = "https://padelds.duckdns.org/icons/icon-512.png";
 
 let session = null;
 let rankingCache = [];
@@ -413,7 +413,7 @@ function renderPreview() {
     `<h1 style="margin:0 0 18px;font-size:26px;line-height:1.25;color:#0b2a5b;">${esc(c.title.replaceAll("{{nick}}", "Albert"))}</h1>` +
     bodyHtml + rankingHtml + button +
     `</td></tr><tr><td style="padding:20px 34px 28px;border-top:1px solid #e3ebfa;">` +
-    `<p style="margin:0;font-size:12px;color:#7a89a8;">by DetectStudio · detectstudiopro.github.io/PadelDS</p>` +
+    `<p style="margin:0;font-size:12px;color:#7a89a8;">by DetectStudio · padelds.duckdns.org</p>` +
     `</td></tr></table></td></tr></table></body></html>`;
 }
 
