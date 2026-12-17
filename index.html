@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
-    <link rel="manifest" href="manifest.webmanifest?v=5.3.0" />
-    <title>PadelDS v5.3.0 · Joc Arcade</title>
+    <link rel="manifest" href="manifest.webmanifest?v=5.4.0" />
+    <title>PadelDS v5.4.0 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -41,9 +41,7 @@
         document.head.appendChild(touch);
       }
     </script>
-    
-    
-    <link href="fonts/google.css" rel="stylesheet">
+    <link href="fonts/google.css" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -1307,9 +1305,7 @@
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
     </style>
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   </head>
   <body class="no-subs">
     <div class="wrap">
@@ -1319,7 +1315,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.3.0</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.4.0</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1372,7 +1368,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.3.0</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.4.0</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1453,7 +1449,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.3.0</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.4.0</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1463,7 +1459,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.3.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.4.0</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1484,7 +1480,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.3.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.4.0</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1508,7 +1504,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.3.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.4.0</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1526,7 +1522,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.3.0</p>
+          <p class="kick">PadelDS · v5.4.0</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1537,7 +1533,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.3.0</p>
+          <p class="kick">PadelDS · v5.4.0</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1551,7 +1547,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.3.0</p>
+          <p class="kick">PadelDS · v5.4.0</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1562,7 +1558,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.3.0</p>
+          <p class="kick">PadelDS · v5.4.0</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1584,7 +1580,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.3.0</p>
+          <p class="kick">PadelDS · v5.4.0</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1604,7 +1600,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.3.0</p>
+          <p class="kick">PadelDS · v5.4.0</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1614,7 +1610,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.3.0</p>
+          <p class="kick">PadelDS · v5.4.0</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1830,7 +1826,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.3.0</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.4.0</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -2006,7 +2002,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.3.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v5.4.0', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -2052,14 +2048,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.3.0', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.4.0', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.3.0', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.4.0', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2204,7 +2200,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.3.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v5.4.0', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2250,14 +2246,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.3.0', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.4.0', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.3.0', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.4.0', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2401,7 +2397,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.3.0', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v5.4.0', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2447,14 +2443,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.3.0', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.4.0', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.3.0', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.4.0', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -3737,10 +3733,9 @@
         // v5.1.3: the Catalan umpire clip is Roger's voice; in a
         // two-women match he would be a third commentator appearing
         // from nowhere, so there the call is subtitle-only.
-        // v5.3.0: same with Joan + Núria -- Roger only umpires the
+        // v5.4.0: same with Joan + Núria -- Roger only umpires the
         // Roger + Jordi pair he belongs to.
-        if (lang === 'ca' && typeof duoCombo !== 'undefined' &&
-            (duoCombo === 'ff' || duoCombo === 'mf')) return;
+        if (lang === 'ca') return; // Roger is in no Catalan pair now
         playSfxClip('assets/voices/juez/' + id + '.mp3', 0.8, 0, 1, 0);
       }
       function judgeCall(kind) {
@@ -3857,9 +3852,9 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '5.3.0';
+      var APP_VERSION = '5.4.0';
       // v4.0.0 real commentator voices (ElevenLabs): Bernardo + Eli
-      // in Spanish, George + Eli in English. v5.3.0 Catalan: the mixed
+      // in Spanish, George + Eli in English. v5.4.0 Catalan: the mixed
       // pair is Joan Ferrer + Núria (Catalan-native, no Spanish
       // accent); the manual two-men pair stays Roger + Jordi. The ca
       // entry below is the two-men pair's lead voice (Roger).
@@ -3878,36 +3873,70 @@
       var voiceProfile = 'mEnergy';
       // v5.1.2: the selector chooses the commentator PAIR, random
       // by default; the label always shows both names.
-      var duoChoice = 'random'; // random | mf | mm | off (no ff: see below)
+      // v5.4.0 selector (Albert's order, jokes first):
+      // es-bromas | ca-bromes | ca-mf | ca-mm | ca-ff | es-mf | en | off
+      var duoChoice = 'ca-bromes';
+      var jokesLocked = false, duoLockedChoice = 'ca-bromes', duoSlot = 0;
+      function choiceLang(c) {
+        return c === 'en' ? 'en' : (c && c.indexOf('es-') === 0 ? 'es' : 'ca');
+      }
+      function choiceCombo(c) {
+        if (c === 'ca-mm') return 'mm';
+        if (c === 'ca-ff') return 'ff';
+        return 'mf';
+      }
+      function choiceJokes(c) { return c === 'es-bromas' || c === 'ca-bromes'; }
+      function mapChoiceForLang(c, L) {
+        if (c === 'off') return 'off';
+        if (L === 'en') return 'en';
+        if (choiceJokes(c)) return L === 'es' ? 'es-bromas' : 'ca-bromes';
+        var combo = choiceCombo(c);
+        if (L === 'ca') return 'ca-' + combo;
+        return 'es-mf'; // Spanish has only the mixed pair for now
+      }
+      function matchLive() {
+        return typeof state !== 'undefined' &&
+          ['serve','rally','point','replay','break','present'].indexOf(state) >= 0;
+      }
       try {
         var savedVoice = window.localStorage.getItem('padelds-voice');
         if (savedVoice && VOICE_PROFILES.hasOwnProperty(savedVoice)) voiceProfile = savedVoice;
         var savedDuo = window.localStorage.getItem('padelds-duo');
-        // v5.1.5: pairs are always two DIFFERENT voices. There is
-        // only one female voice (Eli), so F+F would be Eli + Eli --
-        // not offered, not drawn, until a second distinct female
-        // voice is recorded (January). A saved 'ff' becomes random.
-        if (savedDuo === 'ff') {
-          duoChoice = 'random';
-          try { window.localStorage.setItem('padelds-duo', 'random'); } catch (e2) {}
-        } else if (['random', 'mf', 'mm', 'off'].indexOf(savedDuo) >= 0) duoChoice = savedDuo;
+        var validChoices = ['es-bromas','ca-bromes','ca-mf','ca-mm','ca-ff','es-mf','en','off'];
+        if (validChoices.indexOf(savedDuo) >= 0) duoChoice = savedDuo;
+        else if (savedDuo === 'mm') duoChoice = 'ca-mm';
+        else if (savedDuo === 'mf') duoChoice = lang === 'es' ? 'es-mf' : 'ca-mf';
         else if (voiceProfile === 'off') duoChoice = 'off';
+        else duoChoice = lang === 'es' ? 'es-bromas' : lang === 'en' ? 'en' : 'ca-bromes';
+        if (duoChoice !== 'off' && choiceLang(duoChoice) !== lang)
+          duoChoice = mapChoiceForLang(duoChoice, lang);
         if (duoChoice === 'off') voiceProfile = 'off';
         else if (voiceProfile === 'off') voiceProfile = 'mEnergy';
       } catch (e) { /* session only */ }
-      function duoPairLabel(combo) {
-        var models = VOICE_MODELS[lang] || VOICE_MODELS.ca;
-        if (lang === 'ca' && combo === 'mf') return 'Joan + Núria';
-        if (combo === 'mm') return models.m.model + ' + Jordi';
-        // never 'Eli + Eli': an ff combo is not offered (v5.1.5)
-        return models.m.model + ' + ' + models.f.model; // mf
+      function duoPairLabel(combo, forLang) {
+        var L = forLang || lang;
+        if (L === 'ca') {
+          if (combo === 'mm') return 'Joan + Jordi';
+          if (combo === 'ff') return 'Núria + Ona';
+          return 'Joan + Núria';
+        }
+        if (L === 'es') return 'Bernardo + Eli';
+        return 'George + Eli';
       }
-      // v5.3.0: Catalan mixed pair = Joan + Núria. Effective combo is
+      // v5.4.0: Catalan mixed pair = Joan + Núria. Effective combo is
       // the locked match duo (duoCombo), never a mid-match selector
       // change; the sample button passes its combo explicitly.
       function caMixedDuo(combo) {
         var c = combo || (typeof duoCombo !== 'undefined' ? duoCombo : 'mf');
         return lang === 'ca' && c === 'mf';
+      }
+      function dialogueSuffix() {
+        if (lang !== 'ca') return '';
+        return duoCombo === 'mm' ? '-jj' : duoCombo === 'ff' ? '-no' : '-jn';
+      }
+      function venueSpriteName() {
+        if (lang === 'ca') return duoCombo === 'ff' ? 'sedes-ca-nuria' : 'sedes-ca-joan';
+        return 'sedes-' + lang;
       }
       var voiceManifest = null;
       try {
@@ -3915,21 +3944,32 @@
           .then(function (m) { voiceManifest = m; }).catch(function () { /* subtitles still work */ });
       } catch (e) { /* no fetch: subtitles still work */ }
 
-      function commentatorSpriteName(gender, combo) {
+      function commentatorSpriteName(gender, combo, slot) {
         var prof = VOICE_PROFILES[voiceProfile];
         if (!prof) return null;
         var g = gender || prof.gender;
-        if (caMixedDuo(combo)) return g === 'f' ? 'ca-nuria' : 'ca-joan';
+        var c = combo || (typeof duoCombo !== 'undefined' ? duoCombo : 'mf');
+        var sl = slot != null ? slot : (c === 'mf' && g === 'f' ? 1 : 0);
+        if (lang === 'ca') {
+          if (c === 'mm') return sl ? 'ca-jordi' : 'ca-joan';
+          if (c === 'ff') return sl ? 'ca-ona-el' : 'ca-nuria';
+          return sl ? 'ca-nuria' : 'ca-joan';
+        }
         var v = (VOICE_MODELS[lang] || VOICE_MODELS.ca)[g];
         return lang + '-' + v.id;
       }
       // Player-name clips (all 28 players + every real pair) recorded
       // by the same commentators: nombres-<lang>-<voice> sprites.
-      function nombresSpriteName(gender) {
+      function nombresSpriteName(gender, slot) {
         if (lang !== 'ca' && lang !== 'es') return null;
         var prof = VOICE_PROFILES[voiceProfile];
         var g = gender || (prof ? prof.gender : 'm');
-        if (caMixedDuo()) return 'nombres-ca-' + (g === 'f' ? 'nuria' : 'joan');
+        var sl = slot != null ? slot : (duoCombo === 'mf' && g === 'f' ? 1 : 0);
+        if (lang === 'ca') {
+          if (duoCombo === 'mm') return 'nombres-ca-' + (sl ? 'jordi' : 'joan');
+          if (duoCombo === 'ff') return 'nombres-ca-' + (sl ? 'ona-el' : 'nuria');
+          return 'nombres-ca-' + (sl ? 'nuria' : 'joan');
+        }
         var v = VOICE_MODELS[lang][g];
         return 'nombres-' + lang + '-' + v.id;
       }
@@ -3961,28 +4001,27 @@
         // event, not a replay, not a dialogue. Only starting a new
         // match (state present/menu/intro/over) may draw again.
         if (force && duoLocked && typeof state !== 'undefined' &&
-            (state === 'serve' || state === 'rally' || state === 'point' ||
-             state === 'replay') && !pickDuo._allowLive) return;
+            matchLive() && !pickDuo._allowLive) return;
         // v5.1.2: chosen pair, or a random draw when 'random'
-        // v5.3.0: in Catalan the random draw is Joan + Núria, the
+        // v5.4.0: in Catalan the random draw is Joan + Núria, the
         // Catalan-native mixed pair (Eli's Catalan carried a Spanish
         // accent, which Albert flagged). Roger + Jordi stays as the
         // manual two-men option in the selector.
-        duoCombo = (duoChoice === 'mf' || duoChoice === 'mm')
-          ? duoChoice
-          : (lang === 'ca' ? 'mf'
-             : ['mm', 'mf'][Math.floor(Math.random() * 2)]);
+        duoCombo = choiceCombo(duoChoice);
+        jokesLocked = choiceJokes(duoChoice) && choiceLang(duoChoice) === lang;
+        duoLockedChoice = duoChoice;
         duoTurn = Math.floor(Math.random() * 2);
         duoLeadGender = duoCombo === 'ff' ? 'f' : 'm';
         duoLocked = true; // before rendering, so the selector shows both names
         if (typeof renderVoiceOptions === 'function') renderVoiceOptions();
         duoPoints = 0; duoLastDialogue = '';
+        jokeBag = []; jokeLastPoint = -99;
         duoDialogueBag = []; duoDialogueUsed = {}; duoReplicaBags = {};
         commBags = {}; commLastVariant = {};
         if (lang === 'ca' || lang === 'es') {
-          // v5.3.0: Joan + Núria dialogues live in *-ca-jn sprites;
+          // v5.4.0: Joan + Núria dialogues live in *-ca-jn sprites;
           // the mm/ff banks keep their original sprites untouched.
-          var jn = caMixedDuo() ? '-jn' : '';
+          var jn = dialogueSuffix();
           loadVoiceSprite('dialogos-' + lang + jn);
           loadVoiceSprite('dialogos3-' + lang + jn);
           loadVoiceSprite('dialogos4-' + lang + jn);
@@ -3995,23 +4034,25 @@
           loadVoiceSprite('dialogos11-' + lang + jn);
           loadVoiceSprite('dialogos12-' + lang + jn); // mocking replies after jokes
           loadVoiceSprite('dialogos13-' + lang + jn); // three-line dialogues
-          loadVoiceSprite(caMixedDuo() ? 'sedes-ca-joan' : 'sedes-' + lang); // venue presentation
+          loadVoiceSprite(venueSpriteName()); // venue presentation
+          if (jokesLocked) loadVoiceSprite('bromas-' + lang);
           if (duoCombo === 'mf') loadVoiceSprite('dialogos1-' + lang + jn);
-          loadVoiceSprite(nombresSpriteName('m'));
-          loadVoiceSprite(nombresSpriteName('f'));
+          loadVoiceSprite(nombresSpriteName(duoCombo === 'ff' ? 'f' : 'm', 0));
+          loadVoiceSprite(nombresSpriteName(duoCombo === 'mm' ? 'm' : 'f', 1));
+          loadVoiceSprite(commentatorSpriteName(duoCombo === 'ff' ? 'f' : 'm', duoCombo, 0));
+          loadVoiceSprite(commentatorSpriteName(duoCombo === 'mm' ? 'm' : 'f', duoCombo, 1));
         }
         loadVoiceSprite('animos');
         if (pairCategory === 'f') loadVoiceSprite('jugadoras');
       }
       function duoGender() {
-        // Only the two locked voices, alternating in a mixed duo.
-        // The lead voice is fixed at pickDuo time, so changing the
-        // voice selector mid-match cannot flip or replace the duo.
+        // Only the two locked voices, alternating slot 0/1 in every
+        // pair (Joan/Jordi, Núria/Ona, mixed pairs alike).
+        duoSlot = duoTurn++ % 2;
         if (duoCombo === 'mm') return 'm';
         if (duoCombo === 'ff') return 'f';
-        var g = (duoTurn++ % 2 === 0) ? duoLeadGender
+        return duoSlot === 0 ? duoLeadGender
           : (duoLeadGender === 'm' ? 'f' : 'm');
-        return g;
       }
       function duoHasGender(g) {
         return duoCombo === 'mf' || duoCombo === g + g;
@@ -4033,11 +4074,11 @@
           return entry.promise;
         }
         var base = 'assets/voices/' + name;
-        // v5.3.0: the Joan + Núria sprites (and the rebuilt
+        // v5.4.0: the Joan + Núria sprites (and the rebuilt
         // dialogos3-ca) ship as base64 text (<name>.b64.txt) because
         // the deploy connector only pushes UTF-8 files, same trick as
         // the player GLBs. Decoded here to the same MP3 bytes.
-        var b64 = /^(ca-(joan|nuria)|nombres-ca-(joan|nuria)|sedes-ca-joan|dialogos\d*-ca-jn|dialogos3-ca)$/.test(name);
+        var b64 = /^(ca-(joan|nuria|jordi|ona-el)|nombres-ca-(joan|nuria|jordi|ona-el)|sedes-ca-(joan|nuria)|dialogos\d*-ca-(jn|jj|no)|bromas-(ca|es)|dialogos3-ca)$/.test(name);
         entry.promise = Promise.all([
           fetch(base + '.json?v=' + APP_VERSION).then(function (r) {
             if (!r.ok) throw new Error('offsets ' + r.status);
@@ -4070,8 +4111,8 @@
       // Warm the chosen commentator + players sprites (only those two).
       function preloadVoiceSprites() {
         if (!soundOn) return;
-        loadVoiceSprite(commentatorSpriteName('m'));
-        loadVoiceSprite(commentatorSpriteName('f'));
+        loadVoiceSprite(commentatorSpriteName(duoCombo === 'ff' ? 'f' : 'm', duoCombo, 0));
+        loadVoiceSprite(commentatorSpriteName(duoCombo === 'mm' ? 'm' : 'f', duoCombo, 1));
         loadVoiceSprite(playersSpriteName());
       }
       var voiceGain = null;
@@ -4145,18 +4186,18 @@
         PAIR_SLUGS_BY_SHORT[PLAYERS[pr[0]].short + ' / ' + PLAYERS[pr[1]].short] =
           PLAYERS[pr[0]].slug + '-' + PLAYERS[pr[1]].slug;
       });
-      function pairClipId(shortPair, gender) {
+      function pairClipId(shortPair, gender, slot) {
         var slugs = PAIR_SLUGS_BY_SHORT[shortPair];
         if (!slugs) return null;
-        var ns = nombresSpriteName(gender);
+        var ns = nombresSpriteName(gender, slot);
         if (ns) return { s: ns, c: 'pareja_' + slugs };
         var legacy = { 'coello-tapia': 'pair_0', 'galan-chingotto': 'pair_1', 'lebron-augsburger': 'pair_2' }[slugs];
         return legacy || null; // English bank only has the first three pairs
       }
-      function nameClipId(short, gender) {
+      function nameClipId(short, gender, slot) {
         var slug = SLUG_BY_SHORT[short];
         if (!slug) return null;
-        var ns = nombresSpriteName(gender);
+        var ns = nombresSpriteName(gender, slot);
         if (ns) return { s: ns, c: slug };
         return ['coello', 'tapia', 'galan', 'chingotto', 'lebron', 'augsburger'].indexOf(slug) >= 0
           ? 'name_' + slug : null;
@@ -4169,7 +4210,7 @@
       // Split a phrase template into subtitle text + clip sequence. Chunk
       // clip ids are deterministic (<key>_<variant>_<chunk>) and match
       // data:application/json;base64,ewogICJ2ZXJzaW9uIjogIjMuMC4wIiwKICAiZ2VuZXJhdGVkRm9yIjogIlBhZGVsRFMgdjMuMC4wIiwKICAiZW5naW5lIjogIlBpcGVyIFRUUyAob3BlbiBzb3VyY2UpIiwKICAibGF5b3V0IjogImFzc2V0cy92b2ljZXMvPGxhbmc+LTx2b2ljZT4ubXAzICsgLmpzb24gb2Zmc2V0cyB7Y2xpcDpbc3RhcnRTZWNvbmRzLGR1cmF0aW9uXX0gKGNhLXBhdSwgY2Etb25hLCBlcy1kYXZlZngsIGVzLXNoYXJ2YXJkLCBlbi1hbGFuLCBlbi1qZW5ueSkgwrcgcGxheWVyIHNob3V0czogYXNzZXRzL3ZvaWNlcy88bGFuZz4tcGxheWVycy5tcDMgKyAuanNvbiDCtyBjcm93ZCBsb29zZTogYXNzZXRzL3ZvaWNlcy9jcm93ZC88Y2xpcD4ubXAzIiwKICAidm9pY2VzIjogewogICAgImNhIjogWwogICAgICB7CiAgICAgICAgImlkIjogInBhdSIsCiAgICAgICAgIm1vZGVsIjogImNhX0VTLXVwY19wYXUiLAogICAgICAgICJnZW5kZXIiOiAibWFsZSIsCiAgICAgICAgImxhYmVsIjogIlBhdSIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJvbmEiLAogICAgICAgICJtb2RlbCI6ICJjYV9FUy11cGNfb25hIiwKICAgICAgICAiZ2VuZGVyIjogImZlbWFsZSIsCiAgICAgICAgImxhYmVsIjogIk9uYSIKICAgICAgfQogICAgXSwKICAgICJlcyI6IFsKICAgICAgewogICAgICAgICJpZCI6ICJkYXZlZngiLAogICAgICAgICJtb2RlbCI6ICJlc19FUy1kYXZlZngiLAogICAgICAgICJnZW5kZXIiOiAibWFsZSIsCiAgICAgICAgImxhYmVsIjogIkRhdmUiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAic2hhcnZhcmQiLAogICAgICAgICJtb2RlbCI6ICJlc19FUy1zaGFydmFyZCIsCiAgICAgICAgImdlbmRlciI6ICJmZW1hbGUiLAogICAgICAgICJsYWJlbCI6ICJTaGFydmFyZCIKICAgICAgfQogICAgXSwKICAgICJlbiI6IFsKICAgICAgewogICAgICAgICJpZCI6ICJhbGFuIiwKICAgICAgICAibW9kZWwiOiAiZW5fR0ItYWxhbiIsCiAgICAgICAgImdlbmRlciI6ICJtYWxlIiwKICAgICAgICAibGFiZWwiOiAiQWxhbiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJqZW5ueSIsCiAgICAgICAgIm1vZGVsIjogImVuX0dCLWplbm55X2Rpb2NvIiwKICAgICAgICAiZ2VuZGVyIjogImZlbWFsZSIsCiAgICAgICAgImxhYmVsIjogIkplbm55IgogICAgICB9CiAgICBdCiAgfSwKICAiY29tbWVudGF0b3JDbGlwcyI6IHsKICAgICJjYSI6IHsKICAgICAgInNhbXBsZSI6ICJIb2xhLCBiZW52aW5ndXRzIGEgbGEgcGlzdGEgY2VudHJhbC4gQ29tZW7Dp2EgZWwgcGFydGl0LCBpIHVzIGwnZXhwbGljYXLDqSBwdW50IGEgcHVudCwgYW1iIHRvdGEgbCdlbW9jacOzIGZpbnMgYWwgZmluYWwuIiwKICAgICAgInBhaXJfMCI6ICJDb2VsbG8gaSBUYXBpYSIsCiAgICAgICJwYWlyXzEiOiAiR2Fsw6FuIGkgQ2hpbmdvdHRvIiwKICAgICAgInBhaXJfMiI6ICJMZWJyw7NuIGkgQXVnc2J1cmdlciIsCiAgICAgICJuYW1lX2NvZWxsbyI6ICJDb2VsbG8iLAogICAgICAibmFtZV90YXBpYSI6ICJUYXBpYSIsCiAgICAgICJuYW1lX2dhbGFuIjogIkdhbMOhbiIsCiAgICAgICJuYW1lX2NoaW5nb3R0byI6ICJDaGluZ290dG8iLAogICAgICAibmFtZV9sZWJyb24iOiAiTGVicsOzbiIsCiAgICAgICJuYW1lX2F1Z3NidXJnZXIiOiAiQXVnc2J1cmdlciIsCiAgICAgICJudW1fMCI6ICJ6ZXJvIiwKICAgICAgIm51bV8xIjogInUiLAogICAgICAibnVtXzIiOiAiZG9zIiwKICAgICAgIm51bV8zIjogInRyZXMiLAogICAgICAibnVtXzQiOiAicXVhdHJlIiwKICAgICAgIm51bV81IjogImNpbmMiLAogICAgICAibnVtXzYiOiAic2lzIiwKICAgICAgIm51bV83IjogInNldCIsCiAgICAgICJudW1fOCI6ICJ2dWl0IiwKICAgICAgIm51bV85IjogIm5vdSIsCiAgICAgICJudW1fMTAiOiAiZGV1IiwKICAgICAgIm51bV8xMSI6ICJvbnplIiwKICAgICAgIm51bV8xMiI6ICJkb3R6ZSIsCiAgICAgICJudW1fMTMiOiAidHJldHplIiwKICAgICAgIm51bV8xNCI6ICJjYXRvcnplIiwKICAgICAgIm51bV8xNSI6ICJxdWluemUiLAogICAgICAibnVtXzE2IjogInNldHplIiwKICAgICAgIm51bV8xNyI6ICJkaXNzZXQiLAogICAgICAibnVtXzE4IjogImRpdnVpdCIsCiAgICAgICJudW1fMTkiOiAiZGlub3UiLAogICAgICAibnVtXzIwIjogInZpbnQiLAogICAgICAibnVtXzMwIjogInRyZW50YSIsCiAgICAgICJudW1fNDAiOiAicXVhcmFudGEiLAogICAgICAibnVtX2FkIjogImF2YW50YXRnZSIsCiAgICAgICJzY29yZV9qb2luIjogImEiLAogICAgICAid2VsY29tZV8wXzAiOiAiQmVudmluZ3V0cyBhIGxhIHBpc3RhIGNlbnRyYWwuIiwKICAgICAgIndlbGNvbWVfMF8xIjogImNvbnRyYSIsCiAgICAgICJ3ZWxjb21lXzBfMiI6ICJRdWUgY29tZW5jaSBsJ2VzcGVjdGFjbGUhIiwKICAgICAgIndlbGNvbWVfMV8wIjogIkFtYmllbnQgZGUgZ2FsYSBhIGxhIHBpc3RhIGNlbnRyYWwiLAogICAgICAid2VsY29tZV8xXzEiOiAiZGF2YW50IGRlIiwKICAgICAgIndlbGNvbWVfMV8yIjogIkFpeMOyIHByb21ldCEiLAogICAgICAid2VsY29tZV8yXzAiOiAiSmEgaGkgc29tLiIsCiAgICAgICJ3ZWxjb21lXzJfMSI6ICJjb250cmEiLAogICAgICAid2VsY29tZV8yXzIiOiAiaSBsYSBwaXN0YSBwbGVuYSBmaW5zIGEgbGEgYmFuZGVyYS4iLAogICAgICAic2VydmVZb3VfMF8wIjogIkFsIHNlcnZlaSIsCiAgICAgICJzZXJ2ZVlvdV8wXzEiOiAiVG90aG9tIHBlbmRlbnQgZGUgbGEgcHJpbWVyYSBwaWxvdGEuIiwKICAgICAgInNlcnZlWW91XzFfMCI6ICJTZXJ2ZWl4IiwKICAgICAgInNlcnZlWW91XzFfMSI6ICJDb21lbsOnYSBlbCBwdW50LiIsCiAgICAgICJzZXJ2ZVlvdV8yXzAiOiAiw4lzIGVsIHRvcm4gZGUiLAogICAgICAic2VydmVZb3VfMl8xIjogImFsIHNlcnZlaS4gQSB2ZXVyZSBjb20gbCdvYnJlLiIsCiAgICAgICJzZXJ2ZVJpdmFsXzBfMCI6ICJBbCBzZXJ2ZWkiLAogICAgICAic2VydmVSaXZhbF8wXzEiOiAiQ2FsIGVzdGFyIG1vbHQgYXRlbnQgYSBsYSByZXN0YS4iLAogICAgICAic2VydmVSaXZhbF8xXzAiOiAiU2VydmVpeCIsCiAgICAgICJzZXJ2ZVJpdmFsXzFfMSI6ICJVbGwgdml1LCBxdWUgdmUgZm9ydGEuIiwKICAgICAgInNlcnZlUml2YWxfMl8wIjogIlRvcm4gZGUgc2VydmVpIHBlciBhIiwKICAgICAgInNlcnZlUml2YWxfMl8xIjogIlByZXBhcmF0cyBwZXIgcmVzdGFyLiIsCiAgICAgICJmYXVsdF8wXzAiOiAiRmFsdGEuIE5vIGhhIGVudHJhdCwgaSBhcmEgdmUgZWwgc2Vnb24gc2VydmVpLiIsCiAgICAgICJmYXVsdF8xXzAiOiAiU2UgbGkgZXNjYXBhIGVsIHNlcnZlaS4gU2Vnb25hIG9wb3J0dW5pdGF0LiIsCiAgICAgICJmYXVsdF8yXzAiOiAiRmFsdGEgY2xhcmEuIFJlc3BpcmEsIGkgYSBwZXIgZWwgc2Vnb24uIiwKICAgICAgImxldF8wXzAiOiAiTGV0LiBUb2NhIGxhIHhhcnhhLCBwZXLDsiBlbnRyYSwgYWl4w60gcXVlIGVzIHJlcGV0ZWl4IGVsIHNlcnZlaS4iLAogICAgICAibGV0XzFfMCI6ICJIYSB0b2NhdCBsYSB4YXJ4YSBpIGhhIGNhaWd1dCBkaW5zLiBMZXQsIGkgdG9ybmVtLWhpLiIsCiAgICAgICJzbWFzaF8wXzAiOiAiU21hc2ggZGUiLAogICAgICAic21hc2hfMF8xIjogIlF1aW5hIHBvdMOobmNpYSwgcGVyIGwnYW1vciBkZSBEw6l1ISIsCiAgICAgICJzbWFzaF8xXzAiOiAiUXVpbmEgcmVtYXRhZGEgZGUiLAogICAgICAic21hc2hfMV8xIjogIkFpeMOyIG5vIGhpIGhhIHF1aSBobyBwYXJpISIsCiAgICAgICJzbWFzaF8yXzAiOiAibGEgY2xhdmEgZGUgc21hc2ghIExhIHBpc3RhIHNlbmNlcmEgcydhaXhlY2EhIiwKICAgICAgImdsYXNzXzBfMCI6ICJMYSB0cmV1IGRlbCB2aWRyZSEgUXVpbmEgZGVmZW5zYSBtw6lzIGluY3Jlw69ibGUhIiwKICAgICAgImdsYXNzXzFfMCI6ICJJbmNyZcOvYmxlLCBsYSByZWN1cGVyYSBkZXNwcsOpcyBkZWwgdmlkcmUgaSBlbCBwdW50IGNvbnRpbnVhISIsCiAgICAgICJnbGFzc18yXzAiOiAiQ29tIGwnaGEgdHJldCBkZWwgdmlkcmUhIEFpeMOyIMOpcyBww6BkZWwgZGVsIGJvLiIsCiAgICAgICJsb25nUmFsbHlfMF8wIjogIlF1aW4gaW50ZXJjYW52aSEgTmluZ8O6IG5vIHZvbCBjZWRpciBuaSB1biBjZW50w61tZXRyZSEiLAogICAgICAibG9uZ1JhbGx5XzFfMCI6ICJQdW50IGxsYXJndcOtc3NpbS4gTGEgcGlzdGEgc2VuY2VyYSBjb250w6kgbGEgcmVzcGlyYWNpw7MhIiwKICAgICAgImxvbmdSYWxseV8yXzAiOiAiQWl4w7Igw6lzIHVuYSBiYXRhbGxhLiBDb3AgYSBjb3AsIHNlbnNlIHRyZXZhISIsCiAgICAgICJwb2ludFlvdV8wXzAiOiAiUHVudCBwZXIgYSIsCiAgICAgICJwb2ludFlvdV8wXzEiOiAiRWwgbWFyY2Fkb3IiLAogICAgICAicG9pbnRZb3VfMV8wIjogIlNlIGwnZW5kdWVuIiwKICAgICAgInBvaW50WW91XzFfMSI6ICJiZW4ganVnYXQuIiwKICAgICAgInBvaW50WW91XzJfMCI6ICJJIGVsIHB1bnQgw6lzIGRlIiwKICAgICAgInBvaW50WW91XzJfMSI6ICJBaXjDrSBxdWVkYSBsYSBjb3NhIiwKICAgICAgInBvaW50WW91XzNfMCI6ICJCZW4gdHJlYmFsbGF0ISBQdW50IHBlciBhIiwKICAgICAgInBvaW50Uml2YWxfMF8wIjogIlB1bnQgcGVyIGEiLAogICAgICAicG9pbnRSaXZhbF8wXzEiOiAiRWwgbWFyY2Fkb3IiLAogICAgICAicG9pbnRSaXZhbF8xXzAiOiAiU2UnbHMgZXNjYXBhIGVsIHB1bnQuIiwKICAgICAgInBvaW50Uml2YWxfMV8xIjogImkgY2FsIHJlYWNjaW9uYXIuIiwKICAgICAgInBvaW50Uml2YWxfMl8wIjogIkVsIHB1bnQgc2UnbCBxdWVkZW4iLAogICAgICAicG9pbnRSaXZhbF8zXzAiOiAiQXF1ZXN0YSB2ZWdhZGEgbm8gaGEgcG9ndXQgc2VyLiIsCiAgICAgICJ3aW5uZXJZb3VfMF8wIjogIkNvcCBndWFueWFkb3IgZGUiLAogICAgICAid2lubmVyWW91XzBfMSI6ICJRdWluIHB1bnQsIHNlbnlvcnMhIiwKICAgICAgIndpbm5lcllvdV8xXzAiOiAidGFuY2EgZWwgcHVudCBhbWIgYXV0b3JpdGF0LiIsCiAgICAgICJ3aW5uZXJZb3VfMl8wIjogIlF1aW5hIG1hbmVyYSBkZSBkZWZpbmlyIGRlIiwKICAgICAgIndpbm5lcllvdV8yXzEiOiAiUHVudCBwZXIgYSIsCiAgICAgICJlcnJvcllvdV8wXzAiOiAiRXJyb3IgZGUiLAogICAgICAiZXJyb3JZb3VfMF8xIjogIkxsw6BzdGltYSwgcGVycXXDqCBlbCBwdW50IGVzdGF2YSBiZW4gZW5jYXJyaWxhdC4iLAogICAgICAiZXJyb3JZb3VfMV8wIjogIlNlIGxpIGVzY2FwYSBhIiwKICAgICAgImVycm9yWW91XzFfMSI6ICJpIGVsIHB1bnQgbWFyeGEgY2FwIGFscyByaXZhbHMuIiwKICAgICAgImVycm9yWW91XzJfMCI6ICJObyBsJ2hhIHBvZ3V0IGNvbnRyb2xhciIsCiAgICAgICJlcnJvcllvdV8yXzEiOiAiUHVudCBwZXIgYWxzIHJpdmFscy4iLAogICAgICAiZXJyb3JSaXZhbF8wXzAiOiAiRXJyb3IgZGUiLAogICAgICAiZXJyb3JSaXZhbF8wXzEiOiAiUHVudCBwZXIgYSBsYSB0ZXZhIHBhcmVsbGEuIiwKICAgICAgImVycm9yUml2YWxfMV8wIjogIkZhbGxhIiwKICAgICAgImVycm9yUml2YWxfMV8xIjogImkgYWl4w7IgaG8gYXByb2ZpdGEgbGEgdGV2YSBwYXJlbGxhLiIsCiAgICAgICJlcnJvclJpdmFsXzJfMCI6ICJRdWluIHJlZ2FsIGRlIiwKICAgICAgImVycm9yUml2YWxfMl8xIjogIkVsIHB1bnQgw6lzIHZvc3RyZS4iLAogICAgICAiZ2FtZV8wXzAiOiAiSm9jIHBlciBhIiwKICAgICAgImdhbWVfMF8xIjogIkVsIG1hcmNhZG9yIGRlIGpvY3MiLAogICAgICAiZ2FtZV8xXzAiOiAiSSBlbCBqb2Mgw6lzIGRlIiwKICAgICAgImdhbWVfMV8xIjogImVuIGpvY3MsIGkgYWl4w7IgcydhbmltYS4iLAogICAgICAic2V0XzBfMCI6ICJTZXQgcGVyIGEiLAogICAgICAic2V0XzBfMSI6ICJlbiBqb2NzLCBpIGEgY2FudmlhciBkZSBiYW5kYS4iLAogICAgICAic2V0XzFfMCI6ICJTJ2VuZHVlbiBlbCBzZXQiLAogICAgICAic2V0XzFfMSI6ICJpIGVsIHBhcnRpdCBjb250aW51YS4iLAogICAgICAiZGV1Y2VfMF8wIjogIklndWFscyEgUXVpbiBtb21lbnQgZGVsIHBhcnRpdCwgdG90IHBlciBkZWNpZGlyLiIsCiAgICAgICJkZXVjZV8xXzAiOiAiSWd1YWxzIGEgcXVhcmFudGEuIEFyYSBzw60gcXVlIGNhZGEgcGlsb3RhIHZhbCBvci4iLAogICAgICAiYWR2YW50YWdlXzBfMCI6ICJBdmFudGF0Z2UgcGVyIGEiLAogICAgICAiYWR2YW50YWdlXzBfMSI6ICJVbmEgcGlsb3RhIG3DqXMgaSBlbCBqb2Mgw6lzIHNldS4iLAogICAgICAiYWR2YW50YWdlXzFfMCI6ICJBdmFudGF0Z2UiLAogICAgICAiYWR2YW50YWdlXzFfMSI6ICJBIHZldXJlIHNpIGhvIHRhbnF1ZW4gYXJhLiIsCiAgICAgICJ0aWVicmVha18wXzAiOiAiVGllLWJyZWFrISBUb3QgZWwgc2V0IGVzIGRlY2lkZWl4IGFyYSwgcHVudCBhIHB1bnQuIiwKICAgICAgInRpZWJyZWFrXzFfMCI6ICJBcnJpYmVtIGFsIHRpZS1icmVhay4gTmVydmlzIGQnYWNlciwgc2VueW9ycy4iLAogICAgICAibWF0Y2hXaW5fMF8wIjogIlZpY3TDsnJpYSEiLAogICAgICAibWF0Y2hXaW5fMF8xIjogInMnZW5kdWVuIGVsIHBhcnRpdCEgUXVpbiBmaW5hbCBtw6lzIGdyYW4hIiwKICAgICAgIm1hdGNoV2luXzFfMCI6ICJTJ2hhIGFjYWJhdCEiLAogICAgICAibWF0Y2hXaW5fMV8xIjogImd1YW55ZW4gZWwgcGFydGl0LCBpIGxhIHBpc3RhIGhvIGNlbGVicmEhIiwKICAgICAgIm1hdGNoTG9zZV8wXzAiOiAiRmluYWwgZGVsIHBhcnRpdC4iLAogICAgICAibWF0Y2hMb3NlXzBfMSI6ICJzJ2ltcG9zZW4gYXZ1aSwgcGVyw7IgcXVpbiBwYXJ0aXQgaGVtIHZpc3QuIiwKICAgICAgIm1hdGNoTG9zZV8xXzAiOiAiUydhY2FiYSBhcXXDrS4iLAogICAgICAibWF0Y2hMb3NlXzFfMSI6ICJzJ2VuZHVlbiBlbCBwYXJ0aXQuIExhIHJldmVuamEsIGJlbiBhdmlhdC4iCiAgICB9LAogICAgImVzIjogewogICAgICAic2FtcGxlIjogIkhvbGEsIGJpZW52ZW5pZG9zIGEgbGEgcGlzdGEgY2VudHJhbC4gRW1waWV6YSBlbCBwYXJ0aWRvLCB5IG9zIGxvIGNvbnRhcsOpIHB1bnRvIGEgcHVudG8sIGNvbiB0b2RhIGxhIGVtb2Npw7NuIGhhc3RhIGVsIGZpbmFsLiIsCiAgICAgICJwYWlyXzAiOiAiQ29lbGxvIHkgVGFwaWEiLAogICAgICAicGFpcl8xIjogIkdhbMOhbiB5IENoaW5nb3R0byIsCiAgICAgICJwYWlyXzIiOiAiTGVicsOzbiB5IEF1Z3NidXJnZXIiLAogICAgICAibmFtZV9jb2VsbG8iOiAiQ29lbGxvIiwKICAgICAgIm5hbWVfdGFwaWEiOiAiVGFwaWEiLAogICAgICAibmFtZV9nYWxhbiI6ICJHYWzDoW4iLAogICAgICAibmFtZV9jaGluZ290dG8iOiAiQ2hpbmdvdHRvIiwKICAgICAgIm5hbWVfbGVicm9uIjogIkxlYnLDs24iLAogICAgICAibmFtZV9hdWdzYnVyZ2VyIjogIkF1Z3NidXJnZXIiLAogICAgICAibnVtXzAiOiAiY2VybyIsCiAgICAgICJudW1fMSI6ICJ1bm8iLAogICAgICAibnVtXzIiOiAiZG9zIiwKICAgICAgIm51bV8zIjogInRyZXMiLAogICAgICAibnVtXzQiOiAiY3VhdHJvIiwKICAgICAgIm51bV81IjogImNpbmNvIiwKICAgICAgIm51bV82IjogInNlaXMiLAogICAgICAibnVtXzciOiAic2lldGUiLAogICAgICAibnVtXzgiOiAib2NobyIsCiAgICAgICJudW1fOSI6ICJudWV2ZSIsCiAgICAgICJudW1fMTAiOiAiZGlleiIsCiAgICAgICJudW1fMTEiOiAib25jZSIsCiAgICAgICJudW1fMTIiOiAiZG9jZSIsCiAgICAgICJudW1fMTMiOiAidHJlY2UiLAogICAgICAibnVtXzE0IjogImNhdG9yY2UiLAogICAgICAibnVtXzE1IjogInF1aW5jZSIsCiAgICAgICJudW1fMTYiOiAiZGllY2lzw6lpcyIsCiAgICAgICJudW1fMTciOiAiZGllY2lzaWV0ZSIsCiAgICAgICJudW1fMTgiOiAiZGllY2lvY2hvIiwKICAgICAgIm51bV8xOSI6ICJkaWVjaW51ZXZlIiwKICAgICAgIm51bV8yMCI6ICJ2ZWludGUiLAogICAgICAibnVtXzMwIjogInRyZWludGEiLAogICAgICAibnVtXzQwIjogImN1YXJlbnRhIiwKICAgICAgIm51bV9hZCI6ICJ2ZW50YWphIiwKICAgICAgInNjb3JlX2pvaW4iOiAiYSIsCiAgICAgICJ3ZWxjb21lXzBfMCI6ICJCaWVudmVuaWRvcyBhIGxhIHBpc3RhIGNlbnRyYWwuIiwKICAgICAgIndlbGNvbWVfMF8xIjogImNvbnRyYSIsCiAgICAgICJ3ZWxjb21lXzBfMiI6ICJRdWUgZW1waWVjZSBlbCBlc3BlY3TDoWN1bG8hIiwKICAgICAgIndlbGNvbWVfMV8wIjogIkFtYmllbnRlIGRlIGdhbGEgZW4gbGEgcGlzdGEgY2VudHJhbCIsCiAgICAgICJ3ZWxjb21lXzFfMSI6ICJmcmVudGUgYSIsCiAgICAgICJ3ZWxjb21lXzFfMiI6ICJFc3RvIHByb21ldGUhIiwKICAgICAgIndlbGNvbWVfMl8wIjogIllhIGVzdGFtb3MgYXF1w60uIiwKICAgICAgIndlbGNvbWVfMl8xIjogImNvbnRyYSIsCiAgICAgICJ3ZWxjb21lXzJfMiI6ICJ5IGxhIHBpc3RhIGxsZW5hIGhhc3RhIGxhIGJhbmRlcmEuIiwKICAgICAgInNlcnZlWW91XzBfMCI6ICJBbCBzZXJ2aWNpbyIsCiAgICAgICJzZXJ2ZVlvdV8wXzEiOiAiVG9kbyBlbCBtdW5kbyBwZW5kaWVudGUgZGUgbGEgcHJpbWVyYSBwZWxvdGEuIiwKICAgICAgInNlcnZlWW91XzFfMCI6ICJTYWNhIiwKICAgICAgInNlcnZlWW91XzFfMSI6ICJFbXBpZXphIGVsIHB1bnRvLiIsCiAgICAgICJzZXJ2ZVlvdV8yXzAiOiAiRXMgZWwgdHVybm8gZGUiLAogICAgICAic2VydmVZb3VfMl8xIjogImFsIHNlcnZpY2lvLiBBIHZlciBjw7NtbyBsbyBhYnJlLiIsCiAgICAgICJzZXJ2ZVJpdmFsXzBfMCI6ICJBbCBzZXJ2aWNpbyIsCiAgICAgICJzZXJ2ZVJpdmFsXzBfMSI6ICJIYXkgcXVlIGVzdGFyIG11eSBhdGVudG8gYWwgcmVzdG8uIiwKICAgICAgInNlcnZlUml2YWxfMV8wIjogIlNhY2EiLAogICAgICAic2VydmVSaXZhbF8xXzEiOiAiT2pvLCBxdWUgdmllbmUgZnVlcnRlLiIsCiAgICAgICJzZXJ2ZVJpdmFsXzJfMCI6ICJUdXJubyBkZSBzZXJ2aWNpbyBwYXJhIiwKICAgICAgInNlcnZlUml2YWxfMl8xIjogIlByZXBhcmFkb3MgcGFyYSByZXN0YXIuIiwKICAgICAgImZhdWx0XzBfMCI6ICJGYWx0YS4gTm8gaGEgZW50cmFkbywgeSBhaG9yYSB2aWVuZSBlbCBzZWd1bmRvIHNlcnZpY2lvLiIsCiAgICAgICJmYXVsdF8xXzAiOiAiU2UgbGUgZXNjYXBhIGVsIHNlcnZpY2lvLiBTZWd1bmRhIG9wb3J0dW5pZGFkLiIsCiAgICAgICJmYXVsdF8yXzAiOiAiRmFsdGEgY2xhcmEuIFJlc3BpcmEsIHkgYSBwb3IgZWwgc2VndW5kby4iLAogICAgICAibGV0XzBfMCI6ICJMZXQuIFRvY2EgbGEgcmVkLCBwZXJvIGVudHJhLCBhc8OtIHF1ZSBzZSByZXBpdGUgZWwgc2VydmljaW8uIiwKICAgICAgImxldF8xXzAiOiAiSGEgdG9jYWRvIGxhIHJlZCB5IGhhIGNhw61kbyBkZW50cm8uIExldCwgeSB2b2x2ZW1vcyBhIGVtcGV6YXIuIiwKICAgICAgInNtYXNoXzBfMCI6ICJTbWFzaCBkZSIsCiAgICAgICJzbWFzaF8wXzEiOiAiUXXDqSBwb3RlbmNpYSwgcG9yIGZhdm9yISIsCiAgICAgICJzbWFzaF8xXzAiOiAiUXXDqSByZW1hdGUgZGUiLAogICAgICAic21hc2hfMV8xIjogIkVzbyBubyBoYXkgcXVpZW4gbG8gcGFyZSEiLAogICAgICAic21hc2hfMl8wIjogImxhIGNsYXZhIGRlIHNtYXNoISDCoVRvZGEgbGEgcGlzdGEgc2UgbGV2YW50YSEiLAogICAgICAiZ2xhc3NfMF8wIjogIkxhIHNhY2EgZGVsIGNyaXN0YWwhIMKhUXXDqSBkZWZlbnNhIG3DoXMgaW5jcmXDrWJsZSEiLAogICAgICAiZ2xhc3NfMV8wIjogIkluY3Jlw61ibGUsIGxhIHJlY3VwZXJhIGRlc3B1w6lzIGRlbCBjcmlzdGFsIHkgZWwgcHVudG8gc2lndWUgdml2by4iLAogICAgICAiZ2xhc3NfMl8wIjogIkPDs21vIGxhIGhhIHNhY2FkbyBkZWwgY3Jpc3RhbCEgRXN0byBlcyBww6FkZWwgZGVsIGJ1ZW5vLiIsCiAgICAgICJsb25nUmFsbHlfMF8wIjogIlF1w6kgaW50ZXJjYW1iaW8hIMKhTmFkaWUgcXVpZXJlIGNlZGVyIG5pIHVuIGNlbnTDrW1ldHJvISIsCiAgICAgICJsb25nUmFsbHlfMV8wIjogIlB1bnRvIGxhcmd1w61zaW1vLiDCoVRvZGEgbGEgcGlzdGEgY29udGllbmUgbGEgcmVzcGlyYWNpw7NuISIsCiAgICAgICJsb25nUmFsbHlfMl8wIjogIkVzdG8gZXMgdW5hIGJhdGFsbGEuIEdvbHBlIGEgZ29scGUsIHNpbiB0cmVndWEuIiwKICAgICAgInBvaW50WW91XzBfMCI6ICJQdW50byBwYXJhIiwKICAgICAgInBvaW50WW91XzBfMSI6ICJFbCBtYXJjYWRvciIsCiAgICAgICJwb2ludFlvdV8xXzAiOiAiU2UgbG8gbGxldmFuIiwKICAgICAgInBvaW50WW91XzFfMSI6ICJiaWVuIGp1Z2Fkby4iLAogICAgICAicG9pbnRZb3VfMl8wIjogIlkgZWwgcHVudG8gZXMgZGUiLAogICAgICAicG9pbnRZb3VfMl8xIjogIkFzw60gcXVlZGEgbGEgY29zYSIsCiAgICAgICJwb2ludFlvdV8zXzAiOiAiQmllbiB0cmFiYWphZG8hIFB1bnRvIHBhcmEiLAogICAgICAicG9pbnRSaXZhbF8wXzAiOiAiUHVudG8gcGFyYSIsCiAgICAgICJwb2ludFJpdmFsXzBfMSI6ICJFbCBtYXJjYWRvciIsCiAgICAgICJwb2ludFJpdmFsXzFfMCI6ICJTZSBsZXMgZXNjYXBhIGVsIHB1bnRvLiIsCiAgICAgICJwb2ludFJpdmFsXzFfMSI6ICJ5IHRvY2EgcmVhY2Npb25hci4iLAogICAgICAicG9pbnRSaXZhbF8yXzAiOiAiRWwgcHVudG8gc2UgbG8gcXVlZGFuIiwKICAgICAgInBvaW50Uml2YWxfM18wIjogIkVzdGEgdmV6IG5vIGhhIHBvZGlkbyBzZXIuIiwKICAgICAgIndpbm5lcllvdV8wXzAiOiAiR29scGUgZ2FuYWRvciBkZSIsCiAgICAgICJ3aW5uZXJZb3VfMF8xIjogIlF1w6kgcHVudG8sIHNlw7FvcmVzISIsCiAgICAgICJ3aW5uZXJZb3VfMV8wIjogImNpZXJyYSBlbCBwdW50byBjb24gYXV0b3JpZGFkLiIsCiAgICAgICJ3aW5uZXJZb3VfMl8wIjogIlF1w6kgbWFuZXJhIGRlIGRlZmluaXIgZGUiLAogICAgICAid2lubmVyWW91XzJfMSI6ICJQdW50byBwYXJhIiwKICAgICAgImVycm9yWW91XzBfMCI6ICJFcnJvciBkZSIsCiAgICAgICJlcnJvcllvdV8wXzEiOiAiTMOhc3RpbWEsIHBvcnF1ZSBlbCBwdW50byBlc3RhYmEgYmllbiBlbmNhcnJpbGFkby4iLAogICAgICAiZXJyb3JZb3VfMV8wIjogIlNlIGxlIGVzY2FwYSBhIiwKICAgICAgImVycm9yWW91XzFfMSI6ICJ5IGVsIHB1bnRvIHNlIG1hcmNoYSBhIGxvcyByaXZhbGVzLiIsCiAgICAgICJlcnJvcllvdV8yXzAiOiAiTm8gbGEgaGEgcG9kaWRvIGNvbnRyb2xhciIsCiAgICAgICJlcnJvcllvdV8yXzEiOiAiUHVudG8gcGFyYSBsb3Mgcml2YWxlcy4iLAogICAgICAiZXJyb3JSaXZhbF8wXzAiOiAiRXJyb3IgZGUiLAogICAgICAiZXJyb3JSaXZhbF8wXzEiOiAiUHVudG8gcGFyYSB0dSBwYXJlamEuIiwKICAgICAgImVycm9yUml2YWxfMV8wIjogIkZhbGxhIiwKICAgICAgImVycm9yUml2YWxfMV8xIjogInkgZXNvIGxvIGFwcm92ZWNoYSB0dSBwYXJlamEuIiwKICAgICAgImVycm9yUml2YWxfMl8wIjogIlF1w6kgcmVnYWxvIGRlIiwKICAgICAgImVycm9yUml2YWxfMl8xIjogIkVsIHB1bnRvIGVzIHZ1ZXN0cm8uIiwKICAgICAgImdhbWVfMF8wIjogIkp1ZWdvIHBhcmEiLAogICAgICAiZ2FtZV8wXzEiOiAiRWwgbWFyY2Fkb3IgZGUganVlZ29zIiwKICAgICAgImdhbWVfMV8wIjogIlkgZWwganVlZ28gZXMgZGUiLAogICAgICAiZ2FtZV8xXzEiOiAiZW4ganVlZ29zLCB5IGVzdG8gc2UgYW5pbWEuIiwKICAgICAgInNldF8wXzAiOiAiU2V0IHBhcmEiLAogICAgICAic2V0XzBfMSI6ICJlbiBqdWVnb3MsIHkgYSBjYW1iaWFyIGRlIGxhZG8uIiwKICAgICAgInNldF8xXzAiOiAiU2UgbGxldmFuIGVsIHNldCIsCiAgICAgICJzZXRfMV8xIjogInkgZWwgcGFydGlkbyBjb250aW7DumEuIiwKICAgICAgImRldWNlXzBfMCI6ICJJZ3VhbGVzISBRdcOpIG1vbWVudG8gZGVsIHBhcnRpZG8sIHRvZG8gcG9yIGRlY2lkaXIuIiwKICAgICAgImRldWNlXzFfMCI6ICJJZ3VhbGVzIGEgY3VhcmVudGEuIEFob3JhIHPDrSBxdWUgY2FkYSBwZWxvdGEgdmFsZSBvcm8uIiwKICAgICAgImFkdmFudGFnZV8wXzAiOiAiVmVudGFqYSBwYXJhIiwKICAgICAgImFkdmFudGFnZV8wXzEiOiAiVW5hIHBlbG90YSBtw6FzIHkgZWwganVlZ28gZXMgc3V5by4iLAogICAgICAiYWR2YW50YWdlXzFfMCI6ICJWZW50YWphIiwKICAgICAgImFkdmFudGFnZV8xXzEiOiAiQSB2ZXIgc2kgbG8gY2llcnJhbiBhaG9yYS4iLAogICAgICAidGllYnJlYWtfMF8wIjogIlRpZS1icmVhayEgVG9kbyBlbCBzZXQgc2UgZGVjaWRlIGFob3JhLCBwdW50byBhIHB1bnRvLiIsCiAgICAgICJ0aWVicmVha18xXzAiOiAiTGxlZ2Ftb3MgYWwgdGllLWJyZWFrLiBOZXJ2aW9zIGRlIGFjZXJvLCBzZcOxb3Jlcy4iLAogICAgICAibWF0Y2hXaW5fMF8wIjogIlZpY3RvcmlhISDCoSIsCiAgICAgICJtYXRjaFdpbl8wXzEiOiAic2UgbGxldmFuIGVsIHBhcnRpZG8hIMKhUXXDqSBmaW5hbCB0YW4gZ3JhbmRlISIsCiAgICAgICJtYXRjaFdpbl8xXzAiOiAiU2UgYWNhYsOzISIsCiAgICAgICJtYXRjaFdpbl8xXzEiOiAiZ2FuYW4gZWwgcGFydGlkbywgwqF5IGxhIHBpc3RhIGxvIGNlbGVicmEhIiwKICAgICAgIm1hdGNoTG9zZV8wXzAiOiAiRmluYWwgZGVsIHBhcnRpZG8uIiwKICAgICAgIm1hdGNoTG9zZV8wXzEiOiAic2UgaW1wb25lbiBob3ksIHBlcm8gcXXDqSBwYXJ0aWRvIGhlbW9zIHZpc3RvLiIsCiAgICAgICJtYXRjaExvc2VfMV8wIjogIlNlIGFjYWJhIGFxdcOtLiIsCiAgICAgICJtYXRjaExvc2VfMV8xIjogInNlIGxsZXZhbiBlbCBwYXJ0aWRvLiBMYSByZXZhbmNoYSwgbXV5IHByb250by4iCiAgICB9LAogICAgImVuIjogewogICAgICAic2FtcGxlIjogIkhlbGxvLCBhbmQgd2VsY29tZSB0byBjZW50cmUgY291cnQuIFRoZSBtYXRjaCBpcyBhYm91dCB0byBiZWdpbiwgYW5kIEkgd2lsbCB0YWtlIHlvdSB0aHJvdWdoIGl0IHBvaW50IGJ5IHBvaW50LCByaWdodCBkb3duIHRvIHRoZSBmaW5pc2guIiwKICAgICAgInBhaXJfMCI6ICJDb2VsbG8gYW5kIFRhcGlhIiwKICAgICAgInBhaXJfMSI6ICJHYWzDoW4gYW5kIENoaW5nb3R0byIsCiAgICAgICJwYWlyXzIiOiAiTGVicsOzbiBhbmQgQXVnc2J1cmdlciIsCiAgICAgICJuYW1lX2NvZWxsbyI6ICJDb2VsbG8iLAogICAgICAibmFtZV90YXBpYSI6ICJUYXBpYSIsCiAgICAgICJuYW1lX2dhbGFuIjogIkdhbMOhbiIsCiAgICAgICJuYW1lX2NoaW5nb3R0byI6ICJDaGluZ290dG8iLAogICAgICAibmFtZV9sZWJyb24iOiAiTGVicsOzbiIsCiAgICAgICJuYW1lX2F1Z3NidXJnZXIiOiAiQXVnc2J1cmdlciIsCiAgICAgICJudW1fMCI6ICJsb3ZlIiwKICAgICAgIm51bV8xIjogIm9uZSIsCiAgICAgICJudW1fMiI6ICJ0d28iLAogICAgICAibnVtXzMiOiAidGhyZWUiLAogICAgICAibnVtXzQiOiAiZm91ciIsCiAgICAgICJudW1fNSI6ICJmaXZlIiwKICAgICAgIm51bV82IjogInNpeCIsCiAgICAgICJudW1fNyI6ICJzZXZlbiIsCiAgICAgICJudW1fOCI6ICJlaWdodCIsCiAgICAgICJudW1fOSI6ICJuaW5lIiwKICAgICAgIm51bV8xMCI6ICJ0ZW4iLAogICAgICAibnVtXzExIjogImVsZXZlbiIsCiAgICAgICJudW1fMTIiOiAidHdlbHZlIiwKICAgICAgIm51bV8xMyI6ICJ0aGlydGVlbiIsCiAgICAgICJudW1fMTQiOiAiZm91cnRlZW4iLAogICAgICAibnVtXzE1IjogImZpZnRlZW4iLAogICAgICAibnVtXzE2IjogInNpeHRlZW4iLAogICAgICAibnVtXzE3IjogInNldmVudGVlbiIsCiAgICAgICJudW1fMTgiOiAiZWlnaHRlZW4iLAogICAgICAibnVtXzE5IjogIm5pbmV0ZWVuIiwKICAgICAgIm51bV8yMCI6ICJ0d2VudHkiLAogICAgICAibnVtXzMwIjogInRoaXJ0eSIsCiAgICAgICJudW1fNDAiOiAiZm9ydHkiLAogICAgICAibnVtX2FkIjogImFkdmFudGFnZSIsCiAgICAgICJzY29yZV9qb2luIjogInRvIiwKICAgICAgIndlbGNvbWVfMF8wIjogIldlbGNvbWUgdG8gY2VudHJlIGNvdXJ0LiIsCiAgICAgICJ3ZWxjb21lXzBfMSI6ICJhZ2FpbnN0IiwKICAgICAgIndlbGNvbWVfMF8yIjogIkxldCB0aGUgc2hvdyBiZWdpbiEiLAogICAgICAid2VsY29tZV8xXzAiOiAiQSBnYWxhIGF0bW9zcGhlcmUgb24gY2VudHJlIGNvdXJ0IiwKICAgICAgIndlbGNvbWVfMV8xIjogImZhY2luZyIsCiAgICAgICJ3ZWxjb21lXzFfMiI6ICJUaGlzIHByb21pc2VzIHBsZW50eSEiLAogICAgICAid2VsY29tZV8yXzAiOiAiSGVyZSB3ZSBnbywgdGhlbi4iLAogICAgICAid2VsY29tZV8yXzEiOiAiYWdhaW5zdCIsCiAgICAgICJ3ZWxjb21lXzJfMiI6ICJhbmQgYSBwYWNrZWQgaG91c2UgdG8gd2F0Y2ggaXQuIiwKICAgICAgInNlcnZlWW91XzBfMCI6ICJ0byBzZXJ2ZSwgdGhlbi4gRXZlcnlvbmUgd2F0Y2hpbmcgdGhhdCBmaXJzdCBiYWxsLiIsCiAgICAgICJzZXJ2ZVlvdV8xXzAiOiAic2VydmluZy4gSGVyZSBjb21lcyB0aGUgcG9pbnQuIiwKICAgICAgInNlcnZlWW91XzJfMCI6ICJJdCBpcyIsCiAgICAgICJzZXJ2ZVlvdV8yXzEiOiAib24gc2VydmUuIExldCB1cyBzZWUgaG93IGhlIG9wZW5zIGl0IHVwLiIsCiAgICAgICJzZXJ2ZVJpdmFsXzBfMCI6ICJ0byBzZXJ2ZS4gU3RheSBzaGFycCBvbiB0aGUgcmV0dXJuLiIsCiAgICAgICJzZXJ2ZVJpdmFsXzFfMCI6ICJzZXJ2aW5nLiBXYXRjaCBvdXQsIHRoaXMgb25lIGNvbWVzIHdpdGggcGFjZS4iLAogICAgICAic2VydmVSaXZhbF8yXzAiOiAiU2VydmUgbm93IHdpdGgiLAogICAgICAic2VydmVSaXZhbF8yXzEiOiAiR2V0IHJlYWR5IHRvIHJldHVybi4iLAogICAgICAiZmF1bHRfMF8wIjogIkZhdWx0LiBUaGF0IG9uZSBtaXNzZXMsIHNvIGhlcmUgY29tZXMgdGhlIHNlY29uZCBzZXJ2ZS4iLAogICAgICAiZmF1bHRfMV8wIjogIlRoZSBzZXJ2ZSBnZXRzIGF3YXkgZnJvbSBoaW0uIFNlY29uZCBjaGFuY2Ugbm93LiIsCiAgICAgICJmYXVsdF8yXzAiOiAiQSBjbGVhciBmYXVsdC4gRGVlcCBicmVhdGgsIGFuZCBnbyBhZ2Fpbi4iLAogICAgICAibGV0XzBfMCI6ICJMZXQuIEl0IGNsaXBzIHRoZSBuZXQgYW5kIGRyb3BzIGluLCBzbyB3ZSBzZXJ2ZSBhZ2Fpbi4iLAogICAgICAibGV0XzFfMCI6ICJPZmYgdGhlIG5ldCBjb3JkIGFuZCBpbi4gTGV0LCBhbmQgd2UgZ28gYWdhaW4uIiwKICAgICAgInNtYXNoXzBfMCI6ICJTbWFzaCBmcm9tIiwKICAgICAgInNtYXNoXzBfMSI6ICJXaGF0IHBvd2VyLCBJIGFzayB5b3UhIiwKICAgICAgInNtYXNoXzFfMCI6ICJXaGF0IGEgc21hc2ggYnkiLAogICAgICAic21hc2hfMV8xIjogIk5vYm9keSBpcyBzdG9wcGluZyB0aGF0ISIsCiAgICAgICJzbWFzaF8yXzAiOiAiYnVyaWVzIHRoZSBzbWFzaCEgVGhlIHdob2xlIGNvdXJ0IGlzIG9uIGl0cyBmZWV0ISIsCiAgICAgICJnbGFzc18wXzAiOiAiT2ZmIHRoZSBnbGFzcyEgV2hhdCBhbiBpbmNyZWRpYmxlIGRlZmVuY2UhIiwKICAgICAgImdsYXNzXzFfMCI6ICJJbmNyZWRpYmxlLCByZXRyaWV2ZWQgYWZ0ZXIgdGhlIGdsYXNzLCBhbmQgdGhlIHBvaW50IGxpdmVzIG9uISIsCiAgICAgICJnbGFzc18yXzAiOiAiSG93IGhhcyBoZSBnb3QgdGhhdCBiYWNrIG9mZiB0aGUgZ2xhc3M/IFRoYXQgaXMgcGFkZWwgYXQgaXRzIGJlc3QuIiwKICAgICAgImxvbmdSYWxseV8wXzAiOiAiV2hhdCBhIHJhbGx5ISBOb2JvZHkgaXMgZ2l2aW5nIHVwIGEgc2luZ2xlIGluY2ghIiwKICAgICAgImxvbmdSYWxseV8xXzAiOiAiQSBtYXJhdGhvbiBwb2ludC4gVGhlIHdob2xlIGNvdXJ0IGlzIGhvbGRpbmcgaXRzIGJyZWF0aCEiLAogICAgICAibG9uZ1JhbGx5XzJfMCI6ICJUaGlzIGlzIGEgcmVhbCBiYXR0bGUgbm93LiBTaG90IGFmdGVyIHNob3QsIG5vIGxldC11cC4iLAogICAgICAicG9pbnRZb3VfMF8wIjogIlBvaW50IHRvIiwKICAgICAgInBvaW50WW91XzBfMSI6ICJUaGUgc2NvcmUiLAogICAgICAicG9pbnRZb3VfMV8wIjogInRha2UgaXQsIHdlbGwgcGxheWVkLiIsCiAgICAgICJwb2ludFlvdV8yXzAiOiAiQW5kIHRoZSBwb2ludCBnb2VzIHRvIiwKICAgICAgInBvaW50WW91XzJfMSI6ICJUaGF0IG1ha2VzIGl0IiwKICAgICAgInBvaW50WW91XzNfMCI6ICJCZWF1dGlmdWxseSB3b3JrZWQhIFBvaW50IHRvIiwKICAgICAgInBvaW50Uml2YWxfMF8wIjogIlBvaW50IHRvIiwKICAgICAgInBvaW50Uml2YWxfMF8xIjogIlRoZSBzY29yZSIsCiAgICAgICJwb2ludFJpdmFsXzFfMCI6ICJUaGUgcG9pbnQgc2xpcHMgYXdheS4iLAogICAgICAicG9pbnRSaXZhbF8xXzEiOiAiYW5kIGEgcmVzcG9uc2UgaXMgbmVlZGVkLiIsCiAgICAgICJwb2ludFJpdmFsXzJfMCI6ICJrZWVwIHRoZSBwb2ludC4iLAogICAgICAicG9pbnRSaXZhbF8zXzAiOiAiTm90IHRoaXMgdGltZSwgSSBhbSBhZnJhaWQuIiwKICAgICAgIndpbm5lcllvdV8wXzAiOiAiV2lubmVyIGZyb20iLAogICAgICAid2lubmVyWW91XzBfMSI6ICJXaGF0IGEgcG9pbnQgdGhhdCB3YXMhIiwKICAgICAgIndpbm5lcllvdV8xXzAiOiAiY2xvc2VzIHRoZSBwb2ludCBvdXQgd2l0aCByZWFsIGF1dGhvcml0eS4iLAogICAgICAid2lubmVyWW91XzJfMCI6ICJXaGF0IGEgZmluaXNoIGZyb20iLAogICAgICAid2lubmVyWW91XzJfMSI6ICJQb2ludCB0byIsCiAgICAgICJlcnJvcllvdV8wXzAiOiAiQW4gZXJyb3IgZnJvbSIsCiAgICAgICJlcnJvcllvdV8wXzEiOiAiQSBzaGFtZSwgYmVjYXVzZSB0aGUgcG9pbnQgd2FzIHNoYXBpbmcgdXAgbmljZWx5LiIsCiAgICAgICJlcnJvcllvdV8xXzAiOiAiSXQgZ2V0cyBhd2F5IGZyb20iLAogICAgICAiZXJyb3JZb3VfMV8xIjogImFuZCB0aGUgcG9pbnQgZ29lcyB0byB0aGUgcml2YWxzLiIsCiAgICAgICJlcnJvcllvdV8yXzAiOiAiY2Fubm90IGtlZXAgaXQgdW5kZXIgY29udHJvbC4gUG9pbnQgdG8gdGhlIHJpdmFscy4iLAogICAgICAiZXJyb3JSaXZhbF8wXzAiOiAiQW4gZXJyb3IgZnJvbSIsCiAgICAgICJlcnJvclJpdmFsXzBfMSI6ICJQb2ludCB0byB5b3VyIHBhaXIuIiwKICAgICAgImVycm9yUml2YWxfMV8wIjogIm1pc3NlcywgYW5kIHlvdXIgcGFpciBtYWtlIGhpbSBwYXkuIiwKICAgICAgImVycm9yUml2YWxfMl8wIjogIldoYXQgYSBnaWZ0IGZyb20iLAogICAgICAiZXJyb3JSaXZhbF8yXzEiOiAiVGhlIHBvaW50IGlzIHlvdXJzLiIsCiAgICAgICJnYW1lXzBfMCI6ICJHYW1lIHRvIiwKICAgICAgImdhbWVfMF8xIjogIlRoZSBnYW1lcyBzY29yZSIsCiAgICAgICJnYW1lXzFfMCI6ICJBbmQgdGhlIGdhbWUgYmVsb25ncyB0byIsCiAgICAgICJnYW1lXzFfMSI6ICJpbiBnYW1lcywgYW5kIHRoaXMgaXMgd2FybWluZyB1cC4iLAogICAgICAic2V0XzBfMCI6ICJTZXQgdG8iLAogICAgICAic2V0XzBfMSI6ICJpbiBnYW1lcywgYW5kIHRoZXkgY2hhbmdlIGVuZHMuIiwKICAgICAgInNldF8xXzAiOiAidGFrZSB0aGUgc2V0LiIsCiAgICAgICJzZXRfMV8xIjogImFuZCB0aGUgbWF0Y2ggZ29lcyBvbi4iLAogICAgICAiZGV1Y2VfMF8wIjogIkRldWNlISBXaGF0IGEgbW9tZW50IGluIHRoaXMgbWF0Y2gsIGV2ZXJ5dGhpbmcgc3RpbGwgdG8gcGxheSBmb3IuIiwKICAgICAgImRldWNlXzFfMCI6ICJEZXVjZSBhdCBmb3J0eSBhbGwuIE5vdyBldmVyeSBzaW5nbGUgYmFsbCBpcyB3b3J0aCBnb2xkLiIsCiAgICAgICJhZHZhbnRhZ2VfMF8wIjogIkFkdmFudGFnZSB0byIsCiAgICAgICJhZHZhbnRhZ2VfMF8xIjogIk9uZSBtb3JlIGJhbGwgYW5kIHRoZSBnYW1lIGlzIHRoZWlycy4iLAogICAgICAiYWR2YW50YWdlXzFfMCI6ICJBZHZhbnRhZ2UiLAogICAgICAiYWR2YW50YWdlXzFfMSI6ICJDYW4gdGhleSBjbG9zZSBpdCBvdXQgbm93PyIsCiAgICAgICJ0aWVicmVha18wXzAiOiAiVGllLWJyZWFrISBUaGUgd2hvbGUgc2V0IGNvbWVzIGRvd24gdG8gdGhpcywgcG9pbnQgYnkgcG9pbnQuIiwKICAgICAgInRpZWJyZWFrXzFfMCI6ICJXZSBnbyB0byBhIHRpZS1icmVhay4gTmVydmVzIG9mIHN0ZWVsIHJlcXVpcmVkIG5vdy4iLAogICAgICAibWF0Y2hXaW5fMF8wIjogIlZpY3RvcnkhIiwKICAgICAgIm1hdGNoV2luXzBfMSI6ICJ0YWtlIHRoZSBtYXRjaCEgV2hhdCBhIGZpbmlzaCB0aGF0IHdhcyEiLAogICAgICAibWF0Y2hXaW5fMV8wIjogIkl0IGlzIGFsbCBvdmVyISIsCiAgICAgICJtYXRjaFdpbl8xXzEiOiAid2luIHRoZSBtYXRjaCwgYW5kIHRoZSBjb3VydCBlcnVwdHMhIiwKICAgICAgIm1hdGNoTG9zZV8wXzAiOiAiRW5kIG9mIHRoZSBtYXRjaC4iLAogICAgICAibWF0Y2hMb3NlXzBfMSI6ICJjb21lIG91dCBvbiB0b3AgdG9kYXksIGJ1dCB3aGF0IGEgbWF0Y2ggd2UgaGF2ZSBzZWVuLiIsCiAgICAgICJtYXRjaExvc2VfMV8wIjogIlRoYXQgaXMgd2hlcmUgaXQgZW5kcy4iLAogICAgICAibWF0Y2hMb3NlXzFfMSI6ICJ0YWtlIHRoZSBtYXRjaC4gVGhlIHJlbWF0Y2ggY2Fubm90IGNvbWUgc29vbiBlbm91Z2guIgogICAgfQogIH0sCiAgInBsYXllckNsaXBzIjogewogICAgImNhIjogewogICAgICAiZ3J1bnRfMSI6ICJBaCEiLAogICAgICAiZ3J1bnRfMiI6ICJVZiEiLAogICAgICAiZ3J1bnRfMyI6ICJFaSEiLAogICAgICAiZ3J1bnRfNCI6ICJBdSEiLAogICAgICAidmFtb3NfMSI6ICJWYSEiLAogICAgICAidmFtb3NfMiI6ICJBbmVtISIsCiAgICAgICJ2YW1vc18zIjogIlZhLCB2YSEiLAogICAgICAic3ViZV8xIjogIlB1amEhIiwKICAgICAgInN1YmVfMiI6ICJQdWphLCBwdWphISIsCiAgICAgICJxdWVqYV8xIjogIlBlcsOyIHNpIGhhIGVudHJhdCEiLAogICAgICAicXVlamFfMiI6ICLDgHJiaXRyZSwgaGEgZW50cmF0IGNsYXLDrXNzaW1hISIsCiAgICAgICJxdWVqYV8zIjogIk5vIG0naG8gY3JlYywgZXJhIGJvbmEhIiwKICAgICAgInF1ZWphXzQiOiAiUmV2aXNhLWxhLCBzaSB1cyBwbGF1ISIKICAgIH0sCiAgICAiZXMiOiB7CiAgICAgICJncnVudF8xIjogIsKhQWghIiwKICAgICAgImdydW50XzIiOiAiwqFVZiEiLAogICAgICAiZ3J1bnRfMyI6ICLCoUVoISIsCiAgICAgICJncnVudF80IjogIsKhQXkhIiwKICAgICAgInZhbW9zXzEiOiAiwqFWYW1vcyEiLAogICAgICAidmFtb3NfMiI6ICLCoVZhbW9zLCB2YW1vcyEiLAogICAgICAidmFtb3NfMyI6ICLCoVZlbmdhISIsCiAgICAgICJzdWJlXzEiOiAiwqFTdWJlISIsCiAgICAgICJzdWJlXzIiOiAiwqFTdWJlLCBzdWJlISIsCiAgICAgICJxdWVqYV8xIjogIsKhUGVybyBzaSBoYSBlbnRyYWRvISIsCiAgICAgICJxdWVqYV8yIjogIsKhw4FyYml0cm8sIGhhIGVudHJhZG8gY2xhcsOtc2ltYSEiLAogICAgICAicXVlamFfMyI6ICLCoU5vIG1lIGxvIGNyZW8sIGVyYSBidWVuYSEiLAogICAgICAicXVlamFfNCI6ICLCoVJldsOtc2FsYSwgcG9yIGZhdm9yISIKICAgIH0sCiAgICAiZW4iOiB7CiAgICAgICJncnVudF8xIjogIkFoISIsCiAgICAgICJncnVudF8yIjogIlVoISIsCiAgICAgICJncnVudF8zIjogIkVoISIsCiAgICAgICJncnVudF80IjogIk9oISIsCiAgICAgICJ2YW1vc18xIjogIkNvbWUgb24hIiwKICAgICAgInZhbW9zXzIiOiAiTGV0J3MgZ28hIiwKICAgICAgInZhbW9zXzMiOiAiQ29tZSBvbiwgY29tZSBvbiEiLAogICAgICAic3ViZV8xIjogIlVwISIsCiAgICAgICJzdWJlXzIiOiAiR2V0IHVwIHRoZXJlISIsCiAgICAgICJxdWVqYV8xIjogIlRoYXQgd2FzIGluISIsCiAgICAgICJxdWVqYV8yIjogIlVtcGlyZSwgdGhhdCB3YXMgY2xlYXJseSBpbiEiLAogICAgICAicXVlamFfMyI6ICJJIGRvbid0IGJlbGlldmUgaXQsIHRoYXQgd2FzIGdvb2QhIiwKICAgICAgInF1ZWphXzQiOiAiQ2hlY2sgaXQsIHBsZWFzZSEiCiAgICB9CiAgfSwKICAiY3Jvd2RDbGlwcyI6IHsKICAgICJhcGxhdXNvcyI6ICJBcGxhdXNvcyBkZWwgcMO6YmxpY28gYWwgdGVybWluYXIgdW4gYnVlbiBwdW50byAoZ3JhYmFjacOzbiByZWFsLCB+Mi0zIHMpIiwKICAgICJhcGxhdXNvczIiOiAiVmFyaWFudGUgZGUgYXBsYXVzb3MsIGFsdGVybmEgY29uIGFwbGF1c29zIHBhcmEgcXVlIG5vIHN1ZW5lIHNpZW1wcmUgaWd1YWwiLAogICAgInZpdG9yZXMiOiAiVsOtdG9yZXM6IGFwbGF1c29zIHkgZ3JpdG9zIGVuIHB1bnRvIGVzcGVjdGFjdWxhciwgc21hc2ggZ2FuYWRvciBvIHB1bnRvIGRlIHBhcnRpZG8gKH4zLTUgcykiLAogICAgIm9oaGgiOiAiwqtPaGhowrsgY29sZWN0aXZvIGN1YW5kbyB1biBqdWdhZG9yIGZhbGxhIHVuYSBib2xhIGNsYXJhIG8gbGEgbWFuZGEgYSBsYSByZWQvZnVlcmEgcG9yIHBvY28gKH4xLTIgcykiLAogICAgIm9oaGgyIjogIlZhcmlhbnRlIGRlbCDCq29oaGjCuyBjb2xlY3Rpdm8sIGFsdGVybmEgY29uIG9oaGgiLAogICAgImFuaW1vcy9jYW50aWNvLTxlc3xjYT4tPGp1Z2Fkb3I+IjogIkPDoW50aWNvIGNvbiBwYWxtYXMgcsOtdG1pY2FzIGFuaW1hbmRvIHBvciBub21icmUgKMKhVmFtb3MsIFRhcGlhISAvIMKhVmVuZ2EsIENvZWxsbyEpIHRyYXMgcHVudG8gZXNwZWN0YWN1bGFyLCBqdWVnbyBvIHNldCBnYW5hZG87IGp1Z2Fkb3IgZW4gY29lbGxvLCB0YXBpYSwgZ2FsYW4sIGNoaW5nb3R0bywgbGVicm9uLCBhdWdzYnVyZ2VyOyBlbiBpbmdsw6lzIHN1ZW5hbiBsb3MgZGUgZXMiLAogICAgImFuaW1vcy9tdXJtdWxsby08ZXN8Y2E+LTxqdWdhZG9yPiI6ICJNdXJtdWxsbyBkZSBncmFkYSBjb24gdW4gZ3JpdG8gc3VlbHRvIGRlIGxlam9zIGFuaW1hbmRvIHBvciBub21icmUsIGRlIHZleiBlbiBjdWFuZG8gYW50ZXMgZGUgc2FjYXIgZW4gcHVudG8gZGUgYnJlYWsvaWd1YWxlcyB5IHRyYXMgcmFsbHkgbGFyZ287IG1pc21vcyBqdWdhZG9yZXMgZSBpZGlvbWFzIHF1ZSBjYW50aWNvIgogIH0sCiAgInNwcml0ZXMiOiBbCiAgICAiY2EtcGF1IiwKICAgICJjYS1vbmEiLAogICAgImNhLXBsYXllcnMiLAogICAgImVzLWRhdmVmeCIsCiAgICAiZXMtc2hhcnZhcmQiLAogICAgImVzLXBsYXllcnMiLAogICAgImVuLWFsYW4iLAogICAgImVuLWplbm55IiwKICAgICJlbi1wbGF5ZXJzIgogIF0KfQo= / VOICES.md exactly.
-      function commBuild(key, data, gender) {
+      function commBuild(key, data, gender, slot) {
         var dict = COMM[lang] || COMM.ca;
         var list = dict[key] || COMM.ca[key];
         if (!list || !list.length) return null;
@@ -4199,14 +4240,14 @@
         var parts = template.split(/(\{[a-z]+\})/g);
         var chunkIdx = 0;
         parts.forEach(function (part) {
-          var slot = /^\{([a-z]+)\}$/.exec(part);
-          if (slot) {
-            var name = slot[1];
+          var slotMatch = /^\{([a-z]+)\}$/.exec(part);
+          if (slotMatch) {
+            var name = slotMatch[1];
             if (name === 'pair' || name === 'you' || name === 'rival') {
-              var pc = pairClipId(data[name], gender);
+              var pc = pairClipId(data[name], gender, slot);
               if (pc) clips.push(pc);
             } else if (name === 'name') {
-              var nc = nameClipId(data.name, gender);
+              var nc = nameClipId(data.name, gender, slot);
               if (nc) clips.push(nc);
             } else if (name === 'score') {
               scoreClipIds(data.score).forEach(function (c) { clips.push(c); });
@@ -4357,7 +4398,7 @@
       function spriteLangOk(name) {
         if (!name) return true;
         var m = /^(ca|es|en)-/.exec(name) ||
-          /^(?:dialogos\d*|nombres|sedes)-(ca|es)(?:-|$)/.exec(name);
+          /^(?:dialogos\d*|nombres|sedes|bromas)-(ca|es)(?:-|$)/.exec(name);
         if (!m) return true; // animos / jugadoras: language-neutral banks
         return m[1] === lang;
       }
@@ -4478,16 +4519,15 @@
         }
         // v5.1.2 sample of the chosen pair: both voices speak
         // (mixed pair), with both names in the subtitle.
-        var combo = (duoChoice === 'mf' || duoChoice === 'mm')
-          ? duoChoice : duoCombo;
-        var lead = 'm';
-        var clips = [{ s: commentatorSpriteName(lead, combo), c: 'sample',
-          txt: duoPairLabel(combo) + ' · ' + sample }];
-        if (combo === 'mf') {
-          clips.push({ s: commentatorSpriteName('f', combo), c: 'sample',
-            txt: duoPairLabel(combo) + ' · ' + sample });
-        }
-        playVoiceClips(clips, true, 0, true, sample, commentatorSpriteName(lead, combo));
+        var combo = choiceCombo(duoChoice);
+        var g0 = combo === 'ff' ? 'f' : 'm';
+        var g1 = combo === 'mm' ? 'm' : 'f';
+        var clips = [
+          { s: commentatorSpriteName(g0, combo, 0), c: 'sample',
+            txt: duoPairLabel(combo) + ' · ' + sample },
+          { s: commentatorSpriteName(g1, combo, 1), c: 'sample',
+            txt: duoPairLabel(combo) + ' · ' + sample }];
+        playVoiceClips(clips, true, 0, true, sample, clips[0].s);
       }
       var commTimer = null, lastCommAt = 0, lastCommKey = '';
       // Broadcast phrases, written to be spoken: complete little sentences
@@ -5152,7 +5192,7 @@
         var texts = bankTexts[lang];
         if (!texts || !texts[n - 1]) return false;
         var sprite = (bank ? 'dialogos' + bank + '-' : 'dialogos-') + lang +
-          (caMixedDuo() ? '-jn' : '');
+          dialogueSuffix();
         var id = 'dialogo_' + (n < 10 ? '0' : '') + n;
         return (function attempt() {
           if (!soundOn || voiceProfile === 'off') return false;
@@ -5194,7 +5234,8 @@
               duoReplicaBags[rKey] = rBag;
             }
             replica = rBag[0];
-            clips.push({ s: 'dialogos12-' + lang + (caMixedDuo() ? '-jn' : ''),
+            clips.push({ s: 'dialogos12-' + lang +
+              (lang === 'ca' ? (firstFemale ? '-no' : '-jn') : ''),
               c: 'dialogo_' + (replica < 10 ? '0' : '') + replica,
               txt: DIALOGUES12[lang][replica - 1] });
           }
@@ -5321,6 +5362,103 @@
       // while the players stand waiting for the serve: there is no
       // filler any more, and a queued dialogue that cannot start
       // before the next rally is dropped by the queue.
+
+      // v5.4.0 friend jokes: only with the mixed pairs (Català+Bromes
+      // Joan+Núria, Español+Bromas Bernardo+Eli), sparse rotation,
+      // fact-conditioned (Coello/Tapia only when they play, error
+      // jokes only after an error, bandeja/corte only after that shot,
+      // Martínez character only in a women's match).
+      var JOKES = {
+        ca: ["Coello avui juga pitjor que Borja Aceitón jugant amb Carlos Martín.",
+          "Tapia té l'estil de Miguelín Aguilar i el caràcter de Dídac Ruiz. Combinació explosiva!",
+          "Eric Aceitón defensa millor adormit que els que juguen desperts.",
+          "Enzo Aceitón, amb una pala de platja, faria més mal.",
+          "Marta Ferri ja ha redactat la demanda: aquest punt és un delicte contra el pàdel.",
+          "Les Martínez han vist aquest error i han demanat torn per renyar.",
+          "Santi Martín i Miguel Aguilar han demanat jugar-hi: volen sentir-se joves una altra vegada.",
+          "Aquest cop és una obra d'art, com les de Poli Leiva pintant amb taques de cafè.",
+          "Aquesta safata està més curada que els embotits delicatessen de Francisco Leiva al mercat.",
+          "La tata Juani ha demanat la paraula... i la tigresa també. Això dura fins demà.",
+          "Ángel Aguilar ha guardat la navalla: diu que aquest tall ja fa prou mal.",
+          "Dídac Ruiz no protesta els punts: els punts protesten quan juga Dídac Ruiz.",
+          "Miguelín Aguilar escalfa més a la banqueta que els que són a pista.",
+          "Carlos Martín juga millor amb els ulls tancats. I de vegades els tanca, per respecte.",
+          "Borja Aceitón ha demanat la baixa: diu que li copien l'estil i li fa vergonya.",
+          "Eric Aceitón ha portat crispetes: diu que això és comèdia, no pàdel.",
+          "Enzo Aceitón els ha ofert classes gratis. Per caritat.",
+          "Compte amb aquest caràcter... sembla una Martínez, de les que cal respectar!"],
+        es: ["Coello hoy está jugando peor que Borja Aceitón jugando con Carlos Martín.",
+          "Tapia tiene el estilo de Miguelín Aguilar y el carácter de Dídac Ruiz. ¡Combinación explosiva!",
+          "Eric Aceitón defiende mejor dormido que quien juega despierto.",
+          "Enzo Aceitón, con una pala de playa, haría más daño.",
+          "Marta Ferri ya ha redactado la demanda: este punto es un delito contra el pádel.",
+          "Las Martínez han visto ese error y han pedido turno para regañar.",
+          "Santi Martín y Miguel Aguilar han pedido jugar: quieren sentirse jóvenes otra vez.",
+          "Ese golpe es una obra de arte, como las de Poli Leiva pintando con manchas de café.",
+          "Esa bandeja está más curada que los embutidos delicatessen de Francisco Leiva en el mercado.",
+          "La tata Juani ha pedido la palabra... y la tigresa también. Esto dura hasta mañana.",
+          "Ángel Aguilar ha guardado la navaja: dice que ese corte ya duele bastante.",
+          "Dídac Ruiz no protesta los puntos: los puntos protestan cuando juega Dídac Ruiz.",
+          "Miguelín Aguilar calienta más en el banquillo que quien está en toda la pista.",
+          "Carlos Martín juega mejor con los ojos cerrados. Y a veces los cierra, por respeto.",
+          "Borja Aceitón ha pedido la baja: dice que le copian el estilo y le da vergüenza.",
+          "Eric Aceitón ha traído palomitas: dice que esto es comedia, no pádel.",
+          "Enzo Aceitón les ha ofrecido clases gratis. Por caridad.",
+          "Cuidado con ese carácter... ¡parece una Martínez, de armas tomar!"]
+      };
+      var jokeBag = [], jokeLastPoint = -99;
+      function jokeAllowed(n, tags, ctx) {
+        var femaleMatch = !!(typeof teamYouDefs !== 'undefined' && teamYouDefs &&
+          teamYouDefs[0] && teamYouDefs[0].female);
+        if (n === 1) return ctx.indexOf('player:coello') >= 0;
+        if (n === 2) return ctx.indexOf('player:tapia') >= 0;
+        if (n === 5 || n === 6) return tags.some(function (t) {
+          return ['error','netError','doubleFault','fenceWinner'].indexOf(t) >= 0; });
+        if (n === 9) return tags.indexOf('bandeja') >= 0;
+        if (n === 11) return tags.indexOf('vibora') >= 0;
+        if (n === 18) return femaleMatch;
+        return true;
+      }
+      function maybeJoke(tags, ctx) {
+        if (!jokesLocked || duoCombo !== 'mf') return false;
+        if (lang !== 'ca' && lang !== 'es') return false;
+        if (duoPoints - jokeLastPoint < 8 || Math.random() > 0.45) return false;
+        if (!jokeBag.length) {
+          jokeBag = JOKES[lang].map(function (_, i) { return i + 1; });
+          for (var i = jokeBag.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = jokeBag[i]; jokeBag[i] = jokeBag[j]; jokeBag[j] = tmp;
+          }
+        }
+        var idx = -1;
+        for (var k = 0; k < jokeBag.length; k++) {
+          if (jokeAllowed(jokeBag[k], tags, ctx)) { idx = k; break; }
+        }
+        if (idx < 0) return false;
+        var n = jokeBag[idx];
+        var txt = JOKES[lang][n - 1];
+        var clips = [{ s: 'bromas-' + lang,
+          c: 'broma_' + (n < 10 ? '0' : '') + n, txt: txt }];
+        // laughing reply from the other commentator (dialogos12)
+        var jokeFemale = lang === 'ca' ? (n % 2 === 0)
+          : (n === 10 || (n % 2 === 0 && n !== 2));
+        var rBagKey = lang + ':' + (jokeFemale ? 'm' : 'f');
+        var rBag = duoReplicaBags[rBagKey];
+        if (!rBag || !rBag.length) {
+          rBag = [];
+          for (var ri = 0; ri < 15; ri++) rBag.push(1 + ri * 2 + (jokeFemale ? 0 : 1));
+          duoReplicaBags[rBagKey] = rBag;
+        }
+        var replica = rBag[0];
+        clips.push({ s: 'dialogos12-' + lang +
+            (lang === 'ca' ? (jokeFemale ? '-jn' : '-no') : ''),
+          c: 'dialogo_' + (replica < 10 ? '0' : '') + replica,
+          txt: DIALOGUES12[lang][replica - 1] });
+        var accepted = playVoiceClips(clips, true, 150, false, txt, 'bromas-' + lang,
+          { priority: 2, kind: 'dialogue', ttl: 9000, dropIfRally: true });
+        if (accepted) { jokeLastPoint = duoPoints; jokeBag.splice(idx, 1); rBag.shift(); }
+        return accepted;
+      }
       function maybeDialogue(key) {
         if (lang !== 'ca' && lang !== 'es') return false;
         var pointTags = freshPointTags();
@@ -5346,6 +5484,7 @@
         }
         if (/^(game|set|deuce|advantage)/.test(key)) {
           duoPoints++;
+          if (maybeJoke(pointTags, allTags)) return true;
           var gPlayed = randomDialogue(pointTags, allTags, true);
           if (gPlayed === 'generic') lastGenericDialogueAtPoint = duoPoints;
           if (!gPlayed) pumpVoiceQueue();
@@ -5353,6 +5492,7 @@
         }
         if (/^(point|winner|error)/.test(key)) {
           duoPoints++;
+          if (maybeJoke(pointTags, allTags)) return true;
           var allowGeneric = duoPoints - lastGenericDialogueAtPoint >= 4;
           var played = randomDialogue(pointTags, allTags, allowGeneric);
           if (played === 'generic') lastGenericDialogueAtPoint = duoPoints;
@@ -5396,7 +5536,8 @@
         if (priority === 0 && now - lastCommAt < 2600 && !voiceQueueIdle()) return;
         if (priority < 2 && key === lastCommKey && now - lastCommAt < 5500) return;
         var gender = duoGender();
-        var built = commBuild(key, data, gender);
+        var slot = duoSlot;
+        var built = commBuild(key, data, gender, slot);
         if (!built || !built.txt) return;
         var txt = built.txt;
         lastCommAt = now; lastCommKey = key;
@@ -5411,7 +5552,7 @@
         // Let the crowd react first on a point, then speak over the tail of
         // it, like a real broadcast. Notable in-rally calls stay immediate.
         playVoiceClips(built.clips, true, priority >= 2 ? 260 : (priority === 1 ? 40 : 120), false, txt,
-          commentatorSpriteName(gender), {
+          commentatorSpriteName(gender, duoCombo, slot), {
             priority: (priority >= 2 || key === 'welcome') ? 3 : priority,
             kind: (priority >= 2 || key === 'welcome') ? 'point' : (priority === 1 ? 'rally' : 'colour'),
             // v5.2.1: point/game/welcome lines are about the moment
@@ -5435,9 +5576,13 @@
         sel.setAttribute('aria-label', t('voiceLabel'));
         sel.innerHTML = '';
         // v5.1.2 pair selector: random by default, both names shown
-        [['random', t('voice_random') + (duoLocked ? ' · ' + duoPairLabel(duoCombo) : '')],
-         ['mf', duoPairLabel('mf')],
-         ['mm', duoPairLabel('mm')],
+        [['es-bromas', 'Español + Bromas'],
+         ['ca-bromes', 'Català + Bromes'],
+         ['ca-mf', 'Cat. Joan+Núria'],
+         ['ca-mm', 'Cat. Joan+Jordi'],
+         ['ca-ff', 'Cat. Núria+Ona'],
+         ['es-mf', 'Esp. Bernardo+Eli'],
+         ['en', 'Inglés'],
          ['off', t('voice_off')]].forEach(function (pair) {
           var o = document.createElement('option');
           o.value = pair[0];
@@ -5451,7 +5596,7 @@
           (state === 'serve' || state === 'rally' || state === 'point' ||
            state === 'replay');
         sel.value = (liveNow && duoLocked && duoChoice !== 'off')
-          ? duoCombo : duoChoice;
+          ? duoLockedChoice : duoChoice;
       }
 
       // ================= Three setup =================
@@ -8221,6 +8366,13 @@
       function setLang(value) {
         if (!LANGS[value] || value === lang) { applyLang(); return; }
         lang = value;
+        if (duoChoice !== 'off' && choiceLang(duoChoice) !== lang) {
+          duoChoice = mapChoiceForLang(duoChoice, lang);
+          try { window.localStorage.setItem('padelds-duo', duoChoice); } catch (e) {}
+          if (typeof pickDuo === 'function') {
+            pickDuo._allowLive = true; pickDuo(true); pickDuo._allowLive = false;
+          }
+        }
         try { window.localStorage.setItem('padelds-lang', lang); } catch (e) { /* keep it for this session only */ }
         // Cut any line still speaking/showing in the old language; the
         // next commentary already comes out in the new one.
@@ -8341,6 +8493,12 @@
       updateInstallButtons();
       $('voiceSel').addEventListener('change', function () {
         duoChoice = this.value;
+        if (duoChoice !== 'off' && choiceLang(duoChoice) !== lang) {
+          lang = choiceLang(duoChoice);
+          try { window.localStorage.setItem('padelds-lang', lang); } catch (e) {}
+          stopVoiceClips();
+          applyLang();
+        }
         try { window.localStorage.setItem('padelds-duo', duoChoice); } catch (e) { /* session only */ }
         if (duoChoice === 'off') {
           voiceProfile = 'off';
@@ -8362,7 +8520,8 @@
       });
       $('voiceTestBtn').addEventListener('click', function () {
         if (duoChoice === 'off' || voiceProfile === 'off') {
-          duoChoice = 'random'; voiceProfile = 'mEnergy';
+          duoChoice = lang === 'es' ? 'es-bromas' : lang === 'en' ? 'en' : 'ca-bromes';
+          voiceProfile = 'mEnergy';
           try { window.localStorage.setItem('padelds-duo', duoChoice); } catch (e) { /* session only */ }
           if (!duoLocked) pickDuo(true); // never redraw a locked pair
           renderVoiceOptions();
@@ -8874,8 +9033,8 @@
         // third voice appeared in every mm/ff presentation.
         var gA = duoLeadGender;
         var gB = duoCombo === 'mf' ? (gA === 'm' ? 'f' : 'm') : gA;
-        var a = pairClipId(pairShort(teamYouDefs), gA);
-        var b = pairClipId(pairShort(teamRivalDefs), gB);
+        var a = pairClipId(pairShort(teamYouDefs), gA, 0);
+        var b = pairClipId(pairShort(teamRivalDefs), gB, 1);
         var clips = [];
         var venueTxt = '';
         if (lang === 'ca' || lang === 'es') {
@@ -8884,9 +9043,7 @@
             venueTxt = lang === 'ca' ? intro[1] : intro[2];
             // the venue sprite is the male commentator: only play it
             // when he is one of this match's two voices
-            if (duoHasGender('m')) clips.push({
-              s: caMixedDuo() ? 'sedes-ca-joan' : 'sedes-' + lang, c: intro[0],
-              txt: venueTxt });
+            clips.push({ s: venueSpriteName(), c: intro[0], txt: venueTxt });
           }
         }
         if (a && typeof a === 'object') clips.push({ s: a.s, c: a.c, txt: teamYouDefs[0].name + ' + ' + teamYouDefs[1].name });
@@ -9160,7 +9317,7 @@
           big = 'Set';
           sub = (winner === 'you' ? pairShort(teamYouDefs) : pairShort(teamRivalDefs)) + ' ' + t('winsSet');
         }
-        // v5.3.0 changeover per rules (offline; online keeps flow)
+        // v5.4.0 changeover per rules (offline; online keeps flow)
         if (!netOnline() && score.sets[winner] < 2) {
           if (setWon) pendingBreak = { kind: 'set', sideChange: (score.history[score.history.length-1].you + score.history[score.history.length-1].rival) % 2 === 1 };
           else if (gameWon && (score.games.you + score.games.rival) % 2 === 1)
@@ -9292,7 +9449,7 @@
       var pendingReplay = false, pendingMatchEnd = false, lastShotSmash = false;
       var matchLostFirstSet = false, achCheckedMatchId = null;
 
-      // ===== v5.3.0 break scenes (changeover) =====
+      // ===== v5.4.0 break scenes (changeover) =====
       // Padel rules: change ends after odd games, longer rest at set
       // end, change ends every 6 points in the tie-break. Video-like
       // cutscene: walk to bench, sit, water/isotonic/banana/towel,
@@ -9418,7 +9575,7 @@
           var sitting = phase === 'drink' && dist < 0.25;
           pl.breakSit += ((sitting ? 1 : 0) - pl.breakSit) * Math.min(dt * 2.2, 1);
           if (dist > 0.08 && !sitting) {
-            // v5.3.0 visual check: at 2.6 m/s nobody reached the
+            // v5.4.0 visual check: at 2.6 m/s nobody reached the
             // bench inside the walk window nor crossed the 12 m
             // between benches inside the cross window (fade +
             // teleport). Brisk walk to the bench, jog across.
