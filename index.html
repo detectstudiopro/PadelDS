@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=5.6.1" />
-    <title>PadelDS v5.6.3 · Joc Arcade</title>
+    <title>PadelDS v5.6.4 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -1315,7 +1315,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.6.3</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.6.4</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1368,7 +1368,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.6.3</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.6.4</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1449,7 +1449,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.6.3</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.6.4</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1459,7 +1459,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.3</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.4</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1480,7 +1480,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.3</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.4</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1504,7 +1504,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.3</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.4</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1522,7 +1522,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.6.3</p>
+          <p class="kick">PadelDS · v5.6.4</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1533,7 +1533,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.6.3</p>
+          <p class="kick">PadelDS · v5.6.4</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1547,7 +1547,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.6.3</p>
+          <p class="kick">PadelDS · v5.6.4</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1558,7 +1558,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.6.3</p>
+          <p class="kick">PadelDS · v5.6.4</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1580,7 +1580,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.6.3</p>
+          <p class="kick">PadelDS · v5.6.4</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1600,7 +1600,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.6.3</p>
+          <p class="kick">PadelDS · v5.6.4</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1610,7 +1610,7 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.6.3</p>
+          <p class="kick">PadelDS · v5.6.4</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -1826,7 +1826,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.6.3</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.6.4</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -2002,7 +2002,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.6.3', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v5.6.4', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -2048,14 +2048,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.6.3', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.6.4', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.6.3', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.6.4', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2200,7 +2200,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.6.3', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v5.6.4', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2246,14 +2246,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.6.3', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.6.4', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.6.3', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.6.4', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2397,7 +2397,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.6.3', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v5.6.4', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2443,14 +2443,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.6.3', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.6.4', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.6.3', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.6.4', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -3733,7 +3733,7 @@
         // v5.1.3: the Catalan umpire clip is Roger's voice; in a
         // two-women match he would be a third commentator appearing
         // from nowhere, so there the call is subtitle-only.
-        // v5.6.3: same with Joan + Núria -- Roger only umpires the
+        // v5.6.4: same with Joan + Núria -- Roger only umpires the
         // Roger + Jordi pair he belongs to.
         if (lang === 'ca') return; // Roger is in no Catalan pair now
         playSfxClip('assets/voices/juez/' + id + '.mp3', 0.8, 0, 1, 0);
@@ -3854,7 +3854,7 @@
       // broadcast subtitle still shows and playback simply skips it.
       var APP_VERSION = '5.6.0';
       // v4.0.0 real commentator voices (ElevenLabs): Bernardo + Eli
-      // in Spanish, George + Eli in English. v5.6.3 Catalan: the mixed
+      // in Spanish, George + Eli in English. v5.6.4 Catalan: the mixed
       // pair is Joan Ferrer + Núria (Catalan-native, no Spanish
       // accent); the manual two-men pair stays Roger + Jordi. The ca
       // entry below is the two-men pair's lead voice (Roger).
@@ -3873,7 +3873,7 @@
       var voiceProfile = 'mEnergy';
       // v5.1.2: the selector chooses the commentator PAIR, random
       // by default; the label always shows both names.
-      // v5.6.3 selector (Albert's order, jokes first):
+      // v5.6.4 selector (Albert's order, jokes first):
       // es-bromas | ca-bromes | ca-mf | ca-mm | ca-ff | es-mf | es-mm | es-ff | en | off
       var duoChoice = 'ca-bromes';
       var jokesLocked = false, duoLockedChoice = 'ca-bromes', duoSlot = 0;
@@ -3927,7 +3927,7 @@
         }
         return 'George + Eli';
       }
-      // v5.6.3: Catalan mixed pair = Joan + Núria. Effective combo is
+      // v5.6.4: Catalan mixed pair = Joan + Núria. Effective combo is
       // the locked match duo (duoCombo), never a mid-match selector
       // change; the sample button passes its combo explicitly.
       function caMixedDuo(combo) {
@@ -4015,7 +4015,7 @@
         if (force && duoLocked && typeof state !== 'undefined' &&
             matchLive() && !pickDuo._allowLive) return;
         // v5.1.2: chosen pair, or a random draw when 'random'
-        // v5.6.3: in Catalan the random draw is Joan + Núria, the
+        // v5.6.4: in Catalan the random draw is Joan + Núria, the
         // Catalan-native mixed pair (Eli's Catalan carried a Spanish
         // accent, which Albert flagged). Roger + Jordi stays as the
         // manual two-men option in the selector.
@@ -4031,7 +4031,7 @@
         duoDialogueBag = []; duoDialogueUsed = {}; duoReplicaBags = {};
         commBags = {}; commLastVariant = {};
         if (lang === 'ca' || lang === 'es') {
-          // v5.6.3: Joan + Núria dialogues live in *-ca-jn sprites;
+          // v5.6.4: Joan + Núria dialogues live in *-ca-jn sprites;
           // the mm/ff banks keep their original sprites untouched.
           var jn = dialogueSuffix();
           loadVoiceSprite('dialogos-' + lang + jn);
@@ -4086,7 +4086,7 @@
           return entry.promise;
         }
         var base = 'assets/voices/' + name;
-        // v5.6.3: the Joan + Núria sprites (and the rebuilt
+        // v5.6.4: the Joan + Núria sprites (and the rebuilt
         // dialogos3-ca) ship as base64 text (<name>.b64.txt) because
         // the deploy connector only pushes UTF-8 files, same trick as
         // the player GLBs. Decoded here to the same MP3 bytes.
@@ -5375,7 +5375,7 @@
       // filler any more, and a queued dialogue that cannot start
       // before the next rally is dropped by the queue.
 
-      // v5.6.3 friend jokes: only with the mixed pairs (Català+Bromes
+      // v5.6.4 friend jokes: only with the mixed pairs (Català+Bromes
       // Joan+Núria, Español+Bromas Bernardo+Eli), sparse rotation,
       // fact-conditioned (Coello/Tapia only when they play, error
       // jokes only after an error, bandeja/corte only after that shot,
@@ -5409,7 +5409,8 @@
           "L'àrbitre demana silenci. Amb l'Albert cantant a la plaça Universitat, ni ell.",
           "Quin ambient. Sembla una Lozanada, amb els culés de la Lozanada… o més.",
           "Si guanyen, on ho celebren? A l'Ambrasa, taula gran.",
-          "Aquest x3 ha sortit! Com la propera Lozanada: ningú sap on anirà."],
+          "Aquest x3 ha sortit! Com la propera Lozanada: ningú sap on anirà.",
+          "Està més despert que la Mercè… o l'Albert escrivint el bon dia al grup de WhatsApp a les sis del matí."],
         es: ["Coello hoy está jugando peor que Borja Aceitón jugando con Carlos Martín.",
           "Tapia tiene el estilo de Miguelín Aguilar y el carácter de Dídac Ruiz. ¡Combinación explosiva!",
           "Eric Aceitón defiende mejor dormido que quien juega despierto.",
@@ -9354,7 +9355,7 @@
           big = 'Set';
           sub = (winner === 'you' ? pairShort(teamYouDefs) : pairShort(teamRivalDefs)) + ' ' + t('winsSet');
         }
-        // v5.6.3 changeover per rules (offline; online keeps flow)
+        // v5.6.4 changeover per rules (offline; online keeps flow)
         if (!netOnline() && score.sets[winner] < 2) {
           if (setWon) pendingBreak = { kind: 'set', sideChange: (score.history[score.history.length-1].you + score.history[score.history.length-1].rival) % 2 === 1 };
           else if (gameWon && (score.games.you + score.games.rival) % 2 === 1)
@@ -9486,7 +9487,7 @@
       var pendingReplay = false, pendingMatchEnd = false, lastShotSmash = false;
       var matchLostFirstSet = false, achCheckedMatchId = null;
 
-      // ===== v5.6.3 break scenes (changeover) =====
+      // ===== v5.6.4 break scenes (changeover) =====
       // Padel rules: change ends after odd games, longer rest at set
       // end, change ends every 6 points in the tie-break. Video-like
       // cutscene: walk to bench, sit, water/isotonic/banana/towel,
@@ -9612,7 +9613,7 @@
           var sitting = phase === 'drink' && dist < 0.25;
           pl.breakSit += ((sitting ? 1 : 0) - pl.breakSit) * Math.min(dt * 2.2, 1);
           if (dist > 0.08 && !sitting) {
-            // v5.6.3 visual check: at 2.6 m/s nobody reached the
+            // v5.6.4 visual check: at 2.6 m/s nobody reached the
             // bench inside the walk window nor crossed the 12 m
             // between benches inside the cross window (fade +
             // teleport). Brisk walk to the bench, jog across.
