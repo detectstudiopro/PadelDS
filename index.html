@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=5.6.1" />
-    <title>PadelDS v5.6.4 · Joc Arcade</title>
+    <title>PadelDS v5.7.0 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -1304,7 +1304,25 @@
         background: #5c1610; color: #ffd9d2; border: 1px solid #ff8a76; border-radius: 8px;
         padding: 8px 12px; font-size: .8rem; font-weight: 700; display: none; white-space: pre-wrap;
       }
-    </style>
+    
+      /* v5.7.0: Tus bromas shop */
+      .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;max-width:920px;margin:14px auto;text-align:left}
+      .shop-card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;cursor:pointer;color:inherit;font:inherit;width:100%}
+      .shop-card.sel{border-color:#ffd23f;background:rgba(255,210,63,.12)}
+      .shop-card h3{margin:0 0 6px;font-size:1.05rem}
+      .shop-card p{margin:0 0 10px;font-size:.9rem;opacity:.9;line-height:1.45}
+      .shop-price{font-size:1.5rem;font-weight:800;color:#ffd23f}
+      .shop-old{text-decoration:line-through;opacity:.65;font-size:1rem;margin-right:8px}
+      .shop-promo{display:block;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-top:2px}
+      .shop-form{max-width:560px;margin:18px auto;text-align:left;display:grid;gap:10px}
+      .shop-form label{font-size:.9rem;font-weight:600;display:grid;gap:5px}
+      .shop-form input,.shop-form select,.shop-form textarea{padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:inherit;font:inherit;width:100%;box-sizing:border-box}
+      .shop-form textarea{min-height:74px;resize:vertical}
+      .shop-consent{display:flex!important;grid-template-columns:none;gap:9px;align-items:flex-start;font-weight:400!important}
+      .shop-consent input{width:auto;margin-top:3px}
+      .shop-note{max-width:680px;margin:8px auto;opacity:.9;line-height:1.5}
+      #shopSummary{min-height:150px}
+</style>
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   </head>
   <body class="no-subs">
@@ -1315,7 +1333,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.6.4</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.7.0</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1368,7 +1386,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.6.4</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.7.0</p>
           <h2 data-i18n="menuTitle">PadelDS</h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1428,6 +1446,7 @@
                 <button class="btn" id="btnModeCourt" type="button" data-i18n="modeCourt">Circuit Premier</button>
                 <button class="btn" id="btnModeSettings" type="button" data-i18n="settingsBtn">Configuració</button>
                 <button class="btn install js-install-btn wide" id="btnInstallMenu" type="button"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M4.5 17.5v1A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-1"></path></svg><span class="install-txt"><span data-i18n="installBtn">Instal·la l'app</span><span data-i18n="installSub">A la pantalla d'inici</span></span></button>
+                <button class="btn gold wide" id="btnModeShop" type="button"><span data-i18n="modeShop">🎁 Les teves bromes</span><small data-i18n="modeShopSub">Bromes i jugador personalitzats · Promoció Nadal</small></button>
                 <a class="btn whatsapp wide" id="btnWhatsAppChannel" hidden target="_blank" rel="noopener noreferrer"><span data-i18n="whatsappChannel">Canal de WhatsApp</span></a>
               </div>
             </div>
@@ -1449,7 +1468,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.6.4</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.7.0</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1459,7 +1478,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.4</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.7.0</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1480,7 +1499,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.4</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.7.0</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1504,7 +1523,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.6.4</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.7.0</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1522,7 +1541,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.6.4</p>
+          <p class="kick">PadelDS · v5.7.0</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1533,7 +1552,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.6.4</p>
+          <p class="kick">PadelDS · v5.7.0</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1547,7 +1566,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.6.4</p>
+          <p class="kick">PadelDS · v5.7.0</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1558,7 +1577,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.6.4</p>
+          <p class="kick">PadelDS · v5.7.0</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1580,7 +1599,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.6.4</p>
+          <p class="kick">PadelDS · v5.7.0</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1600,7 +1619,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.6.4</p>
+          <p class="kick">PadelDS · v5.7.0</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1610,11 +1629,58 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.6.4</p>
+          <p class="kick">PadelDS · v5.7.0</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
           <button class="btn big" id="btnTrainingBack" type="button" data-i18n="backBtn">Torna</button>
+        </div>
+
+        <!-- v5.7.0: Tus bromas shop (personalised jokes/players) -->
+        <div class="screen list-screen" id="scrShop" hidden>
+          <p class="kick">PadelDS · v5.7.0</p>
+          <h2 data-i18n="shopTitle">🎁 Les teves bromes</h2>
+          <p class="shop-note" data-i18n="shopIntro">Vols que els comentaristes es riguin del TEU amic? Demana la teva broma o el teu jugador personalitzat: només ho veuran els nicks que tu diguis. Preview aprovada abans d'activar-ho; si no t'agrada, no s'activa.</p>
+          <div class="shop-grid" id="shopGrid">
+            <button type="button" class="shop-card" data-pack="broma"><h3 data-i18n="packBromaT">🎁 La teva broma</h3><p data-i18n="packBromaD">1 broma personalitzada dels comentaristes (català o castellà), amb el nom i el tema que demanis. Només l'escolten els nicks que diguis. Llesta en 48 h.</p><span class="shop-old">4,99 €</span><span class="shop-price">1,99 €</span><span class="shop-promo" data-i18n="shopPromo">Promoció Nadal</span></button>
+            <button type="button" class="shop-card" data-pack="grupo"><h3 data-i18n="packGrupoT">⭐ Pack grup</h3><p data-i18n="packGrupoD">5 bromes personalitzades per al teu grup o club, cadascuna amb el seu protagonista. Visibilitat privada: només els vostres nicks. Llestes en 48 h. Surt a 1 € per broma.</p><span class="shop-old">10,99 €</span><span class="shop-price">4,99 €</span><span class="shop-promo" data-i18n="shopPromo">Promoció Nadal</span></button>
+            <button type="button" class="shop-card" data-pack="jugador"><h3 data-i18n="packJugadorT">🎾 El teu jugador</h3><p data-i18n="packJugadorD">Jugador personalitzat amb el teu nom a la samarreta. Tries equipació, colors i pala. Visible només per a qui tu diguis. Llest en 72 h.</p><span class="shop-old">19,99 €</span><span class="shop-price">10,99 €</span><span class="shop-promo" data-i18n="shopPromo">Promoció Nadal</span></button>
+            <button type="button" class="shop-card" data-pack="club"><h3 data-i18n="packClubT">👑 Club exclusiu</h3><p data-i18n="packClubD">10 bromes + 2 jugadors personalitzats. Grup privat tancat: les vostres bromes i jugadors no els veu ningú més. Prioritat: llest en 48 h.</p><span class="shop-old">29,99 €</span><span class="shop-price">19,99 €</span><span class="shop-promo" data-i18n="shopPromo">Promoció Nadal</span></button>
+          </div>
+          <p class="shop-note" data-i18n="shopExtras">Extres: broma extra 1,99 € · jugador extra 4,99 € · activació en data assenyalada (aniversari/Nadal) gratis · canvi de llista de visibilitat gratis.</p>
+          <form class="shop-form" id="shopForm" novalidate>
+            <label><span data-i18n="shopPack">Paquet</span>
+              <select id="shopPack" required>
+                <option value="broma" data-i18n="packBromaT">🎁 La teva broma</option>
+                <option value="grupo" data-i18n="packGrupoT">⭐ Pack grup</option>
+                <option value="jugador" data-i18n="packJugadorT">🎾 El teu jugador</option>
+                <option value="club" data-i18n="packClubT">👑 Club exclusiu</option>
+              </select></label>
+            <label><span data-i18n="shopNick">El teu nick a PadelDS</span>
+              <input id="shopNick" type="text" maxlength="18" autocomplete="nickname" required /></label>
+            <label><span data-i18n="shopEmail">Email per a la preview i el pagament</span>
+              <input id="shopEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" required /></label>
+            <label><span data-i18n="shopLang">Idioma de la broma</span>
+              <select id="shopLang"><option value="ca">Català</option><option value="es">Castellano</option></select></label>
+            <label><span data-i18n="shopWho">Per a qui és i de què va la broma / el jugador</span>
+              <textarea id="shopWho" maxlength="600" required></textarea></label>
+            <label><span data-i18n="shopWhoSees">Nicks que poden veure-la (separats per comes)</span>
+              <input id="shopWhoSees" type="text" maxlength="300" /></label>
+            <label><span data-i18n="shopDate">Data d'activació (opcional, aniversari/Nadal)</span>
+              <input id="shopDate" type="date" /></label>
+            <label class="shop-consent"><input id="shopConsent" type="checkbox" required /><span data-i18n="shopConsent">Accepto que PadelDS faci servir aquestes dades només per preparar la meva comanda i contactar-me per a la preview i el pagament. Res es genera sense pagament.</span></label>
+            <p class="contact-status" id="shopStatus" role="status"></p>
+            <button class="btn gold big" id="btnShopSend" type="submit" data-i18n="shopSend">Prepara la comanda</button>
+            <div id="shopDone" hidden>
+              <p class="shop-note" data-i18n="shopDoneText">Comanda preparada. Envia-la amb el botó de correu o copia el resum i fes-nos-el arribar; et respondrem amb la preview i com pagar.</p>
+              <textarea id="shopSummary" readonly></textarea>
+              <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+                <a class="btn primary" id="shopMailto" href="#" data-i18n="shopMailBtn">Enviar per correu</a>
+                <button class="btn" id="btnShopCopy" type="button" data-i18n="shopCopyBtn">Copia el resum</button>
+              </div>
+            </div>
+          </form>
+          <button class="btn big" id="btnShopBack" type="button" data-i18n="backBtn">Torna</button>
         </div>
 
         <!-- Incoming invitation -->
@@ -1826,7 +1892,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.6.4</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.7.0</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -2002,7 +2068,7 @@
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.6.4', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v5.7.0', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -2048,14 +2114,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.6.4', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.7.0', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.6.4', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.7.0', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2123,6 +2189,22 @@
           tagScore: 'Puntuació', textScore: '15, 30, 40, joc — amb iguals i avantatge. Sets a 6 jocs amb dos de diferència i tie-break a 6-6. Guanya el partit qui s\'endugui 2 sets.',
           modeCareer: 'Carrera', modeLeague: 'Lliga d\'amics', modeAchievements: 'Assoliments',
           modeTraining: 'Entrenament', modeCourt: 'Circuit Premier',
+          modeShop: '🎁 Les teves bromes', modeShopSub: 'Bromes i jugador personalitzats · Promoció Nadal',
+          shopTitle: '🎁 Les teves bromes', shopPromo: 'Promoció Nadal',
+          shopIntro: 'Vols que els comentaristes es riguin del TEU amic? Demana la teva broma o el teu jugador personalitzat: només ho veuran els nicks que tu diguis. Preview aprovada abans d\'activar-ho; si no t\'agrada, no s\'activa.',
+          packBromaT: '🎁 La teva broma', packBromaD: '1 broma personalitzada dels comentaristes (català o castellà), amb el nom i el tema que demanis. Només l\'escolten els nicks que diguis. Llesta en 48 h.',
+          packGrupoT: '⭐ Pack grup', packGrupoD: '5 bromes personalitzades per al teu grup o club, cadascuna amb el seu protagonista. Visibilitat privada: només els vostres nicks. Llestes en 48 h. Surt a 1 € per broma.',
+          packJugadorT: '🎾 El teu jugador', packJugadorD: 'Jugador personalitzat amb el teu nom a la samarreta. Tries equipació, colors i pala. Visible només per a qui tu diguis. Llest en 72 h.',
+          packClubT: '👑 Club exclusiu', packClubD: '10 bromes + 2 jugadors personalitzats. Grup privat tancat: les vostres bromes i jugadors no els veu ningú més. Prioritat: llest en 48 h.',
+          shopExtras: 'Extres: broma extra 1,99 € · jugador extra 4,99 € · activació en data assenyalada (aniversari/Nadal) gratis · canvi de llista de visibilitat gratis.',
+          shopPack: 'Paquet', shopNick: 'El teu nick a PadelDS', shopEmail: 'Email per a la preview i el pagament',
+          shopLang: 'Idioma de la broma', shopWho: 'Per a qui és i de què va la broma / el jugador',
+          shopWhoSees: 'Nicks que poden veure-la (separats per comes)', shopDate: 'Data d\'activació (opcional, aniversari/Nadal)',
+          shopConsent: 'Accepto que PadelDS faci servir aquestes dades només per preparar la meva comanda i contactar-me per a la preview i el pagament. Res es genera sense pagament.',
+          shopSend: 'Prepara la comanda', shopDoneText: 'Comanda preparada. Envia-la amb el botó de correu o copia el resum i fes-nos-el arribar; et respondrem amb la preview i com pagar.',
+          shopMailBtn: 'Enviar per correu', shopCopyBtn: 'Copia el resum', shopCopied: 'Resum copiat.',
+          shopNeedNick: 'Escriu el teu nick de PadelDS.', shopNeedWho: 'Explica per a qui és i de què va.',
+          shopNeedConsent: 'Cal acceptar el consentiment per preparar la comanda.',
           levelWord: 'Nivell', badgesWord: 'insignies', levelNext: '{pts} punts per al nivell {n}',
           levelTitle1: 'Debutant', levelTitle2: 'Promesa', levelTitle3: 'Competidor',
           levelTitle4: 'Crack local', levelTitle5: 'Estrella', levelTitle6: 'Llegenda',
@@ -2200,7 +2282,7 @@
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.6.4', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v5.7.0', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2246,14 +2328,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.6.4', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.7.0', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.6.4', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.7.0', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2321,6 +2403,22 @@
           tagScore: 'Puntuación', textScore: '15, 30, 40, juego — con iguales y ventaja. Sets a 6 juegos con dos de diferencia y tie-break a 6-6. Gana el partido quien se lleve 2 sets.',
           modeCareer: 'Carrera', modeLeague: 'Liga de amigos', modeAchievements: 'Logros',
           modeTraining: 'Entrenamiento', modeCourt: 'Circuito Premier',
+          modeShop: '🎁 Tus bromas', modeShopSub: 'Bromas y jugador personalizados · Promoción Navidad',
+          shopTitle: '🎁 Tus bromas', shopPromo: 'Promoción Navidad',
+          shopIntro: '¿Quieres que los comentaristas se rían de TU amigo? Pide tu broma o tu jugador personalizado: solo lo verán los nicks que tú digas. Preview aprobada antes de activarlo; si no te gusta, no se activa.',
+          packBromaT: '🎁 Tu broma', packBromaD: '1 broma personalizada de los comentaristas (català o castellano), con el nombre y el tema que pidas. Solo la escuchan los nicks que digas. Lista en 48 h.',
+          packGrupoT: '⭐ Pack grupo', packGrupoD: '5 bromas personalizadas para tu grupo o club, cada una con su protagonista. Visibilidad privada: solo vuestros nicks. Listas en 48 h. Sale a 1 € por broma.',
+          packJugadorT: '🎾 Tu jugador', packJugadorD: 'Jugador personalizado con tu nombre en la camiseta. Eliges kit, colores y pala. Visible solo para quien tú digas. Listo en 72 h.',
+          packClubT: '👑 Club exclusivo', packClubD: '10 bromas + 2 jugadores personalizados. Grupo privado cerrado: vuestras bromas y jugadores no los ve nadie más. Prioridad: listo en 48 h.',
+          shopExtras: 'Extras: broma extra 1,99 € · jugador extra 4,99 € · activación en fecha señalada (cumpleaños/Navidad) gratis · cambio de lista de visibilidad gratis.',
+          shopPack: 'Paquete', shopNick: 'Tu nick en PadelDS', shopEmail: 'Email para la preview y el pago',
+          shopLang: 'Idioma de la broma', shopWho: 'Para quién es y de qué va la broma / el jugador',
+          shopWhoSees: 'Nicks que pueden verla (separados por comas)', shopDate: 'Fecha de activación (opcional, cumpleaños/Navidad)',
+          shopConsent: 'Acepto que PadelDS use estos datos solo para preparar mi pedido y contactarme para la preview y el pago. Nada se genera sin pago.',
+          shopSend: 'Prepara el pedido', shopDoneText: 'Pedido preparado. Envíalo con el botón de correo o copia el resumen y háznoslo llegar; te responderemos con la preview y cómo pagar.',
+          shopMailBtn: 'Enviar por correo', shopCopyBtn: 'Copia el resumen', shopCopied: 'Resumen copiado.',
+          shopNeedNick: 'Escribe tu nick de PadelDS.', shopNeedWho: 'Explica para quién es y de qué va.',
+          shopNeedConsent: 'Hay que aceptar el consentimiento para preparar el pedido.',
           levelWord: 'Nivel', badgesWord: 'insignias', levelNext: '{pts} puntos para el nivel {n}',
           levelTitle1: 'Debutante', levelTitle2: 'Promesa', levelTitle3: 'Competidor',
           levelTitle4: 'Crack local', levelTitle5: 'Estrella', levelTitle6: 'Leyenda',
@@ -2397,7 +2495,7 @@
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.6.4', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v5.7.0', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2443,14 +2541,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.6.4', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.7.0', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.6.4', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.7.0', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2518,6 +2616,22 @@
           tagScore: 'Scoring', textScore: '15, 30, 40, game — with deuce and advantage. Sets to 6 games with a two-game margin and a tie-break at 6-6. The first pair to win 2 sets wins the match.',
           modeCareer: 'Career', modeLeague: 'Friends league', modeAchievements: 'Achievements',
           modeTraining: 'Training', modeCourt: 'Premier circuit',
+          modeShop: '🎁 Your jokes', modeShopSub: 'Personalised jokes and player · Christmas promo',
+          shopTitle: '🎁 Your jokes', shopPromo: 'Christmas promo',
+          shopIntro: 'Want the commentators to laugh at YOUR friend? Order your personalised joke or player: only the nicks you choose will see it. Preview approved before activation; if you do not like it, it never goes live.',
+          packBromaT: '🎁 Your joke', packBromaD: '1 personalised commentator joke (Catalan or Spanish) with the name and topic you ask for. Only the nicks you choose hear it. Ready in 48 h.',
+          packGrupoT: '⭐ Group pack', packGrupoD: '5 personalised jokes for your group or club, each with its own star. Private visibility: only your nicks. Ready in 48 h. That is 1 € per joke.',
+          packJugadorT: '🎾 Your player', packJugadorD: 'Personalised player with your name on the shirt. You choose kit, colours and racket. Visible only to who you say. Ready in 72 h.',
+          packClubT: '👑 Exclusive club', packClubD: '10 jokes + 2 personalised players. Closed private group: nobody else sees your jokes or players. Priority: ready in 48 h.',
+          shopExtras: 'Extras: extra joke 1.99 € · extra player 4.99 € · activation on a special date (birthday/Christmas) free · visibility list changes free.',
+          shopPack: 'Pack', shopNick: 'Your PadelDS nick', shopEmail: 'Email for the preview and payment',
+          shopLang: 'Joke language', shopWho: 'Who it is for and what the joke / player is about',
+          shopWhoSees: 'Nicks who may see it (comma separated)', shopDate: 'Activation date (optional, birthday/Christmas)',
+          shopConsent: 'I agree PadelDS may use this data only to prepare my order and contact me about the preview and payment. Nothing is generated without payment.',
+          shopSend: 'Prepare my order', shopDoneText: 'Order ready. Send it with the email button or copy the summary and get it to us; we will reply with the preview and how to pay.',
+          shopMailBtn: 'Send by email', shopCopyBtn: 'Copy the summary', shopCopied: 'Summary copied.',
+          shopNeedNick: 'Type your PadelDS nick.', shopNeedWho: 'Tell us who it is for and what it is about.',
+          shopNeedConsent: 'Consent is required to prepare the order.',
           levelWord: 'Level', badgesWord: 'badges', levelNext: '{pts} points to level {n}',
           levelTitle1: 'Debutant', levelTitle2: 'Prospect', levelTitle3: 'Competitor',
           levelTitle4: 'Local star', levelTitle5: 'Star', levelTitle6: 'Legend',
@@ -3733,7 +3847,7 @@
         // v5.1.3: the Catalan umpire clip is Roger's voice; in a
         // two-women match he would be a third commentator appearing
         // from nowhere, so there the call is subtitle-only.
-        // v5.6.4: same with Joan + Núria -- Roger only umpires the
+        // v5.7.0: same with Joan + Núria -- Roger only umpires the
         // Roger + Jordi pair he belongs to.
         if (lang === 'ca') return; // Roger is in no Catalan pair now
         playSfxClip('assets/voices/juez/' + id + '.mp3', 0.8, 0, 1, 0);
@@ -3852,9 +3966,9 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '5.6.0';
+      var APP_VERSION = '5.7.0';
       // v4.0.0 real commentator voices (ElevenLabs): Bernardo + Eli
-      // in Spanish, George + Eli in English. v5.6.4 Catalan: the mixed
+      // in Spanish, George + Eli in English. v5.7.0 Catalan: the mixed
       // pair is Joan Ferrer + Núria (Catalan-native, no Spanish
       // accent); the manual two-men pair stays Roger + Jordi. The ca
       // entry below is the two-men pair's lead voice (Roger).
@@ -3873,7 +3987,7 @@
       var voiceProfile = 'mEnergy';
       // v5.1.2: the selector chooses the commentator PAIR, random
       // by default; the label always shows both names.
-      // v5.6.4 selector (Albert's order, jokes first):
+      // v5.7.0 selector (Albert's order, jokes first):
       // es-bromas | ca-bromes | ca-mf | ca-mm | ca-ff | es-mf | es-mm | es-ff | en | off
       var duoChoice = 'ca-bromes';
       var jokesLocked = false, duoLockedChoice = 'ca-bromes', duoSlot = 0;
@@ -3927,7 +4041,7 @@
         }
         return 'George + Eli';
       }
-      // v5.6.4: Catalan mixed pair = Joan + Núria. Effective combo is
+      // v5.7.0: Catalan mixed pair = Joan + Núria. Effective combo is
       // the locked match duo (duoCombo), never a mid-match selector
       // change; the sample button passes its combo explicitly.
       function caMixedDuo(combo) {
@@ -4015,7 +4129,7 @@
         if (force && duoLocked && typeof state !== 'undefined' &&
             matchLive() && !pickDuo._allowLive) return;
         // v5.1.2: chosen pair, or a random draw when 'random'
-        // v5.6.4: in Catalan the random draw is Joan + Núria, the
+        // v5.7.0: in Catalan the random draw is Joan + Núria, the
         // Catalan-native mixed pair (Eli's Catalan carried a Spanish
         // accent, which Albert flagged). Roger + Jordi stays as the
         // manual two-men option in the selector.
@@ -4031,7 +4145,7 @@
         duoDialogueBag = []; duoDialogueUsed = {}; duoReplicaBags = {};
         commBags = {}; commLastVariant = {};
         if (lang === 'ca' || lang === 'es') {
-          // v5.6.4: Joan + Núria dialogues live in *-ca-jn sprites;
+          // v5.7.0: Joan + Núria dialogues live in *-ca-jn sprites;
           // the mm/ff banks keep their original sprites untouched.
           var jn = dialogueSuffix();
           loadVoiceSprite('dialogos-' + lang + jn);
@@ -4086,7 +4200,7 @@
           return entry.promise;
         }
         var base = 'assets/voices/' + name;
-        // v5.6.4: the Joan + Núria sprites (and the rebuilt
+        // v5.7.0: the Joan + Núria sprites (and the rebuilt
         // dialogos3-ca) ship as base64 text (<name>.b64.txt) because
         // the deploy connector only pushes UTF-8 files, same trick as
         // the player GLBs. Decoded here to the same MP3 bytes.
@@ -5375,7 +5489,7 @@
       // filler any more, and a queued dialogue that cannot start
       // before the next rally is dropped by the queue.
 
-      // v5.6.4 friend jokes: only with the mixed pairs (Català+Bromes
+      // v5.7.0 friend jokes: only with the mixed pairs (Català+Bromes
       // Joan+Núria, Español+Bromas Bernardo+Eli), sparse rotation,
       // fact-conditioned (Coello/Tapia only when they play, error
       // jokes only after an error, bandeja/corte only after that shot,
@@ -9355,7 +9469,7 @@
           big = 'Set';
           sub = (winner === 'you' ? pairShort(teamYouDefs) : pairShort(teamRivalDefs)) + ' ' + t('winsSet');
         }
-        // v5.6.4 changeover per rules (offline; online keeps flow)
+        // v5.7.0 changeover per rules (offline; online keeps flow)
         if (!netOnline() && score.sets[winner] < 2) {
           if (setWon) pendingBreak = { kind: 'set', sideChange: (score.history[score.history.length-1].you + score.history[score.history.length-1].rival) % 2 === 1 };
           else if (gameWon && (score.games.you + score.games.rival) % 2 === 1)
@@ -9487,7 +9601,7 @@
       var pendingReplay = false, pendingMatchEnd = false, lastShotSmash = false;
       var matchLostFirstSet = false, achCheckedMatchId = null;
 
-      // ===== v5.6.4 break scenes (changeover) =====
+      // ===== v5.7.0 break scenes (changeover) =====
       // Padel rules: change ends after odd games, longer rest at set
       // end, change ends every 6 points in the tie-break. Video-like
       // cutscene: walk to bench, sit, water/isotonic/banana/towel,
@@ -9613,7 +9727,7 @@
           var sitting = phase === 'drink' && dist < 0.25;
           pl.breakSit += ((sitting ? 1 : 0) - pl.breakSit) * Math.min(dt * 2.2, 1);
           if (dist > 0.08 && !sitting) {
-            // v5.6.4 visual check: at 2.6 m/s nobody reached the
+            // v5.7.0 visual check: at 2.6 m/s nobody reached the
             // bench inside the walk window nor crossed the 12 m
             // between benches inside the cross window (fade +
             // teleport). Brisk walk to the bench, jog across.
@@ -11201,7 +11315,7 @@
       // each player sees their own pair near the camera, backs to them,
       // and the friend's pair across the net.
       function hideAllScreens() {
-        ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments', 'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer', 'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining', 'scrInvite', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'].forEach(function (id) {
+        ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments', 'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer', 'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining', 'scrShop', 'scrInvite', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'].forEach(function (id) {
           var n = $(id); if (n) n.hidden = true;
         });
       }
@@ -11227,7 +11341,7 @@
       var NAV_SCREENS = ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments',
         'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer',
         'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining',
-        'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'];
+        'scrShop', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'];
       var navBackStack = [], navFwdStack = [], navPlace = null, navBusy = false;
       var navMatchState = null, navMatchWasPaused = false, navMatchId = null;
       function navCurrentPlace() {
@@ -11338,6 +11452,7 @@
           case 'scrLeague': showLeague(currentLeagueId); return true;
           case 'scrCourt': showCourt(); return true;
           case 'scrTraining': showTrainingMenu(); return true;
+          case 'scrShop': showShop(); return true;
           case 'scrSelect':
             hideAllScreens(); el.scrSelect.hidden = false;
             document.querySelector('.scorebug').style.visibility = 'hidden';
@@ -12477,6 +12592,72 @@
           list.appendChild(row);
         });
       }
+
+      // ---- v5.7.0: Tus bromas shop ----
+      // No orders table exists in Supabase yet, so the form builds a
+      // copyable summary + mailto to detect.studio.pro@gmail.com.
+      // Future table (run once in the Supabase SQL editor):
+      //   create table public.pedidos_bromas (
+      //     id bigint generated always as identity primary key,
+      //     paquete text, nick text, email text, idioma text,
+      //     detalle text, visibilidad text, fecha date,
+      //     consentimiento boolean, created_at timestamptz default now());
+      //   alter table public.pedidos_bromas enable row level security;
+      //   create policy "insert order" on public.pedidos_bromas
+      //     for insert to anon with check (true);
+      //   -- deliberately NO select policy.
+      var SHOP_PACKS = { broma: '1,99 €', grupo: '4,99 €', jugador: '10,99 €', club: '19,99 €' };
+      function shopPackName(v) {
+        return t({ broma: 'packBromaT', grupo: 'packGrupoT', jugador: 'packJugadorT', club: 'packClubT' }[v] || 'packBromaT');
+      }
+      function shopSyncCards() {
+        var v = $('shopPack').value;
+        document.querySelectorAll('#shopGrid .shop-card').forEach(function (c) {
+          c.classList.toggle('sel', c.getAttribute('data-pack') === v);
+        });
+      }
+      function showShop() {
+        hideAllScreens();
+        $('scrShop').hidden = false;
+        document.querySelector('.scorebug').style.visibility = 'hidden';
+        state = 'shop';
+        if (myNick && !$('shopNick').value) $('shopNick').value = myNick;
+        if (contactRec && contactRec.consentimiento && contactRec.email && !$('shopEmail').value)
+          $('shopEmail').value = contactRec.email;
+        shopSyncCards();
+      }
+      function shopSubmit(ev) {
+        ev.preventDefault();
+        var pack = $('shopPack').value, nick = $('shopNick').value.trim(),
+            email = $('shopEmail').value.trim().toLowerCase(),
+            blang = $('shopLang').value, who = $('shopWho').value.trim(),
+            sees = $('shopWhoSees').value.trim(), date = $('shopDate').value,
+            consent = $('shopConsent').checked, status = $('shopStatus');
+        function fail(key, el) { status.textContent = t(key); if (el) el.focus(); return false; }
+        if (!nick) return fail('shopNeedNick', $('shopNick'));
+        if (!validEmail(email)) return fail('contactBadEmail', $('shopEmail'));
+        if (!who) return fail('shopNeedWho', $('shopWho'));
+        if (!consent) return fail('shopNeedConsent', $('shopConsent'));
+        status.textContent = '';
+        var lines = [
+          'PadelDS · ' + t('shopTitle'),
+          t('shopPack') + ': ' + shopPackName(pack) + ' — ' + SHOP_PACKS[pack] + ' (' + t('shopPromo') + ')',
+          t('shopNick') + ': ' + nick,
+          'Email: ' + email,
+          t('shopLang') + ': ' + (blang === 'ca' ? 'Català' : 'Castellano'),
+          t('shopWho') + ': ' + who,
+          t('shopWhoSees') + ': ' + (sees || nick),
+          t('shopDate') + ': ' + (date || '—')
+        ];
+        var summary = lines.join('\n');
+        $('shopSummary').value = summary;
+        $('shopMailto').href = 'mailto:detect.studio.pro@gmail.com?subject=' +
+          encodeURIComponent('PadelDS · ' + shopPackName(pack) + ' · ' + nick) +
+          '&body=' + encodeURIComponent(summary);
+        $('shopDone').hidden = false;
+        $('shopDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
       function showRanking() {
         hideAllScreens();
         $('scrRanking').hidden = false;
@@ -12919,6 +13100,19 @@
       }
 
       $('btnModeRanking').addEventListener('click', function () { ensureAudio(); showRanking(); });
+      $('btnModeShop').addEventListener('click', function () { ensureAudio(); showShop(); });
+      $('btnShopBack').addEventListener('click', function () { showMenu(); });
+      $('shopForm').addEventListener('submit', shopSubmit);
+      $('shopPack').addEventListener('change', shopSyncCards);
+      document.querySelectorAll('#shopGrid .shop-card').forEach(function (c) {
+        c.addEventListener('click', function () { $('shopPack').value = c.getAttribute('data-pack'); shopSyncCards(); });
+      });
+      $('btnShopCopy').addEventListener('click', function () {
+        var ta = $('shopSummary'); ta.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value);
+        else document.execCommand('copy');
+        $('shopStatus').textContent = t('shopCopied');
+      });
       $('btnModeTourney').addEventListener('click', function () { ensureAudio(); showTournaments(); });
       $('btnRankingBack').addEventListener('click', function () { ensureAudio(); showMenu(); });
       $('btnTournamentsBack').addEventListener('click', function () { ensureAudio(); showMenu(); });
