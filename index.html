@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
     <link rel="manifest" href="manifest.webmanifest?v=5.6.1" />
-    <title>PadelDS v5.8.0 · Joc Arcade</title>
+    <title>PadelDS v5.8.1 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -46,7 +46,7 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
     
-      /* v5.8.0 home fusión D */
+      /* v5.8.1 home fusión D */
       #scrMenu{padding-bottom:96px}
       #scrMenu .level-line,#scrMenu .level-track,#scrMenu .kick,#scrMenu #langMenu{display:none}
       #scrMenu h2{font-size:1.6rem;margin-bottom:2px}
@@ -80,6 +80,36 @@
       .home-nav button{background:none;border:0;color:#bcd6f2;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer;padding:6px 8px;border-radius:12px}
       .home-nav button.on{color:var(--yellow)}
       @media(min-width:900px){.home{width:min(760px,100%)}.home-list{grid-template-columns:1fr 1fr}.home-item:last-child{grid-column:1/-1}}
+      /* v5.8.1 nivel compacto clicable + pase */
+      .home-profile{width:100%;text-align:left;color:#fff;font-family:inherit;cursor:pointer;transition:transform .12s,border-color .12s}
+      .home-profile:hover{border-color:#ffd23c}
+      .home-profile:active{transform:scale(.985)}
+      .home-seelevels{margin-left:auto;flex:none;text-align:center;color:#191104;background:var(--yellow);font-weight:900;font-size:.78rem;border-radius:12px;padding:8px 9px;box-shadow:0 5px 16px #ffd23c55;max-width:104px}
+      .home-profile{gap:11px;padding:12px 13px}.home-avatar{width:52px;height:52px}.home-avatar b{width:42px;height:42px;font-size:18px}.home-profile h3{font-size:1.02rem}
+      .home-seelevels .chev{display:block;font-size:1.25rem;line-height:.8}
+      .home-next-reward{color:#ffe9a8!important;font-weight:800}
+      .pass-wrap{width:min(560px,100%);margin:0 auto;text-align:left}
+      .pass-head{background:linear-gradient(120deg,#24365e,#182638 70%);border:1px solid #ffd23c55;border-radius:20px;padding:16px}
+      .pass-head h3{margin:0;color:#fff}.pass-head p{margin:5px 0 0!important;max-width:none!important}
+      .pass-list{display:grid;gap:10px;margin-top:13px}
+      .pass-item{display:flex;gap:13px;align-items:center;background:#182638e6;border:1px solid #ffffff22;border-radius:18px;padding:13px 14px;color:#fff}
+      .pass-item.locked{opacity:.58}.pass-item.current{border-color:#35e08a;box-shadow:0 0 0 1px #35e08a66}
+      .pass-item.star{border-color:#ffd23c88;background:linear-gradient(90deg,#3a2c07,#182638 78%)}
+      .pass-ic{font-size:24px;width:46px;height:46px;display:grid;place-items:center;background:#ffffff14;border-radius:13px;flex:none}
+      .pass-item h4{margin:0;font-size:1rem}.pass-item p{margin:3px 0 0!important;font-size:.8rem!important;max-width:none!important}
+      .pass-state{margin-left:auto;flex:none;font-weight:900;font-size:.78rem;text-align:right}
+      .pass-state.ok{color:#35e08a}.pass-state.now{color:var(--yellow)}.pass-state.no{color:#8fa9c4}
+      .pass-how,.pass-shop{margin-top:14px;background:#101a28;border:1px solid #ffffff22;border-radius:18px;padding:14px 16px;color:#fff}
+      .pass-how h4,.pass-shop h4{margin:0 0 6px}.pass-how p,.pass-shop p{margin:0!important;max-width:none!important;font-size:.86rem!important}
+      .pass-shop button{margin-top:10px}
+      .account-wrap{width:min(560px,100%);margin:0 auto;text-align:left}
+      .account-card{background:linear-gradient(120deg,#24365e,#182638 70%);border:1px solid #ffd23c55;border-radius:20px;padding:18px}
+      .account-card label{display:block;margin-top:13px;font-weight:800;color:#fff}
+      .account-card input[type=text],.account-card input[type=email]{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0b1c30;color:#fff;font:inherit;box-sizing:border-box}
+      .account-note{font-size:.86rem!important;max-width:none!important}
+      .account-consent{display:flex!important;gap:10px;align-items:flex-start;font-weight:600!important;font-size:.88rem}
+      .account-consent input{margin-top:3px;width:20px;height:20px;flex:none}
+      .account-status{min-height:1.2em;color:#ffe9a8!important;font-weight:800}
 
     </style>
     <style>
@@ -1369,7 +1399,7 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.8.0</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.8.1</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1422,7 +1452,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.8.0</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.8.1</p>
           <h2><span data-i18n="menuTitle">PadelDS</span><span class="home-free">GRATIS 100%</span></h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1471,14 +1501,16 @@
             <p class="rank-summary" id="rankSummary" hidden></p>
             
             <div class="home" id="homeBlock">
-              <section class="home-profile">
-                <div class="home-avatar" id="homeAvatar"><b id="homeAvatarLetter">P</b></div>
-                <div style="flex:1;min-width:0">
+              <button class="home-profile" id="btnHomeLevel" type="button">
+                <span class="home-avatar" id="homeAvatar"><b id="homeAvatarLetter">P</b></span>
+                <span style="flex:1;min-width:0;display:block">
                   <h3 id="homeHello">PadelDS</h3>
                   <p id="homeLevelText"></p>
-                  <div class="home-bar"><i id="homeLevelFill" style="width:0%"></i></div>
-                </div>
-              </section>
+                  <p class="home-next-reward" id="homeNextReward"></p>
+                  <span class="home-bar" style="display:block"><i id="homeLevelFill" style="width:0%"></i></span>
+                </span>
+                <span class="home-seelevels"><span data-i18n="homeSeeLevels">Veure nivells</span><span class="chev">›</span></span>
+              </button>
               <section class="home-hero">
                 <h3 data-i18n="homeHeroTitle">El teu partit t'espera avui</h3>
                 <p data-i18n="homeHeroSub">Coello i Tapia contra Galán i Chingotto, amb comentaristes en directe. Tria la teva parella i a jugar.</p>
@@ -1534,7 +1566,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.8.0</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v5.8.1</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1544,7 +1576,7 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.1</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
@@ -1565,7 +1597,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.1</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1589,7 +1621,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.0</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.1</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1607,7 +1639,7 @@
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.8.0</p>
+          <p class="kick">PadelDS · v5.8.1</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1618,7 +1650,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.8.0</p>
+          <p class="kick">PadelDS · v5.8.1</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1632,7 +1664,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.8.0</p>
+          <p class="kick">PadelDS · v5.8.1</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1643,7 +1675,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.8.0</p>
+          <p class="kick">PadelDS · v5.8.1</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1665,7 +1697,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.8.0</p>
+          <p class="kick">PadelDS · v5.8.1</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1685,7 +1717,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.8.0</p>
+          <p class="kick">PadelDS · v5.8.1</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1695,16 +1727,64 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.8.0</p>
+          <p class="kick">PadelDS · v5.8.1</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
           <button class="btn big" id="btnTrainingBack" type="button" data-i18n="backBtn">Torna</button>
         </div>
 
+        <!-- v5.8.1: free account (nick + email) for levels/pass -->
+        <div class="screen list-screen" id="scrAccount" hidden>
+          <p class="kick">PadelDS · v5.8.1</p>
+          <h2 data-i18n="accountTitle">🎟️ Crea el teu compte gratis</h2>
+          <div class="account-wrap">
+            <section class="account-card">
+              <p class="account-note" data-i18n="accountIntro">El nivell, el passi de temporada i les recompenses són només per a jugadors amb compte. Pots seguir jugant gratis sense compte, però el teu nivell no es guardarà.</p>
+              <label><span data-i18n="accountNick">El teu nick</span>
+                <input id="accountNick" type="text" maxlength="18" autocomplete="nickname" />
+              </label>
+              <label><span data-i18n="accountEmail">El teu correu (obligatori per al compte)</span>
+                <input id="accountEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="tu@correu.com" />
+              </label>
+              <p class="account-note" data-i18n="accountWhy" style="margin-top:10px!important">El correu és necessari per identificar el teu compte i guardar el teu nivell i les teves recompenses. Mai serà públic ni apareixerà al rànquing o al lobby.</p>
+              <label class="account-consent"><input id="accountConsent" type="checkbox" /><span data-i18n="accountConsent">Vull rebre també la classificació i les novetats de PadelDS per correu (opcional).</span></label>
+              <p class="account-status" id="accountStatus" role="status"></p>
+              <button class="btn gold big" id="btnAccountSave" type="button" data-i18n="accountSave" style="width:100%">Crear compte gratis i guardar el meu nivell</button>
+              <button class="btn big" id="btnAccountBack" type="button" data-i18n="backBtn" style="width:100%;margin-top:10px">Torna</button>
+            </section>
+          </div>
+        </div>
+
+        <!-- v5.8.1: season pass / levels -->
+        <div class="screen list-screen" id="scrPass" hidden>
+          <p class="kick">PadelDS · v5.8.1</p>
+          <h2 data-i18n="passTitle">🎟️ Passi de temporada</h2>
+          <div class="pass-wrap">
+            <section class="pass-head">
+              <h3 id="passHello">PadelDS</h3>
+              <p id="passLevelText"></p>
+              <div class="home-bar"><i id="passLevelFill" style="width:0%"></i></div>
+              <button class="btn gold" id="btnPassAccount" type="button" data-i18n="accountCtaBtn" style="margin-top:12px" hidden>Crea el teu compte gratis ›</button>
+            </section>
+            <div class="pass-list" id="passList"></div>
+            <section class="pass-how">
+              <h4 data-i18n="passHowTitle">Com guanyes punts?</h4>
+              <p data-i18n="passHowText">Cada partit acabat suma punts al teu nick: victòria 100, derrota 25, +10 per set guanyat i +2 per joc guanyat. Completa el repte del dia i juga tornejos per pujar de nivell més de pressa.</p>
+              <p data-i18n="passNote" style="margin-top:8px!important">Les recompenses són cosmètiques i queden desbloquejades al teu passi; no donen cap avantatge al partit.</p>
+            </section>
+            <section class="pass-shop">
+              <h4 data-i18n="passShopTitle">🎁 Vols una broma amb el nom del teu amic?</h4>
+              <p><s>4,99 €</s> <b style="color:var(--yellow)">1,99 €</b> · <span data-i18n="passShopText">Només l'escolten els nicks que tu diguis, amb preview abans d'activar-la.</span></p>
+              <button class="btn gold" id="btnPassShop" type="button" data-i18n="passShopBtn">Veure les teves bromes ›</button>
+            </section>
+            <button class="btn big" id="btnPassBack" type="button" data-i18n="backBtn" style="margin-top:14px">Torna</button>
+          </div>
+        </div>
+
         <!-- v5.7.2: Tus bromas shop (personalised jokes/players) -->
         <div class="screen list-screen" id="scrShop" hidden>
-          <p class="kick">PadelDS · v5.8.0</p>
+          <p class="kick">PadelDS · v5.8.1</p>
           <h2 data-i18n="shopTitle">🎁 Les teves bromes</h2>
           <p class="shop-note" data-i18n="shopIntro">Vols que els comentaristes es riguin del TEU amic? Demana la teva broma o el teu jugador personalitzat: només ho veuran els nicks que tu diguis. Preview aprovada abans d'activar-ho; si no t'agrada, no s'activa.</p>
           <div class="shop-grid" id="shopGrid">
@@ -1961,7 +2041,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.8.0</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.8.1</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -2136,8 +2216,8 @@
           voiceLoading: 'Estic carregant les veus del dispositiu per triar la correcta…',
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
-          settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', homeHeroTitle: "El teu partit t'espera avui", homeHeroSub: 'Coello i Tapia contra Galán i Chingotto, amb comentaristes en directe. Tria la teva parella i a jugar.', homePlay: '▶ JUGA ARA', homeToday: 'AVUI A PADELDS', homeTourney: 'Torneig llampec', homeTourneySub: "Quadre de 8, semifinal i final. Entra i juga'l.", homeChallenge: 'Repte del dia', homeLeague: 'La teva lliga', homeLeagueSub: 'Classificació setmanal amb els teus amics.', homeShop: 'Les teves bromes', homeShopSub: 'Que es riguin del teu amic · Només els nicks que tu diguis', homeNavHome: '⌂ Inici', homeNavTourney: '🏆 Torneigs', homeNavLeague: '👥 Lliga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Més', homeHello: 'Hola', homeLevelPts: 'Et falten {pts} punts per al nivell {n}', homeStreak: 'Ratxa de {n} dies', homeMedals: '{n} medalles del repte', homeChallengeDone: '✅ Repte completat! Torna demà pel següent.', chal_play1: 'Juga un partit complet', chal_win1: 'Guanya un partit', chal_sets2: 'Guanya 2 sets avui', chal_games10: 'Guanya 10 jocs avui', chal_winners5: 'Fes 5 winners avui', chal_smash3: 'Fes 3 smashes avui', chal_rally9: 'Aconsegueix un punt de 9 cops o més', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.8.0', menuTitle: 'PadelDS',
+          settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', homeHeroTitle: "El teu partit t'espera avui", homeHeroSub: 'Coello i Tapia contra Galán i Chingotto, amb comentaristes en directe. Tria la teva parella i a jugar.', homePlay: '▶ JUGA ARA', homeToday: 'AVUI A PADELDS', homeTourney: 'Torneig llampec', homeTourneySub: "Quadre de 8, semifinal i final. Entra i juga'l.", homeChallenge: 'Repte del dia', homeLeague: 'La teva lliga', homeLeagueSub: 'Classificació setmanal amb els teus amics.', homeShop: 'Les teves bromes', homeShopSub: 'Que es riguin del teu amic · Només els nicks que tu diguis', homeNavHome: '⌂ Inici', homeNavTourney: '🏆 Torneigs', homeNavLeague: '👥 Lliga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Més', homeHello: 'Hola', homeLevelPts: 'Et falten {pts} punts per al nivell {n}', homeStreak: 'Ratxa de {n} dies', homeMedals: '{n} medalles del repte', homeChallengeDone: '✅ Repte completat! Torna demà pel següent.', homeSeeLevels: 'Veure nivells', homeCreateAccount: 'Crear compte', homeAccountCta: 'Crea el teu compte gratis per guardar el teu nivell i les teves recompenses', homeLevelLocked: '🔒 Nivell 1 bloquejat · Sense compte no es guarda el nivell', accountTitle: '🎟️ Crea el teu compte gratis', accountIntro: 'El nivell, el passi de temporada i les recompenses són només per a jugadors amb compte. Pots seguir jugant gratis sense compte, però el teu nivell no es guardarà.', accountNick: 'El teu nick', accountEmail: 'El teu correu (obligatori per al compte)', accountWhy: 'El correu és necessari per identificar el teu compte i guardar el teu nivell i les teves recompenses. Mai serà públic ni apareixerà al rànquing o al lobby.', accountConsent: 'Vull rebre també la classificació i les novetats de PadelDS per correu (opcional).', accountSave: 'Crear compte gratis i guardar el meu nivell', accountNeedNick: 'Escriu el teu nick.', accountNeedEmail: 'Escriu un correu vàlid: és obligatori per al compte.', accountSaved: '✅ Compte creat! El teu nivell i les teves recompenses ja es guarden.', accountCtaBtn: 'Crea el teu compte gratis ›', passLockedAccount: '🔒 Sense compte', homeNextReward: 'Següent recompensa: {r}', homeAllRewards: '🏆 Passi completat!', passTitle: '🎟️ Passi de temporada', passHowTitle: 'Com guanyes punts?', passHowText: 'Cada partit acabat suma punts al teu nick: victòria 100, derrota 25, +10 per set guanyat i +2 per joc guanyat. Completa el repte del dia i juga tornejos per pujar de nivell més de pressa.', passNote: 'Les recompenses són cosmètiques i queden desbloquejades al teu passi; no donen cap avantatge al partit.', passShopTitle: '🎁 Vols una broma amb el nom del teu amic?', passShopText: "Només l'escolten els nicks que tu diguis, amb preview abans d'activar-la.", passShopBtn: 'Veure les teves bromes ›', passUnlocked: '✅ Desbloquejat', passCurrent: '⭐ El teu nivell', passLocked: '🔒 Nivell {n}', passReward1: 'Samarreta DS', passReward2: 'Gorra DS', passReward3: 'Sabatilles neó', passReward4: 'Pista nocturna', passReward5: 'Pista turquesa', passReward6: 'Samarreta llampec', passReward7: 'Marc de perfil', passReward8: 'Pala daurada', passReward9: 'Pista estadi', passReward10: '🎙️ Broma de comentarista', passRewardD: 'Recompensa cosmètica del passi gratuït', passReward8D: 'La recompensa estrella del passi', passReward10D: 'Una broma nova de comentarista als teus partits', chal_play1: 'Juga un partit complet', chal_win1: 'Guanya un partit', chal_sets2: 'Guanya 2 sets avui', chal_games10: 'Guanya 10 jocs avui', chal_winners5: 'Fes 5 winners avui', chal_smash3: 'Fes 3 smashes avui', chal_rally9: 'Aconsegueix un punt de 9 cops o més', yesBtn: 'Sí', noBtn: 'No',
+          menuKick: 'Premier Padel · Joc arcade · v5.8.1', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -2183,14 +2263,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.8.0', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v5.8.1', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.8.0', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v5.8.1', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2355,8 +2435,8 @@
           voice_fEnergy: 'Eli · enérgica', voice_fCalm: 'Eli · tranquila', voice_off: 'Sin locutores',
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
-          settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', homeHeroTitle: 'Tu partido te espera hoy', homeHeroSub: 'Coello y Tapia contra Galán y Chingotto, con comentaristas en directo. Elige tu pareja y a jugar.', homePlay: '▶ JUGAR AHORA', homeToday: 'HOY EN PADELDS', homeTourney: 'Torneo relámpago', homeTourneySub: 'Cuadro de 8, semifinal y final. Entra y juégalo.', homeChallenge: 'Reto del día', homeLeague: 'Tu liga', homeLeagueSub: 'Clasificación semanal con tus amigos.', homeShop: 'Tus bromas', homeShopSub: 'Que se rían de tu amigo · Solo los nicks que tú digas', homeNavHome: '⌂ Inicio', homeNavTourney: '🏆 Torneos', homeNavLeague: '👥 Liga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Más', homeHello: 'Hola', homeLevelPts: 'Te faltan {pts} puntos para el nivel {n}', homeStreak: 'Racha de {n} días', homeMedals: '{n} medallas del reto', homeChallengeDone: '✅ ¡Reto completado! Vuelve mañana por el siguiente.', chal_play1: 'Juega un partido completo', chal_win1: 'Gana un partido', chal_sets2: 'Gana 2 sets hoy', chal_games10: 'Gana 10 juegos hoy', chal_winners5: 'Haz 5 winners hoy', chal_smash3: 'Haz 3 smashes hoy', chal_rally9: 'Consigue un punto de 9 golpes o más', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.8.0', menuTitle: 'PadelDS',
+          settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', homeHeroTitle: 'Tu partido te espera hoy', homeHeroSub: 'Coello y Tapia contra Galán y Chingotto, con comentaristas en directo. Elige tu pareja y a jugar.', homePlay: '▶ JUGAR AHORA', homeToday: 'HOY EN PADELDS', homeTourney: 'Torneo relámpago', homeTourneySub: 'Cuadro de 8, semifinal y final. Entra y juégalo.', homeChallenge: 'Reto del día', homeLeague: 'Tu liga', homeLeagueSub: 'Clasificación semanal con tus amigos.', homeShop: 'Tus bromas', homeShopSub: 'Que se rían de tu amigo · Solo los nicks que tú digas', homeNavHome: '⌂ Inicio', homeNavTourney: '🏆 Torneos', homeNavLeague: '👥 Liga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Más', homeHello: 'Hola', homeLevelPts: 'Te faltan {pts} puntos para el nivel {n}', homeStreak: 'Racha de {n} días', homeMedals: '{n} medallas del reto', homeChallengeDone: '✅ ¡Reto completado! Vuelve mañana por el siguiente.', homeSeeLevels: 'Ver niveles', homeCreateAccount: 'Crear cuenta', homeAccountCta: 'Crea tu cuenta gratis para guardar tu nivel y tus recompensas', homeLevelLocked: '🔒 Nivel 1 bloqueado · Sin cuenta no se guarda el nivel', accountTitle: '🎟️ Crea tu cuenta gratis', accountIntro: 'El nivel, el pase de temporada y las recompensas son solo para jugadores con cuenta. Puedes seguir jugando gratis sin cuenta, pero tu nivel no se guardará.', accountNick: 'Tu nick', accountEmail: 'Tu correo (obligatorio para la cuenta)', accountWhy: 'El correo es necesario para identificar tu cuenta y guardar tu nivel y tus recompensas. Nunca será público ni aparecerá en el ranking o el lobby.', accountConsent: 'Quiero recibir también la clasificación y las novedades de PadelDS por correo (opcional).', accountSave: 'Crear cuenta gratis y guardar mi nivel', accountNeedNick: 'Escribe tu nick.', accountNeedEmail: 'Escribe un correo válido: es obligatorio para la cuenta.', accountSaved: '✅ ¡Cuenta creada! Tu nivel y tus recompensas ya se guardan.', accountCtaBtn: 'Crea tu cuenta gratis ›', passLockedAccount: '🔒 Sin cuenta', homeNextReward: 'Siguiente recompensa: {r}', homeAllRewards: '🏆 ¡Pase completado!', passTitle: '🎟️ Pase de temporada', passHowTitle: '¿Cómo ganas puntos?', passHowText: 'Cada partido acabado suma puntos a tu nick: victoria 100, derrota 25, +10 por set ganado y +2 por juego ganado. Completa el reto del día y juega torneos para subir de nivel más rápido.', passNote: 'Las recompensas son cosméticas y quedan desbloqueadas en tu pase; no dan ninguna ventaja en el partido.', passShopTitle: '🎁 ¿Quieres una broma con el nombre de tu amigo?', passShopText: 'Solo la escuchan los nicks que tú digas, con preview antes de activarla.', passShopBtn: 'Ver tus bromas ›', passUnlocked: '✅ Desbloqueado', passCurrent: '⭐ Tu nivel', passLocked: '🔒 Nivel {n}', passReward1: 'Camiseta DS', passReward2: 'Gorra DS', passReward3: 'Zapatillas neón', passReward4: 'Pista nocturna', passReward5: 'Pista turquesa', passReward6: 'Camiseta relámpago', passReward7: 'Marco de perfil', passReward8: 'Pala dorada', passReward9: 'Pista estadio', passReward10: '🎙️ Broma de comentarista', passRewardD: 'Recompensa cosmética del pase gratis', passReward8D: 'La recompensa estrella del pase', passReward10D: 'Una broma nueva de comentarista en tus partidos', chal_play1: 'Juega un partido completo', chal_win1: 'Gana un partido', chal_sets2: 'Gana 2 sets hoy', chal_games10: 'Gana 10 juegos hoy', chal_winners5: 'Haz 5 winners hoy', chal_smash3: 'Haz 3 smashes hoy', chal_rally9: 'Consigue un punto de 9 golpes o más', yesBtn: 'Sí', noBtn: 'No',
+          menuKick: 'Premier Padel · Juego arcade · v5.8.1', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2402,14 +2482,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.8.0', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v5.8.1', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.8.0', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v5.8.1', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2573,8 +2653,8 @@
           voice_fEnergy: 'Eli · energetic', voice_fCalm: 'Eli · calm', voice_off: 'No commentators',
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
-          settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', homeHeroTitle: 'Your match is waiting today', homeHeroSub: 'Coello and Tapia against Galán and Chingotto, with live commentators. Pick your pair and play.', homePlay: '▶ PLAY NOW', homeToday: 'TODAY ON PADELDS', homeTourney: 'Lightning tournament', homeTourneySub: 'Draw of 8, semi-final and final. Join and play it.', homeChallenge: 'Daily challenge', homeLeague: 'Your league', homeLeagueSub: 'Weekly standings with your friends.', homeShop: 'Your jokes', homeShopSub: 'Make them laugh at your friend · Only the nicks you choose', homeNavHome: '⌂ Home', homeNavTourney: '🏆 Tournaments', homeNavLeague: '👥 League', homeNavTraining: '🎾 Train', homeNavMore: '☰ More', homeHello: 'Hi', homeLevelPts: '{pts} points to level {n}', homeStreak: '{n}-day streak', homeMedals: '{n} challenge medals', homeChallengeDone: '✅ Challenge complete! Come back tomorrow for the next one.', chal_play1: 'Play a full match', chal_win1: 'Win a match', chal_sets2: 'Win 2 sets today', chal_games10: 'Win 10 games today', chal_winners5: 'Hit 5 winners today', chal_smash3: 'Hit 3 smashes today', chal_rally9: 'Reach a rally of 9 shots or more', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.8.0', menuTitle: 'PadelDS',
+          settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', homeHeroTitle: 'Your match is waiting today', homeHeroSub: 'Coello and Tapia against Galán and Chingotto, with live commentators. Pick your pair and play.', homePlay: '▶ PLAY NOW', homeToday: 'TODAY ON PADELDS', homeTourney: 'Lightning tournament', homeTourneySub: 'Draw of 8, semi-final and final. Join and play it.', homeChallenge: 'Daily challenge', homeLeague: 'Your league', homeLeagueSub: 'Weekly standings with your friends.', homeShop: 'Your jokes', homeShopSub: 'Make them laugh at your friend · Only the nicks you choose', homeNavHome: '⌂ Home', homeNavTourney: '🏆 Tournaments', homeNavLeague: '👥 League', homeNavTraining: '🎾 Train', homeNavMore: '☰ More', homeHello: 'Hi', homeLevelPts: '{pts} points to level {n}', homeStreak: '{n}-day streak', homeMedals: '{n} challenge medals', homeChallengeDone: '✅ Challenge complete! Come back tomorrow for the next one.', homeSeeLevels: 'See levels', homeCreateAccount: 'Create account', homeAccountCta: 'Create your free account to save your level and rewards', homeLevelLocked: '🔒 Level 1 locked · Without an account your level is not saved', accountTitle: '🎟️ Create your free account', accountIntro: 'Levels, the season pass and rewards are only for players with an account. You can keep playing free without an account, but your level will not be saved.', accountNick: 'Your nick', accountEmail: 'Your email (required for the account)', accountWhy: 'Your email is needed to identify your account and save your level and rewards. It will never be public or appear in the ranking or lobby.', accountConsent: 'I also want to receive the PadelDS standings and news by email (optional).', accountSave: 'Create free account and save my level', accountNeedNick: 'Enter your nick.', accountNeedEmail: 'Enter a valid email: it is required for the account.', accountSaved: '✅ Account created! Your level and rewards are now saved.', accountCtaBtn: 'Create your free account ›', passLockedAccount: '🔒 No account', homeNextReward: 'Next reward: {r}', homeAllRewards: '🏆 Pass complete!', passTitle: '🎟️ Season pass', passHowTitle: 'How do you earn points?', passHowText: 'Every finished match adds points to your nick: win 100, loss 25, +10 per set won and +2 per game won. Complete the daily challenge and play tournaments to level up faster.', passNote: 'Rewards are cosmetic and stay unlocked in your pass; they give no advantage in the match.', passShopTitle: '🎁 Want a joke with your friend\'s name?', passShopText: 'Only the nicks you choose hear it, with a preview before activation.', passShopBtn: 'See your jokes ›', passUnlocked: '✅ Unlocked', passCurrent: '⭐ Your level', passLocked: '🔒 Level {n}', passReward1: 'DS shirt', passReward2: 'DS cap', passReward3: 'Neon shoes', passReward4: 'Night court', passReward5: 'Turquoise court', passReward6: 'Lightning shirt', passReward7: 'Profile frame', passReward8: 'Golden racket', passReward9: 'Stadium court', passReward10: '🎙️ Commentator joke', passRewardD: 'Cosmetic reward from the free pass', passReward8D: 'The star reward of the pass', passReward10D: 'A new commentator joke in your matches', chal_play1: 'Play a full match', chal_win1: 'Win a match', chal_sets2: 'Win 2 sets today', chal_games10: 'Win 10 games today', chal_winners5: 'Hit 5 winners today', chal_smash3: 'Hit 3 smashes today', chal_rally9: 'Reach a rally of 9 shots or more', yesBtn: 'Yes', noBtn: 'No',
+          menuKick: 'Premier Padel · Arcade game · v5.8.1', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2620,14 +2700,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.8.0', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v5.8.1', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.8.0', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v5.8.1', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2918,8 +2998,26 @@
           }
         });
       }
+      // v5.8.1: free account = nick + email. Legacy players who
+      // already consented with an email count as having an account.
+      function hasAccount() {
+        return !!(myNick && contactRec && contactRec.nick === myNick &&
+          validEmail(contactRec.email || '') &&
+          (contactRec.cuenta || contactRec.consentimiento));
+      }
       function applyContact(nick, form, statusEl) {
         var hadConsent = !!(contactRec && contactRec.consentimiento);
+        if (form.cuenta) {
+          // Account email is stored because it is necessary for the
+          // level/pass; promotional consent stays separate (form.consentimiento).
+          contactRec = { nick: nick, email: form.email,
+            telefono: form.telefono || (contactRec && contactRec.telefono) || '',
+            consentimiento: !!form.consentimiento, cuenta: true,
+            idioma: lang, pending: true };
+          saveContactLocal();
+          syncContact(statusEl);
+          return;
+        }
         if (!form.consentimiento && !hadConsent) {
           // A pending opt-out still has to reach the server, or the
           // old row would keep the details: retry it, don't drop it.
@@ -2928,10 +3026,11 @@
           if (statusEl) statusEl.textContent = '';
           return;
         }
+        var keepAccount = !!(contactRec && contactRec.cuenta && validEmail(contactRec.email || ''));
         contactRec = { nick: nick,
-          email: form.consentimiento ? form.email : '',
-          telefono: form.consentimiento ? form.telefono : '',
-          consentimiento: form.consentimiento, idioma: lang, pending: true };
+          email: form.consentimiento ? form.email : (keepAccount ? contactRec.email : ''),
+          telefono: form.consentimiento ? form.telefono : (keepAccount ? (contactRec.telefono || '') : ''),
+          consentimiento: form.consentimiento, cuenta: keepAccount, idioma: lang, pending: true };
         saveContactLocal();
         syncContact(statusEl);
       }
@@ -2940,10 +3039,10 @@
           var emailEl = $(prefix + 'Email'), phoneEl = $(prefix + 'Phone'), consentEl = $(prefix + 'Consent');
           if (!emailEl || !phoneEl || !consentEl) return;
           if (document.activeElement === emailEl || document.activeElement === phoneEl) return;
-          var show = !!(contactRec && contactRec.consentimiento);
+          var show = !!(contactRec && (contactRec.consentimiento || contactRec.cuenta));
           emailEl.value = show ? (contactRec.email || '') : '';
           phoneEl.value = show ? (contactRec.telefono || '') : '';
-          consentEl.checked = show;
+          consentEl.checked = !!(contactRec && contactRec.consentimiento);
         });
         var wa = $('btnWhatsAppChannel');
         if (wa) {
@@ -8561,6 +8660,7 @@
         if (typeof renderInstallGuide === 'function' && !$('installModal').hidden) renderInstallGuide();
         if (typeof renderLevelLine === 'function') renderLevelLine();
         if (typeof renderHome === 'function') { homeWire(); renderHome(); }
+        if (typeof renderPass === 'function' && $('scrPass') && !$('scrPass').hidden) renderPass();
         if (typeof renderAchievements === 'function' && !$('scrAchievements').hidden) renderAchievements();
         if (typeof renderCareer === 'function' && !$('scrCareer').hidden) renderCareer();
         if (typeof renderLeagues === 'function' && !$('scrLeagues').hidden) renderLeagues();
@@ -11401,7 +11501,7 @@
       // each player sees their own pair near the camera, backs to them,
       // and the friend's pair across the net.
       function hideAllScreens() {
-        ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments', 'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer', 'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining', 'scrShop', 'scrInvite', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'].forEach(function (id) {
+        ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments', 'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer', 'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining', 'scrShop', 'scrPass', 'scrAccount', 'scrInvite', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'].forEach(function (id) {
           var n = $(id); if (n) n.hidden = true;
         });
       }
@@ -11427,7 +11527,7 @@
       var NAV_SCREENS = ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments',
         'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer',
         'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining',
-        'scrShop', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'];
+        'scrShop', 'scrPass', 'scrAccount', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'];
       var navBackStack = [], navFwdStack = [], navPlace = null, navBusy = false;
       var navMatchState = null, navMatchWasPaused = false, navMatchId = null;
       function navCurrentPlace() {
@@ -11539,6 +11639,8 @@
           case 'scrCourt': showCourt(); return true;
           case 'scrTraining': showTrainingMenu(); return true;
           case 'scrShop': showShop(); return true;
+          case 'scrPass': showPass(); return true;
+          case 'scrAccount': showAccount(); return true;
           case 'scrSelect':
             hideAllScreens(); el.scrSelect.hidden = false;
             document.querySelector('.scorebug').style.visibility = 'hidden';
@@ -12732,7 +12834,7 @@
         document.querySelector('.scorebug').style.visibility = 'hidden';
         state = 'shop';
         if (myNick && !$('shopNick').value) $('shopNick').value = myNick;
-        if (contactRec && contactRec.consentimiento && contactRec.email && !$('shopEmail').value)
+        if (contactRec && (contactRec.consentimiento || contactRec.cuenta) && contactRec.email && !$('shopEmail').value)
           $('shopEmail').value = contactRec.email;
         if (contactRec && contactRec.consentimiento && contactRec.telefono && !$('shopPhone').value)
           $('shopPhone').value = contactRec.telefono;
@@ -13487,7 +13589,7 @@
         return info;
       }
 
-      // v5.8.0 home + reto del día (datos locales reales, por nick)
+      // v5.8.1 home + reto del día (datos locales reales, por nick)
       var DAILY_CHALLENGES = [
         { id: 'play1', goal: 1 }, { id: 'win1', goal: 1 },
         { id: 'sets2', goal: 2 }, { id: 'games10', goal: 10 },
@@ -13539,11 +13641,20 @@
         $('homeHello').innerHTML = '';
         $('homeHello').appendChild(document.createTextNode(t('homeHello') + ', ' + (myNick || 'PadelDS') + ' · '));
         var em = document.createElement('em');
-        em.textContent = t('levelWord') + ' ' + info.level;
+        em.textContent = hasAccount() ? t('levelWord') + ' ' + info.level : '🔒 ' + t('levelWord') + ' 1';
         $('homeHello').appendChild(em);
-        $('homeLevelText').textContent = info.title + ' · ' +
-          t('homeLevelPts').split('{pts}').join(info.toNext).split('{n}').join(info.level + 1);
+        var acct = hasAccount();
+        $('homeLevelText').textContent = acct
+          ? info.title + ' · ' + t('homeLevelPts').split('{pts}').join(info.toNext).split('{n}').join(info.level + 1)
+          : t('homeAccountCta');
         $('homeLevelFill').style.width = Math.round(info.progress * 100) + '%';
+        var nextR = passNextReward(info.level);
+        $('homeNextReward').textContent = !acct ? t('homeLevelLocked')
+          : nextR ? '🎟️ ' + t('homeNextReward').split('{r}').join(t('passReward' + nextR.lvl) + ' · ' + t('levelWord') + ' ' + nextR.lvl)
+          : t('homeAllRewards');
+        var seeEl = document.querySelector('[data-i18n="homeSeeLevels"]');
+        if (seeEl) seeEl.textContent = acct ? t('homeSeeLevels') : t('homeCreateAccount');
+        if (!acct) $('homeLevelFill').style.width = '0%';
         $('homeAvatarLetter').textContent = (myNick || 'P').charAt(0).toUpperCase();
         $('homeAvatar').style.background = 'conic-gradient(#35e08a 0 ' + Math.round(info.progress*100) + '%, #ffffff22 ' + Math.round(info.progress*100) + '% 100%)';
         var d = dailyChallenge(), goal = challengeGoal(d.id);
@@ -13553,10 +13664,87 @@
             (d.medals ? ' · 🏅 ' + d.medals : '');
         $('homeChallengeFill').style.width = Math.min(100, Math.round(d.prog / goal * 100)) + '%';
       }
+      var PASS_REWARDS = [
+        { lvl: 1, ic: '👕' }, { lvl: 2, ic: '🧢' }, { lvl: 3, ic: '👟' },
+        { lvl: 4, ic: '🌙' }, { lvl: 5, ic: '💎' }, { lvl: 6, ic: '⚡' },
+        { lvl: 7, ic: '🖼️' }, { lvl: 8, ic: '🏆' }, { lvl: 9, ic: '🏟️' },
+        { lvl: 10, ic: '🎙️' }
+      ];
+      function passNextReward(level) {
+        for (var i = 0; i < PASS_REWARDS.length; i++)
+          if (PASS_REWARDS[i].lvl > level) return PASS_REWARDS[i];
+        return null;
+      }
+      function renderPass() {
+        if (!$('passList')) return;
+        var acct = hasAccount();
+        var info = acct ? levelInfo(myRankingEntry().points) : levelInfo(0);
+        $('passHello').textContent = (myNick || 'PadelDS') + ' · ' + t('levelWord') + ' ' + info.level + (acct ? ' · ' + info.title : ' 🔒');
+        $('btnPassAccount').hidden = acct;
+        var next = passNextReward(info.level);
+        $('passLevelText').textContent = !acct ? t('homeAccountCta')
+          : t('homeLevelPts').split('{pts}').join(info.toNext).split('{n}').join(info.level + 1) +
+          (next ? ' · ' + t('homeNextReward').split('{r}').join(t('passReward' + next.lvl) + ' (' + t('levelWord') + ' ' + next.lvl + ')') : ' · ' + t('homeAllRewards'));
+        $('passLevelFill').style.width = Math.round(info.progress * 100) + '%';
+        var box = $('passList'); box.innerHTML = '';
+        PASS_REWARDS.forEach(function (r) {
+          var unlocked = acct && info.level >= r.lvl;
+          var current = acct && info.level === r.lvl;
+          var card = document.createElement('div');
+          card.className = 'pass-item' + (unlocked ? '' : ' locked') + (current ? ' current' : '') + (r.lvl === 8 || r.lvl === 10 ? ' star' : '');
+          var ic = document.createElement('span'); ic.className = 'pass-ic'; ic.textContent = r.ic;
+          var mid = document.createElement('span'); mid.style.flex = '1';
+          var h = document.createElement('h4'); h.textContent = t('levelWord') + ' ' + r.lvl + ' · ' + t('passReward' + r.lvl);
+          var d = document.createElement('p');
+          d.textContent = r.lvl === 8 ? t('passReward8D') : r.lvl === 10 ? t('passReward10D') : t('passRewardD');
+          mid.appendChild(h); mid.appendChild(d);
+          var st = document.createElement('span');
+          st.className = 'pass-state ' + (current ? 'now' : unlocked ? 'ok' : 'no');
+          st.textContent = !acct ? t('passLockedAccount') : current ? t('passCurrent') : unlocked ? t('passUnlocked') : t('passLocked').split('{n}').join(r.lvl);
+          card.appendChild(ic); card.appendChild(mid); card.appendChild(st);
+          box.appendChild(card);
+        });
+      }
+      function showPass() {
+        hideAllScreens();
+        $('scrPass').hidden = false;
+        document.querySelector('.scorebug').style.visibility = 'hidden';
+        state = 'pass';
+        renderPass();
+        window.scrollTo(0, 0);
+      }
+      function showAccount() {
+        hideAllScreens();
+        $('scrAccount').hidden = false;
+        document.querySelector('.scorebug').style.visibility = 'hidden';
+        state = 'account';
+        $('accountNick').value = myNick || '';
+        $('accountEmail').value = (contactRec && contactRec.email) || '';
+        $('accountConsent').checked = !!(contactRec && contactRec.consentimiento);
+        $('accountStatus').textContent = '';
+        window.scrollTo(0, 0);
+      }
+      function saveAccount() {
+        var nick = ($('accountNick').value || '').trim().slice(0, 18);
+        var email = ($('accountEmail').value || '').trim().toLowerCase();
+        if (!nick) { $('accountStatus').textContent = t('accountNeedNick'); $('accountNick').focus(); return; }
+        if (!validEmail(email)) { $('accountStatus').textContent = t('accountNeedEmail'); $('accountEmail').focus(); return; }
+        saveNick(nick);
+        applyContact(nick, { email: email, telefono: '', consentimiento: !!$('accountConsent').checked, cuenta: true }, $('accountStatus'));
+        $('accountStatus').textContent = t('accountSaved');
+        renderHome();
+        setTimeout(function () { showPass(); }, 700);
+      }
       function homeWire() {
         if (!$('btnHomePlay') || $('btnHomePlay').dataset.wired) return;
         $('btnHomePlay').dataset.wired = '1';
         $('btnHomePlay').addEventListener('click', function () { $('btnModeAI').click(); });
+        $('btnHomeLevel').addEventListener('click', function () { if (hasAccount()) showPass(); else showAccount(); });
+        $('btnPassAccount').addEventListener('click', function () { showAccount(); });
+        $('btnAccountSave').addEventListener('click', function () { saveAccount(); });
+        $('btnAccountBack').addEventListener('click', function () { showMenu(); });
+        $('btnPassBack').addEventListener('click', function () { showMenu(); });
+        $('btnPassShop').addEventListener('click', function () { $('btnModeShop').click(); });
         $('btnHomeTourney').addEventListener('click', function () { $('btnModeTourney').click(); });
         $('btnHomeLeague').addEventListener('click', function () { $('btnModeLeague').click(); });
         $('btnHomeShop').addEventListener('click', function () { $('btnModeShop').click(); });
