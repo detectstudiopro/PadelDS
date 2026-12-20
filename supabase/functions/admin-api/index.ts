@@ -10,7 +10,7 @@
 const ADMIN_EMAIL = "detect.studio.pro@gmail.com";
 const FROM_NAME = "PadelDS · DetectStudio";
 const FROM_EMAIL = "detect.studio.pro@gmail.com";
-const ICON_URL = "https://padelds.duckdns.org/icons/icon-512.png";
+const ICON_URL = "https://padelds.duckdns.org/icons/icon-512.png?v=6.0.0";
 const GAME_URL = "https://padelds.duckdns.org/";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";

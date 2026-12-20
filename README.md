@@ -4,7 +4,7 @@
 
 Juego web de pádel 3D estilo retransmisión deportiva, jugable en el móvil y en el ordenador, sin instalar nada.
 
-▶️ **Juega aquí:** https://detectstudiopro.github.io/padelds/
+▶️ **Juega aquí:** https://padelds.duckdns.org/
 
 ## Qué incluye
 
@@ -13,7 +13,10 @@ Juego web de pádel 3D estilo retransmisión deportiva, jugable en el móvil y e
 - Dobles de verdad: el control pasa automáticamente al jugador de tu pareja más cercano a la pelota.
 - Personalización estilo EA: equipación, zapatillas y pala.
 - Locutor con comentarios en directo y selector de voces, sonidos de pala, cristal y público.
+- Torneig llampec cada hora (8–23 h), entrenador amb 7 exercicis, progrés sincronitzat entre dispositius i repetició compartible amb tarjeta.
 - Idiomas: català, castellano y English.
+
+Versión actual: **v6.0.0**.
 
 ## Cómo jugar
 

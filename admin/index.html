@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PadelDS Admin</title>
+<title>PadelDS Admin · v6.0.0</title>
 <meta name="theme-color" content="#04122e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PadelDS Admin">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=6.0.0">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png?v=6.0.0">
+<link rel="icon" type="image/svg+xml" href="../icons/logo-a.svg?v=6.0.0">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png?v=6.0.0">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=6.0.0">
 <style>
   :root{
     --navy:#04122e; --navy2:#0b2a5b; --panel:#0a1f45; --line:#1d3a6e;
@@ -67,7 +69,7 @@
 <body>
 <div class="wrap">
   <header>
-    <img src="../icons/icon-192.png" alt="PadelDS">
+    <img src="../icons/logo-a.svg?v=6.0.0" alt="PadelDS">
     <div>
       <h1>PADEL<span>DS</span> ADMIN</h1>
       <div class="sub">THE ULTIMATE PADEL EXPERIENCE</div>
@@ -79,7 +81,7 @@
 
   <!-- LOGIN -->
   <section id="loginCard" class="card">
-    <img src="../icons/icon-512.png" alt="PadelDS Admin">
+    <img src="../icons/logo-a.svg?v=6.0.0" alt="PadelDS Admin">
     <h2>Acceso administrador</h2>
     <p class="muted" style="text-align:center">Solo para Albert. Inicia sesión con tu cuenta de Supabase Auth.</p>
     <form id="loginForm">
@@ -221,7 +223,7 @@ const PUBLISHABLE_KEY = "sb_publishable_eLjXAV_ps06Z7BoDJY71ew_37hrc451";
 const ADMIN_EMAIL = "detect.studio.pro@gmail.com";
 const API_URL = SUPABASE_URL + "/functions/v1/admin-api";
 const GAME_URL = "https://padelds.duckdns.org/";
-const ICON_URL = "https://padelds.duckdns.org/icons/icon-512.png";
+const ICON_URL = "https://padelds.duckdns.org/icons/icon-512.png?v=6.0.0";
 
 let session = null;
 let rankingCache = [];

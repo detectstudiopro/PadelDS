@@ -9,8 +9,26 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
-    <link rel="manifest" href="manifest.webmanifest?v=5.6.1" />
-    <title>PadelDS v5.8.2 · Joc Arcade</title>
+    <meta name="description" content="PadelDS v6.0.0: joc de pàdel 3D gratuït amb parelles reals de Premier Padel, torneig llampec cada hora, entrenador i locutor en directe. GRATIS 100%." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PadelDS" />
+    <meta property="og:title" content="PadelDS v6.0.0 · Joc de pàdel 3D GRATIS 100%" />
+    <meta property="og:description" content="Parelles reals de Premier Padel, torneig llampec cada hora, entrenador amb 7 exercicis i locutor en directe. Juga gratis al mòbil i a l'ordinador." />
+    <meta property="og:url" content="https://padelds.duckdns.org/" />
+    <meta property="og:image" content="https://padelds.duckdns.org/icons/icon-512.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="PadelDS" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PadelDS v6.0.0 · Joc de pàdel 3D GRATIS 100%" />
+    <meta name="twitter:description" content="Parelles reals de Premier Padel, torneig llampec cada hora i locutor en directe. Juga gratis." />
+    <meta name="twitter:image" content="https://padelds.duckdns.org/icons/icon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="icons/logo-a.svg?v=6.0.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=6.0.0" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=6.0.0" />
+    <link rel="manifest" href="manifest.webmanifest?v=6.0.0" />
+    <title>PadelDS v6.0.0 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -32,21 +50,15 @@
       // Icons live in the deployment (icons/ next to manifest.webmanifest).
       // Link them only when they are really there, so previews without
       // the deployment files stay clean.
-      if (/\.github\.io$/.test(window.location.hostname)) {
-        var icon = document.createElement('link');
-        icon.rel = 'icon'; icon.type = 'image/png'; icon.href = 'icons/icon-192.png';
-        document.head.appendChild(icon);
-        var touch = document.createElement('link');
-        touch.rel = 'apple-touch-icon'; touch.href = 'icons/apple-touch-icon.png';
-        document.head.appendChild(touch);
-      }
+      // v6.0.0 logo A: favicon/apple-touch are static links in <head>
+      // (icons/logo-a.svg + icons/*.png?v=6.0.0); nothing to inject.
     </script>
     <link href="fonts/google.css" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
     
-      /* v5.8.2 home fusión D */
+      /* v6.0.0 home fusión D */
       #scrMenu{padding-bottom:96px}
       #scrMenu .level-line,#scrMenu .level-track,#scrMenu .kick,#scrMenu #langMenu{display:none}
       #scrMenu h2{font-size:1.6rem;margin-bottom:2px}
@@ -80,7 +92,7 @@
       .home-nav button{background:none;border:0;color:#bcd6f2;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer;padding:6px 8px;border-radius:12px}
       .home-nav button.on{color:var(--yellow)}
       @media(min-width:900px){.home{width:min(760px,100%)}.home-list{grid-template-columns:1fr 1fr}.home-item:last-child{grid-column:1/-1}}
-      /* v5.8.2 nivel compacto clicable + pase */
+      /* v6.0.0 nivel compacto clicable + pase */
       .home-profile{width:100%;text-align:left;color:#fff;font-family:inherit;cursor:pointer;transition:transform .12s,border-color .12s}
       .home-profile:hover{border-color:#ffd23c}
       .home-profile:active{transform:scale(.985)}
@@ -143,6 +155,8 @@
       }
 
       header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 6px; flex: 0 0 auto; }
+      header .brand-logo { width:34px; height:34px; border-radius:9px; flex:0 0 auto; align-self:center; box-shadow:0 2px 10px #0009; }
+      .install-logo { display:block; width:84px; height:84px; border-radius:20px; margin:0 auto 10px; box-shadow:0 4px 18px #000a; }
       header h1 { font-size: 1.15rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
       header h1 .ds { color: var(--coral); }
       header h1 .live {
@@ -933,6 +947,10 @@
       .v2-card .st { font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); text-align: right; white-space: nowrap; }
       .v2-card .st.win { color: #35e08a; } .v2-card .st.lose { color: #ff8a76; } .v2-card .st.next { color: var(--yellow); }
       .v2-card.locked { opacity: .5; }
+      /* seven drills: keep the training list compact enough to scan */
+      #trainingList { gap: 6px; }
+      #trainingList .v2-card { padding: 9px 12px; min-height: 0; }
+      #trainingList .v2-card .who small { margin-top: 1px; }
       .v2-sec { font-size: .72rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; color: var(--yellow); margin: 12px 0 2px; text-align: left; width: min(560px, 100%); }
       .stand-head, .stand-row { display: grid; grid-template-columns: 30px minmax(0,1fr) 32px 32px 42px 42px; gap: 6px; align-items: center; text-align: left; }
       .stand-head { padding: 0 14px; font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
@@ -1060,6 +1078,29 @@
       .shared-row input { flex:1 1 150px; min-width:0; font-family:inherit; font-weight:800; text-transform:uppercase; background:rgba(13,22,36,.92); color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:10px 12px; min-height:44px; }
       .shared-code { font-weight:900; letter-spacing:.12em; color:var(--yellow); font-size:1.05rem; }
       .shared-status { font-size:.82rem; font-weight:700; color:var(--ink-soft); margin-top:7px; min-height:1.2em; }
+      /* v6.0.0: lightning tournament + shareable point */
+      .flash-card { width:min(560px,100%); text-align:left; background:linear-gradient(180deg,rgba(255,201,60,.14),rgba(255,255,255,.04)); border:1px solid rgba(255,201,60,.55); border-radius:14px; padding:16px; margin:4px 0 12px; }
+      .flash-card h3 { margin:0 0 4px; font-size:1.25rem; font-weight:900; }
+      .flash-count { font-size:clamp(2rem,9vw,3rem); font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:.04em; color:var(--yellow); line-height:1.05; margin:6px 0 2px; }
+      .flash-meta { font-weight:800; color:var(--ink-soft); margin:0 0 10px !important; font-size:.92rem !important; }
+      .flash-entrants { display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 12px; min-height:34px; }
+      .flash-chip { font-weight:900; font-size:.86rem; background:#182638; color:var(--ink); border:1px solid var(--line); border-radius:99px; padding:7px 12px; }
+      .flash-chip.me { background:var(--yellow); color:#191104; border-color:var(--yellow); }
+      .flash-chip.empty { color:var(--ink-soft); font-weight:700; background:transparent; border-style:dashed; }
+      .flash-row { display:flex; gap:8px; flex-wrap:wrap; align-items:stretch; }
+      .flash-row input { flex:1 1 160px; min-width:0; font-family:inherit; font-weight:800; font-size:1rem; background:rgba(13,22,36,.92); color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:11px 13px; min-height:48px; }
+      .flash-row .btn { flex:1 1 160px; min-height:48px; }
+      .btn:disabled { opacity:.45; cursor:default; }
+      .flash-note { font-size:.84rem !important; color:var(--ink-soft); font-weight:700; margin:10px 0 0 !important; }
+      .share-overlay { position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(5,10,18,.72); }
+      .share-overlay[hidden] { display:none; }
+      .share-card-box { width:min(420px,100%); max-height:92dvh; overflow:auto; background:#101c2c; border:1px solid var(--line); border-radius:16px; padding:16px; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.5); }
+      .share-card-box h3 { margin:0 0 10px; font-size:1.15rem; font-weight:900; }
+      .share-card-box img { width:min(300px,80vw); height:auto; border-radius:12px; border:1px solid var(--line); }
+      .share-card-box .share-score { font-size:1.5rem; font-weight:900; color:var(--yellow); margin:8px 0 2px; overflow-wrap:anywhere; }
+      .share-card-box p { font-weight:800; color:var(--ink-soft); margin:4px 0 12px !important; font-size:.95rem !important; overflow-wrap:anywhere; }
+      .share-actions { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+      .share-actions .btn { min-height:48px; width:100%; }
       .cfg-toggle { display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid #1a2a3f; }
       .cfg-toggle .lab { flex:1; font-weight:700; font-size:.94rem; }
       .cfg-toggle .lab small { display:block; color:var(--ink-soft); font-size:.74rem; font-weight:600; }
@@ -1364,7 +1405,7 @@
       .scorebug .sb, .sb-info { border-radius:4px; }
       body.replaying .actions, body.replaying .controls .btn:not(#btnSkip) { display:none !important; }
 
-      /* v5.8.2 desktop: action + secondary controls never vanish in a
+      /* v6.0.0 desktop: action + secondary controls never vanish in a
          match (Mac report). Roomy screens keep the controls rail
          visible instead of hiding it behind the menu button, and the
          action row stays (dimmed) through breaks/replays so it is
@@ -1403,7 +1444,7 @@
       .shop-note{max-width:680px;margin:8px auto;opacity:.9;line-height:1.5}
       #shopSummary{min-height:150px}
 </style>
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=6.0.0" />
   </head>
   <body class="no-subs">
     <div class="wrap">
@@ -1413,7 +1454,8 @@
           <button type="button" id="btnNavHome" aria-label="Inici" title="Inici"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v5.8.2</span></h1>
+        <img class="brand-logo" src="icons/logo-a.svg?v=6.0.0" alt="PadelDS" width="34" height="34" />
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v6.0.0</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1466,7 +1508,7 @@
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v5.8.2</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v6.0.0</p>
           <h2><span data-i18n="menuTitle">PadelDS</span><span class="home-free">GRATIS 100%</span></h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1532,7 +1574,7 @@
               </section>
               <div class="home-today" data-i18n="homeToday">AVUI A PADELDS</div>
               <div class="home-list">
-                <button class="home-item hot" id="btnHomeTourney" type="button"><span class="home-ic">🏆</span><span><h4 data-i18n="homeTourney">Torneig llampec</h4><p data-i18n="homeTourneySub">Quadre de 8, semifinal i final. Entra i juga'l.</p></span><span class="home-go">›</span></button>
+                <button class="home-item hot" id="btnHomeTourney" type="button"><span class="home-ic">🏆</span><span><h4 data-i18n="homeTourney">Torneig llampec</h4><p id="homeTourneySub" data-i18n="homeTourneySub">Edicions cada hora de 8 a 23 h · Quadre de 8</p></span><span class="home-go">›</span></button>
                 <button class="home-item" id="btnHomeChallenge" type="button"><span class="home-ic">🎯</span><span style="flex:1"><h4 data-i18n="homeChallenge">Repte del dia</h4><p id="homeChallengeText"></p><span class="home-chal-bar" style="display:block"><i id="homeChallengeFill" style="width:0%"></i></span></span><span class="home-go">›</span></button>
                 <button class="home-item" id="btnHomeLeague" type="button"><span class="home-ic">👥</span><span><h4 data-i18n="homeLeague">La teva lliga</h4><p data-i18n="homeLeagueSub">Classificació setmanal amb els teus amics.</p></span><span class="home-go">›</span></button>
                 <button class="home-item" id="btnHomeShop" type="button"><span class="home-ic">🎁</span><span><h4 data-i18n="homeShop">Les teves bromes</h4><p data-i18n="homeShopSub">Que es riguin del teu amic · Només els nicks que tu diguis</p></span><span class="home-price"><s>4,99 €</s>1,99 €</span></button>
@@ -1580,7 +1622,7 @@
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v5.8.2</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v6.0.0</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1590,8 +1632,9 @@
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.0.0</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
+          <button class="btn gold big" id="btnTournamentsFlash" type="button" data-i18n="flashTitle" style="margin-bottom:12px">⚡ Torneig llampec</button>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
           <div class="tourney-list" id="tourneyList"></div>
           <div class="shared-box">
@@ -1611,7 +1654,7 @@
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.0.0</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -1635,7 +1678,7 @@
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v5.8.2</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.0.0</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -1647,13 +1690,45 @@
             </div>
             <div class="shared-status" id="bracketShareStatus" role="status"></div>
           </div>
+          <p class="online-status" id="bracketFlashInfo"></p>
           <p class="online-status" id="bracketStatus" role="status"></p>
           <button class="btn big" id="btnBracketBack" type="button" data-i18n="tourneyBackList">Torneigs</button>
         </div>
 
+        <!-- v6.0.0: daily lightning tournament -->
+        <div class="screen list-screen" id="scrFlash" hidden>
+          <p class="kick">PadelDS · v6.0.0</p>
+          <h2 data-i18n="flashTitle">⚡ Torneig llampec</h2>
+          <p data-i18n="flashText">Quadre de 8: quarts, semifinals i final. Inscriu-te amb el teu nick i juga els teus partits; les places lliures les ocupen parelles reals controlades per la IA.</p>
+          <div class="flash-card">
+            <h3 id="flashEditionTitle">—</h3>
+            <p class="flash-meta" id="flashEditionMeta">—</p>
+            <div class="flash-count" id="flashCountdown">--:--:--</div>
+            <p class="flash-meta" id="flashCountdownLabel">—</p>
+            <p class="cfg-sec" id="flashEntrantsLabel" style="margin:12px 0 0">—</p>
+            <div class="flash-entrants" id="flashEntrants"></div>
+            <div class="flash-row">
+              <input id="flashNickInput" type="text" maxlength="18" autocomplete="off" data-i18n-ph="nickPh" placeholder="El teu nick" />
+              <button class="btn gold" id="btnFlashRegister" type="button" data-i18n="flashRegister">Inscriu-me</button>
+            </div>
+            <div class="flash-row" style="margin-top:8px">
+              <button class="btn primary" id="btnFlashPlay" type="button" data-i18n="flashPlay" hidden>Juga el teu partit</button>
+              <button class="btn" id="btnFlashContinue" type="button" hidden>—</button>
+            </div>
+            <p class="flash-note" id="flashStatus" role="status"></p>
+            <p class="flash-note"><span data-i18n="sharedCode">Codi</span>: <span class="shared-code" id="flashCode">—</span>
+              <button class="btn" id="btnFlashCopy" type="button" data-i18n="sharedCopy" style="min-height:38px;padding:7px 12px;margin-left:8px">Copia el codi</button></p>
+            <p class="flash-note" data-i18n="flashSchedule">Edicions cada hora en punt, de 8 a 23 h (hora de Madrid). La inscripció de l'edició en joc queda oberta fins a la següent edició.</p>
+          </div>
+          <div class="screen-actions">
+            <button class="btn big" id="btnFlashTournaments" type="button" data-i18n="tourneyTitle">Torneigs</button>
+            <button class="btn big" id="btnFlashBack" type="button" data-i18n="backBtn">Torna</button>
+          </div>
+        </div>
+
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -1664,7 +1739,7 @@
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1678,7 +1753,7 @@
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -1689,7 +1764,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -1711,7 +1786,7 @@
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -1731,7 +1806,7 @@
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -1741,16 +1816,16 @@
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
           <button class="btn big" id="btnTrainingBack" type="button" data-i18n="backBtn">Torna</button>
         </div>
 
-        <!-- v5.8.2: free account (nick + email) for levels/pass -->
+        <!-- v6.0.0: free account (nick + email) for levels/pass -->
         <div class="screen list-screen" id="scrAccount" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="accountTitle">🎟️ Crea el teu compte gratis</h2>
           <div class="account-wrap">
             <section class="account-card">
@@ -1770,9 +1845,9 @@
           </div>
         </div>
 
-        <!-- v5.8.2: season pass / levels -->
+        <!-- v6.0.0: season pass / levels -->
         <div class="screen list-screen" id="scrPass" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="passTitle">🎟️ Passi de temporada</h2>
           <div class="pass-wrap">
             <section class="pass-head">
@@ -1798,7 +1873,7 @@
 
         <!-- v5.7.2: Tus bromas shop (personalised jokes/players) -->
         <div class="screen list-screen" id="scrShop" hidden>
-          <p class="kick">PadelDS · v5.8.2</p>
+          <p class="kick">PadelDS · v6.0.0</p>
           <h2 data-i18n="shopTitle">🎁 Les teves bromes</h2>
           <p class="shop-note" data-i18n="shopIntro">Vols que els comentaristes es riguin del TEU amic? Demana la teva broma o el teu jugador personalitzat: només ho veuran els nicks que tu diguis. Preview aprovada abans d'activar-ho; si no t'agrada, no s'activa.</p>
           <div class="shop-grid" id="shopGrid">
@@ -1934,6 +2009,7 @@
             <button class="btn primary big" id="btnAgain" type="button" data-i18n="againBtn">Torna a jugar</button>
             <button class="btn big" id="btnChange" type="button" data-i18n="changePlayerBtn">Canvia de jugador</button>
             <button class="btn gold big" id="btnToBracket" type="button" data-i18n="tourneyBackBracket" hidden>Torna al quadre</button>
+            <button class="btn big" id="btnShareMatch" type="button" data-i18n="shareMatchBtn">Comparteix el resultat</button>
             <button class="btn gold big" id="btnToCareer" type="button" data-i18n="careerBack" hidden>Torna a la carrera</button>
             <button class="btn gold big" id="btnToLeague" type="button" data-i18n="leagueBackDetail" hidden>Torna a la lliga</button>
           </div>
@@ -1952,6 +2028,30 @@
         <div class="point-actions">
           <button class="btn gold" id="btnReplayPoint" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5z"></path></svg><span data-i18n="replayBtn">Repetició</span></button>
           <button class="btn" id="btnSharePoint" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"></path><path d="m7.5 8 4.5-4.5L16.5 8"></path><path d="M5 11.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7.5"></path></svg><span data-i18n="shareBtn">Comparteix</span></button>
+        </div>
+        <div class="share-overlay" id="shareSheet" hidden role="dialog" aria-modal="true">
+          <div class="share-card-box">
+            <h3 data-i18n="shareSheetTitle">Comparteix el punt</h3>
+            <img id="sharePreview" alt="PadelDS" />
+            <p id="shareSheetText"></p>
+            <div class="share-actions">
+              <button class="btn gold" id="btnShareCopy" type="button" data-i18n="shareCopyLink">Copia l'enllaç</button>
+              <button class="btn primary" id="btnShareDownload" type="button" data-i18n="shareDownload">Descarrega la imatge</button>
+              <button class="btn" id="btnShareClose" type="button" data-i18n="shareClose">Tanca</button>
+            </div>
+            <p class="flash-note" id="shareSheetStatus" role="status"></p>
+          </div>
+        </div>
+        <div class="share-overlay" id="shareLanding" hidden role="dialog" aria-modal="true">
+          <div class="share-card-box">
+            <h3 data-i18n="shareLandingTitle">🏆 Resultat a PadelDS</h3>
+            <div class="share-score" id="shareLandingScore">—</div>
+            <p id="shareLandingText">—</p>
+            <div class="share-actions">
+              <button class="btn gold" id="btnShareLandingPlay" type="button" data-i18n="sharePlayNow">▶ Juga ara gratis</button>
+              <button class="btn" id="btnShareLandingClose" type="button" data-i18n="shareClose">Tanca</button>
+            </div>
+          </div>
         </div>
         <div class="chat-panel" id="chatPanel" hidden>
           <div class="chat-head"><b data-i18n="chatTitle">Xat ràpid</b>
@@ -2055,7 +2155,7 @@
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v5.8.2</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v6.0.0</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -2120,6 +2220,7 @@
     <div class="modal-overlay" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="installTitle">
       <div class="modal-card">
         <div class="modal-head">
+          <img class="install-logo" src="icons/logo-a.svg?v=6.0.0" alt="PadelDS" width="84" height="84" />
           <h2 id="installTitle" data-i18n="installTitle">Instal·la PadelDS</h2>
           <button class="modal-close" id="btnCloseInstall" type="button" aria-label="Tanca">✕</button>
         </div>
@@ -2230,8 +2331,8 @@
           voiceLoading: 'Estic carregant les veus del dispositiu per triar la correcta…',
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
-          settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', homeHeroTitle: "El teu partit t'espera avui", homeHeroSub: 'Coello i Tapia contra Galán i Chingotto, amb comentaristes en directe. Tria la teva parella i a jugar.', homePlay: '▶ JUGA ARA', homeToday: 'AVUI A PADELDS', homeTourney: 'Torneig llampec', homeTourneySub: "Quadre de 8, semifinal i final. Entra i juga'l.", homeChallenge: 'Repte del dia', homeLeague: 'La teva lliga', homeLeagueSub: 'Classificació setmanal amb els teus amics.', homeShop: 'Les teves bromes', homeShopSub: 'Que es riguin del teu amic · Només els nicks que tu diguis', homeNavHome: '⌂ Inici', homeNavTourney: '🏆 Torneigs', homeNavLeague: '👥 Lliga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Més', homeHello: 'Hola', homeLevelPts: 'Et falten {pts} punts per al nivell {n}', homeStreak: 'Ratxa de {n} dies', homeMedals: '{n} medalles del repte', homeChallengeDone: '✅ Repte completat! Torna demà pel següent.', homeSeeLevels: 'Veure nivells', homeCreateAccount: 'Crear compte', homeAccountCta: 'Crea el teu compte gratis per guardar el teu nivell i les teves recompenses', homeLevelLocked: '🔒 Nivell 1 bloquejat · Sense compte no es guarda el nivell', accountTitle: '🎟️ Crea el teu compte gratis', accountIntro: 'El nivell, el passi de temporada i les recompenses són només per a jugadors amb compte. Pots seguir jugant gratis sense compte, però el teu nivell no es guardarà.', accountNick: 'El teu nick', accountEmail: 'El teu correu (obligatori per al compte)', accountWhy: 'El correu és necessari per identificar el teu compte i guardar el teu nivell i les teves recompenses. Mai serà públic ni apareixerà al rànquing o al lobby.', accountConsent: 'Vull rebre també la classificació i les novetats de PadelDS per correu (opcional).', accountSave: 'Crear compte gratis i guardar el meu nivell', accountNeedNick: 'Escriu el teu nick.', accountNeedEmail: 'Escriu un correu vàlid: és obligatori per al compte.', accountSaved: '✅ Compte creat! El teu nivell i les teves recompenses ja es guarden.', accountCtaBtn: 'Crea el teu compte gratis ›', passLockedAccount: '🔒 Sense compte', homeNextReward: 'Següent recompensa: {r}', homeAllRewards: '🏆 Passi completat!', passTitle: '🎟️ Passi de temporada', passHowTitle: 'Com guanyes punts?', passHowText: 'Cada partit acabat suma punts al teu nick: victòria 100, derrota 25, +10 per set guanyat i +2 per joc guanyat. Completa el repte del dia i juga tornejos per pujar de nivell més de pressa.', passNote: 'Les recompenses són cosmètiques i queden desbloquejades al teu passi; no donen cap avantatge al partit.', passShopTitle: '🎁 Vols una broma amb el nom del teu amic?', passShopText: "Només l'escolten els nicks que tu diguis, amb preview abans d'activar-la.", passShopBtn: 'Veure les teves bromes ›', passUnlocked: '✅ Desbloquejat', passCurrent: '⭐ El teu nivell', passLocked: '🔒 Nivell {n}', passReward1: 'Samarreta DS', passReward2: 'Gorra DS', passReward3: 'Sabatilles neó', passReward4: 'Pista nocturna', passReward5: 'Pista turquesa', passReward6: 'Samarreta llampec', passReward7: 'Marc de perfil', passReward8: 'Pala daurada', passReward9: 'Pista estadi', passReward10: '🎙️ Broma de comentarista', passRewardD: 'Recompensa cosmètica del passi gratuït', passReward8D: 'La recompensa estrella del passi', passReward10D: 'Cinc bromes noves de comentarista als teus partits', chal_play1: 'Juga un partit complet', chal_win1: 'Guanya un partit', chal_sets2: 'Guanya 2 sets avui', chal_games10: 'Guanya 10 jocs avui', chal_winners5: 'Fes 5 winners avui', chal_smash3: 'Fes 3 smashes avui', chal_rally9: 'Aconsegueix un punt de 9 cops o més', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v5.8.2', menuTitle: 'PadelDS',
+          settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', homeHeroTitle: "El teu partit t'espera avui", homeHeroSub: 'Coello i Tapia contra Galán i Chingotto, amb comentaristes en directe. Tria la teva parella i a jugar.', homePlay: '▶ JUGA ARA', homeToday: 'AVUI A PADELDS', homeTourney: 'Torneig llampec', homeTourneySub: 'Edicions cada hora de 8 a 23 h · Quadre de 8', homeChallenge: 'Repte del dia', homeLeague: 'La teva lliga', homeLeagueSub: 'Classificació setmanal amb els teus amics.', homeShop: 'Les teves bromes', homeShopSub: 'Que es riguin del teu amic · Només els nicks que tu diguis', homeNavHome: '⌂ Inici', homeNavTourney: '🏆 Torneigs', homeNavLeague: '👥 Lliga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Més', homeHello: 'Hola', homeLevelPts: 'Et falten {pts} punts per al nivell {n}', homeStreak: 'Ratxa de {n} dies', homeMedals: '{n} medalles del repte', homeChallengeDone: '✅ Repte completat! Torna demà pel següent.', homeSeeLevels: 'Veure nivells', homeCreateAccount: 'Crear compte', homeAccountCta: 'Crea el teu compte gratis per guardar el teu nivell i les teves recompenses', homeLevelLocked: '🔒 Nivell 1 bloquejat · Sense compte no es guarda el nivell', accountTitle: '🎟️ Crea el teu compte gratis', accountIntro: 'El nivell, el passi de temporada i les recompenses són només per a jugadors amb compte. Pots seguir jugant gratis sense compte, però el teu nivell no es guardarà.', accountNick: 'El teu nick', accountEmail: 'El teu correu (obligatori per al compte)', accountWhy: 'El correu és necessari per identificar el teu compte i guardar el teu nivell i les teves recompenses. Mai serà públic ni apareixerà al rànquing o al lobby.', accountConsent: 'Vull rebre també la classificació i les novetats de PadelDS per correu (opcional).', accountSave: 'Crear compte gratis i guardar el meu nivell', accountNeedNick: 'Escriu el teu nick.', accountNeedEmail: 'Escriu un correu vàlid: és obligatori per al compte.', accountSaved: '✅ Compte creat! El teu nivell i les teves recompenses ja es guarden.', accountCtaBtn: 'Crea el teu compte gratis ›', passLockedAccount: '🔒 Sense compte', homeNextReward: 'Següent recompensa: {r}', homeAllRewards: '🏆 Passi completat!', passTitle: '🎟️ Passi de temporada', passHowTitle: 'Com guanyes punts?', passHowText: 'Cada partit acabat suma punts al teu nick: victòria 100, derrota 25, +10 per set guanyat i +2 per joc guanyat. Completa el repte del dia i juga tornejos per pujar de nivell més de pressa.', passNote: 'Les recompenses són cosmètiques i queden desbloquejades al teu passi; no donen cap avantatge al partit.', passShopTitle: '🎁 Vols una broma amb el nom del teu amic?', passShopText: "Només l'escolten els nicks que tu diguis, amb preview abans d'activar-la.", passShopBtn: 'Veure les teves bromes ›', passUnlocked: '✅ Desbloquejat', passCurrent: '⭐ El teu nivell', passLocked: '🔒 Nivell {n}', passReward1: 'Samarreta DS', passReward2: 'Gorra DS', passReward3: 'Sabatilles neó', passReward4: 'Pista nocturna', passReward5: 'Pista turquesa', passReward6: 'Samarreta llampec', passReward7: 'Marc de perfil', passReward8: 'Pala daurada', passReward9: 'Pista estadi', passReward10: '🎙️ Broma de comentarista', passRewardD: 'Recompensa cosmètica del passi gratuït', passReward8D: 'La recompensa estrella del passi', passReward10D: 'Cinc bromes noves de comentarista als teus partits', chal_play1: 'Juga un partit complet', chal_win1: 'Guanya un partit', chal_sets2: 'Guanya 2 sets avui', chal_games10: 'Guanya 10 jocs avui', chal_winners5: 'Fes 5 winners avui', chal_smash3: 'Fes 3 smashes avui', chal_rally9: 'Aconsegueix un punt de 9 cops o més', yesBtn: 'Sí', noBtn: 'No',
+          menuKick: 'Premier Padel · Joc arcade · v6.0.0', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -2277,14 +2378,14 @@
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v5.8.2', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v6.0.0', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v5.8.2', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v6.0.0', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -2416,10 +2517,14 @@
           courtTitle: 'Circuit Premier Padel', courtText: 'Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l\'instant i es guarda amb el teu nick.',
           courtSelected: 'Seleccionada', venueLabel: 'Seu', venueWinPts: 'Campió', venueRunnerPts: 'Finalista',
           venuePts: 'punts', venueStop: 'Seu {n} de 24',
-          trainingTitle: 'Entrenament', trainingText: 'Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.',
+          trainingTitle: 'Entrenament', trainingText: 'Set exercicis, deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.',
           drillBandeja: 'Bandeja', drillBandejaD: 'Globus alt al fons: colpeja-la alta i deixa-la a la diana profunda.',
           drillVibora: 'Víbora', drillViboraD: 'Pilota alta a la xarxa: busca la diana enganxada a la reixa lateral.',
           drillPared: 'Sortida de paret', drillParedD: 'Deixa que boti i surti de la paret del fons abans de colpejar.',
+          drillSaque: 'Servei a diana', drillSaqueD: 'Servei creuat: segueix el llançament i deixa-la a la diana del quadre de servei.',
+          drillGlobo: 'Globus al fons', drillGloboD: 'Pilota baixa i profunda: aixeca el globus per sobre la xarxa fins a la diana del fons.',
+          drillVolea: 'Volea a la xarxa', drillVoleaD: 'Pilota ràpida a la xarxa: voleja abans que boti i busca la diana lateral.',
+          drillX3: 'Remat x3', drillX3D: 'Globus curt i alt: remata ben amunt cap a la diana enganxada a la reixa.',
           trainingBest: 'Rècord: {n}', trainingNoBest: 'Sense rècord encara',
           trainingBall: 'Pilota {n}/{total}', trainingExit: 'Surt', trainingAgain: 'Repeteix',
           trainingMenu: 'Exercicis', trainingResultBest: 'Nou rècord personal!',
@@ -2427,8 +2532,29 @@
           fbPerfect: 'Perfecte! +100', fbGood: 'Molt bona +60', fbOk: 'Dins +30',
           fbMiss: 'Fora de la diana', fbWaitWall: 'Espera que surti de la paret!',
           fbTooLow: 'Colpeja-la més alta!',
+          fbVolleyBounce: 'La volea és abans del bot!', fbServeDrop: "Se t'ha caigut el llançament!",
+          fbX3: 'x3! Perfecte +100', fbServeAce: 'Servei perfecte! +100',
           replayBtn: 'Repetició', shareBtn: 'Comparteix',
           shareText: 'PadelDS: {you} contra {rival} · {score}',
+          flashTitle: '⚡ Torneig llampec', flashText: 'Quadre de 8: quarts, semifinals i final. Inscriu-te amb el teu nick i juga els teus partits; les places lliures les ocupen parelles reals controlades per la IA.',
+          flashLive: 'Edició en joc · ha començat a les {time}', flashNext: 'Propera edició · {time}',
+          flashStartsIn: 'Comença en', flashClosesIn: 'Inscripció oberta encara durant',
+          flashEntrants: 'Inscrits reals: {n}/8', flashNoEntrants: 'Encara no hi ha cap inscrit. Sigues el primer!',
+          flashEntrantsUnknown: 'No hem pogut consultar els inscrits (sense connexió).',
+          flashRegister: 'Inscriu-me', flashRegistered: '✅ Inscrit! {nick}, la teva plaça és al quadre.',
+          flashPlay: 'Juga el teu partit', flashWaiting: '✅ Inscrit. El quadre s\'obre a les {time}: torna llavors i juga.',
+          flashFull: 'Aquesta edició ja té 8 inscrits. La següent comença a les {time}.', flashFinished: 'Aquesta edició ja ha acabat. La següent comença a les {time}.',
+          flashNeedNick: 'Escriu el teu nick per inscriure\'t.',
+          flashSchedule: 'Edicions cada hora en punt, de 8 a 23 h (hora de Madrid). La inscripció de l\'edició en joc queda oberta fins a la següent edició.',
+          flashContinue: 'Continua la teva edició de les {time}',
+          flashHomeLive: 'En joc · edició de les {time} · tanca en {count}',
+          flashHomeNext: 'Propera edició a les {time} · en {count}',
+          flashBracketInfo: '⚡ Edició de les {time} · {n} inscrits reals · la resta, parelles IA',
+          flashChampion: '🏆 Campió del torneig llampec!',
+          shareMatchBtn: 'Comparteix el resultat', shareSheetTitle: 'Comparteix el punt',
+          shareCopyLink: 'Copia l\'enllaç', shareCopied: '✅ Enllaç copiat', shareDownload: 'Descarrega la imatge', shareClose: 'Tanca',
+          shareLandingTitle: '🏆 Resultat a PadelDS', sharePlayNow: '▶ Juga ara gratis',
+          shareWinnerLine: 'Punt per a {winner}', shareByNick: 'Jugant com a {nick}',
           chatTitle: 'Xat ràpid',
           chat1: 'Bona bola!', chat2: 'Anem!', chat3: 'Perdona!', chat4: 'Quin punt!',
           chat5: 'Sort!', chat6: 'Bon partit!', chat7: 'Revenja?', chat8: 'A per ells!',
@@ -2449,8 +2575,8 @@
           voice_fEnergy: 'Eli · enérgica', voice_fCalm: 'Eli · tranquila', voice_off: 'Sin locutores',
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
-          settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', homeHeroTitle: 'Tu partido te espera hoy', homeHeroSub: 'Coello y Tapia contra Galán y Chingotto, con comentaristas en directo. Elige tu pareja y a jugar.', homePlay: '▶ JUGAR AHORA', homeToday: 'HOY EN PADELDS', homeTourney: 'Torneo relámpago', homeTourneySub: 'Cuadro de 8, semifinal y final. Entra y juégalo.', homeChallenge: 'Reto del día', homeLeague: 'Tu liga', homeLeagueSub: 'Clasificación semanal con tus amigos.', homeShop: 'Tus bromas', homeShopSub: 'Que se rían de tu amigo · Solo los nicks que tú digas', homeNavHome: '⌂ Inicio', homeNavTourney: '🏆 Torneos', homeNavLeague: '👥 Liga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Más', homeHello: 'Hola', homeLevelPts: 'Te faltan {pts} puntos para el nivel {n}', homeStreak: 'Racha de {n} días', homeMedals: '{n} medallas del reto', homeChallengeDone: '✅ ¡Reto completado! Vuelve mañana por el siguiente.', homeSeeLevels: 'Ver niveles', homeCreateAccount: 'Crear cuenta', homeAccountCta: 'Crea tu cuenta gratis para guardar tu nivel y tus recompensas', homeLevelLocked: '🔒 Nivel 1 bloqueado · Sin cuenta no se guarda el nivel', accountTitle: '🎟️ Crea tu cuenta gratis', accountIntro: 'El nivel, el pase de temporada y las recompensas son solo para jugadores con cuenta. Puedes seguir jugando gratis sin cuenta, pero tu nivel no se guardará.', accountNick: 'Tu nick', accountEmail: 'Tu correo (obligatorio para la cuenta)', accountWhy: 'El correo es necesario para identificar tu cuenta y guardar tu nivel y tus recompensas. Nunca será público ni aparecerá en el ranking o el lobby.', accountConsent: 'Quiero recibir también la clasificación y las novedades de PadelDS por correo (opcional).', accountSave: 'Crear cuenta gratis y guardar mi nivel', accountNeedNick: 'Escribe tu nick.', accountNeedEmail: 'Escribe un correo válido: es obligatorio para la cuenta.', accountSaved: '✅ ¡Cuenta creada! Tu nivel y tus recompensas ya se guardan.', accountCtaBtn: 'Crea tu cuenta gratis ›', passLockedAccount: '🔒 Sin cuenta', homeNextReward: 'Siguiente recompensa: {r}', homeAllRewards: '🏆 ¡Pase completado!', passTitle: '🎟️ Pase de temporada', passHowTitle: '¿Cómo ganas puntos?', passHowText: 'Cada partido acabado suma puntos a tu nick: victoria 100, derrota 25, +10 por set ganado y +2 por juego ganado. Completa el reto del día y juega torneos para subir de nivel más rápido.', passNote: 'Las recompensas son cosméticas y quedan desbloqueadas en tu pase; no dan ninguna ventaja en el partido.', passShopTitle: '🎁 ¿Quieres una broma con el nombre de tu amigo?', passShopText: 'Solo la escuchan los nicks que tú digas, con preview antes de activarla.', passShopBtn: 'Ver tus bromas ›', passUnlocked: '✅ Desbloqueado', passCurrent: '⭐ Tu nivel', passLocked: '🔒 Nivel {n}', passReward1: 'Camiseta DS', passReward2: 'Gorra DS', passReward3: 'Zapatillas neón', passReward4: 'Pista nocturna', passReward5: 'Pista turquesa', passReward6: 'Camiseta relámpago', passReward7: 'Marco de perfil', passReward8: 'Pala dorada', passReward9: 'Pista estadio', passReward10: '🎙️ Broma de comentarista', passRewardD: 'Recompensa cosmética del pase gratis', passReward8D: 'La recompensa estrella del pase', passReward10D: 'Cinco bromas nuevas de comentarista en tus partidos', chal_play1: 'Juega un partido completo', chal_win1: 'Gana un partido', chal_sets2: 'Gana 2 sets hoy', chal_games10: 'Gana 10 juegos hoy', chal_winners5: 'Haz 5 winners hoy', chal_smash3: 'Haz 3 smashes hoy', chal_rally9: 'Consigue un punto de 9 golpes o más', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v5.8.2', menuTitle: 'PadelDS',
+          settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', homeHeroTitle: 'Tu partido te espera hoy', homeHeroSub: 'Coello y Tapia contra Galán y Chingotto, con comentaristas en directo. Elige tu pareja y a jugar.', homePlay: '▶ JUGAR AHORA', homeToday: 'HOY EN PADELDS', homeTourney: 'Torneo relámpago', homeTourneySub: 'Ediciones cada hora de 8 a 23 h · Cuadro de 8', homeChallenge: 'Reto del día', homeLeague: 'Tu liga', homeLeagueSub: 'Clasificación semanal con tus amigos.', homeShop: 'Tus bromas', homeShopSub: 'Que se rían de tu amigo · Solo los nicks que tú digas', homeNavHome: '⌂ Inicio', homeNavTourney: '🏆 Torneos', homeNavLeague: '👥 Liga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Más', homeHello: 'Hola', homeLevelPts: 'Te faltan {pts} puntos para el nivel {n}', homeStreak: 'Racha de {n} días', homeMedals: '{n} medallas del reto', homeChallengeDone: '✅ ¡Reto completado! Vuelve mañana por el siguiente.', homeSeeLevels: 'Ver niveles', homeCreateAccount: 'Crear cuenta', homeAccountCta: 'Crea tu cuenta gratis para guardar tu nivel y tus recompensas', homeLevelLocked: '🔒 Nivel 1 bloqueado · Sin cuenta no se guarda el nivel', accountTitle: '🎟️ Crea tu cuenta gratis', accountIntro: 'El nivel, el pase de temporada y las recompensas son solo para jugadores con cuenta. Puedes seguir jugando gratis sin cuenta, pero tu nivel no se guardará.', accountNick: 'Tu nick', accountEmail: 'Tu correo (obligatorio para la cuenta)', accountWhy: 'El correo es necesario para identificar tu cuenta y guardar tu nivel y tus recompensas. Nunca será público ni aparecerá en el ranking o el lobby.', accountConsent: 'Quiero recibir también la clasificación y las novedades de PadelDS por correo (opcional).', accountSave: 'Crear cuenta gratis y guardar mi nivel', accountNeedNick: 'Escribe tu nick.', accountNeedEmail: 'Escribe un correo válido: es obligatorio para la cuenta.', accountSaved: '✅ ¡Cuenta creada! Tu nivel y tus recompensas ya se guardan.', accountCtaBtn: 'Crea tu cuenta gratis ›', passLockedAccount: '🔒 Sin cuenta', homeNextReward: 'Siguiente recompensa: {r}', homeAllRewards: '🏆 ¡Pase completado!', passTitle: '🎟️ Pase de temporada', passHowTitle: '¿Cómo ganas puntos?', passHowText: 'Cada partido acabado suma puntos a tu nick: victoria 100, derrota 25, +10 por set ganado y +2 por juego ganado. Completa el reto del día y juega torneos para subir de nivel más rápido.', passNote: 'Las recompensas son cosméticas y quedan desbloqueadas en tu pase; no dan ninguna ventaja en el partido.', passShopTitle: '🎁 ¿Quieres una broma con el nombre de tu amigo?', passShopText: 'Solo la escuchan los nicks que tú digas, con preview antes de activarla.', passShopBtn: 'Ver tus bromas ›', passUnlocked: '✅ Desbloqueado', passCurrent: '⭐ Tu nivel', passLocked: '🔒 Nivel {n}', passReward1: 'Camiseta DS', passReward2: 'Gorra DS', passReward3: 'Zapatillas neón', passReward4: 'Pista nocturna', passReward5: 'Pista turquesa', passReward6: 'Camiseta relámpago', passReward7: 'Marco de perfil', passReward8: 'Pala dorada', passReward9: 'Pista estadio', passReward10: '🎙️ Broma de comentarista', passRewardD: 'Recompensa cosmética del pase gratis', passReward8D: 'La recompensa estrella del pase', passReward10D: 'Cinco bromas nuevas de comentarista en tus partidos', chal_play1: 'Juega un partido completo', chal_win1: 'Gana un partido', chal_sets2: 'Gana 2 sets hoy', chal_games10: 'Gana 10 juegos hoy', chal_winners5: 'Haz 5 winners hoy', chal_smash3: 'Haz 3 smashes hoy', chal_rally9: 'Consigue un punto de 9 golpes o más', yesBtn: 'Sí', noBtn: 'No',
+          menuKick: 'Premier Padel · Juego arcade · v6.0.0', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -2496,14 +2622,14 @@
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v5.8.2', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v6.0.0', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v5.8.2', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v6.0.0', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -2634,10 +2760,14 @@
           courtTitle: 'Circuito Premier Padel', courtText: 'Las 24 sedes de la temporada, de Riad a las Finals de Barcelona. Elige dónde juegas: el cambio se ve al instante y se guarda con tu nick.',
           courtSelected: 'Seleccionada', venueLabel: 'Sede', venueWinPts: 'Campeón', venueRunnerPts: 'Finalista',
           venuePts: 'puntos', venueStop: 'Sede {n} de 24',
-          trainingTitle: 'Entrenamiento', trainingText: 'Diez bolas por ejercicio. Muévete con el dedo o las teclas y apunta a la diana.',
+          trainingTitle: 'Entrenamiento', trainingText: 'Siete ejercicios, diez bolas por ejercicio. Muévete con el dedo o las teclas y apunta a la diana.',
           drillBandeja: 'Bandeja', drillBandejaD: 'Globo alto al fondo: golpéala alta y déjala en la diana profunda.',
           drillVibora: 'Víbora', drillViboraD: 'Bola alta en la red: busca la diana pegada a la reja lateral.',
           drillPared: 'Salida de pared', drillParedD: 'Deja que bote y salga de la pared del fondo antes de golpear.',
+          drillSaque: 'Saque a diana', drillSaqueD: 'Saque cruzado: sigue el lanzamiento y déjala en la diana del cuadro de saque.',
+          drillGlobo: 'Globo al fondo', drillGloboD: 'Bola baja y profunda: levanta el globo por encima de la red hasta la diana del fondo.',
+          drillVolea: 'Volea en la red', drillVoleaD: 'Bola rápida en la red: volea antes de que bote y busca la diana lateral.',
+          drillX3: 'Remate x3', drillX3D: 'Globo corto y alto: remata bien arriba hacia la diana pegada a la reja.',
           trainingBest: 'Récord: {n}', trainingNoBest: 'Sin récord todavía',
           trainingBall: 'Bola {n}/{total}', trainingExit: 'Salir', trainingAgain: 'Repetir',
           trainingMenu: 'Ejercicios', trainingResultBest: '¡Nuevo récord personal!',
@@ -2645,8 +2775,29 @@
           fbPerfect: '¡Perfecto! +100', fbGood: 'Muy buena +60', fbOk: 'Dentro +30',
           fbMiss: 'Fuera de la diana', fbWaitWall: '¡Espera a que salga de la pared!',
           fbTooLow: '¡Golpéala más alta!',
+          fbVolleyBounce: '¡La volea es antes del bote!', fbServeDrop: '¡Se te ha caído el lanzamiento!',
+          fbX3: '¡x3! Perfecto +100', fbServeAce: '¡Saque perfecto! +100',
           replayBtn: 'Repetición', shareBtn: 'Compartir',
           shareText: 'PadelDS: {you} contra {rival} · {score}',
+          flashTitle: '⚡ Torneo relámpago', flashText: 'Cuadro de 8: cuartos, semifinales y final. Inscríbete con tu nick y juega tus partidos; las plazas libres las ocupan parejas reales controladas por la IA.',
+          flashLive: 'Edición en juego · empezó a las {time}', flashNext: 'Próxima edición · {time}',
+          flashStartsIn: 'Empieza en', flashClosesIn: 'Inscripción abierta todavía durante',
+          flashEntrants: 'Inscritos reales: {n}/8', flashNoEntrants: 'Todavía no hay ningún inscrito. ¡Sé el primero!',
+          flashEntrantsUnknown: 'No hemos podido consultar los inscritos (sin conexión).',
+          flashRegister: 'Inscribirme', flashRegistered: '✅ ¡Inscrito! {nick}, tu plaza está en el cuadro.',
+          flashPlay: 'Juega tu partido', flashWaiting: '✅ Inscrito. El cuadro se abre a las {time}: vuelve entonces y juega.',
+          flashFull: 'Esta edición ya tiene 8 inscritos. La siguiente empieza a las {time}.', flashFinished: 'Esta edición ya ha terminado. La siguiente empieza a las {time}.',
+          flashNeedNick: 'Escribe tu nick para inscribirte.',
+          flashSchedule: 'Ediciones cada hora en punto, de 8 a 23 h (hora de Madrid). La inscripción de la edición en juego queda abierta hasta la siguiente edición.',
+          flashContinue: 'Continúa tu edición de las {time}',
+          flashHomeLive: 'En juego · edición de las {time} · cierra en {count}',
+          flashHomeNext: 'Próxima edición a las {time} · en {count}',
+          flashBracketInfo: '⚡ Edición de las {time} · {n} inscritos reales · el resto, parejas IA',
+          flashChampion: '🏆 ¡Campeón del torneo relámpago!',
+          shareMatchBtn: 'Compartir el resultado', shareSheetTitle: 'Comparte el punto',
+          shareCopyLink: 'Copiar el enlace', shareCopied: '✅ Enlace copiado', shareDownload: 'Descargar la imagen', shareClose: 'Cerrar',
+          shareLandingTitle: '🏆 Resultado en PadelDS', sharePlayNow: '▶ Juega ahora gratis',
+          shareWinnerLine: 'Punto para {winner}', shareByNick: 'Jugando como {nick}',
           chatTitle: 'Chat rápido',
           chat1: '¡Buena bola!', chat2: '¡Vamos!', chat3: '¡Perdón!', chat4: '¡Qué punto!',
           chat5: '¡Suerte!', chat6: '¡Buen partido!', chat7: '¿Revancha?', chat8: '¡A por ellos!',
@@ -2667,8 +2818,8 @@
           voice_fEnergy: 'Eli · energetic', voice_fCalm: 'Eli · calm', voice_off: 'No commentators',
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
-          settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', homeHeroTitle: 'Your match is waiting today', homeHeroSub: 'Coello and Tapia against Galán and Chingotto, with live commentators. Pick your pair and play.', homePlay: '▶ PLAY NOW', homeToday: 'TODAY ON PADELDS', homeTourney: 'Lightning tournament', homeTourneySub: 'Draw of 8, semi-final and final. Join and play it.', homeChallenge: 'Daily challenge', homeLeague: 'Your league', homeLeagueSub: 'Weekly standings with your friends.', homeShop: 'Your jokes', homeShopSub: 'Make them laugh at your friend · Only the nicks you choose', homeNavHome: '⌂ Home', homeNavTourney: '🏆 Tournaments', homeNavLeague: '👥 League', homeNavTraining: '🎾 Train', homeNavMore: '☰ More', homeHello: 'Hi', homeLevelPts: '{pts} points to level {n}', homeStreak: '{n}-day streak', homeMedals: '{n} challenge medals', homeChallengeDone: '✅ Challenge complete! Come back tomorrow for the next one.', homeSeeLevels: 'See levels', homeCreateAccount: 'Create account', homeAccountCta: 'Create your free account to save your level and rewards', homeLevelLocked: '🔒 Level 1 locked · Without an account your level is not saved', accountTitle: '🎟️ Create your free account', accountIntro: 'Levels, the season pass and rewards are only for players with an account. You can keep playing free without an account, but your level will not be saved.', accountNick: 'Your nick', accountEmail: 'Your email (required for the account)', accountWhy: 'Your email is needed to identify your account and save your level and rewards. It will never be public or appear in the ranking or lobby.', accountConsent: 'I also want to receive the PadelDS standings and news by email (optional).', accountSave: 'Create free account and save my level', accountNeedNick: 'Enter your nick.', accountNeedEmail: 'Enter a valid email: it is required for the account.', accountSaved: '✅ Account created! Your level and rewards are now saved.', accountCtaBtn: 'Create your free account ›', passLockedAccount: '🔒 No account', homeNextReward: 'Next reward: {r}', homeAllRewards: '🏆 Pass complete!', passTitle: '🎟️ Season pass', passHowTitle: 'How do you earn points?', passHowText: 'Every finished match adds points to your nick: win 100, loss 25, +10 per set won and +2 per game won. Complete the daily challenge and play tournaments to level up faster.', passNote: 'Rewards are cosmetic and stay unlocked in your pass; they give no advantage in the match.', passShopTitle: '🎁 Want a joke with your friend\'s name?', passShopText: 'Only the nicks you choose hear it, with a preview before activation.', passShopBtn: 'See your jokes ›', passUnlocked: '✅ Unlocked', passCurrent: '⭐ Your level', passLocked: '🔒 Level {n}', passReward1: 'DS shirt', passReward2: 'DS cap', passReward3: 'Neon shoes', passReward4: 'Night court', passReward5: 'Turquoise court', passReward6: 'Lightning shirt', passReward7: 'Profile frame', passReward8: 'Golden racket', passReward9: 'Stadium court', passReward10: '🎙️ Commentator joke', passRewardD: 'Cosmetic reward from the free pass', passReward8D: 'The star reward of the pass', passReward10D: 'Five new commentator jokes in your matches', chal_play1: 'Play a full match', chal_win1: 'Win a match', chal_sets2: 'Win 2 sets today', chal_games10: 'Win 10 games today', chal_winners5: 'Hit 5 winners today', chal_smash3: 'Hit 3 smashes today', chal_rally9: 'Reach a rally of 9 shots or more', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v5.8.2', menuTitle: 'PadelDS',
+          settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', homeHeroTitle: 'Your match is waiting today', homeHeroSub: 'Coello and Tapia against Galán and Chingotto, with live commentators. Pick your pair and play.', homePlay: '▶ PLAY NOW', homeToday: 'TODAY ON PADELDS', homeTourney: 'Lightning tournament', homeTourneySub: 'Hourly editions 8:00–23:00 · Draw of 8', homeChallenge: 'Daily challenge', homeLeague: 'Your league', homeLeagueSub: 'Weekly standings with your friends.', homeShop: 'Your jokes', homeShopSub: 'Make them laugh at your friend · Only the nicks you choose', homeNavHome: '⌂ Home', homeNavTourney: '🏆 Tournaments', homeNavLeague: '👥 League', homeNavTraining: '🎾 Train', homeNavMore: '☰ More', homeHello: 'Hi', homeLevelPts: '{pts} points to level {n}', homeStreak: '{n}-day streak', homeMedals: '{n} challenge medals', homeChallengeDone: '✅ Challenge complete! Come back tomorrow for the next one.', homeSeeLevels: 'See levels', homeCreateAccount: 'Create account', homeAccountCta: 'Create your free account to save your level and rewards', homeLevelLocked: '🔒 Level 1 locked · Without an account your level is not saved', accountTitle: '🎟️ Create your free account', accountIntro: 'Levels, the season pass and rewards are only for players with an account. You can keep playing free without an account, but your level will not be saved.', accountNick: 'Your nick', accountEmail: 'Your email (required for the account)', accountWhy: 'Your email is needed to identify your account and save your level and rewards. It will never be public or appear in the ranking or lobby.', accountConsent: 'I also want to receive the PadelDS standings and news by email (optional).', accountSave: 'Create free account and save my level', accountNeedNick: 'Enter your nick.', accountNeedEmail: 'Enter a valid email: it is required for the account.', accountSaved: '✅ Account created! Your level and rewards are now saved.', accountCtaBtn: 'Create your free account ›', passLockedAccount: '🔒 No account', homeNextReward: 'Next reward: {r}', homeAllRewards: '🏆 Pass complete!', passTitle: '🎟️ Season pass', passHowTitle: 'How do you earn points?', passHowText: 'Every finished match adds points to your nick: win 100, loss 25, +10 per set won and +2 per game won. Complete the daily challenge and play tournaments to level up faster.', passNote: 'Rewards are cosmetic and stay unlocked in your pass; they give no advantage in the match.', passShopTitle: '🎁 Want a joke with your friend\'s name?', passShopText: 'Only the nicks you choose hear it, with a preview before activation.', passShopBtn: 'See your jokes ›', passUnlocked: '✅ Unlocked', passCurrent: '⭐ Your level', passLocked: '🔒 Level {n}', passReward1: 'DS shirt', passReward2: 'DS cap', passReward3: 'Neon shoes', passReward4: 'Night court', passReward5: 'Turquoise court', passReward6: 'Lightning shirt', passReward7: 'Profile frame', passReward8: 'Golden racket', passReward9: 'Stadium court', passReward10: '🎙️ Commentator joke', passRewardD: 'Cosmetic reward from the free pass', passReward8D: 'The star reward of the pass', passReward10D: 'Five new commentator jokes in your matches', chal_play1: 'Play a full match', chal_win1: 'Win a match', chal_sets2: 'Win 2 sets today', chal_games10: 'Win 10 games today', chal_winners5: 'Hit 5 winners today', chal_smash3: 'Hit 3 smashes today', chal_rally9: 'Reach a rally of 9 shots or more', yesBtn: 'Yes', noBtn: 'No',
+          menuKick: 'Premier Padel · Arcade game · v6.0.0', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -2714,14 +2865,14 @@
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v5.8.2', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v6.0.0', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v5.8.2', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v6.0.0', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -2852,10 +3003,14 @@
           courtTitle: 'Premier Padel circuit', courtText: 'All 24 venues of the season, from Riyadh to the Barcelona Finals. Pick where you play: it changes instantly and is saved with your nick.',
           courtSelected: 'Selected', venueLabel: 'Venue', venueWinPts: 'Champion', venueRunnerPts: 'Runner-up',
           venuePts: 'points', venueStop: 'Stop {n} of 24',
-          trainingTitle: 'Training', trainingText: 'Ten balls per drill. Move with your finger or the keys and aim at the target.',
+          trainingTitle: 'Training', trainingText: 'Seven drills, ten balls per drill. Move with your finger or the keys and aim at the target.',
           drillBandeja: 'Bandeja', drillBandejaD: 'High lob to the back: take it high and drop it on the deep target.',
           drillVibora: 'Vibora', drillViboraD: 'High ball at the net: hunt the target tight to the side fence.',
           drillPared: 'Wall exit', drillParedD: 'Let it bounce and come off the back wall before you hit.',
+          drillSaque: 'Serve to target', drillSaqueD: 'Cross-court serve: track the toss and drop it on the target in the service box.',
+          drillGlobo: 'Lob to the back', drillGloboD: 'Low, deep ball: lift the lob over the net to the deep target.',
+          drillVolea: 'Net volley', drillVoleaD: 'Fast ball at the net: volley before it bounces and hunt the side target.',
+          drillX3: 'x3 smash', drillX3D: 'Short, high lob: smash it high toward the target tight to the fence.',
           trainingBest: 'Best: {n}', trainingNoBest: 'No best yet',
           trainingBall: 'Ball {n}/{total}', trainingExit: 'Exit', trainingAgain: 'Repeat',
           trainingMenu: 'Drills', trainingResultBest: 'New personal best!',
@@ -2863,8 +3018,29 @@
           fbPerfect: 'Perfect! +100', fbGood: 'Great +60', fbOk: 'In +30',
           fbMiss: 'Off target', fbWaitWall: 'Wait for it to come off the wall!',
           fbTooLow: 'Take it higher!',
+          fbVolleyBounce: 'Volley it before the bounce!', fbServeDrop: 'You dropped the toss!',
+          fbX3: 'x3! Perfect +100', fbServeAce: 'Perfect serve! +100',
           replayBtn: 'Replay', shareBtn: 'Share',
           shareText: 'PadelDS: {you} vs {rival} · {score}',
+          flashTitle: '⚡ Lightning tournament', flashText: 'Draw of 8: quarter-finals, semi-finals and final. Enter with your nick and play your matches; free slots are taken by real pairs controlled by the AI.',
+          flashLive: 'Edition live · started at {time}', flashNext: 'Next edition · {time}',
+          flashStartsIn: 'Starts in', flashClosesIn: 'Registration still open for',
+          flashEntrants: 'Real entrants: {n}/8', flashNoEntrants: 'No entrants yet. Be the first!',
+          flashEntrantsUnknown: 'We could not check the entrants (offline).',
+          flashRegister: 'Enter me', flashRegistered: '✅ You are in! {nick}, your slot is in the draw.',
+          flashPlay: 'Play your match', flashWaiting: '✅ Entered. The draw opens at {time}: come back then and play.',
+          flashFull: 'This edition already has 8 entrants. The next one starts at {time}.', flashFinished: 'This edition has already finished. The next one starts at {time}.',
+          flashNeedNick: 'Enter your nick to join.',
+          flashSchedule: 'Editions every hour on the hour, 8:00–23:00 (Madrid time). Registration for the live edition stays open until the next edition.',
+          flashContinue: 'Continue your {time} edition',
+          flashHomeLive: 'Live · {time} edition · closes in {count}',
+          flashHomeNext: 'Next edition at {time} · in {count}',
+          flashBracketInfo: '⚡ {time} edition · {n} real entrants · the rest are AI pairs',
+          flashChampion: '🏆 Lightning tournament champion!',
+          shareMatchBtn: 'Share the result', shareSheetTitle: 'Share the point',
+          shareCopyLink: 'Copy the link', shareCopied: '✅ Link copied', shareDownload: 'Download the image', shareClose: 'Close',
+          shareLandingTitle: '🏆 Result on PadelDS', sharePlayNow: '▶ Play now free',
+          shareWinnerLine: 'Point to {winner}', shareByNick: 'Playing as {nick}',
           chatTitle: 'Quick chat',
           chat1: 'Good ball!', chat2: 'Come on!', chat3: 'Sorry!', chat4: 'What a point!',
           chat5: 'Good luck!', chat6: 'Good match!', chat7: 'Rematch?', chat8: 'Go get them!',
@@ -3012,7 +3188,7 @@
           }
         });
       }
-      // v5.8.2: free account = nick + email. Legacy players who
+      // v6.0.0: free account = nick + email. Legacy players who
       // already consented with an email count as having an account.
       function hasAccount() {
         return !!(myNick && contactRec && contactRec.nick === myNick &&
@@ -3030,6 +3206,9 @@
             idioma: lang, pending: true };
           saveContactLocal();
           syncContact(statusEl);
+          // v6.0.0: entering the account on this device downloads and
+          // merges the progress saved from the other device(s).
+          if (typeof syncProgress === 'function') syncProgress('now');
           return;
         }
         if (!form.consentimiento && !hadConsent) {
@@ -3047,6 +3226,7 @@
           consentimiento: form.consentimiento, cuenta: keepAccount, idioma: lang, pending: true };
         saveContactLocal();
         syncContact(statusEl);
+        if (typeof syncProgress === 'function' && hasAccount()) syncProgress('now');
       }
       function fillContactForms() {
         ['reg', 'edit'].forEach(function (prefix) {
@@ -4163,7 +4343,7 @@
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '5.8.2';
+      var APP_VERSION = '6.0.0';
       // v4.0.0 real commentator voices (ElevenLabs): Bernardo + Eli
       // in Spanish, George + Eli in English. v5.7.2 Catalan: the mixed
       // pair is Joan Ferrer + Núria (Catalan-native, no Spanish
@@ -5763,7 +5943,7 @@
         if (lang === 'ca' && n === 29) return tags.indexOf('x3') >= 0;
         return true;
       }
-      // v5.8.2: level-10 reward jokes (frase+respuesta in one clip).
+      // v6.0.0: level-10 reward jokes (frase+respuesta in one clip).
       // Only for registered players who reached level 10, only in the
       // +Bromas mixed pairs, on top of the normal jokes.
       var JOKES10 = {
@@ -8713,6 +8893,7 @@
         if (typeof renderRanking === 'function' && !$('scrRanking').hidden) renderRanking();
         if (typeof renderTournaments === 'function' && !$('scrTournaments').hidden) renderTournaments();
         if (typeof renderBracket === 'function' && !$('scrBracket').hidden) renderBracket();
+        if (typeof renderFlash === 'function' && $('scrFlash') && !$('scrFlash').hidden) renderFlash();
         if (typeof renderTourneyForm === 'function' && !$('scrTourneyNew').hidden) renderTourneyForm(true);
         if (typeof renderInstallGuide === 'function' && !$('installModal').hidden) renderInstallGuide();
         if (typeof renderLevelLine === 'function') renderLevelLine();
@@ -9013,6 +9194,10 @@
         myPairIdx = idx; starterIdx = 0;
         var others = PAIRS.map(function (_, i) { return i; }).filter(function (i) { return i !== idx; });
         rivalPairIdx = others[Math.floor(Math.random() * others.length)];
+        if (activeTourneyMatch && activeTourneyMatch.aiPairIdx >= 0 &&
+            activeTourneyMatch.aiPairIdx !== idx) {
+          rivalPairIdx = activeTourneyMatch.aiPairIdx; // flash AI slot pair
+        }
         applyPairSelection();
         you.x = you.tx = 0; you.z = you.tz = 5.2; you.face = you.faceT = 0;
         resetPlayerMotion(you);
@@ -10065,6 +10250,7 @@
           $('ovStats').innerHTML = '';
           renderMatchStats();
           $('btnAgain').hidden = true; $('btnChange').hidden = true;
+          $('btnShareMatch').hidden = true;
           $('btnRematch').hidden = true;
           $('btnToBracket').hidden = true; $('btnToCareer').hidden = true; $('btnToLeague').hidden = true;
           el.scrOver.hidden = false;
@@ -10094,6 +10280,9 @@
           }
           checkAchievements();
         }
+        // v6.0.0: ranking delta already queued by recordMatchResult;
+        // now upload the merged progress (level/daily/ach/career).
+        if (typeof scheduleProgressSync === 'function') scheduleProgressSync(400);
         $('ovTitle').textContent = win ? t('victory') : t('defeat');
         $('ovText').textContent = (win
           ? pairNames(teamYouDefs) + ' ' + t('winText') + ' ' + pairNames(teamRivalDefs) + '.'
@@ -10119,6 +10308,7 @@
         $('btnToCareer').hidden = !inCareer;
         $('btnToLeague').hidden = !inLeague;
         renderMatchStats();
+        $('btnShareMatch').hidden = false;
         var canRematch = netOnline() && !!NET.peerId && !inTourney && !inCareer && !inLeague;
         $('btnRematch').hidden = !canRematch;
         if (!canRematch) { $('rematchStatus').textContent = ''; $('rematchAskRow').hidden = true; }
@@ -11563,7 +11753,12 @@
       // each player sees their own pair near the camera, backs to them,
       // and the friend's pair across the net.
       function hideAllScreens() {
-        ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments', 'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer', 'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining', 'scrShop', 'scrPass', 'scrAccount', 'scrInvite', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'].forEach(function (id) {
+        ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments', 'scrTourneyNew', 'scrBracket', 'scrFlash', 'scrAchievements', 'scrCareer', 'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining', 'scrShop', 'scrPass', 'scrAccount', 'scrInvite', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'].forEach(function (id) {
+          var n = $(id); if (n) n.hidden = true;
+        });
+        // v6.0.0: replay/share actions belong to the point/match-end
+        // moment only; they must never float over menus or selection.
+        ['btnReplayPoint', 'btnSharePoint'].forEach(function (id) {
           var n = $(id); if (n) n.hidden = true;
         });
       }
@@ -11587,7 +11782,7 @@
       // properly leaves it (netLeaveMatch), so there is no forward
       // back into a match that no longer exists.
       var NAV_SCREENS = ['scrMenu', 'scrLobby', 'scrRanking', 'scrTournaments',
-        'scrTourneyNew', 'scrBracket', 'scrAchievements', 'scrCareer',
+        'scrTourneyNew', 'scrBracket', 'scrFlash', 'scrAchievements', 'scrCareer',
         'scrLeagues', 'scrLeagueNew', 'scrLeague', 'scrCourt', 'scrTraining',
         'scrShop', 'scrPass', 'scrAccount', 'scrSelect', 'scrCustom', 'scrIntro', 'scrOver'];
       var navBackStack = [], navFwdStack = [], navPlace = null, navBusy = false;
@@ -11693,6 +11888,7 @@
           case 'scrTournaments': showTournaments(); return true;
           case 'scrTourneyNew': showTourneyNew(); return true;
           case 'scrBracket': showBracket(currentBracketId); return true;
+          case 'scrFlash': showFlash(); return true;
           case 'scrAchievements': showAchievements(); return true;
           case 'scrCareer': showCareer(); return true;
           case 'scrLeagues': showLeagues(); return true;
@@ -11775,6 +11971,8 @@
         if (inp && document.activeElement !== inp) inp.value = myNick;
         if (typeof fillContactForms === 'function') fillContactForms();
         if (typeof retryPendingContact === 'function') retryPendingContact();
+        // v6.0.0: pick up progress from another device (throttled).
+        if (typeof syncProgress === 'function') syncProgress(false);
       }
       $('btnNickSave').addEventListener('click', function () {
         ensureAudio();
@@ -12622,7 +12820,7 @@
         }, function (err) { if (timer) clearTimeout(timer); throw err; });
       }
       function fetchGlobalRanking() {
-        return supaFetch('/rest/v1/ranking?select=*&order=puntos.desc').then(function (rows) {
+        return supaFetch('/rest/v1/ranking?select=*&order=puntos.desc&limit=1000').then(function (rows) {
           globalRanking = (rows || []).map(function (r) {
             return { nick: String(r.nick || ''), matches: r.partidos | 0,
               wins: r.victorias | 0, points: r.puntos | 0 };
@@ -12719,47 +12917,157 @@
           })
           .catch(function () { status.textContent = t('sharedNotFound'); });
       }
+      var rankingRpcMissing = false;
+      // Push one ranking delta. Preferred route is the atomic,
+      // idempotent padelds_ranking_add RPC (see padelds-sync-backend/
+      // 01_padelds_sync.sql): the event id makes retries after a lost
+      // response safe, and the increment happens server-side so two
+      // devices of the same nick cannot overwrite each other.
+      // Until that SQL is run the RPC 404s and we fall back to the
+      // legacy read + upsert, which already works in production.
+      // legacyTarget (backfill only) is the absolute total to set in
+      // legacy mode, where incrementing would double-count.
+      function pushRankingDelta(eventId, nick, partidos, victorias, puntos, legacyTarget) {
+        partidos = Math.max(1, partidos | 0);
+        victorias = Math.min(partidos, Math.max(0, victorias | 0));
+        puntos = Math.min(partidos * 1000, Math.max(0, puntos | 0));
+        var legacy = function () {
+          return supaFetch('/rest/v1/ranking?select=*&order=puntos.desc&limit=1000')
+            .then(function (rows) {
+              var cur = null;
+              (rows || []).forEach(function (r) {
+                if (nickKey(r.nick) === nickKey(nick)) cur = r;
+              });
+              var canonical = cur ? String(cur.nick) : nick;
+              var row = legacyTarget ? {
+                nick: canonical,
+                partidos: Math.max(cur ? cur.partidos | 0 : 0, legacyTarget.partidos | 0),
+                victorias: Math.max(cur ? cur.victorias | 0 : 0, legacyTarget.victorias | 0),
+                puntos: Math.max(cur ? cur.puntos | 0 : 0, legacyTarget.puntos | 0),
+                updated_at: new Date().toISOString()
+              } : {
+                nick: canonical,
+                partidos: (cur ? cur.partidos | 0 : 0) + partidos,
+                victorias: (cur ? cur.victorias | 0 : 0) + victorias,
+                puntos: (cur ? cur.puntos | 0 : 0) + puntos,
+                updated_at: new Date().toISOString()
+              };
+              return supaFetch('/rest/v1/ranking?on_conflict=nick', {
+                method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+                body: JSON.stringify(row)
+              });
+            });
+        };
+        if (rankingRpcMissing) return legacy();
+        return supaFetch('/rest/v1/rpc/padelds_ranking_add', {
+          method: 'POST',
+          body: JSON.stringify({ p_event_id: String(eventId).slice(0, 80),
+            p_nick: nick, p_partidos: partidos,
+            p_victorias: victorias, p_puntos: puntos })
+        }).catch(function (err) {
+          if (err && err.status === 404) {
+            rankingRpcMissing = true; // SQL not run yet: legacy route
+            return legacy();
+          }
+          throw err;
+        });
+      }
       function pushRankingEntry(entry) {
         var nick = String(entry.me || '').trim().replace(/["\\]/g, '').slice(0, 18);
         if (!nick) return Promise.resolve();
         var win = !!(entry.sets && entry.sets[0] > entry.sets[1]);
         var pts = entry.points | 0;
-        return supaFetch('/rest/v1/ranking?select=*&nick=eq.' + encodeURIComponent('"' + nick + '"'))
-          .then(function (rows) {
-            var cur = rows && rows[0];
-            var row = { nick: nick,
-              partidos: (cur ? cur.partidos | 0 : 0) + 1,
-              victorias: (cur ? cur.victorias | 0 : 0) + (win ? 1 : 0),
-              puntos: (cur ? cur.puntos | 0 : 0) + pts,
-              updated_at: new Date().toISOString() };
-            return supaFetch('/rest/v1/ranking?on_conflict=nick', {
-              method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
-              body: JSON.stringify(row)
-            });
-          });
+        // The event id must include the nick: in an online match both
+        // devices share the match id and each pushes its own nick.
+        var eventId = String(entry.id || 'sin-id').slice(0, 56) + ':' + nickKey(nick);
+        return pushRankingDelta(eventId, nick, 1, win ? 1 : 0, pts, null);
+      }
+      // Totals already counted locally but not yet in the global
+      // table (matches recorded before global sync existed, an outbox
+      // that was trimmed, a recreated table...) never reached the
+      // ranking because only per-match deltas were pushed. If my nick
+      // is absent from the fetched global table, backfill the local
+      // totals minus still-pending deltas (those push separately).
+      // The deterministic event id makes the backfill idempotent
+      // across devices with the same totals.
+      function backfillRankingIfAbsent() {
+        if (!myNick || !globalRanking) return Promise.resolve(false);
+        var present = globalRanking.some(function (e) {
+          return nickKey(e.nick) === nickKey(myNick);
+        });
+        if (present) return Promise.resolve(false);
+        var data = RankingStore.load();
+        var local = data.players[nickKey(myNick)];
+        if (!local || !(local.matches > 0)) return Promise.resolve(false);
+        var pend = { matches: 0, wins: 0, points: 0 }, pendIds = {};
+        data.outbox.forEach(function (o) {
+          if (nickKey(o.me) !== nickKey(myNick)) return;
+          pendIds[o.id] = true;
+          pend.matches++;
+          if (o.sets && o.sets[0] > o.sets[1]) pend.wins++;
+          pend.points += o.points | 0;
+        });
+        (data.syncAccountKey === progressAccountKey() ?
+          (data.pendingRemote || []) : []).forEach(function (p) {
+          if (pendIds[p.id]) return;
+          pend.matches++;
+          if (p.win) pend.wins++;
+          pend.points += p.points | 0;
+        });
+        var target = {
+          partidos: (local.matches | 0) - pend.matches,
+          victorias: (local.wins | 0) - pend.wins,
+          puntos: (local.points | 0) - pend.points
+        };
+        if (target.partidos <= 0) return Promise.resolve(false);
+        target.victorias = Math.min(target.partidos, Math.max(0, target.victorias));
+        target.puntos = Math.max(0, target.puntos);
+        var eventId = 'bf-' + sha256Hex(nickKey(myNick) + '|' + target.partidos +
+          '|' + target.victorias + '|' + target.puntos).slice(0, 40);
+        return pushRankingDelta(eventId, myNick, target.partidos,
+          target.victorias, target.puntos, target).then(function () { return true; });
       }
       function refreshRankingUI() {
         renderRankSummary();
         if (!$('scrRanking').hidden) renderRanking();
       }
       function syncRanking() {
-        if (!window.fetch || !window.Promise) return;
-        if (rankingSyncBusy) { rankingSyncQueued = true; return; }
+        if (!window.fetch || !window.Promise) return Promise.resolve(false);
+        if (rankingSyncBusy) { rankingSyncQueued = true; return Promise.resolve(false); }
         rankingSyncBusy = true;
-        var chain = Promise.resolve();
+        var removed = 0, fetchedOk = false;
+        // Fetch first (decides the backfill), then push. Every entry
+        // is pushed with its own catch: one bad/stuck entry must not
+        // block the rest of the queue nor the global read, which is
+        // how the table could stay empty forever before.
+        var chain = fetchGlobalRanking().then(function () {
+          fetchedOk = true;
+        }).catch(function () { /* offline: pushes below will fail too, queue stays */ });
+        chain = chain.then(function () {
+          return fetchedOk ? backfillRankingIfAbsent().catch(function () { return false; })
+            : false;
+        });
         RankingStore.load().outbox.slice().forEach(function (entry) {
           chain = chain.then(function () {
             return pushRankingEntry(entry).then(function () {
               var data = RankingStore.load(), i = data.outbox.indexOf(entry);
-              if (i >= 0) { data.outbox.splice(i, 1); RankingStore.save(); }
+              if (i >= 0) { data.outbox.splice(i, 1); RankingStore.save(); removed++; }
+            }).catch(function () {
+              /* stays queued for the next open / online event */
             });
           });
         });
-        chain.then(fetchGlobalRanking).then(refreshRankingUI)
+        return chain.then(fetchGlobalRanking).then(refreshRankingUI)
           .catch(function () { /* offline: results stay queued, local ranking shows */ })
           .then(function () {
             rankingSyncBusy = false;
+            // Publish the cleared pending list with the progress so
+            // the other device stops subtracting those deltas.
+            if (removed && typeof scheduleProgressSync === 'function') {
+              scheduleProgressSync(800);
+            }
             if (rankingSyncQueued) { rankingSyncQueued = false; syncRanking(); }
+            return true;
           });
       }
       function rankingEntries() {
@@ -12784,6 +13092,27 @@
           byKey[nickKey(e.nick)] = copy;
           return copy;
         });
+        // My nick may be absent from the global table while local
+        // totals already exist (backfill pending/failed): seed my row
+        // with local totals minus pending deltas, the overlay below
+        // adds the pending part back, so I never disappear or drop.
+        var myLocal = myNick ? local[nickKey(myNick)] : null;
+        if (myLocal && myLocal.matches > 0 && !byKey[nickKey(myNick)]) {
+          var pendM = 0, pendW = 0, pendP = 0;
+          RankingStore.load().outbox.forEach(function (o) {
+            if (nickKey(o.me) !== nickKey(myNick)) return;
+            pendM++;
+            if (o.sets && o.sets[0] > o.sets[1]) pendW++;
+            pendP += o.points | 0;
+          });
+          byKey[nickKey(myNick)] = { nick: myNick,
+            matches: Math.max(0, (myLocal.matches | 0) - pendM),
+            wins: Math.max(0, (myLocal.wins | 0) - pendW),
+            points: Math.max(0, (myLocal.points | 0) - pendP),
+            setsFor: myLocal.setsFor, setsAgainst: myLocal.setsAgainst,
+            gamesFor: myLocal.gamesFor, gamesAgainst: myLocal.gamesAgainst };
+          entries.push(byKey[nickKey(myNick)]);
+        }
         RankingStore.load().outbox.forEach(function (o) {
           var nick = String(o.me || '').trim().replace(/["\\]/g, '');
           if (!nick) return;
@@ -12796,6 +13125,14 @@
           if (o.sets && o.sets[0] > o.sets[1]) byKey[key].wins++;
           byKey[key].points += o.points | 0;
         });
+        // Never show my level dropping because the global table lags
+        // behind progress already merged from another device.
+        if (myLocal && byKey[nickKey(myNick)]) {
+          var mine = byKey[nickKey(myNick)];
+          mine.matches = Math.max(mine.matches, myLocal.matches | 0);
+          mine.wins = Math.max(mine.wins, myLocal.wins | 0);
+          mine.points = Math.max(mine.points, myLocal.points | 0);
+        }
         return entries.filter(function (e) { return e.matches > 0; }).sort(byPoints);
       }
       function renderRankSummary() {
@@ -13089,7 +13426,13 @@
             tourney.celebrated = false;
           }
           TourneyStore.save();
-          publishShared('tourney', tourney, $('bracketShareStatus'));
+          if (tourney.flash) {
+            resolveFlashAI(tourney);
+            TourneyStore.save();
+            syncFlash(tourney, $('bracketShareStatus'));
+          } else {
+            publishShared('tourney', tourney, $('bracketShareStatus'));
+          }
         }
         ctx.isChampion = !!tourney.champion && nickKey(tourney.champion) === nickKey(winnerNick) &&
           ctx.round === tourney.rounds.length - 1;
@@ -13312,6 +13655,12 @@
         $('bracketStatus').textContent = '';
         renderBracket();
         ensureLobbyConnection();
+        var tnB = TourneyStore.byId(tid);
+        if (tnB && tnB.flash) {
+          syncFlash(tnB, $('bracketShareStatus')).then(function () {
+            if (!$('scrBracket').hidden && currentBracketId === tid) renderBracket();
+          });
+        }
       }
       function celebrateChampion(tourney) {
         var card = $('bracketChampion').querySelector('.champion-card');
@@ -13338,7 +13687,14 @@
         var champBox = $('bracketChampion');
         box.innerHTML = ''; champBox.innerHTML = '';
         if (!tourney) { $('bracketTitle').textContent = '—'; return; }
+        if (tourney.flash && !tourney.locked) { showFlash(); return; }
+        if (tourney.flash) resolveFlashAI(tourney);
         $('bracketTitle').textContent = tourney.name;
+        var bfInfo = $('bracketFlashInfo');
+        if (bfInfo) bfInfo.textContent = tourney.flash
+          ? t('flashBracketInfo').split('{time}').join(flashTimeLabel(tourney.editionHour))
+              .split('{n}').join((tourney.entrants || []).length)
+          : '';
         renderShareBox('tourney', tourney, 'bracketShareCode', 'bracketShareStatus');
         if (tourney.champion) {
           champBox.innerHTML = '<div class="champion-card">' +
@@ -13371,8 +13727,9 @@
               sc.textContent = m.score;
               card.appendChild(sc);
             }
-            if (!m.winner && m.a && m.b) {
-              var humanNick = (nickKey(m.a) === nickKey(myNick) || nickKey(m.b) === nickKey(myNick)) ? myNick : m.a;
+            var mineMatch = nickKey(m.a) === nickKey(myNick) || nickKey(m.b) === nickKey(myNick);
+            if (!m.winner && m.a && m.b && (!tourney.flash || mineMatch)) {
+              var humanNick = mineMatch ? myNick : m.a;
               var opponentNick = nickKey(humanNick) === nickKey(m.a) ? m.b : m.a;
               var acts = document.createElement('div');
               acts.className = 'acts';
@@ -13403,7 +13760,13 @@
         if (tourney.champion && !tourney.celebrated) celebrateChampion(tourney);
       }
       function launchTourneyMatch(tourney, r, i, humanNick, opponentNick, online) {
+        if (!online && typeof flashAiPairIdx === 'function') {
+          var aiIdx = flashAiPairIdx(opponentNick);
+          if (aiIdx >= 0) { setPairCategory('m'); rivalPairIdx = aiIdx; }
+        }
         activeTourneyMatch = { tid: tourney.id, round: r, index: i,
+          aiPairIdx: (!online && typeof flashAiPairIdx === 'function')
+            ? flashAiPairIdx(opponentNick) : -1,
           humanNick: humanNick, opponentNick: opponentNick, applied: false,
           winnerNick: null, isChampion: false };
         if (online) {
@@ -13428,6 +13791,493 @@
         renderPairCards();
       }
 
+      // ================= v6.0.0: daily lightning tournament =================
+      // Real hourly editions (08:00-23:00 Europe/Madrid). Registration
+      // for the live edition stays open until the next edition, so the
+      // tournament is playable the moment you enter; before 08:00 you
+      // register for the 08:00 edition and the countdown is real.
+      // Entrants are the real nicks stored in the shared bracket
+      // (padelds_brackets, deterministic code per edition); free slots
+      // are filled with real Premier Padel pairs controlled by the AI,
+      // so it is fully playable even as the only entrant. AI-vs-AI
+      // matches are resolved deterministically; matches involving a
+      // real entrant are only decided by playing them.
+      var flashCurrent = null;
+      var flashFetchFailed = false;
+      var flashLastFetch = 0;
+      function flashPad2(n) { return (n < 10 ? '0' : '') + n; }
+      function flashTimeLabel(h) { return flashPad2(h) + ':00'; }
+      function madridParts(date) {
+        try {
+          var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid',
+            year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit',
+            minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+          var o = {};
+          f.formatToParts(date).forEach(function (pt) { o[pt.type] = pt.value; });
+          return { y: +o.year, m: +o.month, d: +o.day, h: (+o.hour) % 24,
+            mi: +o.minute, se: +o.second };
+        } catch (e) {
+          return { y: date.getFullYear(), m: date.getMonth() + 1, d: date.getDate(),
+            h: date.getHours(), mi: date.getMinutes(), se: date.getSeconds() };
+        }
+      }
+      function madridInstant(y, m, d, h) {
+        var guess = Date.UTC(y, m - 1, d, h, 0, 0);
+        for (var i = 0; i < 2; i++) {
+          var p = madridParts(new Date(guess));
+          var asUtc = Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.se);
+          guess = Date.UTC(y, m - 1, d, h, 0, 0) - (asUtc - Math.floor(guess / 1000) * 1000);
+        }
+        return guess;
+      }
+      function flashEditionInfo(nowMs) {
+        var p = madridParts(new Date(nowMs));
+        var ymd = p.y + flashPad2(p.m) + flashPad2(p.d);
+        if (p.h >= 8) {
+          var start = madridInstant(p.y, p.m, p.d, p.h);
+          var closes = p.h >= 23
+            ? madridInstant(p.y, p.m, p.d + 1, 0)
+            : madridInstant(p.y, p.m, p.d, p.h + 1);
+          return { live: true, hour: p.h, start: start, target: closes,
+            id: 'flash-' + ymd + '-' + flashPad2(p.h),
+            code: 'PDS-' + Number(ymd + flashPad2(p.h)).toString(36).toUpperCase(),
+            name: '⚡ ' + flashPad2(p.d) + '/' + flashPad2(p.m) + ' · ' + flashTimeLabel(p.h) };
+        }
+        var start8 = madridInstant(p.y, p.m, p.d, 8);
+        return { live: false, hour: 8, start: start8, target: start8,
+          id: 'flash-' + ymd + '-08',
+          code: 'PDS-' + Number(ymd + '08').toString(36).toUpperCase(),
+          name: '⚡ ' + flashPad2(p.d) + '/' + flashPad2(p.m) + ' · 08:00' };
+      }
+      function flashSkeleton(ed) {
+        return { id: ed.id, flash: true, flashId: ed.id, name: ed.name, size: 8,
+          createdAt: Date.now(), editionHour: ed.hour, editionStart: ed.start,
+          entrants: [], participants: [],
+          rounds: buildRounds([null, null, null, null, null, null, null, null]),
+          champion: null, celebrated: false, locked: false, shareCode: ed.code };
+      }
+      function flashCurrentTourney() {
+        var ed = flashEditionInfo(Date.now());
+        if (flashCurrent && flashCurrent.id === ed.id) return { ed: ed, tn: flashCurrent };
+        flashCurrent = TourneyStore.byId(ed.id) || flashSkeleton(ed);
+        return { ed: ed, tn: flashCurrent };
+      }
+      function flashEnsureStored(tn) {
+        var list = TourneyStore.load().list;
+        for (var i = 0; i < list.length; i++) if (list[i].id === tn.id) { list[i] = tn; return; }
+        list.push(tn);
+      }
+      function flashIsStored(tn) {
+        return TourneyStore.load().list.some(function (x) { return x.id === tn.id; });
+      }
+      function flashIsAI(name) { return !!name && String(name).indexOf('IA · ') === 0; }
+      function flashAiLabel(idx) {
+        var pr = PAIRS_M[idx % PAIRS_M.length];
+        return 'IA · ' + PLAYERS[pr[0]].short + ' / ' + PLAYERS[pr[1]].short;
+      }
+      function flashAiPairIdx(name) {
+        for (var i = 0; i < PAIRS_M.length; i++) if (flashAiLabel(i) === name) return i;
+        return -1;
+      }
+      function flashSeedRand(seedStr) {
+        var h = 2166136261;
+        for (var i = 0; i < seedStr.length; i++) {
+          h ^= seedStr.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return function () {
+          h = Math.imul(h ^ (h >>> 15), 2246822519);
+          h = Math.imul(h ^ (h >>> 13), 3266489917);
+          return ((h ^= h >>> 16) >>> 0) / 4294967296;
+        };
+      }
+      function flashSimScore(rng, winnerIsA) {
+        var sets = [];
+        var loserSets = rng() < 0.42 ? 1 : 0;
+        var order = loserSets ? (rng() < 0.5 ? [0, 1, 0] : [1, 0, 0]) : [0, 0];
+        order.forEach(function (loserWon) {
+          var wg = 6, lg = 2 + Math.floor(rng() * 3); // 6-2 .. 6-4
+          if (rng() < 0.22) { wg = 7; lg = rng() < 0.5 ? 5 : 6; }
+          var a = loserWon ? lg : wg, b = loserWon ? wg : lg;
+          sets.push(winnerIsA ? a + '–' + b : b + '–' + a);
+        });
+        return sets.join(' · ');
+      }
+      function resolveFlashAI(tn) {
+        if (!tn || !tn.flash || !tn.locked || !tn.rounds) return false;
+        var changedAny = false, changed = true, guard = 0;
+        while (changed && guard++ < 8) {
+          changed = false;
+          tn.rounds.forEach(function (round, r) {
+            round.forEach(function (m, i) {
+              if (m.winner || !m.a || !m.b) return;
+              if (!flashIsAI(m.a) || !flashIsAI(m.b)) return; // real entrants play theirs
+              var rng = flashSeedRand(tn.id + '|' + r + '|' + i + '|' + m.a + '|' + m.b);
+              var idxA = flashAiPairIdx(m.a), idxB = flashAiPairIdx(m.b);
+              var rankA = idxA >= 0 ? PLAYERS[PAIRS_M[idxA][0]].rank : 8;
+              var rankB = idxB >= 0 ? PLAYERS[PAIRS_M[idxB][0]].rank : 8;
+              var pA = Math.max(0.25, Math.min(0.75, 0.5 + (rankB - rankA) * 0.03));
+              var aWins = rng() < pA;
+              m.winner = aWins ? m.a : m.b;
+              m.score = flashSimScore(rng, aWins);
+              m.mode = 'ai-sim'; m.at = Date.now();
+              if (r < tn.rounds.length - 1) {
+                var next = tn.rounds[r + 1][Math.floor(i / 2)];
+                if (i % 2 === 0) next.a = m.winner; else next.b = m.winner;
+              } else {
+                tn.champion = m.winner;
+              }
+              changed = true; changedAny = true;
+            });
+          });
+        }
+        var fin = tn.rounds[tn.rounds.length - 1][0];
+        tn.champion = fin && fin.winner ? fin.winner : null;
+        return changedAny;
+      }
+      function flashClearCascade(tn, r, i) {
+        var m = tn.rounds[r][i];
+        m.winner = null; m.score = null; m.mode = null; m.at = null;
+        if (r < tn.rounds.length - 1) {
+          var next = tn.rounds[r + 1][Math.floor(i / 2)];
+          if (i % 2 === 0) next.a = null; else next.b = null;
+          flashClearCascade(tn, r + 1, Math.floor(i / 2));
+        } else {
+          tn.champion = null;
+        }
+      }
+      function flashAddLateEntrant(tn, nick) {
+        if (tn.participants.some(function (n) { return nickKey(n) === nickKey(nick); })) return true;
+        var best = null;
+        tn.rounds[0].forEach(function (m, i) {
+          ['a', 'b'].forEach(function (side) {
+            if (!flashIsAI(m[side])) return;
+            var other = side === 'a' ? m.b : m.a;
+            if (!flashIsAI(other) && m.winner) return; // never erase a played human match
+            var sfM = tn.rounds[1] && tn.rounds[1][Math.floor(i / 2)];
+            var finM = tn.rounds[2] && tn.rounds[2][0];
+            if (sfM && sfM.winner && sfM.mode !== 'ai-sim') return;
+            if (finM && finM.winner && finM.mode !== 'ai-sim') return;
+            var score = flashIsAI(other) ? 2 : 1;
+            if (!best || score > best.score) best = { i: i, side: side, old: m[side], score: score };
+          });
+        });
+        if (!best) return false;
+        var pIdx = tn.participants.indexOf(best.old);
+        if (pIdx >= 0) tn.participants[pIdx] = nick;
+        tn.rounds[0][best.i][best.side] = nick;
+        flashClearCascade(tn, 0, best.i);
+        resolveFlashAI(tn);
+        return true;
+      }
+      function lockFlash(tn) {
+        if (tn.locked) return false;
+        var participants = (tn.entrants || []).slice(0, 8).map(function (e) { return e.nick; });
+        var rot = (tn.editionHour || 8) % PAIRS_M.length, k = 0;
+        while (participants.length < 8 && k < 16) {
+          var label = flashAiLabel(rot + k); k++;
+          if (participants.indexOf(label) < 0) participants.push(label);
+        }
+        tn.participants = participants;
+        tn.rounds = buildRounds(participants);
+        tn.locked = true;
+        resolveFlashAI(tn);
+        return true;
+      }
+      function mergeFlash(tn, remote) {
+        if (!remote || remote.flashId !== tn.flashId) return false;
+        var seen = {}, entrants = [];
+        (remote.entrants || []).concat(tn.entrants || []).forEach(function (e) {
+          if (!e || !e.nick || seen[nickKey(e.nick)]) return;
+          seen[nickKey(e.nick)] = true;
+          entrants.push({ nick: String(e.nick).slice(0, 18), at: e.at || 0 });
+        });
+        entrants.sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+        tn.entrants = entrants.slice(0, 8);
+        if (remote.locked && !tn.locked) {
+          tn.participants = (remote.participants || []).slice();
+          tn.rounds = JSON.parse(JSON.stringify(remote.rounds || tn.rounds));
+          tn.locked = true;
+        } else if (remote.locked && tn.locked) {
+          (remote.participants || []).forEach(function (n, idx) {
+            if (n && !flashIsAI(n) && flashIsAI(tn.participants[idx])) tn.participants[idx] = n;
+          });
+          (remote.rounds || []).forEach(function (round, r) {
+            round.forEach(function (rm, i) {
+              var m = tn.rounds[r] && tn.rounds[r][i];
+              if (!m) return;
+              ['a', 'b'].forEach(function (side) {
+                if (rm[side] && !flashIsAI(rm[side]) && flashIsAI(m[side])) m[side] = rm[side];
+                else if (rm[side] && !m[side]) m[side] = rm[side];
+              });
+              if (rm.winner && !m.winner) {
+                m.winner = rm.winner; m.score = rm.score; m.mode = rm.mode; m.at = rm.at;
+              } else if (rm.winner && m.winner && nickKey(rm.winner) !== nickKey(m.winner)) {
+                if ((rm.at || 0) < (m.at || 0)) {
+                  m.winner = rm.winner; m.score = rm.score; m.mode = rm.mode; m.at = rm.at;
+                }
+              }
+            });
+          });
+          // A winner decided against an AI slot that a late entrant has
+          // since taken is stale: that match must be played for real.
+          tn.rounds.forEach(function (round, r) {
+            round.forEach(function (m, i) {
+              if (!m.winner) return;
+              var inMatch = nickKey(m.winner) === nickKey(m.a) || nickKey(m.winner) === nickKey(m.b);
+              var staleAi = flashIsAI(m.winner) && (!flashIsAI(m.a) || !flashIsAI(m.b));
+              if (!inMatch || staleAi) flashClearCascade(tn, r, i);
+            });
+          });
+        }
+        if (tn.locked) {
+          tn.entrants.forEach(function (e) { flashAddLateEntrant(tn, e.nick); });
+          resolveFlashAI(tn);
+        } else {
+          tn.participants = tn.entrants.map(function (e) { return e.nick; });
+        }
+        var fin = tn.rounds && tn.rounds[tn.rounds.length - 1][0];
+        tn.champion = fin && fin.winner ? fin.winner : null;
+        return true;
+      }
+      function flashSnapshot(tn) {
+        return JSON.stringify({ e: tn.entrants, p: tn.participants,
+          r: tn.rounds, l: tn.locked, c: tn.champion });
+      }
+      // Fetch the shared bracket, merge (never overwrite other devices'
+      // entrants/results) and publish back only when something changed
+      // or the caller forces it. Resolves true when the server answered.
+      function syncFlash(tn, statusEl, force) {
+        if (!tn) return Promise.resolve(false);
+        if (tn._syncBusy) return tn._syncPromise;
+        tn._syncBusy = true;
+        flashLastFetch = Date.now();
+        var before = flashSnapshot(tn);
+        tn._syncPromise = supaFetch('/rest/v1/padelds_brackets?select=*&code=eq.' +
+            encodeURIComponent(tn.shareCode))
+          .then(function (rows) {
+            flashFetchFailed = false;
+            var row = rows && rows[0];
+            var remote = row && row.data;
+            var remoteSnap = remote ? flashSnapshot(remote) : null;
+            if (remote) mergeFlash(tn, remote);
+            if (flashIsStored(tn)) TourneyStore.save();
+            // Publish when the merged state differs from what the
+            // server has (local results ahead) or merging changed us.
+            var changed = flashSnapshot(tn) !== before ||
+              (remoteSnap !== null && flashSnapshot(tn) !== remoteSnap);
+            if (force || changed || !remote) {
+              if (!remote && !force && !(tn.entrants || []).length && !tn.locked) {
+                tn._sync = 'synced';
+                if (statusEl) statusEl.textContent = t('sharedSynced');
+                return true;
+              }
+              return publishShared('tourney', tn, statusEl).then(function () { return true; });
+            }
+            tn._sync = 'synced';
+            if (statusEl) statusEl.textContent = t('sharedSynced');
+            return true;
+          })
+          .catch(function () {
+            flashFetchFailed = true;
+            tn._sync = 'local';
+            if (statusEl) statusEl.textContent = t('sharedLocal');
+            return false;
+          })
+          .then(function (ok) { tn._syncBusy = false; return ok; });
+        return tn._syncPromise;
+      }
+      function flashRegistered(tn) {
+        return !!myNick && (tn.entrants || []).some(function (e) {
+          return nickKey(e.nick) === nickKey(myNick);
+        });
+      }
+      function flashMyContinue(currentId) {
+        var mine = TourneyStore.load().list.filter(function (tn) {
+          return tn.flash && tn.id !== currentId && !tn.champion && tn.locked &&
+            (tn.participants || []).some(function (n) { return nickKey(n) === nickKey(myNick); });
+        }).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+        return mine[0] || null;
+      }
+      function flashFmtCountdown(ms) {
+        var total = Math.max(0, Math.floor(ms / 1000));
+        var h = Math.floor(total / 3600), mi = Math.floor((total % 3600) / 60), se = total % 60;
+        return flashPad2(h) + ':' + flashPad2(mi) + ':' + flashPad2(se);
+      }
+      function flashFmtShort(ms) {
+        var total = Math.max(0, Math.round(ms / 1000));
+        var h = Math.floor(total / 3600), mi = Math.floor((total % 3600) / 60), se = total % 60;
+        return h > 0 ? h + ':' + flashPad2(mi) + ':' + flashPad2(se)
+          : mi + ':' + flashPad2(se);
+      }
+      function updateHomeFlashSub() {
+        var elSub = $('homeTourneySub');
+        if (!elSub) return;
+        var ed = flashEditionInfo(Date.now());
+        var txt = (ed.live ? t('flashHomeLive') : t('flashHomeNext'))
+          .split('{time}').join(flashTimeLabel(ed.hour))
+          .split('{count}').join(flashFmtShort(ed.target - Date.now()));
+        if (elSub.textContent !== txt) elSub.textContent = txt;
+      }
+      function renderFlash() {
+        if (!$('scrFlash')) return;
+        var cur = flashCurrentTourney(), ed = cur.ed, tn = cur.tn;
+        $('flashEditionTitle').textContent = (ed.live ? t('flashLive') : t('flashNext'))
+          .split('{time}').join(flashTimeLabel(ed.hour));
+        $('flashEditionMeta').textContent = tn.name + ' · ' + t('flashEntrants')
+          .split('{n}').join((tn.entrants || []).length);
+        $('flashCountdown').textContent = flashFmtCountdown(ed.target - Date.now());
+        $('flashCountdownLabel').textContent = ed.live ? t('flashClosesIn') : t('flashStartsIn');
+        $('flashEntrantsLabel').textContent = t('flashEntrants')
+          .split('{n}').join((tn.entrants || []).length);
+        var box = $('flashEntrants');
+        box.innerHTML = '';
+        if ((tn.entrants || []).length) {
+          tn.entrants.forEach(function (e) {
+            var chip = document.createElement('span');
+            chip.className = 'flash-chip' + (nickKey(e.nick) === nickKey(myNick) ? ' me' : '');
+            chip.textContent = e.nick;
+            box.appendChild(chip);
+          });
+        } else {
+          var empty = document.createElement('span');
+          empty.className = 'flash-chip empty';
+          empty.textContent = flashFetchFailed ? t('flashEntrantsUnknown') : t('flashNoEntrants');
+          box.appendChild(empty);
+        }
+        var input = $('flashNickInput');
+        if (document.activeElement !== input && myNick) input.value = myNick;
+        var reg = flashRegistered(tn);
+        var full = ((tn.entrants || []).length >= 8 || !!tn.champion) && !reg;
+        var btn = $('btnFlashRegister');
+        btn.disabled = reg || full;
+        btn.textContent = reg ? '✅ ' + myNick : t('flashRegister');
+        $('btnFlashPlay').hidden = !(reg && tn.locked);
+        var cont = flashMyContinue(tn.id);
+        var btnCont = $('btnFlashContinue');
+        btnCont.hidden = !cont;
+        if (cont) {
+          btnCont.textContent = t('flashContinue')
+            .split('{time}').join(flashTimeLabel(cont.editionHour));
+          btnCont.onclick = function () { ensureAudio(); showBracket(cont.id); };
+        }
+        $('flashCode').textContent = tn.shareCode;
+        if (full) {
+          $('flashStatus').textContent = t(tn.champion ? 'flashFinished' : 'flashFull')
+            .split('{time}').join(flashTimeLabel(ed.hour >= 23 ? 8 : ed.hour + 1));
+        } else if (reg && !tn.locked) {
+          $('flashStatus').textContent = t('flashWaiting')
+            .split('{time}').join(flashTimeLabel(ed.hour));
+        } else if (reg && tn.locked) {
+          $('flashStatus').textContent = t('flashRegistered').split('{nick}').join(myNick) +
+            (tn._sync === 'local' ? ' · ' + t('sharedLocal') : '');
+        }
+        updateHomeFlashSub();
+      }
+      function showFlash() {
+        hideAllScreens();
+        $('scrFlash').hidden = false;
+        document.querySelector('.scorebug').style.visibility = 'hidden';
+        state = 'flash';
+        renderFlash();
+        ensureLobbyConnection();
+        var tn = flashCurrentTourney().tn;
+        syncFlash(tn, null).then(function () {
+          if (!$('scrFlash').hidden) renderFlash();
+        });
+        window.scrollTo(0, 0);
+      }
+      function registerFlash() {
+        var input = $('flashNickInput');
+        var nick = (input.value || '').trim().slice(0, 18);
+        if (!nick) { $('flashStatus').textContent = t('flashNeedNick'); input.focus(); return; }
+        saveNick(nick);
+        var btn = $('btnFlashRegister');
+        btn.disabled = true;
+        var cur = flashCurrentTourney(), ed = cur.ed, tn = cur.tn;
+        // Merge the shared bracket first so registering never wipes
+        // entrants/results from other devices; offline it still works
+        // locally and syncs on the next successful contact.
+        syncFlash(tn, null).then(function () {
+          var already = (tn.entrants || []).some(function (e) {
+            return nickKey(e.nick) === nickKey(nick);
+          });
+          if (!already && ((tn.entrants || []).length >= 8 || tn.champion)) {
+            renderFlash();
+            return null;
+          }
+          if (!already) tn.entrants.push({ nick: nick, at: Date.now() });
+          if (Date.now() >= tn.editionStart) {
+            if (!tn.locked) lockFlash(tn);
+            else flashAddLateEntrant(tn, nick);
+          } else {
+            tn.participants = tn.entrants.map(function (e) { return e.nick; });
+          }
+          flashEnsureStored(tn);
+          TourneyStore.save();
+          return syncFlash(tn, null, true);
+        }).then(function () {
+          renderFlash();
+          if (flashRegistered(tn)) {
+            $('flashStatus').textContent = (tn.locked
+              ? t('flashRegistered').split('{nick}').join(nick)
+              : t('flashWaiting').split('{time}').join(flashTimeLabel(ed.hour))) +
+              (tn._sync === 'local' ? ' · ' + t('sharedLocal') : ' · ' + t('sharedSynced'));
+          }
+        }).catch(function () { renderFlash(); });
+      }
+      function tickFlash() {
+        updateHomeFlashSub();
+        if (!$('scrFlash') || $('scrFlash').hidden) return;
+        var ed = flashEditionInfo(Date.now());
+        if (!flashCurrent || flashCurrent.id !== ed.id) {
+          renderFlash();
+          var tnNew = flashCurrentTourney().tn;
+          syncFlash(tnNew, null).then(function () {
+            if (!$('scrFlash').hidden) renderFlash();
+          });
+          return;
+        }
+        var tn = flashCurrent;
+        if (!tn.locked && Date.now() >= tn.editionStart && flashRegistered(tn)) {
+          lockFlash(tn);
+          flashEnsureStored(tn);
+          TourneyStore.save();
+          syncFlash(tn, null, true).then(function () {
+            if (!$('scrFlash').hidden) renderFlash();
+          });
+          renderFlash();
+          return;
+        }
+        $('flashCountdown').textContent = flashFmtCountdown(ed.target - Date.now());
+        if (Date.now() - flashLastFetch > 20000) {
+          syncFlash(tn, null).then(function () {
+            if (!$('scrFlash').hidden) renderFlash();
+          });
+        }
+      }
+      $('btnFlashRegister').addEventListener('click', function () { ensureAudio(); registerFlash(); });
+      $('flashNickInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') registerFlash();
+      });
+      $('btnFlashPlay').addEventListener('click', function () {
+        ensureAudio();
+        var tn = flashCurrentTourney().tn;
+        flashEnsureStored(tn);
+        showBracket(tn.id);
+      });
+      $('btnFlashBack').addEventListener('click', function () { ensureAudio(); showMenu(); });
+      $('btnFlashTournaments').addEventListener('click', function () { ensureAudio(); showTournaments(); });
+      $('btnTournamentsFlash').addEventListener('click', function () { ensureAudio(); showFlash(); });
+      $('btnFlashCopy').addEventListener('click', function () {
+        ensureAudio();
+        copyShareCode(flashCurrentTourney().tn, 'flashStatus');
+      });
+      setInterval(tickFlash, 1000);
+      window.__padeldsFlash = { edition: flashEditionInfo,
+        current: function () { return flashCurrent; },
+        show: showFlash, register: registerFlash };
+
       $('btnModeRanking').addEventListener('click', function () { ensureAudio(); showRanking(); });
       $('btnModeShop').addEventListener('click', function () { ensureAudio(); showShop(); });
       $('btnShopBack').addEventListener('click', function () { showMenu(); });
@@ -13448,7 +14298,11 @@
       $('btnTourneyNew').addEventListener('click', function () { ensureAudio(); showTourneyNew(); });
       $('btnTourneyNewBack').addEventListener('click', function () { ensureAudio(); showTournaments(); });
       $('btnTourneyCreate').addEventListener('click', function () { ensureAudio(); createTournament(); });
-      $('btnBracketBack').addEventListener('click', function () { ensureAudio(); showTournaments(); });
+      $('btnBracketBack').addEventListener('click', function () {
+        ensureAudio();
+        var tnBk = TourneyStore.byId(currentBracketId);
+        if (tnBk && tnBk.flash) showFlash(); else showTournaments();
+      });
       $('btnSharedJoin').addEventListener('click', function () { ensureAudio(); joinSharedBracket(); });
       $('sharedJoinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') joinSharedBracket(); });
       $('btnBracketShareCopy').addEventListener('click', function () {
@@ -13505,6 +14359,9 @@
       function saveProfile() {
         var key = nickKey(myNick) || 'guest';
         storeSave('padelds-v2-' + key, profile());
+        // v6.0.0: achievements/career/daily/training changes upload
+        // (debounced, pull-merge-push) when there is an account.
+        if (typeof scheduleProgressSync === 'function') scheduleProgressSync();
       }
       function myRankingEntry() {
         var entries = rankingEntries();
@@ -13651,7 +14508,7 @@
         return info;
       }
 
-      // v5.8.2 home + reto del día (datos locales reales, por nick)
+      // v6.0.0 home + reto del día (datos locales reales, por nick)
       var DAILY_CHALLENGES = [
         { id: 'play1', goal: 1 }, { id: 'win1', goal: 1 },
         { id: 'sets2', goal: 2 }, { id: 'games10', goal: 10 },
@@ -13725,6 +14582,7 @@
             (d.streak ? ' · ' + t('homeStreak').split('{n}').join(d.streak) : '') +
             (d.medals ? ' · 🏅 ' + d.medals : '');
         $('homeChallengeFill').style.width = Math.min(100, Math.round(d.prog / goal * 100)) + '%';
+        if (typeof updateHomeFlashSub === 'function') updateHomeFlashSub();
       }
       var PASS_REWARDS = [
         { lvl: 1, ic: '👕' }, { lvl: 2, ic: '🧢' }, { lvl: 3, ic: '👟' },
@@ -13807,7 +14665,7 @@
         $('btnAccountBack').addEventListener('click', function () { showMenu(); });
         $('btnPassBack').addEventListener('click', function () { showMenu(); });
         $('btnPassShop').addEventListener('click', function () { $('btnModeShop').click(); });
-        $('btnHomeTourney').addEventListener('click', function () { $('btnModeTourney').click(); });
+        $('btnHomeTourney').addEventListener('click', function () { ensureAudio(); showFlash(); });
         $('btnHomeLeague').addEventListener('click', function () { $('btnModeLeague').click(); });
         $('btnHomeShop').addEventListener('click', function () { $('btnModeShop').click(); });
         $('btnHomeChallenge').addEventListener('click', function () {
@@ -13819,6 +14677,481 @@
         $('btnHomeNavTraining').addEventListener('click', function () { $('btnModeTraining').click(); });
         $('btnHomeNavMore').addEventListener('click', function () { $('homeMore').scrollIntoView({behavior:'smooth'}); });
       }
+
+      // ================= v6.0.0: progress sync between devices =================
+      // Account = nick + email (no password, as in v5.8.2). The remote
+      // row key is 'pds1_' + SHA-256(normalised nick + '\n' + email);
+      // the email itself is never uploaded with the progress. Access
+      // is only through the padelds_progress_get/put RPCs (the table
+      // has no anon policies, so rows cannot be listed or read without
+      // knowing the exact nick+email). SQL: padelds-sync-backend/
+      // 01_padelds_sync.sql — until it is run in the Supabase dashboard
+      // every call below fails silently and progress stays local,
+      // exactly as before, with no visible error.
+      // Merge rule: never lose progress. Points/matches/stats keep the
+      // larger value, achievements and career results are unioned,
+      // the daily challenge keeps the newer day (same day: larger
+      // progress, done if either device did it, medals/streak kept).
+      // Sync is pull -> merge -> push with optimistic concurrency, so
+      // a stale device can never overwrite a newer one's progress.
+      var progressSyncState = { busy: false, queued: false, promise: null,
+        lastAttempt: 0, lastOk: 0, missingUntil: 0, timer: null, applying: false };
+      function sha256Hex(str) {
+        // Synchronous SHA-256 (FIPS 180-4): crypto.subtle is async and
+        // unavailable outside secure contexts, and the account key must
+        // be identical on every device/context.
+        var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+        var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        var bytes = [];
+        var utf8 = unescape(encodeURIComponent(String(str)));
+        for (var i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i) & 0xff);
+        var bitLen = bytes.length * 8;
+        bytes.push(0x80);
+        while (bytes.length % 64 !== 56) bytes.push(0);
+        // 64-bit length; inputs here are tiny, high word is 0.
+        bytes.push(0, 0, 0, 0,
+          (bitLen >>> 24) & 0xff, (bitLen >>> 16) & 0xff,
+          (bitLen >>> 8) & 0xff, bitLen & 0xff);
+        function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+        var w = new Array(64);
+        for (var block = 0; block < bytes.length; block += 64) {
+          var t;
+          for (t = 0; t < 16; t++) {
+            var j = block + t * 4;
+            w[t] = (bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3];
+          }
+          for (t = 16; t < 64; t++) {
+            var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+            var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+            w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+          }
+          var a = H[0], b = H[1], c = H[2], d = H[3],
+              e = H[4], f = H[5], g = H[6], h = H[7];
+          for (t = 0; t < 64; t++) {
+            var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            var ch = (e & f) ^ (~e & g);
+            var temp1 = (h + S1 + ch + K[t] + w[t]) | 0;
+            var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            var maj = (a & b) ^ (a & c) ^ (b & c);
+            var temp2 = (S0 + maj) | 0;
+            h = g; g = f; f = e; e = (d + temp1) | 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+          }
+          H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0;
+          H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+          H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0;
+          H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+        }
+        return H.map(function (x) {
+          return ('0000000' + (x >>> 0).toString(16)).slice(-8);
+        }).join('');
+      }
+      function progressAccountKey() {
+        if (!hasAccount()) return null;
+        return 'pds1_' + sha256Hex(nickKey(myNick) + '\n' +
+          String(contactRec.email || '').trim().toLowerCase());
+      }
+      function syncNum(v, cap) {
+        v = Number(v);
+        if (!isFinite(v) || v <= 0) return 0;
+        return Math.min(Math.floor(v), cap || 100000000);
+      }
+      function syncClone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+      function syncStable(o) {
+        if (o == null || typeof o !== 'object') return JSON.stringify(o);
+        if (Array.isArray(o)) return '[' + o.map(syncStable).join(',') + ']';
+        return '{' + Object.keys(o).sort().map(function (k) {
+          return JSON.stringify(k) + ':' + syncStable(o[k]);
+        }).join(',') + '}';
+      }
+      var SYNC_STAT_KEYS = ['smashWinners', 'onlineWins', 'leagueChamp',
+        'comebacks', 'bagels', 'bestRally'];
+      var SYNC_RANK_KEYS = ['matches', 'wins', 'losses', 'setsFor', 'setsAgainst',
+        'gamesFor', 'gamesAgainst', 'points', 'aiMatches', 'onlineMatches'];
+      // Remote data is untrusted input (anyone who knows nick+email can
+      // write it): keep only known fields, clamp every number.
+      function sanitizeProgressData(d) {
+        if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
+        var out = { v: 1, nick: String(d.nick || '').trim().slice(0, 18),
+          updatedAt: syncNum(d.updatedAt, 9007199254740991),
+          ranking: { nick: '' }, recordedIds: [], pending: [],
+          ach: {}, seenV2: !!d.seenV2, stats: {}, daily: null,
+          career: { season: 1, cat: 5, points: 0, results: {}, titles: [] },
+          trainingBest: {}, court: 'barcelona' };
+        var r = (d.ranking && typeof d.ranking === 'object') ? d.ranking : {};
+        out.ranking.nick = String(r.nick || out.nick).trim().slice(0, 18);
+        SYNC_RANK_KEYS.forEach(function (k) { out.ranking[k] = syncNum(r[k], 10000000); });
+        out.ranking.lastPlayed = syncNum(r.lastPlayed, 9007199254740991);
+        if (Array.isArray(d.recordedIds)) {
+          out.recordedIds = d.recordedIds.slice(-200).map(function (id) {
+            return String(id).slice(0, 80);
+          }).filter(Boolean);
+        }
+        if (Array.isArray(d.pending)) {
+          out.pending = d.pending.slice(-100).map(function (p) {
+            if (!p || typeof p !== 'object') return null;
+            return { id: String(p.id || '').slice(0, 80),
+              win: p.win ? 1 : 0, points: syncNum(p.points, 1000) };
+          }).filter(function (p) { return p && p.id; });
+        }
+        var ach = (d.ach && typeof d.ach === 'object') ? d.ach : {};
+        ACHIEVEMENTS.forEach(function (a) {
+          if (ach[a.id]) out.ach[a.id] = syncNum(ach[a.id], 9007199254740991) || 1;
+        });
+        var stats = (d.stats && typeof d.stats === 'object') ? d.stats : {};
+        SYNC_STAT_KEYS.forEach(function (k) { out.stats[k] = syncNum(stats[k], 1000000); });
+        if (d.daily && typeof d.daily === 'object') {
+          out.daily = { date: String(d.daily.date || '').slice(0, 12),
+            id: String(d.daily.id || '').slice(0, 24),
+            prog: syncNum(d.daily.prog, 100000), done: !!d.daily.done,
+            streak: syncNum(d.daily.streak, 100000),
+            lastDone: String(d.daily.lastDone || '').slice(0, 12),
+            medals: syncNum(d.daily.medals, 100000) };
+        }
+        var car = (d.career && typeof d.career === 'object') ? d.career : {};
+        out.career.season = Math.max(1, syncNum(car.season, 10000));
+        out.career.cat = Math.min(5, Math.max(1, syncNum(car.cat, 5) || 5));
+        out.career.points = syncNum(car.points, 10000000);
+        var results = (car.results && typeof car.results === 'object') ? car.results : {};
+        Object.keys(results).forEach(function (k) {
+          var idx = Number(k), res = results[k];
+          if (!isFinite(idx) || idx < 0 || idx >= CAREER_EVENTS ||
+              !res || typeof res !== 'object') return;
+          out.career.results[idx] = { win: !!res.win,
+            pts: syncNum(res.pts, 10000),
+            at: syncNum(res.at, 9007199254740991),
+            score: String(res.score || '').slice(0, 40) };
+        });
+        if (Array.isArray(car.titles)) {
+          out.career.titles = car.titles.slice(-100).map(function (title) {
+            if (!title || typeof title !== 'object') return null;
+            return { event: syncNum(title.event, 1000),
+              season: Math.max(1, syncNum(title.season, 10000)),
+              cat: Math.min(5, Math.max(1, syncNum(title.cat, 5) || 5)),
+              at: syncNum(title.at, 9007199254740991) };
+          }).filter(Boolean);
+        }
+        var tb = (d.trainingBest && typeof d.trainingBest === 'object') ? d.trainingBest : {};
+        DRILLS.forEach(function (id) { out.trainingBest[id] = syncNum(tb[id], 1000000); });
+        var court = String(d.court || '');
+        if (VENUES.some(function (v) { return v.id === court; })) out.court = court;
+        return out;
+      }
+      function progressSnapshot() {
+        var prof = profile();
+        var local = RankingStore.load().players[nickKey(myNick)] || {};
+        var ranking = { nick: myNick, lastPlayed: syncNum(local.lastPlayed, 9007199254740991) };
+        SYNC_RANK_KEYS.forEach(function (k) { ranking[k] = syncNum(local[k], 10000000); });
+        var pending = RankingStore.load().outbox.filter(function (o) {
+          return nickKey(o.me) === nickKey(myNick);
+        }).map(function (o) {
+          return { id: String(o.id || ''), win: (o.sets && o.sets[0] > o.sets[1]) ? 1 : 0,
+            points: syncNum(o.points, 1000) };
+        }).filter(function (p) { return p.id; });
+        return sanitizeProgressData({ v: 1, nick: myNick, updatedAt: Date.now(),
+          ranking: ranking,
+          recordedIds: RankingStore.load().recordedIds.slice(-200),
+          pending: pending, ach: syncClone(prof.ach || {}),
+          seenV2: !!prof.seenV2, stats: syncClone(prof.stats || {}),
+          daily: syncClone(prof.daily || null),
+          career: syncClone(prof.career || null),
+          trainingBest: syncClone(prof.trainingBest || {}),
+          court: prof.court || 'barcelona' });
+      }
+      function syncParseDay(s) {
+        var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || ''));
+        if (!m) return null;
+        return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
+      }
+      function mergeDaily(a, b) {
+        if (!a) return b || null;
+        if (!b) return a;
+        var da = syncParseDay(a.date), db = syncParseDay(b.date);
+        var newer = (db != null && (da == null || db > da)) ? b : a;
+        var older = newer === a ? b : a;
+        var out = syncClone(newer);
+        out.medals = Math.max(a.medals, b.medals);
+        if (a.date && a.date === b.date) {
+          out.prog = Math.max(a.prog, b.prog);
+          out.done = !!(a.done || b.done);
+        }
+        // Streak: keep the one belonging to the latest completed day;
+        // if today was completed on a device that did not know about
+        // yesterday's streak from the other device, rebuild it.
+        var la = syncParseDay(a.lastDone), lb = syncParseDay(b.lastDone);
+        var lastSide = (lb != null && (la == null || lb > la)) ? b : a;
+        var otherSide = lastSide === a ? b : a;
+        out.lastDone = lastSide.lastDone || otherSide.lastDone || '';
+        out.streak = lastSide.streak || 0;
+        var lastDay = syncParseDay(out.lastDone);
+        var otherDay = syncParseDay(otherSide.lastDone);
+        if (lastDay != null && otherDay === lastDay - 1 &&
+            (otherSide.streak || 0) + 1 > out.streak) {
+          out.streak = (otherSide.streak || 0) + 1;
+        }
+        if (out.done && out.date && syncParseDay(out.date) === lastDay) {
+          out.streak = Math.max(out.streak, 1);
+        }
+        return out;
+      }
+      function mergeCareer(a, b) {
+        // Higher season is more advanced; within a season union the
+        // results (a win beats a loss for the same event). Titles are
+        // unioned across seasons so a promotion never erases them.
+        var base = (b.season > a.season) ? b : a;
+        var other = base === a ? b : a;
+        var out = { season: base.season,
+          cat: base.season === other.season ? Math.min(a.cat, b.cat) : base.cat,
+          points: base.points, results: {}, titles: [] };
+        if (base.season === other.season) {
+          [a, b].forEach(function (side) {
+            Object.keys(side.results).forEach(function (k) {
+              var cur = out.results[k], res = side.results[k];
+              if (!cur || (res.win && !cur.win) ||
+                  (res.win === cur.win && res.pts > cur.pts) ||
+                  (res.win === cur.win && res.pts === cur.pts && res.at > cur.at)) {
+                out.results[k] = syncClone(res);
+              }
+            });
+          });
+          var sum = 0;
+          Object.keys(out.results).forEach(function (k) { sum += out.results[k].pts; });
+          out.points = Math.max(a.points, b.points, sum);
+        } else {
+          out.results = syncClone(base.results);
+        }
+        var seen = {};
+        [a, b].forEach(function (side) {
+          side.titles.forEach(function (title) {
+            var key = title.season + ':' + title.event + ':' + title.cat;
+            if (!seen[key] || title.at < seen[key].at) seen[key] = syncClone(title);
+          });
+        });
+        out.titles = Object.keys(seen).map(function (k) { return seen[k]; })
+          .sort(function (x, y) { return x.at - y.at; }).slice(-100);
+        return out;
+      }
+      function mergeProgressData(localRaw, remoteRaw) {
+        var local = sanitizeProgressData(localRaw);
+        var remote = sanitizeProgressData(remoteRaw);
+        if (!local) return remote;
+        if (!remote) return local;
+        var out = syncClone(local);
+        out.nick = local.nick || remote.nick;
+        out.updatedAt = Math.max(local.updatedAt, remote.updatedAt);
+        out.ranking.nick = local.ranking.nick || remote.ranking.nick;
+        SYNC_RANK_KEYS.forEach(function (k) {
+          out.ranking[k] = Math.max(local.ranking[k], remote.ranking[k]);
+        });
+        out.ranking.lastPlayed = Math.max(local.ranking.lastPlayed, remote.ranking.lastPlayed);
+        var ids = {};
+        out.recordedIds = [];
+        local.recordedIds.concat(remote.recordedIds).forEach(function (id) {
+          if (!ids[id]) { ids[id] = true; out.recordedIds.push(id); }
+        });
+        out.recordedIds = out.recordedIds.slice(-200);
+        var pend = {};
+        out.pending = [];
+        local.pending.concat(remote.pending).forEach(function (p) {
+          if (!pend[p.id]) { pend[p.id] = true; out.pending.push(syncClone(p)); }
+        });
+        out.pending = out.pending.slice(-100);
+        out.ach = {};
+        ACHIEVEMENTS.forEach(function (ach) {
+          var x = local.ach[ach.id], y = remote.ach[ach.id];
+          if (x && y) out.ach[ach.id] = Math.min(x, y);
+          else if (x || y) out.ach[ach.id] = x || y;
+        });
+        out.seenV2 = !!(local.seenV2 || remote.seenV2);
+        SYNC_STAT_KEYS.forEach(function (k) {
+          out.stats[k] = Math.max(local.stats[k] || 0, remote.stats[k] || 0);
+        });
+        out.daily = mergeDaily(local.daily, remote.daily);
+        out.career = mergeCareer(local.career, remote.career);
+        DRILLS.forEach(function (id) {
+          out.trainingBest[id] = Math.max(local.trainingBest[id] || 0,
+            remote.trainingBest[id] || 0);
+        });
+        out.court = (remote.updatedAt > local.updatedAt && remote.court) ?
+          remote.court : (local.court || remote.court);
+        return sanitizeProgressData(out);
+      }
+      function refreshProgressUI() {
+        try { if (typeof renderHome === 'function') renderHome(); } catch (e) { /* UI only */ }
+        try { if (typeof renderLevelLine === 'function') renderLevelLine(); } catch (e) { /* UI only */ }
+        try { if (typeof renderRankSummary === 'function') renderRankSummary(); } catch (e) { /* UI only */ }
+        try {
+          if (!$('scrPass').hidden) renderPass();
+          if (!$('scrAchievements').hidden) renderAchievements();
+          if (!$('scrCareer').hidden) renderCareer();
+          if (!$('scrRanking').hidden) renderRanking();
+        } catch (e) { /* UI only */ }
+      }
+      function applyMergedProgress(merged) {
+        if (!merged) return;
+        progressSyncState.applying = true;
+        try {
+          var prof = profile();
+          prof.ach = syncClone(merged.ach);
+          prof.seenV2 = !!merged.seenV2;
+          prof.stats = syncClone(merged.stats);
+          if (merged.daily) prof.daily = syncClone(merged.daily);
+          prof.career = syncClone(merged.career);
+          prof.trainingBest = syncClone(merged.trainingBest);
+          if (merged.court) prof.court = merged.court;
+          // Leagues and any other local-only fields are preserved.
+          storeSave('padelds-v2-' + (nickKey(myNick) || 'guest'), prof);
+          var data = RankingStore.load();
+          var entry = RankingStore.entry(myNick);
+          SYNC_RANK_KEYS.forEach(function (k) { entry[k] = merged.ranking[k]; });
+          entry.lastPlayed = merged.ranking.lastPlayed;
+          // merged.recordedIds is already the union of this device's
+          // and the remote snapshot's ids (see mergeProgressData).
+          data.recordedIds = merged.recordedIds.slice(-200);
+          var outboxIds = {};
+          data.outbox.forEach(function (o) { outboxIds[o.id] = true; });
+          data.pendingRemote = merged.pending.filter(function (p) {
+            return !outboxIds[p.id];
+          });
+          data.progressUpdatedAt = merged.updatedAt;
+          data.syncAccountKey = progressAccountKey();
+          RankingStore.save();
+        } finally {
+          progressSyncState.applying = false;
+        }
+        refreshProgressUI();
+      }
+      function scheduleProgressSync(delay) {
+        if (typeof progressSyncState === 'undefined' || !progressSyncState) return;
+        if (progressSyncState.applying) return;
+        if (!hasAccount()) return;
+        if (progressSyncState.timer) clearTimeout(progressSyncState.timer);
+        progressSyncState.timer = setTimeout(function () {
+          progressSyncState.timer = null;
+          syncProgress(true);
+        }, delay == null ? 1500 : delay);
+      }
+      function syncProgress(force) {
+        // force: true = bypass the 30s throttle; 'now' also bypasses
+        // the "table not created yet" backoff (load / account / online).
+        if (typeof progressSyncState === 'undefined' || !progressSyncState) {
+          return Promise.resolve(false);
+        }
+        if (!window.fetch || !window.Promise || !hasAccount()) {
+          return Promise.resolve(false);
+        }
+        var now = Date.now();
+        if (force !== 'now' && now < progressSyncState.missingUntil) {
+          return Promise.resolve(false);
+        }
+        if (!force && now - progressSyncState.lastAttempt < 30000) {
+          return Promise.resolve(false);
+        }
+        if (progressSyncState.busy) {
+          progressSyncState.queued = true;
+          return progressSyncState.promise || Promise.resolve(false);
+        }
+        progressSyncState.busy = true;
+        progressSyncState.lastAttempt = now;
+        var key = progressAccountKey();
+        var attempt = function (triesLeft) {
+          return supaFetch('/rest/v1/rpc/padelds_progress_get', {
+            method: 'POST', body: JSON.stringify({ p_key: key })
+          }).then(function (rows) {
+            var row = (rows && rows[0]) || null;
+            var remote = row ? sanitizeProgressData(row.data) : null;
+            var local = progressSnapshot();
+            var merged = mergeProgressData(local, remote);
+            if (remote) {
+              // Pending-ranking info comes from the newer snapshot,
+              // plus always this device's own outbox: once the other
+              // device has pushed its queue and re-uploaded with an
+              // empty pending list, stale pending entries disappear
+              // instead of resurrecting on every merge.
+              var storeData = RankingStore.load();
+              var knownUpdated = storeData.syncAccountKey === key ?
+                (storeData.progressUpdatedAt || 0) : 0;
+              var basePending = remote.updatedAt > knownUpdated ?
+                remote.pending : local.pending;
+              var pend = {}, pending = [];
+              basePending.concat(local.pending).forEach(function (p) {
+                if (!pend[p.id]) { pend[p.id] = true; pending.push(syncClone(p)); }
+              });
+              merged.pending = pending.slice(-100);
+            }
+            merged.nick = myNick;
+            merged.ranking.nick = myNick;
+            applyMergedProgress(merged);
+            var strip = function (d) {
+              var c = syncClone(d); delete c.updatedAt; return c;
+            };
+            if (remote && syncStable(strip(merged)) === syncStable(strip(remote))) {
+              progressSyncState.lastOk = Date.now();
+              return true; // already in sync: no write needed
+            }
+            merged.updatedAt = Date.now();
+            RankingStore.load().progressUpdatedAt = merged.updatedAt;
+            RankingStore.save();
+            return supaFetch('/rest/v1/rpc/padelds_progress_put', {
+              method: 'POST',
+              body: JSON.stringify({ p_key: key, p_data: merged,
+                p_expected: row ? row.updated_at : null })
+            }).then(function (res) {
+              if (res) { progressSyncState.lastOk = Date.now(); return true; }
+              // Version conflict: another device wrote first.
+              if (triesLeft > 0) return attempt(triesLeft - 1);
+              return false;
+            });
+          });
+        };
+        progressSyncState.promise = attempt(3).then(function (ok) {
+          // If merged totals are ahead of the global ranking table
+          // (e.g. this is the second device), let the ranking sync
+          // backfill/push so the public table catches up too.
+          try {
+            var mine = RankingStore.load().players[nickKey(myNick)];
+            if (ok && mine && mine.matches > 0 &&
+                typeof syncRanking === 'function') {
+              var grow = null;
+              (globalRanking || []).forEach(function (e) {
+                if (nickKey(e.nick) === nickKey(myNick)) grow = e;
+              });
+              if (!globalRanking || !grow || grow.points < mine.points) syncRanking();
+            }
+          } catch (e) { /* ranking sync is best-effort here */ }
+          return ok;
+        }).catch(function (err) {
+          // Table/RPC not created yet (404) or offline: progress stays
+          // local, no visible error, retry later. Never block play.
+          if (err && err.status === 404) {
+            progressSyncState.missingUntil = Date.now() + 5 * 60 * 1000;
+          }
+          return false;
+        }).then(function (ok) {
+          progressSyncState.busy = false;
+          progressSyncState.promise = null;
+          if (progressSyncState.queued) {
+            progressSyncState.queued = false;
+            scheduleProgressSync(400);
+          }
+          return ok;
+        });
+        return progressSyncState.promise;
+      }
+      window.__padeldsSync = { syncProgress: syncProgress,
+        syncRanking: function () { return syncRanking(); },
+        mergeProgressData: mergeProgressData,
+        progressSnapshot: progressSnapshot,
+        sanitizeProgressData: sanitizeProgressData,
+        sha256Hex: sha256Hex, accountKey: progressAccountKey };
+
       function showV2Screen(id, stateName) {
         hideAllScreens();
         $(id).hidden = false;
@@ -14527,7 +15860,16 @@
       }
 
       // ---- Training drills ----
-      var DRILLS = ['bandeja', 'vibora', 'pared'];
+      var DRILLS = ['bandeja', 'vibora', 'pared', 'saque', 'globo', 'volea', 'x3'];
+      var DRILL_KEYS = {
+        bandeja: ['drillBandeja', 'drillBandejaD'],
+        vibora: ['drillVibora', 'drillViboraD'],
+        pared: ['drillPared', 'drillParedD'],
+        saque: ['drillSaque', 'drillSaqueD'],
+        globo: ['drillGlobo', 'drillGloboD'],
+        volea: ['drillVolea', 'drillVoleaD'],
+        x3: ['drillX3', 'drillX3D']
+      };
       var TR = null;
       var targetRing = null, targetDisc = null;
       (function buildTarget() {
@@ -14549,7 +15891,10 @@
         scene.add(targetDisc);
       })();
       function drillLabel(id) {
-        return t(id === 'bandeja' ? 'drillBandeja' : id === 'vibora' ? 'drillVibora' : 'drillPared');
+        return t((DRILL_KEYS[id] || DRILL_KEYS.bandeja)[0]);
+      }
+      function drillDesc(id) {
+        return t((DRILL_KEYS[id] || DRILL_KEYS.bandeja)[1]);
       }
       function renderTrainingMenu() {
         var box = $('trainingList');
@@ -14560,8 +15905,7 @@
           card.type = 'button'; card.className = 'v2-card';
           card.innerHTML = '<span class="who"></span><span class="st next"></span>';
           card.querySelector('.who').innerHTML = escapeHtml(drillLabel(id)) +
-            '<small>' + escapeHtml(t(id === 'bandeja' ? 'drillBandejaD'
-              : id === 'vibora' ? 'drillViboraD' : 'drillParedD')) + '</small>';
+            '<small>' + escapeHtml(drillDesc(id)) + '</small>';
           card.querySelector('.st').textContent = best
             ? t('trainingBest').split('{n}').join(best) : t('trainingNoBest');
           card.addEventListener('click', function () { ensureAudio(); startTraining(id); });
@@ -14591,14 +15935,20 @@
           target: { x: 0, z: -8 }, wallDone: false, bounces: 0, hitDone: false, feedSide: 1 };
         state = 'training';
         paused = false;
-        you.x = you.tx = 0; you.z = you.tz = drill === 'vibora' ? 3.4 : 7.2;
+        you.x = you.tx = drill === 'saque' ? 1.6 : 0;
+        you.z = you.tz = drill === 'vibora' ? 3.4
+          : drill === 'volea' ? 2.0
+          : drill === 'x3' ? 3.6
+          : drill === 'globo' ? 8.2
+          : drill === 'saque' ? 7.6 : 7.2;
         you.face = you.faceT = Math.PI;
-        rival.x = rival.tx = 0; rival.z = rival.tz = -3.6;
+        rival.x = rival.tx = drill === 'saque' ? -2.2 : 0;
+        rival.z = rival.tz = drill === 'saque' ? -7.8 : -3.6;
+        targetRing.visible = false; targetDisc.visible = false;
         rival.face = rival.faceT = 0;
         resetPlayerMotion(you); resetPlayerMotion(rival);
         $('trainingHud').hidden = false;
-        updateTrainingHud(t(drill === 'bandeja' ? 'drillBandejaD'
-          : drill === 'vibora' ? 'drillViboraD' : 'drillParedD'));
+        updateTrainingHud(drillDesc(drill));
         updatePointButtons();
       }
       function trainingFeed() {
@@ -14620,10 +15970,55 @@
           tx = TR.feedSide * (2.4 + Math.random() * 1.2); tz = 2.2 + Math.random() * 1.4;
           sx = -TR.feedSide * 1.0; sy = 1.9; sz = -3.8; T = 1.25;
           TR.target = { x: TR.feedSide * 4.15, z: Math.random() < 0.5 ? -4.6 : -6.0 };
-        } else {
+        } else if (TR.drill === 'pared') {
           tx = (Math.random() * 2 - 1) * 3.2; tz = 8.7;
           sx = 0; sy = 2.4; sz = -4.0; T = 1.5;
           TR.target = { x: (tx >= 0 ? -1 : 1) * 3.2, z: -7.8 };
+        } else if (TR.drill === 'saque') {
+          // Cross-court serve: sides alternate every ball, the toss
+          // drifts sideways so you have to move to meet it, and the
+          // target sits in the diagonal service box.
+          TR.feedSide = TR.ballNo % 2 === 1 ? 1 : -1;
+          var serveTargets = [[-3.6, -5.6], [-0.7, -5.9], [-2.2, -4.6]];
+          var spick = serveTargets[Math.floor(Math.random() * serveTargets.length)];
+          TR.target = { x: TR.feedSide * spick[0], z: spick[1] };
+          sx = 0; sy = 1.05; sz = 7.15; tx = 0; tz = 7.15; T = 1;
+        } else if (TR.drill === 'globo') {
+          // Low, fast and deep to a corner: lift a high lob back to
+          // the deep target at the other end.
+          TR.feedSide = Math.random() < 0.5 ? -1 : 1;
+          tx = TR.feedSide * (2.2 + Math.random() * 1.6); tz = 7.8 + Math.random() * 0.8;
+          sx = TR.feedSide * 0.8; sy = 1.0; sz = -2.8; T = 1.15;
+          var lobTargets = [[-TR.feedSide * 3.3, -8.7], [TR.feedSide * 3.3, -8.7], [0, -9.0]];
+          var lpick = lobTargets[Math.floor(Math.random() * lobTargets.length)];
+          TR.target = { x: lpick[0], z: lpick[1] };
+        } else if (TR.drill === 'volea') {
+          // Fast flat ball at the net: it must be volleyed before
+          // the bounce (see the feed bounce rule in trainingUpdate).
+          TR.feedSide = Math.random() < 0.5 ? -1 : 1;
+          tx = TR.feedSide * (1.8 + Math.random() * 1.7); tz = 1.7 + Math.random() * 0.9;
+          sx = -TR.feedSide * 1.2; sy = 1.35; sz = -3.4; T = 0.92;
+          var volTargets = [[TR.feedSide * 4.1, -3.9], [-TR.feedSide * 4.1, -4.6], [0, -4.4]];
+          var vpick = volTargets[Math.floor(Math.random() * volTargets.length)];
+          TR.target = { x: vpick[0], z: vpick[1] };
+        } else { // x3: short, high lob to smash toward the side fence
+          TR.feedSide = Math.random() < 0.5 ? -1 : 1;
+          tx = TR.feedSide * (1.6 + Math.random() * 1.2); tz = 3.0 + Math.random() * 1.1;
+          sx = tx * 0.3; sy = 2.0; sz = -3.6; T = 1.4;
+          TR.target = { x: TR.feedSide * 4.25, z: Math.random() < 0.5 ? -6.2 : -7.3 };
+        }
+        if (TR.drill === 'saque') {
+          you.x = you.tx = TR.feedSide * 1.6; you.z = you.tz = 7.6;
+          rival.x = rival.tx = -TR.feedSide * 2.2; rival.z = rival.tz = -7.8;
+          rival.swing = 0; rival.swingKind = 'volley'; rival.swingSoundDone = false;
+          ball.x = you.x + 0.3; ball.y = 1.05; ball.z = you.z - 0.45;
+          ball.vx = (Math.random() * 2 - 1) * 2.0; ball.vy = 4.9; ball.vz = -0.55;
+          ball.live = true; ball.dead = false; ball.shotBy = 'you';
+          targetRing.position.x = TR.target.x; targetRing.position.z = TR.target.z;
+          targetDisc.position.x = TR.target.x; targetDisc.position.z = TR.target.z;
+          targetRing.visible = true; targetDisc.visible = true;
+          updateTrainingHud('');
+          return;
         }
         rival.x = rival.tx = sx; rival.z = rival.tz = sz;
         rival.swing = 0; rival.swingKind = 'volley'; rival.swingSoundDone = false;
@@ -14658,10 +16053,22 @@
         TR.bounces = 0;
         var lowBandeja = TR.drill === 'bandeja' && ball.y < 1.35;
         var err = 0.22 + contactDist * 0.5 + (lowBandeja ? 0.85 : 0);
+        // Serve: contact height matters (ideal toss contact ~1.65 m).
+        if (TR.drill === 'saque') err += 0.28 + Math.abs(ball.y - 1.65) * 1.1;
+        // x3: the higher the smash contact, the cleaner it flies.
+        if (TR.drill === 'x3') err += 0.62 + Math.max(0, 2.3 - ball.y) * 0.9;
+        // Globo: it is a defensive lift, taken low; a high contact
+        // is harder to float deep without sailing long.
+        if (TR.drill === 'globo') err += Math.max(0, ball.y - 1.5) * 0.5;
         var ang = Math.random() * Math.PI * 2;
         var tx = clamp(TR.target.x + Math.cos(ang) * err * Math.random(), -4.9, 4.9);
         var tz = clamp(TR.target.z + Math.sin(ang) * err * Math.random(), -9.9, -0.8);
-        var T = TR.drill === 'vibora' ? 0.72 : TR.drill === 'bandeja' ? 1.05 : 0.95;
+        var T = TR.drill === 'vibora' ? 0.72
+          : TR.drill === 'bandeja' ? 1.05
+          : TR.drill === 'saque' ? 0.85
+          : TR.drill === 'globo' ? 1.65
+          : TR.drill === 'volea' ? 0.62
+          : TR.drill === 'x3' ? 0.58 : 0.95;
         var v = ballistic(ball.x, ball.y, ball.z, tx, tz, T);
         ball.vx = v.vx; ball.vy = v.vy; ball.vz = v.vz;
         ball.shotBy = 'you';
@@ -14715,7 +16122,8 @@
         targetRing.scale.set(pulse, pulse, 1);
         TR.timer -= dt;
         if (TR.phase === 'wait') {
-          ballMesh.position.set(rival.x, 1.1, rival.z + 0.4);
+          if (TR.drill === 'saque') ballMesh.position.set(you.x + 0.3, 1.05, you.z - 0.45);
+          else ballMesh.position.set(rival.x, 1.1, rival.z + 0.4);
           if (TR.timer <= 0) trainingFeed();
         } else if (TR.phase === 'pause') {
           ball.vy -= GRAV * dt;
@@ -14754,10 +16162,17 @@
                 Math.pow(ball.z - TR.target.z, 2));
               if (ball.z >= 0 || Math.abs(ball.x) > HX + 0.05 || ball.z < -HZ - 0.05) {
                 trainingEndBall(0, t('fbMiss'));
-              } else if (dTarget <= 0.78) trainingEndBall(100, t('fbPerfect'));
+              } else if (dTarget <= 0.78) trainingEndBall(100,
+                t(TR.drill === 'x3' ? 'fbX3' : TR.drill === 'saque' ? 'fbServeAce' : 'fbPerfect'));
               else if (dTarget <= 1.4) trainingEndBall(60, t('fbGood'));
               else if (dTarget <= 2.15) trainingEndBall(30, t('fbOk'));
               else trainingEndBall(0, t('fbMiss'));
+            } else if (TR.phase === 'feed' && TR.drill === 'volea') {
+              trainingEndBall(0, t('fbVolleyBounce'));
+            } else if (TR.phase === 'feed' && TR.drill === 'saque') {
+              trainingEndBall(0, t('fbServeDrop'));
+            } else if (TR.phase === 'feed' && TR.drill === 'x3') {
+              trainingEndBall(0, t('fbTooLow'));
             } else if (TR.bounces >= 2 && TR.drill !== 'pared') {
               trainingEndBall(0, t('fbMiss'));
             } else if (TR.bounces >= 3) {
@@ -14767,8 +16182,15 @@
           ballMesh.position.set(ball.x, ball.y, ball.z);
           ballMesh.rotation.x += dt * 6;
           if (TR.phase === 'feed') {
-            var minY = TR.drill === 'vibora' ? 1.15 : 0.15;
-            if (ball.z > 0.3 && ball.y > minY && ball.y < 2.75 &&
+            var minY = TR.drill === 'vibora' ? 1.15
+              : TR.drill === 'x3' ? 1.85
+              : TR.drill === 'volea' ? 0.5
+              : TR.drill === 'saque' ? 1.3 : 0.15;
+            var maxY = TR.drill === 'x3' ? 3.2
+              : TR.drill === 'saque' ? 2.05 : 2.75;
+            // Serve contact only counts on the way down from the toss.
+            var tossOk = TR.drill !== 'saque' || ball.vy < 0;
+            if (tossOk && ball.z > 0.3 && ball.y > minY && ball.y < maxY &&
                 distTo(you, ball.x, ball.z) < 1.45) {
               trainingHit();
             } else if (TR.timer <= 0 || ball.z > 11 || ball.z < -11) {
@@ -14853,63 +16275,236 @@
         if (!netOnline()) $('chatPanel').hidden = true;
       }
 
-      // ---- Last-point replay + share ----
+      // ---- Last-point replay + shareable point card (v6.0.0) ----
       var lastPointRec = [];
       var lastPointInfo = null;
       var replayReturn = null;
+      var lastSharePayload = null;
       function saveLastPoint(winner, reason) {
         if (rec.length > 45) lastPointRec = rec.slice();
         lastPointInfo = { winner: winner, reason: reason || '',
           you: pairShort(teamYouDefs), rival: pairShort(teamRivalDefs),
           sets: score ? score.history.map(function (h) { return h.you + '–' + h.rival; }).join(' · ') : '',
-          games: score ? score.games.you + '-' + score.games.rival : '' };
+          games: score ? score.games.you + '-' + score.games.rival : '',
+          nick: myNick || '' };
         updatePointButtons();
       }
       function updatePointButtons() {
-        var show = lastPointRec.length > 45 &&
-          (state === 'point' || state === 'over' || state === 'replay');
-        $('btnReplayPoint').hidden = !show || state === 'replay';
-        $('btnSharePoint').hidden = !show;
+        var inPoint = state === 'point' || state === 'over' || state === 'replay';
+        $('btnReplayPoint').hidden = !(inPoint && lastPointRec.length > 45) || state === 'replay';
+        $('btnSharePoint').hidden = !(inPoint && (lastPointInfo || score));
+      }
+      function currentShareInfo() {
+        var info = lastPointInfo || { you: pairShort(teamYouDefs),
+          rival: pairShort(teamRivalDefs), sets: '', games: '', winner: '', nick: myNick || '' };
+        var out = { you: info.you, rival: info.rival, sets: info.sets || '',
+          games: info.games || '', winner: info.winner || '', nick: info.nick || myNick || '' };
+        if (score && score.history && score.history.length) {
+          out.sets = score.history.map(function (h) { return h.you + '–' + h.rival; }).join(' · ');
+          if (state === 'over') {
+            out.winner = score.sets.you > score.sets.rival ? 'you' : 'rival';
+            out.games = '';
+          }
+        }
+        out.score = out.sets || out.games || '0-0';
+        out.winnerName = out.winner === 'you' ? out.you
+          : out.winner === 'rival' ? out.rival : '';
+        return out;
+      }
+      function buildShareUrl(info) {
+        var q = new URLSearchParams();
+        q.set('rep', '1');
+        q.set('you', info.you);
+        q.set('rival', info.rival);
+        q.set('score', info.score);
+        if (info.winnerName) q.set('winner', info.winnerName);
+        if (info.nick) q.set('nick', info.nick);
+        q.set('lang', lang);
+        return 'https://padelds.duckdns.org/?' + q.toString();
+      }
+      function shareFitFont(ctx, text, maxW, weight, size) {
+        var s = size;
+        while (s > 28) {
+          ctx.font = weight + ' ' + s + 'px system-ui, -apple-system, sans-serif';
+          if (ctx.measureText(text).width <= maxW) break;
+          s -= 4;
+        }
+        return s;
+      }
+      function makeShareCard(info) {
+        var c = document.createElement('canvas');
+        c.width = 1080; c.height = 1350;
+        var x = c.getContext('2d');
+        var g = x.createLinearGradient(0, 0, 0, 1350);
+        g.addColorStop(0, '#0d2b1d'); g.addColorStop(0.55, '#0a3d2e'); g.addColorStop(1, '#081826');
+        x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+        // court lines
+        x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 6;
+        x.strokeRect(90, 300, 900, 720);
+        x.beginPath(); x.moveTo(90, 660); x.lineTo(990, 660); x.stroke();
+        x.beginPath(); x.moveTo(540, 300); x.lineTo(540, 1020); x.stroke();
+        x.fillStyle = '#ffc93c';
+        x.fillRect(0, 0, 1080, 18);
+        x.textAlign = 'center';
+        x.fillStyle = '#ffffff';
+        x.font = '900 96px system-ui, -apple-system, sans-serif';
+        x.fillText('PadelDS', 540, 150);
+        x.fillStyle = '#ffc93c';
+        x.font = '900 44px system-ui, -apple-system, sans-serif';
+        x.fillText(t('shareSheetTitle').toUpperCase(), 540, 225);
+        x.fillStyle = '#ffffff';
+        shareFitFont(x, info.you, 920, '900', 72);
+        x.fillText(info.you, 540, 470);
+        x.fillStyle = '#9fb4c8';
+        x.font = '800 44px system-ui, -apple-system, sans-serif';
+        x.fillText('VS', 540, 545);
+        x.fillStyle = '#ffffff';
+        shareFitFont(x, info.rival, 920, '900', 72);
+        x.fillText(info.rival, 540, 640);
+        x.fillStyle = '#ffc93c';
+        shareFitFont(x, info.score, 920, '900', 130);
+        x.fillText(info.score, 540, 830);
+        if (info.winnerName) {
+          x.fillStyle = '#ffffff';
+          var wl = t('shareWinnerLine').split('{winner}').join(info.winnerName);
+          shareFitFont(x, wl, 920, '800', 52);
+          x.fillText(wl, 540, 925);
+        }
+        if (info.nick) {
+          x.fillStyle = '#9fb4c8';
+          x.font = '700 42px system-ui, -apple-system, sans-serif';
+          x.fillText(t('shareByNick').split('{nick}').join(info.nick), 540, 1005);
+        }
+        x.fillStyle = '#35e08a';
+        x.font = '900 54px system-ui, -apple-system, sans-serif';
+        x.fillText('GRATIS 100%', 540, 1140);
+        x.fillStyle = '#ffffff';
+        x.font = '800 48px system-ui, -apple-system, sans-serif';
+        x.fillText('padelds.duckdns.org', 540, 1230);
+        return c;
+      }
+      function showShareSheet(blob, url, text) {
+        var sheet = $('shareSheet');
+        $('shareSheetText').textContent = text;
+        $('shareSheetStatus').textContent = '';
+        var img = $('sharePreview');
+        if (blob) {
+          if (img._objUrl) URL.revokeObjectURL(img._objUrl);
+          img._objUrl = URL.createObjectURL(blob);
+          img.src = img._objUrl;
+          img.hidden = false;
+        } else {
+          img.hidden = true;
+        }
+        sheet.hidden = false;
+      }
+      function downloadShareImage(blob) {
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'padelds-punto.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       }
       function sharePoint() {
         ensureAudio();
-        var info = lastPointInfo || { you: pairShort(teamYouDefs), rival: pairShort(teamRivalDefs), sets: '', games: '' };
-        var scoreTxt = info.sets || info.games || '';
+        var info = currentShareInfo();
+        var url = buildShareUrl(info);
         var text = t('shareText').split('{you}').join(info.you)
-          .split('{rival}').join(info.rival).split('{score}').join(scoreTxt);
-        function download(blob) {
-          if (!blob) return;
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'padelds-replay.png';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        }
-        try { renderer.render(scene, camera); } catch (e) { /* capture anyway */ }
-        if (!canvas.toBlob) {
-          if (navigator.share) navigator.share({ title: 'PadelDS', text: text }).catch(function () {});
-          return;
-        }
-        canvas.toBlob(function (blob) {
-          if (!blob) {
-            if (navigator.share) navigator.share({ title: 'PadelDS', text: text }).catch(function () {});
-            return;
-          }
+          .split('{rival}').join(info.rival).split('{score}').join(info.score);
+        var card = makeShareCard(info);
+        var finish = function (blob) {
+          lastSharePayload = { info: info, url: url, text: text, blob: blob };
           var file = null;
-          try { file = new File([blob], 'padelds-replay.png', { type: 'image/png' }); } catch (e) { file = null; }
-          if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-            navigator.share({ title: 'PadelDS', text: text, files: [file] })
-              .catch(function () { /* user cancelled */ });
+          try {
+            if (blob) file = new File([blob], 'padelds-punto.png', { type: 'image/png' });
+          } catch (e) { file = null; }
+          var fallback = function () { showShareSheet(blob, url, text); };
+          if (file && navigator.share && navigator.canShare &&
+              navigator.canShare({ files: [file] })) {
+            navigator.share({ title: 'PadelDS', text: text, url: url, files: [file] })
+              .catch(function (err) {
+                if (!err || err.name !== 'AbortError') fallback();
+              });
           } else if (navigator.share) {
-            navigator.share({ title: 'PadelDS', text: text }).catch(function () { download(blob); });
+            navigator.share({ title: 'PadelDS', text: text, url: url })
+              .catch(function (err) {
+                if (!err || err.name !== 'AbortError') fallback();
+              });
           } else {
-            download(blob);
+            fallback();
           }
-        }, 'image/png');
+        };
+        if (card.toBlob) card.toBlob(finish, 'image/png');
+        else finish(null);
       }
+      $('btnShareMatch').addEventListener('click', sharePoint);
+      $('btnShareClose').addEventListener('click', function () { $('shareSheet').hidden = true; });
+      $('shareSheet').addEventListener('click', function (e) {
+        if (e.target === this) this.hidden = true;
+      });
+      $('btnShareDownload').addEventListener('click', function () {
+        if (lastSharePayload) downloadShareImage(lastSharePayload.blob);
+      });
+      $('btnShareCopy').addEventListener('click', function () {
+        if (!lastSharePayload) return;
+        var full = lastSharePayload.text + ' ' + lastSharePayload.url;
+        var done = function () { $('shareSheetStatus').textContent = t('shareCopied'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(full).then(done, function () {
+            $('shareSheetStatus').textContent = lastSharePayload.url;
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = full;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); }
+          catch (e) { $('shareSheetStatus').textContent = lastSharePayload.url; }
+          ta.remove();
+        }
+      });
+      // Shared-point landing: opening a share link shows the score card
+      // and a play-now call to action, then cleans the URL.
+      (function shareLandingInit() {
+        try {
+          var q = new URLSearchParams(window.location.search);
+          if (!q.get('rep')) return;
+          var you = (q.get('you') || '').slice(0, 60);
+          var rival = (q.get('rival') || '').slice(0, 60);
+          var scoreTxt = (q.get('score') || '').slice(0, 40);
+          var winner = (q.get('winner') || '').slice(0, 60);
+          var nick = (q.get('nick') || '').slice(0, 18);
+          if (!you || !rival || !scoreTxt) return;
+          $('shareLandingScore').textContent = scoreTxt;
+          $('shareLandingText').textContent = you + ' VS ' + rival +
+            (winner ? ' · ' + t('shareWinnerLine').split('{winner}').join(winner) : '') +
+            (nick ? ' · ' + t('shareByNick').split('{nick}').join(nick) : '');
+          $('shareLanding').hidden = false;
+          if (window.history && history.replaceState) {
+            history.replaceState(null, '', window.location.pathname);
+          }
+        } catch (e) { /* plain visit */ }
+      })();
+      $('btnShareLandingClose').addEventListener('click', function () {
+        $('shareLanding').hidden = true;
+      });
+      $('btnShareLandingPlay').addEventListener('click', function () {
+        ensureAudio();
+        $('shareLanding').hidden = true;
+        if (myNick) $('btnModeAI').click();
+        else {
+          showMenu();
+          var ni = $('nickInput');
+          if (ni) ni.focus();
+        }
+      });
+      window.__padeldsShare = { url: buildShareUrl, info: currentShareInfo,
+        card: makeShareCard, share: sharePoint,
+        last: function () { return lastSharePayload; } };
 
       // ---- v3.0.0 wiring ----
       $('btnModeAchievements').addEventListener('click', function () { ensureAudio(); showAchievements(); });
@@ -15430,10 +17025,15 @@
       applySettings();
       applyLang();
       syncRanking(); // flush queued results + load the global ranking
+      syncProgress('now'); // v6.0.0: download/merge account progress
       if (typeof retryPendingContact === 'function') retryPendingContact(); // pending contact details from a previous visit
       window.addEventListener('online', function () {
         syncRanking();
+        syncProgress('now');
         if (typeof retryPendingContact === 'function') retryPendingContact();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) { syncProgress(false); syncRanking(); }
       });
     }
     if (document.readyState === 'loading') {
