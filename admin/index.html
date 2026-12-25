@@ -121,6 +121,10 @@
         <div class="stat"><b id="stPhone">–</b><span>Con teléfono</span></div>
       </div>
       <p class="muted" id="byLang"></p>
+      <h2 style="margin-top:22px">👋 Entradas recientes</h2>
+      <p class="muted">Quién ha dejado actividad registrada en PadelDS, de más reciente a más antigua.
+        No hay registro de visitas anónimas: aquí salen cuentas/perfiles, sincronización de progreso y partidos registrados.</p>
+      <div id="recentBox"><p class="muted">Cargando…</p></div>
       <h2 style="margin-top:22px">🏆 Ranking Top 10</h2>
       <div id="rankingBox"><p class="muted">Cargando…</p></div>
       <div class="row" style="margin-top:16px">
@@ -436,6 +440,49 @@ function renderPreview() {
 }
 
 /* ---------- Dashboard ---------- */
+const RECENT_KINDS = {
+  cuenta: "Cuenta/perfil",
+  sincronizacion: "Sincronización",
+  partido: "Partido",
+};
+function formatRecentAt(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  const when = new Intl.DateTimeFormat("es-ES", {
+    timeZone: "Europe/Madrid",
+    day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit",
+  }).format(d);
+  const mins = Math.round((Date.now() - d.getTime()) / 60000);
+  let ago = "";
+  if (mins < 1) ago = "ahora";
+  else if (mins < 60) ago = "hace " + mins + " min";
+  else if (mins < 60 * 24) ago = "hace " + Math.round(mins / 60) + " h";
+  else ago = "hace " + Math.round(mins / (60 * 24)) + " días";
+  return when + " · " + ago;
+}
+function renderRecent(entries) {
+  const box = $("recentBox");
+  if (!Array.isArray(entries)) {
+    box.innerHTML = "<p class='muted'>Pendiente de activar en el servidor (función admin-api).</p>";
+    return;
+  }
+  if (!entries.length) {
+    box.innerHTML = "<p class='muted'>Todavía no hay actividad registrada.</p>";
+    return;
+  }
+  box.innerHTML =
+    "<table class='responsive'><tr><th>Nick</th><th>Última actividad</th><th>Qué hizo</th><th>Idioma</th><th class='num'>Partidos</th></tr>" +
+    entries.map((e) => {
+      const kinds = (e.kinds || []).map((k) => RECENT_KINDS[k] || k).join(" · ") || "—";
+      return `<tr><td data-label="Nick"><b>${esc(e.nick)}</b></td>` +
+        `<td data-label="Última actividad">${esc(formatRecentAt(e.at))}</td>` +
+        `<td data-label="Qué hizo">${esc(kinds)}</td>` +
+        `<td data-label="Idioma">${esc(e.idioma || "—")}</td>` +
+        `<td class="num" data-label="Partidos">${e.partidos == null ? "—" : e.partidos}</td></tr>`;
+    }).join("") +
+    "</table>";
+}
 async function loadDashboard() {
   try {
     const d = await api("dashboard");
@@ -446,6 +493,7 @@ async function loadDashboard() {
     const langs = Object.entries(d.contacts.byLang || {})
       .map(([k, v]) => `${k}: ${v}`).join(" · ");
     $("byLang").textContent = langs ? "Consentidos por idioma — " + langs : "";
+    renderRecent(d.recentEntries);
     rankingCache = d.ranking || [];
     $("rankingBox").innerHTML = rankingCache.length
       ? "<table class='responsive'><tr><th>#</th><th>Nick</th><th class='num'>Partidos</th><th class='num'>Victorias</th><th class='num'>Puntos</th></tr>" +
