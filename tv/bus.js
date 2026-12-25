@@ -29,9 +29,10 @@ export async function createBus(room, role) {
     emit(msg);
   };
   let seq = 0;
+  const session = Math.random().toString(36).slice(2, 9); // reload = new session: TV dedupe must not drop a rejoined phone
   const senders = [];
   const send = (msg) => {
-    const full = { ...msg, from: role, _id: role + ':' + (++seq) };
+    const full = { ...msg, from: role, _id: role + ':' + session + ':' + (++seq) };
     senders.forEach(fn => { try { fn(full); } catch (e) {} });
   };
 
@@ -44,7 +45,7 @@ export async function createBus(room, role) {
 
   // --- Camí 1: Supabase Realtime broadcast (principal) ---
   const topic = 'realtime:padelds-tv-' + room;
-  let ws = null, joined = false, queue = [], retryMs = 1000, ref = 0;
+  let ws = null, joined = false, queue = [], retryMs = 1000, ref = 0, lastRx = Date.now();
   const wsSend = (obj) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); };
   const connectSupabase = () => {
     try { ws = new WebSocket(SUPABASE_WS); } catch (e) { return; }
@@ -55,6 +56,7 @@ export async function createBus(room, role) {
           presence: { key: '' }, private: false } } });
     };
     ws.onmessage = (ev) => {
+      lastRx = Date.now();
       let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
       if (m.event === 'phx_reply' && m.payload && m.payload.status === 'ok') {
         joined = true;
@@ -74,6 +76,13 @@ export async function createBus(room, role) {
   connectSupabase();
   setInterval(() => wsSend({ topic: 'phoenix', event: 'heartbeat',
     payload: {}, ref: String(++ref) }), 25000);
+  // Stale-socket watchdog: a half-dead WS (phone slept, NAT dropped)
+  // never fires onclose. If nothing arrived for 35 s, force reconnect.
+  setInterval(() => {
+    if (ws && ws.readyState === 1 && Date.now() - lastRx > 35000) {
+      try { ws.close(); } catch (e) {}
+    }
+  }, 5000);
   senders.push((msg) => {
     const frame = { topic, event: 'broadcast', ref: String(++ref),
       payload: { type: 'broadcast', event: 'msg', payload: msg } };

@@ -101,8 +101,19 @@ bus.onMessage(msg=>{
     (phase==='serve'?(msg.serveTeam===player-1?' · Serveixes tu!':' · Serveix el rival'):'');
 });
 setInterval(()=>{
-  if(performance.now()-tvSeen>3000){status.textContent='Connectant amb la tele…';status.classList.remove('ok');}
+  if(performance.now()-tvSeen>3000){status.textContent='Reconnectant amb la tele…';status.classList.remove('ok');sendInput();}
 },500);
+// Phone slept / tab hidden / network back: re-announce at once so the
+// TV unpauses immediately instead of waiting for the next interval.
+function wake(){ bus.send({type:'hello',player,name:nameInput.value}); sendInput(); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wake(); });
+addEventListener('pageshow',wake);
+addEventListener('online',wake);
+addEventListener('focus',wake);
+// Keep the screen awake while playing (best effort).
+async function keepAwake(){ try{ await navigator.wakeLock?.request('screen'); }catch(e){} }
+keepAwake();
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) keepAwake(); });
 
 // Joystick tàctil / ratolí
 const base=document.getElementById('joyBase'), knob=document.getElementById('joyKnob');
