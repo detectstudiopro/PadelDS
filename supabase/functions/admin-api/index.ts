@@ -46,6 +46,7 @@ type Contact = {
   telefono: string | null;
   consentimiento: boolean;
   idioma: string | null;
+  updated_at?: string | null;
 };
 
 type RankRow = {
@@ -53,6 +54,24 @@ type RankRow = {
   partidos: number;
   victorias: number;
   puntos: number;
+  updated_at?: string | null;
+};
+
+type ProgressRow = {
+  data: {
+    nick?: unknown;
+    ranking?: { nick?: unknown; lastPlayed?: unknown };
+  } | null;
+  updated_at: string | null;
+};
+
+type RecentEntry = {
+  nick: string;
+  at: string;
+  kinds: string[];
+  idioma: string | null;
+  partidos: number | null;
+  puntos: number | null;
 };
 
 async function rest(path: string): Promise<unknown> {
@@ -70,14 +89,98 @@ async function rest(path: string): Promise<unknown> {
 
 async function getContacts(): Promise<Contact[]> {
   return (await rest(
-    "jugadores_contacto?select=nick,email,telefono,consentimiento,idioma&order=nick.asc",
+    "jugadores_contacto?select=nick,email,telefono,consentimiento,idioma,updated_at&order=nick.asc",
   )) as Contact[];
 }
 
 async function getRanking(): Promise<RankRow[]> {
   return (await rest(
-    "ranking?select=nick,partidos,victorias,puntos&order=puntos.desc&limit=10",
+    "ranking?select=nick,partidos,victorias,puntos,updated_at&order=puntos.desc&limit=10",
   )) as RankRow[];
+}
+
+// Actividad reciente privada (solo admin verificado). No existe un
+// registro de visitas: combinamos las fechas que ya guardan las
+// tablas actuales — alta/actualización de cuenta o perfil
+// (jugadores_contacto.updated_at), sincronización de progreso de la
+// cuenta (padelds_progress.updated_at) y último partido registrado
+// (ranking.updated_at). No se devuelve email, teléfono ni la clave
+// de cuenta; solo nick, fecha, tipo de actividad e idioma/partidos.
+async function restOptional<T>(path: string): Promise<T[]> {
+  try {
+    return (await rest(path)) as T[];
+  } catch {
+    return []; // tabla/columna aún no creada: las demás fuentes siguen
+  }
+}
+
+async function getRecentEntries(contacts: Contact[]): Promise<RecentEntry[]> {
+  const [recentRanking, progress] = await Promise.all([
+    restOptional<RankRow>(
+      "ranking?select=nick,partidos,victorias,puntos,updated_at&updated_at=not.is.null&order=updated_at.desc.nullslast&limit=50",
+    ),
+    restOptional<ProgressRow>(
+      "padelds_progress?select=data,updated_at&order=updated_at.desc.nullslast&limit=50",
+    ),
+  ]);
+
+  const byNick = new Map<string, RecentEntry>();
+  const add = (
+    nickRaw: unknown,
+    atRaw: unknown,
+    kind: string,
+    extra: Partial<RecentEntry> = {},
+  ) => {
+    const nick = String(nickRaw ?? "").trim().slice(0, 18);
+    const atMs = Date.parse(String(atRaw ?? ""));
+    if (!nick || !Number.isFinite(atMs)) return;
+    const at = new Date(atMs).toISOString();
+    const key = nick.toLocaleLowerCase("es");
+    const prev = byNick.get(key);
+    if (!prev) {
+      byNick.set(key, {
+        nick,
+        at,
+        kinds: [kind],
+        idioma: extra.idioma ?? null,
+        partidos: extra.partidos ?? null,
+        puntos: extra.puntos ?? null,
+      });
+      return;
+    }
+    if (!prev.kinds.includes(kind)) prev.kinds.push(kind);
+    if (at > prev.at) {
+      prev.at = at;
+      prev.nick = nick;
+    }
+    if (extra.idioma) prev.idioma = extra.idioma;
+    if (extra.partidos != null) prev.partidos = extra.partidos;
+    if (extra.puntos != null) prev.puntos = extra.puntos;
+  };
+
+  for (const c of contacts) {
+    add(c.nick, c.updated_at, "cuenta", { idioma: c.idioma });
+  }
+  for (const r of recentRanking) {
+    add(r.nick, r.updated_at, "partido", {
+      partidos: r.partidos,
+      puntos: r.puntos,
+    });
+  }
+  for (const p of progress) {
+    const nick = p.data?.nick ?? p.data?.ranking?.nick;
+    add(nick, p.updated_at, "sincronizacion");
+    // lastPlayed es el último partido guardado en el progreso; solo
+    // cuenta si es una fecha plausible (ms desde epoch).
+    const lastPlayed = Number(p.data?.ranking?.lastPlayed);
+    if (Number.isFinite(lastPlayed) && lastPlayed > 0) {
+      add(nick, new Date(lastPlayed).toISOString(), "partido");
+    }
+  }
+
+  return [...byNick.values()]
+    .sort((a, b) => b.at.localeCompare(a.at))
+    .slice(0, 50);
 }
 
 type ScheduleConfig = {
@@ -427,6 +530,7 @@ Deno.serve(async (req: Request) => {
 
     if (action === "dashboard") {
       const [contacts, ranking] = await Promise.all([getContacts(), getRanking()]);
+      const recentEntries = await getRecentEntries(contacts);
       const byLang: Record<string, number> = {};
       for (const c of contacts) {
         if (c.consentimiento && c.idioma) byLang[c.idioma] = (byLang[c.idioma] ?? 0) + 1;
@@ -441,6 +545,7 @@ Deno.serve(async (req: Request) => {
           byLang,
         },
         ranking,
+        recentEntries,
       });
     }
 
