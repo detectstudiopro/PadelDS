@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PadelDS TV · Comandament</title><link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:radial-gradient(120% 140% at 50% 0%,#0d2247 0%,#030812 62%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  body{display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));gap:6px}
+  header{display:flex;align-items:center;gap:12px;height:44px;flex:none}
+  .badge{font-weight:950;font-size:19px;letter-spacing:.02em;border-radius:999px;padding:8px 16px;background:#0a1830cc;border:2px solid #23406e;white-space:nowrap}
+  .badge.p1{color:#7dd3fc}.badge.p2{color:#fda4af}
+  #nameWrap{order:2;flex:1;display:flex;justify-content:center;align-items:center;min-width:0;height:44px}
+  input{height:40px;width:min(300px,100%);font-size:17px;font-weight:800;text-align:center;border-radius:999px;border:2px solid #23406e;background:#0a1830cc;color:#fff;padding:9px 16px;outline:none}
+  input:focus{border-color:#d8f34e}
+  #status{order:3;font-weight:850;color:#ffd23c;text-align:right;white-space:nowrap;font-size:15px}
+  #status.ok{color:#35e08a}
+  #score{flex:none;text-align:center;font-weight:900;color:#dbeafe;font-size:17px;min-height:22px;text-shadow:0 2px 10px #000}
+  main{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:0;padding:2px 8px 8px}
+  .zone{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .zoneLabel{font-weight:850;color:#8fb3e8;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  #joyBase{position:relative;width:min(54vh,32vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#12294f,#07142b 72%);border:3px solid #2b4c85;box-shadow:inset 0 0 46px #000a,0 18px 42px #0008;flex:none}
+  #joyBase:before,#joyBase:after{content:"";position:absolute;background:#2b4c8555;left:50%;top:9%;width:2px;height:82%;border-radius:2px}
+  #joyBase:after{left:9%;top:50%;width:82%;height:2px}
+  #joyKnob{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#bae6fd,#0284c7 68%);transform:translate(-50%,-50%);box-shadow:0 14px 34px #000c,inset 0 -8px 18px #0005;z-index:2;display:grid;place-items:center;font-size:min(7vh,34px)}
+  body.p2 #joyKnob{background:radial-gradient(circle at 35% 28%,#fecdd3,#e11d48 68%)}
+  .buttons{display:grid;grid-template-columns:auto auto;grid-template-areas:"globo smash" "hit hit";gap:14px;align-items:center;justify-items:center}
+  button{border:0;font-family:inherit;font-weight:950;color:#191104;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.05;transition:transform .06s}
+  button small{font-size:12px;font-weight:800;opacity:.72;letter-spacing:.04em}
+  button:active{transform:scale(.93)}
+  #hit{grid-area:hit;width:min(54vh,34vw);height:min(27vh,132px);border-radius:999px;background:linear-gradient(180deg,#eaff7a,#b7e62e);font-size:min(6.4vh,32px);box-shadow:0 16px 38px #84cc1644,0 12px 28px #000a,inset 0 -8px 18px #65a30d55}
+  #globo{grid-area:globo}#smash{grid-area:smash}
+  #globo,#smash{width:min(26vh,146px);height:min(21vh,104px);border-radius:34px;font-size:min(4.6vh,23px)}
+  #globo{background:linear-gradient(180deg,#7dd3fc,#0284c7);color:#fff;box-shadow:0 14px 32px #0284c755,0 10px 24px #000a}
+  #smash{background:linear-gradient(180deg,#fda4af,#e11d48);color:#fff;box-shadow:0 14px 32px #e11d4855,0 10px 24px #000a}
+  footer{text-align:center;color:#8fb3e8;font-weight:750;font-size:13px}
+  #rotate{display:none}
+  @media (orientation:portrait){
+    #rotate{display:flex;position:fixed;inset:0;z-index:50;background:#030812f2;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:32px}
+    #rotate .phone{font-size:84px;animation:turn 1.6s ease-in-out infinite}
+    #rotate h1{margin:0;font-size:32px}
+    #rotate p{margin:0;color:#b9cdf0;font-size:19px;font-weight:750;max-width:320px}
+  }
+  @keyframes turn{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+  @media (max-height:430px){
+    header{min-height:36px}.badge{font-size:16px;padding:6px 13px}input{font-size:15px;padding:7px 14px}
+    #score{font-size:15px;min-height:19px}footer{display:none}.zoneLabel{display:none}
+    #joyBase{width:min(66vh,34vw)}#hit{height:min(32vh,150px)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge" id="badge">JUGADOR</div>
+  <div id="nameWrap"><input id="name" maxlength="18" autocomplete="off" placeholder="El teu nom" aria-label="El teu nom"></div>
+  <div id="status">Connectant…</div>
+</header>
+<div id="score">Esperant la tele…</div>
+<main>
+  <div class="zone">
+    <div id="joyBase" aria-label="Joystick per moure’t"><div id="joyKnob">🎾</div></div>
+    <div class="zoneLabel">Mou-te</div>
+  </div>
+  <div class="buttons">
+    <button id="globo">🎈 GLOBO<small>per sobre</small></button>
+    <button id="smash">💥 SMASH<small>fort!</small></button>
+    <button id="hit">COLPEJA<small>toca quan arribi</small></button>
+  </div>
+</main>
+<footer>Joystick esquerra · botons dreta · amunt = cap a la xarxa</footer>
+<div id="rotate"><div class="phone">📱</div><h1>Gira el mòbil</h1><p>PadelDS TV es juga en horitzontal, com un comandament.</p></div>
+<script type="module">
+import { createBus, roomCode } from './bus.js';
+const params=new URLSearchParams(location.search);
+const player=params.get('jugador')==='2'?2:1;
+const room=roomCode();
+document.body.classList.add('p'+player);
+const badge=document.getElementById('badge');
+badge.textContent='🎾 JUGADOR '+player;
+badge.classList.add('p'+player);
+const nameInput=document.getElementById('name');
+nameInput.value=params.get('nom')||('Jugador '+player);
+const status=document.getElementById('status');
+const score=document.getElementById('score');
+const bus=await createBus(room,'mando'+player);
+let joy={x:0,y:0}, tvSeen=0, phase='lobby';
+function sendInput(){ bus.send({type:'input',player,name:nameInput.value.trim()||('Jugador '+player),joy}); }
+bus.send({type:'hello',player,name:nameInput.value});
+sendInput();
+setInterval(sendInput,100);
+nameInput.addEventListener('input',sendInput);
+bus.onMessage(msg=>{
+  if(msg.type!=='status') return;
+  tvSeen=performance.now(); phase=msg.phase;
+  const both=msg.connected&&msg.connected[0]&&msg.connected[1];
+  status.textContent=both?'✅ Connectat · a jugar!':'✅ Connectat · esperant l’altre jugador';
+  status.classList.add('ok');
+  const pts=['0','15','30','40'];
+  score.textContent=`${msg.names[0]} ${pts[Math.min(msg.score.pts[0],3)]} · ${msg.score.games[0]} — ${msg.score.games[1]} · ${pts[Math.min(msg.score.pts[1],3)]} ${msg.names[1]}`+
+    (phase==='serve'?(msg.serveTeam===player-1?' · Serveixes tu!':' · Serveix el rival'):'');
+});
+setInterval(()=>{
+  if(performance.now()-tvSeen>3000){status.textContent='Connectant amb la tele…';status.classList.remove('ok');}
+},500);
+
+// Joystick tàctil / ratolí
+const base=document.getElementById('joyBase'), knob=document.getElementById('joyKnob');
+let joyPointer=null;
+function setJoyFromEvent(ev){
+  const r=base.getBoundingClientRect();
+  let dx=(ev.clientX-(r.left+r.width/2))/(r.width/2);
+  let dy=(ev.clientY-(r.top+r.height/2))/(r.height/2);
+  const d=Math.hypot(dx,dy);
+  if(d>1){dx/=d;dy/=d;}
+  joy={x:dx,y:-dy}; // amunt positiu
+  knob.style.transform=`translate(calc(-50% + ${dx*r.width*.29}px), calc(-50% + ${dy*r.height*.29}px))`;
+  sendInput();
+}
+function resetJoy(){
+  joy={x:0,y:0};joyPointer=null;
+  knob.style.transform='translate(-50%,-50%)';sendInput();
+}
+base.addEventListener('pointerdown',ev=>{joyPointer=ev.pointerId;base.setPointerCapture(ev.pointerId);setJoyFromEvent(ev);});
+base.addEventListener('pointermove',ev=>{if(ev.pointerId===joyPointer)setJoyFromEvent(ev);});
+base.addEventListener('pointerup',resetJoy);
+base.addEventListener('pointercancel',resetJoy);
+// Teclat per emulació/escriptori
+const keys={};
+addEventListener('keydown',ev=>{keys[ev.key.toLowerCase()]=true;updateKeys();
+  if(ev.code==='Space'){ev.preventDefault();hit('normal');}});
+addEventListener('keyup',ev=>{keys[ev.key.toLowerCase()]=false;updateKeys();});
+function updateKeys(){
+  const x=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0);
+  const y=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0);
+  if(x||y){joy={x,y};sendInput();}
+  else if(joyPointer===null) resetJoy();
+}
+function hit(shot){
+  bus.send({type:'hit',player,shot});
+  if(navigator.vibrate)navigator.vibrate(35);
+}
+document.getElementById('hit').addEventListener('pointerdown',ev=>{ev.preventDefault();hit('normal');});
+document.getElementById('globo').addEventListener('pointerdown',ev=>{ev.preventDefault();hit('globo');});
+document.getElementById('smash').addEventListener('pointerdown',ev=>{ev.preventDefault();hit('smash');});
+try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+window.__mandoState=()=>({player,room,joy,phase,tvSeen:!!tvSeen});
+</script>
+</body>
+</html>
