@@ -58,6 +58,22 @@
   td.num,th.num{text-align:right}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  html,body{overflow-x:hidden;max-width:100%}
+  .card{min-width:0}
+  td{overflow-wrap:anywhere}
+  @media(max-width:640px){
+    .wrap{padding:14px 10px 40px}
+    .card{padding:16px 12px}
+    header h1{font-size:22px}
+    .stats{grid-template-columns:1fr 1fr}
+    /* Taules com a targetes: sense scroll horitzontal de pàgina */
+    table.responsive,table.responsive tbody,table.responsive tr,table.responsive td{display:block;width:100%}
+    table.responsive tr:first-child{display:none}
+    table.responsive tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:#061736}
+    table.responsive td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:14px;text-align:right}
+    table.responsive td::before{content:attr(data-label);color:var(--muted);font-size:12px;letter-spacing:1px;text-align:left;flex:0 0 auto;padding-top:2px}
+    table.responsive td.num{text-align:right}
+  }
   iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:14px;background:#04122e}
   .hidden{display:none!important}
   .muted{color:var(--muted);font-size:14px;line-height:1.5}
@@ -432,9 +448,9 @@ async function loadDashboard() {
     $("byLang").textContent = langs ? "Consentidos por idioma — " + langs : "";
     rankingCache = d.ranking || [];
     $("rankingBox").innerHTML = rankingCache.length
-      ? "<table><tr><th>#</th><th>Nick</th><th class='num'>Partidos</th><th class='num'>Victorias</th><th class='num'>Puntos</th></tr>" +
+      ? "<table class='responsive'><tr><th>#</th><th>Nick</th><th class='num'>Partidos</th><th class='num'>Victorias</th><th class='num'>Puntos</th></tr>" +
         rankingCache.map((r, i) =>
-          `<tr><td>${i + 1}</td><td>${esc(r.nick)}</td><td class="num">${r.partidos}</td><td class="num">${r.victorias}</td><td class="num"><b>${r.puntos}</b></td></tr>`).join("") +
+          `<tr><td data-label="#">${i + 1}</td><td data-label="Nick">${esc(r.nick)}</td><td class="num" data-label="Partidos">${r.partidos}</td><td class="num" data-label="Victorias">${r.victorias}</td><td class="num" data-label="Puntos"><b>${r.puntos}</b></td></tr>`).join("") +
         "</table>"
       : "<p class='muted'>Todavía no hay partidos en el ranking.</p>";
     renderPreview();
@@ -449,13 +465,13 @@ function renderRecipients() {
   const box = $("recipientsBox");
   box.classList.remove("hidden");
   box.innerHTML = recipientsCache.length
-    ? "<table><tr><th>Nick</th><th>Email</th><th>Teléfono</th><th>Idioma</th><th>WhatsApp</th></tr>" +
+    ? "<table class='responsive'><tr><th>Nick</th><th>Email</th><th>Teléfono</th><th>Idioma</th><th>WhatsApp</th></tr>" +
       recipientsCache.map((r) => {
         const link = waLink(r);
         const wa = link
           ? `<a class="wa" href="${esc(link)}" target="_blank" rel="noopener">WhatsApp</a>`
           : "—";
-        return `<tr><td>${esc(r.nick)}</td><td>${esc(r.email || "—")}</td><td>${esc(r.telefono || "—")}</td><td>${esc(r.idioma || "—")}</td><td>${wa}</td></tr>`;
+        return `<tr><td data-label="Nick">${esc(r.nick)}</td><td data-label="Email">${esc(r.email || "—")}</td><td data-label="Teléfono">${esc(r.telefono || "—")}</td><td data-label="Idioma">${esc(r.idioma || "—")}</td><td data-label="WhatsApp">${wa}</td></tr>`;
       }).join("") +
       "</table><p class='muted'>El botón WhatsApp abre el chat con el texto de la plantilla actual ya escrito, personalizado con su nick.</p>"
     : "<p class='muted'>Nadie consentido con email o teléfono todavía.</p>";
