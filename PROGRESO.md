@@ -1,7 +1,42 @@
-# PROGRESO — PadelDS (a 4 de noviembre de 2026)
+# PROGRESO — PadelDS (actualizado el 26 de diciembre de 2026)
 
-Estado del trabajo sobre animaciones y jugabilidad. Resumen de Cambios por
-versión en `CHANGELOG.md`.
+**Producción: v6.1.6** en https://padelds.duckdns.org/ (push a `main` → VPS,
+≤ 60 s; ver `docs/DESPLIEGUE.md`). Cambios por versión en `CHANGELOG.md`.
+
+Estado resumido: 14 parejas reales fijas de Premier Padel, torneo relámpago
+cada hora (08:00–23:00), ranking y niveles, tienda de bromas personalizadas,
+en línea con lobby y sala por Supabase Realtime (Trystero de refuerzo),
+PadelDS TV con vista única de retransmisión + QR + mandos horizontales, panel
+Admin, català/castellano/English. **GRATIS 100 %.**
+
+## Pendientes reales (sin maquillaje)
+
+1. **PadelDS TV v6.1.4 sin veredicto en FireTV real.** La pantalla partida
+   (v6.1.0–v6.1.3) falló en la FireTV de Albert (~1 fps, salidas al inicio);
+   la vista única de la v6.1.4 está publicada pero **sin probar** en su tele.
+   No se afirma que esté arreglado.
+2. **«Entradas recientes» del Admin inactivas.** El código está subido, pero la
+   Edge Function `admin-api` de Supabase **no se ha redesplegado**, así que la
+   función sigue inactiva hasta ese redespliegue.
+3. **Jugadores: realismo sin aprobar.** Los jugadores actuales generados con
+   Ara se leen como «ninots» (muñecos), no como jugadores reales. La prueba
+   con Mesh2Motion (escena separada, producción intacta) mejora el movimiento,
+   pero la mano se ve rara y el antebrazo corto/fino frente a una mano grande:
+   **sin aprobación para integrarla**.
+4. **Parejas con el mismo color de equipación, por norma.** Es la regla
+   aplicada hoy (los dos de la pareja visten igual); queda registrada como
+   decisión vigente, no como fallo pendiente de arreglo salvo decisión
+   contraria.
+5. **Ambiente y Android sin veredicto real (v6.0.1).** El ambiente por
+   WebAudio y los arreglos de maquetación Android están publicados, pero falta
+   la comprobación en iPhone y en un Android real.
+6. **En línea v6.1.6 sin veredicto real.** Lobby (v6.1.5) y sala (v6.1.6) por
+   Supabase Realtime están publicados; falta la partida real Albert + Dídac en
+   dispositivos reales para darlo por verificado.
+
+---
+
+## Histórico (noviembre de 2026, se conserva tal cual)
 
 **v0.6.2 (7 de noviembre de 2026) — jugadores humanos y pelota en la mano:**
 el masculino (Xbot) recibe la **cara trasplantada** del avatar de ReadyPlayerMe

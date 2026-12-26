@@ -4,6 +4,65 @@ Registro de cambios por versión. Detalle ampliado en `CAMBIOS.md`.
 Estado actual y pendientes en `PROGRESO.md`; geometrías, materiales y
 decisiones en `docs/MODELOS_Y_RECURSOS.md`.
 
+## v6.1.6 — 26 de diciembre de 2026 — Sala en línea por Supabase
+
+- La **sala** de la partida en línea pasa a Supabase Realtime (en la v6.1.5 ya
+  había pasado el lobby). Trystero queda como refuerzo.
+- **Pendiente de veredicto real:** partida en línea probada por Albert y Dídac
+  en dispositivos reales. Hasta entonces no se da por verificada.
+
+## v6.1.5 — 26 de diciembre de 2026 — Lobby en línea por Supabase
+
+- El **lobby** en línea (ver quién espera e invitar) pasa a Supabase Realtime,
+  con Trystero como refuerzo.
+
+## v6.1.4 — 25 de diciembre de 2026 — PadelDS TV: vista única de retransmisión
+
+- PadelDS TV abandona la pantalla partida y pasa a **una sola vista de
+  retransmisión** en la tele, con código QR para unirse como jugador 1 o 2 y
+  el teléfono en horizontal como mando.
+- **Pendiente de veredicto real** en la FireTV de Albert (sin probar en el
+  momento de publicar esta documentación; no se afirma que esté arreglado).
+
+## v6.1.0–v6.1.3 — diciembre de 2026 — PadelDS TV: iteraciones de pantalla partida
+
+- Primeras versiones de PadelDS TV con pantalla partida (una vista por
+  jugador en la tele), QR para unirse y mandos con el teléfono en horizontal.
+- **Fallaron en la FireTV real**: rendimiento de ~1 fps y salidas a la pantalla
+  de inicio. Una variante ultraligera se descartó porque sacrificaba los
+  jugadores reales y los comentaristas, que son el gancho del juego.
+- De ahí el cambio de rumbo de la v6.1.4 a la vista única de retransmisión.
+
+## v6.0.1 — diciembre de 2026 — Ambiente iOS/Android
+
+- Ambiente sonoro generado con WebAudio (ganancia controlada) para que no tape
+  a los comentaristas, y arreglos de maquetación en Android.
+- **Pendiente de veredicto real** en iPhone (ambiente) y en un Android real;
+  no se da por confirmado en dispositivos.
+
+## v6.0.0 — diciembre de 2026 — Logo A, torneos, ranking, niveles y tienda de bromas
+
+- **Logo A** de PadelDS aplicado en todo el juego (los vídeos ya publicados se
+  quedan como están).
+- **Torneo relámpago cada hora** (08:00–23:00, hora peninsular), con repetición
+  compartible.
+- **Ranking** y **niveles**: jugar es gratis; los niveles piden nick y correo.
+  El progreso se sincroniza entre dispositivos con nick + correo.
+- **Entrenador** con minijuegos.
+- **Tienda de bromas personalizadas** («🎁 Les teves bromas» / «🎁 Tus
+  bromas»), visible solo para los nicks incluidos, con vista previa antes de
+  activar.
+- Selector de comentaristas y juego en català, castellano y English.
+- **14 parejas reales fijas de Premier Padel** (28 jugadores, cuadros masculino
+  y femenino): nunca parejas inventadas y cada jugador en el lado que juega
+  de verdad. Eliges una pareja entera; el rival es otra pareja real.
+
+> Nota de documentación (26 de diciembre de 2026): entre la v0.6.x de noviembre
+> y la v6.0.0 hubo versiones intermedias que no quedaron detalladas en este
+> fichero. El histórico de abajo se conserva tal cual; no se reconstruye a
+> posteriori lo que no se registró en su momento.
+
+
 #### 9.6 Fuera el público, dentro la pista entera
 
 - **Espectadores eliminados**: los 132 muñecos instanciados se leían como
