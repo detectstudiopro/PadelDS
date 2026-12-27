@@ -6,7 +6,7 @@ Juego web de pádel 3D estilo retransmisión deportiva, jugable en el móvil y e
 
 ▶️ **Juega aquí:** https://padelds.duckdns.org/
 
-Versión actual en producción: **v6.2.3**.
+Versión actual en producción: **v6.2.4**.
 
 ## Qué incluye
 
@@ -15,7 +15,7 @@ Versión actual en producción: **v6.2.3**.
 - Dobles de verdad: el control pasa automáticamente al jugador de tu pareja más cercano a la pelota.
 - Personalización estilo EA: equipación, zapatillas y pala.
 - Comentaristas en directo con selector de parejas de voces, sonidos de pala, cristal y público.
-- Experiencia de juego v6.2.3: pelota de tamaño pádel, salida de cristal guiada («gírate y espera» → «ARA! Colpeja»), botones nunca tapados por repetición/estadísticas/errores, repetición y descanso fáciles de saltar, descansos con bancos, toallas, bolsas, palas, botellas y plátanos detallados, y plafones LED laterales/fondo que celebran víbora, bandeja, smash, salida de cristal y puntazos sin tapar el juego.
+- Experiencia de juego v6.2.4: botón SALTAR grande siempre visible en repetición (fuera del panel ocult que lo tapaba), tocar pantalla salta, repetición cinematográfica TV con 4 cortes sin espacio negro, descansos con plano general/banco/primer plano de plátano bien agarrado con mordida visible/banco rival/tracking, y plafón superior de la sede (BARCELONA) que celebra víbora/puntazos y luego vuelve a la sede. Base v6.2.3: pelota de tamaño pádel, salida de cristal guiada («gírate y espera» → «ARA! Colpeja»), botones nunca tapados por repetición/estadísticas/errores, repetición y descanso fáciles de saltar, descansos con bancos, toallas, bolsas, palas, botellas y plátanos detallados, y plafones LED laterales/fondo que celebran víbora, bandeja, smash, salida de cristal y puntazos sin tapar el juego.
 - Torneo relámpago cada hora (08:00–23:00), ranking, niveles (jugar es gratis; los niveles piden nick y correo), entrenador con minijuegos, progreso sincronizado entre dispositivos y repetición compartible.
 - **En línea contra un amigo**: lobby y sala por Supabase Realtime, con Trystero como refuerzo.
 - **PadelDS TV**: la tele muestra doble pantalla (una escena, dos cámaras) con calidad adaptativa; te unes escaneando el código QR como jugador 1 o 2 y usas el teléfono en horizontal como mando.

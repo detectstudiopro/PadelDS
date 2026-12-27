@@ -1,5 +1,38 @@
 # CHANGELOG — PadelDS
 
+## v6.2.4 — 27 de diciembre de 2026 — Repetición/descanso cinematográficos
+
+Capturas iPhone de Albert en v6.2.3: no se veía botón para saltar la
+repetición, quedaba espacio negro abajo, y pidió que el plafón superior
+de la sede (BARCELONA) también celebrara los puntos buenos y luego
+volviera a la sede. Después: repetición/descansos como vídeo real TV,
+plátano bien agarrado, comiendo de verdad con mordida visible.
+
+- **Causa SALTAR invisible:** el botón vivía dentro de `.controls`,
+  panel con `opacity:0` en partido; un hijo no puede superar la
+  opacidad del padre. Movido fuera, botón **SALTAR ⏭** grande
+  (362×68 en iPhone 390×844), z-index 140, autocurado cada frame,
+  tocar cualquier punto del escenario también salta repetición/descanso.
+- **Repetición TV:** 4 cortes (lateral tracking, tras cristal rival,
+  órbita lenta, teleobjetivo pelota/jugador), cámaras altas con la
+  pista llenando el encuadre, sin espacio negro abajo, saltable.
+- **Descanso TV:** plano general de llegada, banco propio con push-in,
+  primer plano del plátano, banco rival, primer plano botella y
+  tracking al cruzar; cortes duros con fundido breve, cámara que
+  aterriza en el plano nuevo sin derivar por negro. Saltable.
+- **Plátano comido de verdad:** piel agarrada en el puño, pulpa hacia
+  la boca, brazo sincronizado con el ciclo del plátano, mordida pálida
+  visible que avanza y acorta la pulpa a cada bocado (hasta 4).
+- **Plafón superior reactivo:** el banner de la sede celebra víbora,
+  bandeja, smash, cristal y puntazos con texto grande/confeti y al
+  terminar vuelve a BARCELONA (o la sede que toque).
+- **Problemas en prueba:** la copia local no tiene GLB de jugadores
+  (caja de error en capturas Chromium) y SwiftShader dilata el tiempo;
+  las capturas prueban SALTAR/descanso/encuadre, no el veredicto real.
+- **Pruebas:** experiencia de juego 26 assertions, botones/descanso 4,
+  reglas 38/38, controles 15/15, repeticiones 29/29; Chromium iPhone
+  390×844 con SALTAR medido visible. Falta veredicto real de Albert.
+
 ## v6.2.3 — 27 de diciembre de 2026 — Experiencia de juego primero
 
 Decisión de Albert tras vídeo iPhone: «Primer jugar, desprès millorar

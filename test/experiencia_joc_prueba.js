@@ -1,4 +1,4 @@
-/* PadelDS v6.2.3 — experiència de joc (vídeo Albert 2026-12-27):
+/* PadelDS v6.2.4 — experiència de joc (vídeo Albert 2026-12-27):
  * botons tapats, plàtans de descans, vidre, pilota de futbol,
  * repetició impossible de saltar i plafons LED que reaccionen. */
 import { readFileSync } from "node:fs";
@@ -33,4 +33,28 @@ assert(html.includes("side.position.set(sx * (HX + 1.75)"),
   "plafons laterals fora de la pista, sense tapar joc ni botons");
 
 assert(html.includes('ledTimer = null; ledIdle()'), 'LED torna a idle i permet canvi de seu');
+assert(html.indexOf('id="btnSkip"') < html.indexOf('<div class="controls">'),
+  "SALTAR fora del panell controls ocult (opacity 0 l'amagava)");
+assert(html.includes("skipBtn: 'SALTAR ⏭'") && html.includes('z-index:140'),
+  "botó SALTAR gran i visible sempre en repetició");
+assert(html.includes("el.btnSkip.hidden = state !== 'replay'"),
+  "SALTAR autocurat cada frame");
+assert(html.includes("getElementById('stage').addEventListener('pointerdown'"),
+  "tocar qualsevol punt de l'escenari salta la repetició");
+assert(html.includes('camera.position.set(12.4, 5.2') && html.includes('camera.position.set(ballMesh.position.x * 0.3, 6.2, -13.6)'),
+  "càmeres repetició altes/plenes, sense espai negre abaix");
+assert(html.includes('function drawTopCelebrate') && html.includes('drawTopCelebrate(main, sub'),
+  "plafó superior seu reacciona punts bons/víbora");
+assert(html.includes('if (topVenue) drawTopVenue(topVenue)'),
+  "plafó superior torna a la seu després celebració");
+assert(html.includes('banana close-up') && html.includes('function closeShot'),
+  "descans cinematogràfic: primer pla plàtan/ampolla");
+assert(html.includes('wide TV establishing shot') && html.includes('benchShot(1'),
+  "descans: pla general, banc propi, banc rival i tracking");
+assert(html.includes('TV cuts') && html.includes('telephoto close'),
+  "repetició cinematogràfica amb talls i teleobjectiu");
+assert(html.includes('visible bite') && html.includes('ud.bites'),
+  "plàtan amb mossegada visible que avança a cada mos");
+assert(html.includes('peel grip in fist, flesh tip to mouth') && html.includes('pl.breakLift = lift'),
+  "plàtan ben agafat i braç sincronitzat amb la boca");
 console.log(`experiencia_joc_prueba: ${ok} assertions OK`);
