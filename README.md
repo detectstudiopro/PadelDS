@@ -6,7 +6,7 @@ Juego web de pádel 3D estilo retransmisión deportiva, jugable en el móvil y e
 
 ▶️ **Juega aquí:** https://padelds.duckdns.org/
 
-Versión actual en producción: **v6.2.1**.
+Versión actual en producción: **v6.2.2**.
 
 ## Qué incluye
 
@@ -17,7 +17,7 @@ Versión actual en producción: **v6.2.1**.
 - Comentaristas en directo con selector de parejas de voces, sonidos de pala, cristal y público.
 - Torneo relámpago cada hora (08:00–23:00), ranking, niveles (jugar es gratis; los niveles piden nick y correo), entrenador con minijuegos, progreso sincronizado entre dispositivos y repetición compartible.
 - **En línea contra un amigo**: lobby y sala por Supabase Realtime, con Trystero como refuerzo.
-- **PadelDS TV**: la tele muestra una sola vista de retransmisión; te unes escaneando el código QR como jugador 1 o 2 y usas el teléfono en horizontal como mando.
+- **PadelDS TV**: la tele muestra doble pantalla (una escena, dos cámaras) con calidad adaptativa; te unes escaneando el código QR como jugador 1 o 2 y usas el teléfono en horizontal como mando.
 - Tienda de bromas personalizadas («🎁 Les teves bromas» / «🎁 Tus bromas»), visible solo para los nicks incluidos.
 - Panel de administración (Admin).
 - Idiomas: català, castellano y English.

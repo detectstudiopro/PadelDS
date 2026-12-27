@@ -9,10 +9,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PadelDS" />
-    <meta name="description" content="PadelDS v6.2.1: joc de pàdel 3D gratuït amb parelles reals de Premier Padel, torneig llampec cada hora, entrenador i locutor en directe. GRATIS 100%." />
+    <meta name="description" content="PadelDS v6.2.2: joc de pàdel 3D gratuït amb parelles reals de Premier Padel, torneig llampec cada hora, entrenador i locutor en directe. GRATIS 100%." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PadelDS" />
-    <meta property="og:title" content="PadelDS v6.2.1 · Joc de pàdel 3D GRATIS 100%" />
+    <meta property="og:title" content="PadelDS v6.2.2 · Joc de pàdel 3D GRATIS 100%" />
     <meta property="og:description" content="Parelles reals de Premier Padel, torneig llampec cada hora, entrenador amb 7 exercicis i locutor en directe. Juga gratis al mòbil i a l'ordinador." />
     <meta property="og:url" content="https://padelds.duckdns.org/" />
     <meta property="og:image" content="https://padelds.duckdns.org/icons/icon-512.png" />
@@ -21,14 +21,14 @@
     <meta property="og:image:height" content="512" />
     <meta property="og:image:alt" content="PadelDS" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PadelDS v6.2.1 · Joc de pàdel 3D GRATIS 100%" />
+    <meta name="twitter:title" content="PadelDS v6.2.2 · Joc de pàdel 3D GRATIS 100%" />
     <meta name="twitter:description" content="Parelles reals de Premier Padel, torneig llampec cada hora i locutor en directe. Juga gratis." />
     <meta name="twitter:image" content="https://padelds.duckdns.org/icons/icon-512.png" />
     <link rel="icon" type="image/svg+xml" href="icons/logo-a.svg?v=6.0.0" />
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=6.0.0" />
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=6.0.0" />
     <link rel="manifest" href="manifest.webmanifest?v=6.0.0" />
-    <title>PadelDS v6.2.1 · Joc Arcade</title>
+    <title>PadelDS v6.2.2 · Joc Arcade</title>
     <script>
       // PWA install: capture Chrome/Android's install prompt as early as
       // possible (it can fire before the game script initialises) so the
@@ -1501,7 +1501,7 @@
       .shop-consent input{width:auto;margin-top:3px}
       .shop-note{max-width:680px;margin:8px auto;opacity:.9;line-height:1.5}
       #shopSummary{min-height:150px}
-/* PadelDS 6.2.1 Sobres — CSS amb namespace sb-, sense tocar la resta */
+/* PadelDS 6.2.2 Sobres — CSS amb namespace sb-, sense tocar la resta */
 #sbRoot{--sb-bg:#060b1e;--sb-panel:#101a42;--sb-panel2:#16225a;--sb-line:rgba(140,175,255,.22);
  --sb-ink:#f4f7ff;--sb-mut:#a9b8e8;--sb-lime:#c6f52e;--sb-lime2:#8fe000;--sb-orange:#ff7a1a;
  --sb-pink:#ff2e88;--sb-cyan:#22d3ee;--sb-gold:#ffc61a;--sb-violet:#9b5cff;
@@ -1775,7 +1775,7 @@ body.sb-modal-open{overflow:hidden}
           <button type="button" id="btnNavFwd" disabled aria-label="Endavant" title="Endavant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
         </nav>
         <img class="brand-logo" src="icons/logo-a.svg?v=6.0.0" alt="PadelDS" width="34" height="34" />
-        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v6.2.1</span></h1>
+        <h1>Padel<span class="ds">DS</span><span class="live">3D</span><span class="ver">v6.2.2</span></h1>
         <span class="tag" data-i18n="tagline">Premier Padel · Joc arcade</span>
         <select class="langsel" id="langSel" aria-label="Idioma / Idioma / Language">
           <option value="ca">Català</option>
@@ -1839,7 +1839,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- Main menu: nick registration first, then mode choice -->
         <div class="screen" id="scrMenu">
-          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v6.2.1</p>
+          <p class="kick" data-i18n="menuKick">Premier Padel · Joc arcade · v6.2.2</p>
           <h2><span data-i18n="menuTitle">PadelDS</span><span class="home-free">GRATIS 100%</span></h2>
           <div class="langmenu" id="langMenu" role="group" aria-label="Idioma / Idioma / Language">
             <span class="lang-label" data-i18n="langLabel">Idioma</span>
@@ -1956,7 +1956,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- Ranking by nick (global via Supabase, local fallback offline) -->
         <div class="screen list-screen" id="scrRanking" hidden>
-          <p class="kick" data-i18n="rankingKick">PadelDS · v6.2.1</p>
+          <p class="kick" data-i18n="rankingKick">PadelDS · v6.2.2</p>
           <h2 data-i18n="rankingTitle">Rànquing per nick</h2>
           <p data-i18n="rankingText">Cada partit acabat suma punts al teu nick, contra la IA i en línia.</p>
           <div class="rank-list" id="rankList"></div>
@@ -1966,7 +1966,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- Tournaments: saved brackets -->
         <div class="screen list-screen" id="scrTournaments" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.2.1</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.2.2</p>
           <h2 data-i18n="tourneyTitle">Torneigs</h2>
           <button class="btn gold big" id="btnTournamentsFlash" type="button" data-i18n="flashTitle" style="margin-bottom:12px">⚡ Torneig llampec</button>
           <p data-i18n="tourneyText">Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.</p>
@@ -1988,7 +1988,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- Create tournament -->
         <div class="screen list-screen" id="scrTourneyNew" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.2.1</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.2.2</p>
           <h2 data-i18n="tourneyNew">Crea un torneig</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="tourneyName">Nom del torneig</p>
@@ -2012,7 +2012,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- Tournament bracket -->
         <div class="screen list-screen" id="scrBracket" hidden>
-          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.2.1</p>
+          <p class="kick" data-i18n="tourneyKick">PadelDS · v6.2.2</p>
           <h2 id="bracketTitle">—</h2>
           <div id="bracketChampion"></div>
           <div class="bracket" id="bracketBox"></div>
@@ -2031,7 +2031,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v6.0.1: daily lightning tournament -->
         <div class="screen list-screen" id="scrFlash" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="flashTitle">⚡ Torneig llampec</h2>
           <p data-i18n="flashText">Quadre de 8: quarts, semifinals i final. Inscriu-te amb el teu nick i juga els teus partits; les places lliures les ocupen parelles reals controlades per la IA.</p>
           <div class="flash-card">
@@ -2062,7 +2062,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v3.1.0: achievements + level by nick -->
         <div class="screen list-screen" id="scrAchievements" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="achTitle">Assoliments</h2>
           <p data-i18n="achText">Insignies i nivell del teu nick. Es guarden en aquest dispositiu.</p>
           <p class="level-line" id="achSummary"></p>
@@ -2073,7 +2073,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v3.1.0: career / season against the AI -->
         <div class="screen list-screen" id="scrCareer" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="careerTitle">Mode carrera</h2>
           <p data-i18n="careerText">Temporada de tornejos contra la IA: puja de categoria i omple el palmarès.</p>
           <button class="btn" id="btnCareerBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -2087,7 +2087,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v3.1.0: friends league (round robin) -->
         <div class="screen list-screen" id="scrLeagues" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="leagueTitle">Lliga d'amics</h2>
           <p data-i18n="leagueText">Tots contra tots, jornada a jornada. Resultats i classificació en aquest dispositiu.</p>
           <div class="v2-list" id="leagueList"></div>
@@ -2098,7 +2098,7 @@ body.sb-modal-open{overflow:hidden}
         </div>
 
         <div class="screen list-screen" id="scrLeagueNew" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="leagueNew">Crea una lliga</h2>
           <div class="form-box">
             <p class="cfg-sec" data-i18n="leagueName">Nom de la lliga</p>
@@ -2120,7 +2120,7 @@ body.sb-modal-open{overflow:hidden}
         </div>
 
         <div class="screen list-screen" id="scrLeague" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 id="leagueDetailTitle">—</h2>
           <div id="leagueChampion"></div>
           <p class="v2-sec" data-i18n="leagueStandings">Classificació</p>
@@ -2140,7 +2140,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v3.1.0: Premier Padel circuit venues -->
         <div class="screen list-screen" id="scrCourt" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="courtTitle">Circuit Premier Padel</h2>
           <p data-i18n="courtText">Les 24 seus de la temporada, de Riad a les Finals de Barcelona. Tria on jugues: el canvi es veu a l'instant i es guarda amb el teu nick.</p>
           <button class="btn" id="btnCourtBackTop" type="button" data-i18n="backBtn" style="margin-bottom:10px">Torna</button>
@@ -2150,7 +2150,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v3.1.0: training drills -->
         <div class="screen list-screen" id="scrTraining" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="trainingTitle">Entrenament</h2>
           <p data-i18n="trainingText">Deu pilotes per exercici. Mou-te amb el dit o les tecles i apunta a la diana.</p>
           <div class="v2-list" id="trainingList"></div>
@@ -2159,7 +2159,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v6.0.1: free account (nick + email) for levels/pass -->
         <div class="screen list-screen" id="scrAccount" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="accountTitle">🎟️ Crea el teu compte gratis</h2>
           <div class="account-wrap">
             <section class="account-card">
@@ -2181,7 +2181,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v6.0.1: season pass / levels -->
         <div class="screen list-screen" id="scrPass" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="passTitle">🎟️ Passi de temporada</h2>
           <div class="pass-wrap">
             <section class="pass-head">
@@ -2207,7 +2207,7 @@ body.sb-modal-open{overflow:hidden}
 
         <!-- v5.7.2: Tus bromas shop (personalised jokes/players) -->
         <div class="screen list-screen" id="scrShop" hidden>
-          <p class="kick">PadelDS · v6.2.1</p>
+          <p class="kick">PadelDS · v6.2.2</p>
           <h2 data-i18n="shopTitle">🎁 Les teves bromes</h2>
           <p class="shop-note" data-i18n="shopIntro">Vols que els comentaristes es riguin del TEU amic? Demana la teva broma o el teu jugador personalitzat: només ho veuran els nicks que tu diguis. Preview aprovada abans d'activar-ho; si no t'agrada, no s'activa.</p>
           <div class="shop-grid" id="shopGrid">
@@ -2262,9 +2262,9 @@ body.sb-modal-open{overflow:hidden}
           <button class="btn big" id="btnShopBack" type="button" data-i18n="backBtn">Torna</button>
         </div>
 
-        <!-- Sobres / missions / monedes (v6.2.1) -->
+        <!-- Sobres / missions / monedes (v6.2.2) -->
         <div class="screen list-screen" id="scrSobres" hidden>
-<!-- PadelDS 6.2.1 · Pantalla Sobres (des de la home) -->
+<!-- PadelDS 6.2.2 · Pantalla Sobres (des de la home) -->
 <div id="sbRoot">
  <div class="sb-topbar">
   <button class="sb-back" id="sbBackBtn" type="button">← Tornar</button>
@@ -2585,7 +2585,7 @@ body.sb-modal-open{overflow:hidden}
     <div class="modal-overlay" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v6.2.1</h2>
+          <h2 id="settingsTitle"><span data-i18n="settingsBtn">Configuració</span> · v6.2.2</h2>
           <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Tanca">✕</button>
         </div>
         <div class="modal-body">
@@ -2689,9 +2689,9 @@ body.sb-modal-open{overflow:hidden}
 <div id="sbToast" role="status"></div>
 
     <script>
-/* ===== PadelDS Sobres v6.2.1 (modulo inline) ===== */
+/* ===== PadelDS Sobres v6.2.2 (modulo inline) ===== */
 /* ============================================================
-   PadelDS 6.2.1 — Sobres / Missions / Monedes (integració)
+   PadelDS 6.2.2 — Sobres / Missions / Monedes (integració)
    Economia unificada = la de la preview aprovada per Albert
    («Ara si», 2026-12-27), perquè els packs de monedes de pagament
    ja estan creats per a aquesta escala:
@@ -3673,7 +3673,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
           voiceTest: 'Prova la veu del locutor',
           voiceError: 'La veu no ha pogut sonar. Toca el botó de l\'altaveu per provar-la.',
           settingsBtn: 'Configuració', backBtn: 'Torna', navBack: 'Enrere', navHome: 'Inici', navFwd: 'Endavant', homeHeroTitle: "El teu partit t'espera avui", homeHeroSub: 'Coello i Tapia contra Galán i Chingotto, amb comentaristes en directe. Tria la teva parella i a jugar.', homePlay: '▶ JUGA ARA', homeToday: 'AVUI A PADELDS', homeTourney: 'Torneig llampec', homeTourneySub: 'Edicions cada hora de 8 a 23 h · Quadre de 8', homeChallenge: 'Repte del dia', homeLeague: 'La teva lliga', homeLeagueSub: 'Classificació setmanal amb els teus amics.', homeShop: 'Les teves bromes', homeShopSub: 'Que es riguin del teu amic · Només els nicks que tu diguis', homeSobres: 'Sobres i monedes', homeSobresSub: '150 monedes gratis cada dia · Guanya la pala i juga amb ella', homeNavHome: '⌂ Inici', homeNavTourney: '🏆 Torneigs', homeNavLeague: '👥 Lliga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Més', homeHello: 'Hola', homeLevelPts: 'Et falten {pts} punts per al nivell {n}', homeStreak: 'Ratxa de {n} dies', homeMedals: '{n} medalles del repte', homeChallengeDone: '✅ Repte completat! Torna demà pel següent.', homeSeeLevels: 'Veure nivells', homeCreateAccount: 'Crear compte', homeAccountCta: 'Crea el teu compte gratis per guardar el teu nivell i les teves recompenses', homeLevelLocked: '🔒 Nivell 1 bloquejat · Sense compte no es guarda el nivell', accountTitle: '🎟️ Crea el teu compte gratis', accountIntro: 'El nivell, el passi de temporada i les recompenses són només per a jugadors amb compte. Pots seguir jugant gratis sense compte, però el teu nivell no es guardarà.', accountNick: 'El teu nick', accountEmail: 'El teu correu (obligatori per al compte)', accountWhy: 'El correu és necessari per identificar el teu compte i guardar el teu nivell i les teves recompenses. Mai serà públic ni apareixerà al rànquing o al lobby.', accountConsent: 'Vull rebre també la classificació i les novetats de PadelDS per correu (opcional).', accountSave: 'Crear compte gratis i guardar el meu nivell', accountNeedNick: 'Escriu el teu nick.', accountNeedEmail: 'Escriu un correu vàlid: és obligatori per al compte.', accountSaved: '✅ Compte creat! El teu nivell i les teves recompenses ja es guarden.', accountCtaBtn: 'Crea el teu compte gratis ›', passLockedAccount: '🔒 Sense compte', homeNextReward: 'Següent recompensa: {r}', homeAllRewards: '🏆 Passi completat!', passTitle: '🎟️ Passi de temporada', passHowTitle: 'Com guanyes punts?', passHowText: 'Cada partit acabat suma punts al teu nick: victòria 100, derrota 25, +10 per set guanyat i +2 per joc guanyat. Completa el repte del dia i juga tornejos per pujar de nivell més de pressa.', passNote: 'Les recompenses són cosmètiques i queden desbloquejades al teu passi; no donen cap avantatge al partit.', passShopTitle: '🎁 Vols una broma amb el nom del teu amic?', passShopText: "Només l'escolten els nicks que tu diguis, amb preview abans d'activar-la.", passShopBtn: 'Veure les teves bromes ›', passUnlocked: '✅ Desbloquejat', passCurrent: '⭐ El teu nivell', passLocked: '🔒 Nivell {n}', passReward1: 'Samarreta DS', passReward2: 'Gorra DS', passReward3: 'Sabatilles neó', passReward4: 'Pista nocturna', passReward5: 'Pista turquesa', passReward6: 'Samarreta llampec', passReward7: 'Marc de perfil', passReward8: 'Pala daurada', passReward9: 'Pista estadi', passReward10: '🎙️ Broma de comentarista', passRewardD: 'Recompensa cosmètica del passi gratuït', passReward8D: 'La recompensa estrella del passi', passReward10D: 'Cinc bromes noves de comentarista als teus partits', chal_play1: 'Juga un partit complet', chal_win1: 'Guanya un partit', chal_sets2: 'Guanya 2 sets avui', chal_games10: 'Guanya 10 jocs avui', chal_winners5: 'Fes 5 winners avui', chal_smash3: 'Fes 3 smashes avui', chal_rally9: 'Aconsegueix un punt de 9 cops o més', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Joc arcade · v6.2.1', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Joc arcade · v6.2.2', menuTitle: 'PadelDS',
           nickText: 'Registra el teu nom o nick per entrar al joc. És el nom que veuran els teus amics quan jugueu en línia.',
           nickPh: 'El teu nick', nickSave: 'Entra', nickLabel: 'El teu nick', helloNick: 'Hola', changeNick: 'Edita el perfil', saveNickBtn: 'Desa', yourNick: 'El teu nick',
           contactTitle: 'Email i telèfon (opcional)', emailPh: 'Email (opcional)', phonePh: 'Telèfon / WhatsApp (opcional)',
@@ -3719,14 +3719,14 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
           installGeneric1: 'Obre el menú del navegador',
           installGeneric2: 'Tria «Instal·la PadelDS» o «Afegeix a la pantalla d\'inici»',
           installGeneric3: 'Confirma i obre PadelDS des de la seva icona',
-          rankingKick: 'PadelDS · v6.2.1', rankingTitle: 'Rànquing per nick',
+          rankingKick: 'PadelDS · v6.2.2', rankingTitle: 'Rànquing per nick',
           rankingText: 'Cada partit acabat suma punts al teu nick, contra la IA i en línia. En línia, el rival també hi entra.',
           rankingEmpty: 'Encara no hi ha partits acabats. Juga el primer i el teu nick obrirà el rànquing.',
           rankingNote: 'Victòria 100 · Derrota 25 · +10 per set guanyat · +2 per joc guanyat. Rànquing global: el mateix per a tots els teus amics.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Punts', gamesWord: 'jocs', lossesWord: 'derrotes',
           rankSummary: 'Posició {pos} del rànquing · {pts} punts · {wins} victòries',
           rankEarned: 'Rànquing: +{pts} punts per a {nick}',
-          tourneyKick: 'PadelDS · v6.2.1', tourneyTitle: 'Torneigs',
+          tourneyKick: 'PadelDS · v6.2.2', tourneyTitle: 'Torneigs',
           tourneyText: 'Quadre eliminatori de 4 o 8 nicks. Es guarda en aquest dispositiu: pots continuar-lo quan tornis.',
           tourneyNew: 'Crea un torneig', tourneyEmpty: 'Encara no hi ha cap torneig. Crea el primer i convida els amics.',
           tourneyName: 'Nom del torneig', tourneyNamePh: 'Ex.: Copa dels amics',
@@ -3917,7 +3917,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
           voiceSample: 'Hola, bienvenidos a la pista central. Empieza el partido, y os lo contaré punto a punto, con toda la emoción hasta el final.',
           voiceTest: 'Prueba la voz del locutor',
           settingsBtn: 'Configuración', backBtn: 'Volver', navBack: 'Atrás', navHome: 'Inicio', navFwd: 'Adelante', homeHeroTitle: 'Tu partido te espera hoy', homeHeroSub: 'Coello y Tapia contra Galán y Chingotto, con comentaristas en directo. Elige tu pareja y a jugar.', homePlay: '▶ JUGAR AHORA', homeToday: 'HOY EN PADELDS', homeTourney: 'Torneo relámpago', homeTourneySub: 'Ediciones cada hora de 8 a 23 h · Cuadro de 8', homeChallenge: 'Reto del día', homeLeague: 'Tu liga', homeLeagueSub: 'Clasificación semanal con tus amigos.', homeShop: 'Tus bromas', homeShopSub: 'Que se rían de tu amigo · Solo los nicks que tú digas', homeSobres: 'Sobres y monedas', homeSobresSub: '150 monedas gratis cada día · Gana la pala y juega con ella', homeNavHome: '⌂ Inicio', homeNavTourney: '🏆 Torneos', homeNavLeague: '👥 Liga', homeNavTraining: '🎾 Entrenar', homeNavMore: '☰ Más', homeHello: 'Hola', homeLevelPts: 'Te faltan {pts} puntos para el nivel {n}', homeStreak: 'Racha de {n} días', homeMedals: '{n} medallas del reto', homeChallengeDone: '✅ ¡Reto completado! Vuelve mañana por el siguiente.', homeSeeLevels: 'Ver niveles', homeCreateAccount: 'Crear cuenta', homeAccountCta: 'Crea tu cuenta gratis para guardar tu nivel y tus recompensas', homeLevelLocked: '🔒 Nivel 1 bloqueado · Sin cuenta no se guarda el nivel', accountTitle: '🎟️ Crea tu cuenta gratis', accountIntro: 'El nivel, el pase de temporada y las recompensas son solo para jugadores con cuenta. Puedes seguir jugando gratis sin cuenta, pero tu nivel no se guardará.', accountNick: 'Tu nick', accountEmail: 'Tu correo (obligatorio para la cuenta)', accountWhy: 'El correo es necesario para identificar tu cuenta y guardar tu nivel y tus recompensas. Nunca será público ni aparecerá en el ranking o el lobby.', accountConsent: 'Quiero recibir también la clasificación y las novedades de PadelDS por correo (opcional).', accountSave: 'Crear cuenta gratis y guardar mi nivel', accountNeedNick: 'Escribe tu nick.', accountNeedEmail: 'Escribe un correo válido: es obligatorio para la cuenta.', accountSaved: '✅ ¡Cuenta creada! Tu nivel y tus recompensas ya se guardan.', accountCtaBtn: 'Crea tu cuenta gratis ›', passLockedAccount: '🔒 Sin cuenta', homeNextReward: 'Siguiente recompensa: {r}', homeAllRewards: '🏆 ¡Pase completado!', passTitle: '🎟️ Pase de temporada', passHowTitle: '¿Cómo ganas puntos?', passHowText: 'Cada partido acabado suma puntos a tu nick: victoria 100, derrota 25, +10 por set ganado y +2 por juego ganado. Completa el reto del día y juega torneos para subir de nivel más rápido.', passNote: 'Las recompensas son cosméticas y quedan desbloqueadas en tu pase; no dan ninguna ventaja en el partido.', passShopTitle: '🎁 ¿Quieres una broma con el nombre de tu amigo?', passShopText: 'Solo la escuchan los nicks que tú digas, con preview antes de activarla.', passShopBtn: 'Ver tus bromas ›', passUnlocked: '✅ Desbloqueado', passCurrent: '⭐ Tu nivel', passLocked: '🔒 Nivel {n}', passReward1: 'Camiseta DS', passReward2: 'Gorra DS', passReward3: 'Zapatillas neón', passReward4: 'Pista nocturna', passReward5: 'Pista turquesa', passReward6: 'Camiseta relámpago', passReward7: 'Marco de perfil', passReward8: 'Pala dorada', passReward9: 'Pista estadio', passReward10: '🎙️ Broma de comentarista', passRewardD: 'Recompensa cosmética del pase gratis', passReward8D: 'La recompensa estrella del pase', passReward10D: 'Cinco bromas nuevas de comentarista en tus partidos', chal_play1: 'Juega un partido completo', chal_win1: 'Gana un partido', chal_sets2: 'Gana 2 sets hoy', chal_games10: 'Gana 10 juegos hoy', chal_winners5: 'Haz 5 winners hoy', chal_smash3: 'Haz 3 smashes hoy', chal_rally9: 'Consigue un punto de 9 golpes o más', yesBtn: 'Sí', noBtn: 'No',
-          menuKick: 'Premier Padel · Juego arcade · v6.2.1', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Juego arcade · v6.2.2', menuTitle: 'PadelDS',
           nickText: 'Registra tu nombre o nick para entrar en el juego. Es el nombre que verán tus amigos cuando juguéis en línea.',
           nickPh: 'Tu nick', nickSave: 'Entrar', nickLabel: 'Tu nick', helloNick: 'Hola', changeNick: 'Editar perfil', saveNickBtn: 'Guardar', yourNick: 'Tu nick',
           contactTitle: 'Email y teléfono (opcional)', emailPh: 'Email (opcional)', phonePh: 'Teléfono / WhatsApp (opcional)',
@@ -3963,14 +3963,14 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
           installGeneric1: 'Abre el menú del navegador',
           installGeneric2: 'Elige «Instalar PadelDS» o «Añadir a pantalla de inicio»',
           installGeneric3: 'Confirma y abre PadelDS desde su icono',
-          rankingKick: 'PadelDS · v6.2.1', rankingTitle: 'Ranking por nick',
+          rankingKick: 'PadelDS · v6.2.2', rankingTitle: 'Ranking por nick',
           rankingText: 'Cada partido terminado suma puntos a tu nick, contra la IA y en línea. En línea, el rival también entra.',
           rankingEmpty: 'Todavía no hay partidos terminados. Juega el primero y tu nick abrirá el ranking.',
           rankingNote: 'Victoria 100 · Derrota 25 · +10 por set ganado · +2 por juego ganado. Ranking global: el mismo para todos tus amigos.',
           colMatches: 'PJ', colWins: 'V', colPoints: 'Puntos', gamesWord: 'juegos', lossesWord: 'derrotas',
           rankSummary: 'Posición {pos} del ranking · {pts} puntos · {wins} victorias',
           rankEarned: 'Ranking: +{pts} puntos para {nick}',
-          tourneyKick: 'PadelDS · v6.2.1', tourneyTitle: 'Torneos',
+          tourneyKick: 'PadelDS · v6.2.2', tourneyTitle: 'Torneos',
           tourneyText: 'Cuadro eliminatorio de 4 u 8 nicks. Se guarda en este dispositivo: puedes continuarlo cuando vuelvas.',
           tourneyNew: 'Crear un torneo', tourneyEmpty: 'Todavía no hay ningún torneo. Crea el primero e invita a los amigos.',
           tourneyName: 'Nombre del torneo', tourneyNamePh: 'Ej.: Copa de los amigos',
@@ -4160,7 +4160,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
           voiceSample: 'Hello, and welcome to centre court. The match is about to begin, and I will take you through it point by point, right down to the finish.',
           voiceTest: 'Test the commentator voice',
           settingsBtn: 'Settings', backBtn: 'Back', navBack: 'Back', navHome: 'Home', navFwd: 'Forward', homeHeroTitle: 'Your match is waiting today', homeHeroSub: 'Coello and Tapia against Galán and Chingotto, with live commentators. Pick your pair and play.', homePlay: '▶ PLAY NOW', homeToday: 'TODAY ON PADELDS', homeTourney: 'Lightning tournament', homeTourneySub: 'Hourly editions 8:00–23:00 · Draw of 8', homeChallenge: 'Daily challenge', homeLeague: 'Your league', homeLeagueSub: 'Weekly standings with your friends.', homeShop: 'Your jokes', homeShopSub: 'Make them laugh at your friend · Only the nicks you choose', homeSobres: 'Packs and coins', homeSobresSub: '150 free coins every day · Win the racket and play with it', homeNavHome: '⌂ Home', homeNavTourney: '🏆 Tournaments', homeNavLeague: '👥 League', homeNavTraining: '🎾 Train', homeNavMore: '☰ More', homeHello: 'Hi', homeLevelPts: '{pts} points to level {n}', homeStreak: '{n}-day streak', homeMedals: '{n} challenge medals', homeChallengeDone: '✅ Challenge complete! Come back tomorrow for the next one.', homeSeeLevels: 'See levels', homeCreateAccount: 'Create account', homeAccountCta: 'Create your free account to save your level and rewards', homeLevelLocked: '🔒 Level 1 locked · Without an account your level is not saved', accountTitle: '🎟️ Create your free account', accountIntro: 'Levels, the season pass and rewards are only for players with an account. You can keep playing free without an account, but your level will not be saved.', accountNick: 'Your nick', accountEmail: 'Your email (required for the account)', accountWhy: 'Your email is needed to identify your account and save your level and rewards. It will never be public or appear in the ranking or lobby.', accountConsent: 'I also want to receive the PadelDS standings and news by email (optional).', accountSave: 'Create free account and save my level', accountNeedNick: 'Enter your nick.', accountNeedEmail: 'Enter a valid email: it is required for the account.', accountSaved: '✅ Account created! Your level and rewards are now saved.', accountCtaBtn: 'Create your free account ›', passLockedAccount: '🔒 No account', homeNextReward: 'Next reward: {r}', homeAllRewards: '🏆 Pass complete!', passTitle: '🎟️ Season pass', passHowTitle: 'How do you earn points?', passHowText: 'Every finished match adds points to your nick: win 100, loss 25, +10 per set won and +2 per game won. Complete the daily challenge and play tournaments to level up faster.', passNote: 'Rewards are cosmetic and stay unlocked in your pass; they give no advantage in the match.', passShopTitle: '🎁 Want a joke with your friend\'s name?', passShopText: 'Only the nicks you choose hear it, with a preview before activation.', passShopBtn: 'See your jokes ›', passUnlocked: '✅ Unlocked', passCurrent: '⭐ Your level', passLocked: '🔒 Level {n}', passReward1: 'DS shirt', passReward2: 'DS cap', passReward3: 'Neon shoes', passReward4: 'Night court', passReward5: 'Turquoise court', passReward6: 'Lightning shirt', passReward7: 'Profile frame', passReward8: 'Golden racket', passReward9: 'Stadium court', passReward10: '🎙️ Commentator joke', passRewardD: 'Cosmetic reward from the free pass', passReward8D: 'The star reward of the pass', passReward10D: 'Five new commentator jokes in your matches', chal_play1: 'Play a full match', chal_win1: 'Win a match', chal_sets2: 'Win 2 sets today', chal_games10: 'Win 10 games today', chal_winners5: 'Hit 5 winners today', chal_smash3: 'Hit 3 smashes today', chal_rally9: 'Reach a rally of 9 shots or more', yesBtn: 'Yes', noBtn: 'No',
-          menuKick: 'Premier Padel · Arcade game · v6.2.1', menuTitle: 'PadelDS',
+          menuKick: 'Premier Padel · Arcade game · v6.2.2', menuTitle: 'PadelDS',
           nickText: 'Register your name or nick to enter the game. It is the name your friends will see when you play online.',
           nickPh: 'Your nick', nickSave: 'Enter', nickLabel: 'Your nick', helloNick: 'Hello', changeNick: 'Edit profile', saveNickBtn: 'Save', yourNick: 'Your nick',
           contactTitle: 'Email and phone (optional)', emailPh: 'Email (optional)', phonePh: 'Phone / WhatsApp (optional)',
@@ -4206,14 +4206,14 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
           installGeneric1: 'Open the browser menu',
           installGeneric2: 'Choose "Install PadelDS" or "Add to Home screen"',
           installGeneric3: 'Confirm and open PadelDS from its icon',
-          rankingKick: 'PadelDS · v6.2.1', rankingTitle: 'Ranking by nick',
+          rankingKick: 'PadelDS · v6.2.2', rankingTitle: 'Ranking by nick',
           rankingText: 'Every finished match adds points to your nick, against the AI and online. Online, your rival joins the ranking too.',
           rankingEmpty: 'No finished matches yet. Play the first one and your nick will open the ranking.',
           rankingNote: 'Win 100 · Loss 25 · +10 per set won · +2 per game won. Global ranking: the same for all your friends.',
           colMatches: 'P', colWins: 'W', colPoints: 'Points', gamesWord: 'games', lossesWord: 'losses',
           rankSummary: 'Ranking position {pos} · {pts} points · {wins} wins',
           rankEarned: 'Ranking: +{pts} points for {nick}',
-          tourneyKick: 'PadelDS · v6.2.1', tourneyTitle: 'Tournaments',
+          tourneyKick: 'PadelDS · v6.2.2', tourneyTitle: 'Tournaments',
           tourneyText: 'Knockout bracket for 4 or 8 nicks. Saved on this device: pick it up again whenever you come back.',
           tourneyNew: 'Create a tournament', tourneyEmpty: 'No tournaments yet. Create the first one and invite your friends.',
           tourneyName: 'Tournament name', tourneyNamePh: 'E.g. Friends Cup',
@@ -4685,7 +4685,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
       };
       var TV = { on: /[?&]tv=1(?:&|$)/.test(location.search), ultra: true, half: 0, room: '', local: false, bus: null, started: false,
         names: ['Jugador 1', 'Jugador 2'], seen: [0, 0], joy: [{x:0,y:0},{x:0,y:0}],
-        countdown: 0, pausedByDisconnect: false, statusTimer: 0, hits: 0, pr: 0.75, renders: 0, frameMs: 0, audioUnlocked: false, lastRender: 0, perfAcc: 0, perfN: 0 };
+        countdown: 0, pausedByDisconnect: false, statusTimer: 0, hits: 0, pr: 0.66, renderEvery: 33, renders: 0, frameMs: 0, audioUnlocked: false, lastRender: 0, perfAcc: 0, perfN: 0 };
       function netOnline() { return NET.mode === 'online'; }
       function netHost() { return NET.mode === 'online' && NET.role === 'host'; }
       function netGuest() { return NET.mode === 'online' && NET.role === 'guest'; }
@@ -5739,7 +5739,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
       // pair, the player name and the score, so names and scores are
       // spoken by the same real voice. If a clip file is missing the
       // broadcast subtitle still shows and playback simply skips it.
-      var APP_VERSION = '6.2.1';
+      var APP_VERSION = '6.2.2';
       // v4.0.0 real commentator voices (ElevenLabs): Bernardo + Eli
       // in Spanish, George + Eli in English. v5.7.2 Catalan: the mixed
       // pair is Joan Ferrer + Núria (Catalan-native, no Spanish
@@ -7579,7 +7579,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
       var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !TV.on, stencil: false, powerPreference: TV.on ? 'low-power' : 'high-performance' });
       renderer.setPixelRatio(TV.on ? 0.75 : Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = !TV.on;
-      // shadowMap.type left at the Three r186 default (PCF)
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap; // v6.2.2 broadcast soft shadows
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.03;
       if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -7600,11 +7600,11 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
 
       var scene = new THREE.Scene();
       scene.background = new THREE.Color(0x0a1420);
-      scene.fog = new THREE.Fog(0x0a1420, 30, 62);
+      scene.fog = new THREE.Fog(0x0a1420, 34, 72);
 
       var camera = new THREE.PerspectiveCamera(42, 4 / 5, 0.1, 120);
-      camera.position.set(0, 8.4, 15.6);
-      camera.lookAt(0, 0.2, 0.2);
+      camera.position.set(0, 7.4, 15.2);
+      camera.lookAt(0, 0.35, -1.2);
 
       // TV-broadcast lighting: arena environment reflections (generated
       // equirect of floodlight banks), a hard key light with soft shadows,
@@ -7640,10 +7640,10 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
       key.shadow.radius = 3;
       scene.add(key);
       var fill = new THREE.DirectionalLight(0xbfd9ff, 0.68);
-      fill.position.set(-9, 8, 11);
+      fill.position.set(-10, 11, -7);
       scene.add(fill);
       var rim = new THREE.DirectionalLight(0xcfe6ff, 0.82);
-      rim.position.set(-4, 10, -14);
+      rim.position.set(-4, 9, -16);
       scene.add(rim);
 
 
@@ -7773,7 +7773,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
           desc: _C("Major a la badia: penya-segats de La Quebrada i palmeres.", "Major en la bahía: acantilados de La Quebrada y palmeras.", "Major on the bay: La Quebrada cliffs and palms.") },
         { id: 'barcelona', city: 'Barcelona', arena: 'Palau Sant Jordi', tourney: 'Premier Padel Finals', cat: 'Finals', flag: 'senyera', land: 'sagrada', mood: 'indoor',
           country: _C("Catalunya · Espanya", "Cataluña · España", "Catalonia · Spain"),
-          turf: '#1a56a8', apron: 0x5e1224, accent: '#ffc93c', glass: 0xc9d8ff, boardBg: '#1c0f2e',
+          turf: '#0757c4', apron: 0x5e1224, accent: '#ffc93c', glass: 0xc9d8ff, boardBg: '#1c0f2e',
           sky: ['#1c0f42', '#5e2a72', '#e86a4a'], sil: '#120826',
           desc: _C("Les Finals al Palau Sant Jordi: la Sagrada Família i la senyera.", "Las Finals en el Palau Sant Jordi: la Sagrada Familia y la senyera.", "The Finals at Palau Sant Jordi: Sagrada Família and the senyera.") }
       ];
@@ -8403,7 +8403,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         t.anisotropy = 8;
         return t;
       }
-      function makeTurfTex(base) { return canvasTex(1024, 2048, function (g, w, h) {
+      function makeTurfTex(base) { var _t = canvasTex(1024, 2048, function (g, w, h) {
         g.fillStyle = base; g.fillRect(0, 0, w, h);
         var i, x, y;
         for (i = 0; i < 26000; i++) { // artificial-grass grain + sand infill
@@ -8431,8 +8431,8 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         g.moveTo(mx(-HX), mz(SERV_Z)); g.lineTo(mx(HX), mz(SERV_Z));
         g.moveTo(mx(0), mz(-SERV_Z)); g.lineTo(mx(0), mz(SERV_Z));
         g.stroke();
-      }); }
-      var turfTex = makeTurfTex('#1a56a8');
+      }); if (THREE.SRGBColorSpace) _t.colorSpace = THREE.SRGBColorSpace; return _t; }
+      var turfTex = makeTurfTex('#0757c4');
       var chainTex = canvasTex(128, 128, function (g, w, h) {
         g.clearRect(0, 0, w, h);
         g.strokeStyle = 'rgba(190,205,220,0.95)'; g.lineWidth = 2;
@@ -8496,10 +8496,10 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
       var floorMat = new THREE.MeshStandardMaterial({ color: 0x111d29, roughness: 1 });
       var floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), floorMat);
       floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
-      var apronMat = new THREE.MeshStandardMaterial({ color: 0x123f76, roughness: 0.95 });
+      var apronMat = new THREE.MeshStandardMaterial({ color: 0x123f76, roughness: 0.72 });
       var apron = new THREE.Mesh(new THREE.PlaneGeometry(CW + 3.4, CL + 3.4), apronMat);
       apron.rotation.x = -Math.PI / 2; apron.position.y = -0.005; apron.receiveShadow = true; scene.add(apron);
-      var turfMat = new THREE.MeshStandardMaterial({ map: turfTex, roughness: 0.94 });
+      var turfMat = new THREE.MeshStandardMaterial({ map: turfTex, roughness: 0.6, envMapIntensity: 0.4 });
       var turf = new THREE.Mesh(new THREE.PlaneGeometry(CW, CL), turfMat);
       turf.rotation.x = -Math.PI / 2; turf.receiveShadow = true; scene.add(turf);
 
@@ -9226,7 +9226,12 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
             c.userData.cloned = true;
             applyKitTint(c, def, kit, p.custom);
             c.envMapIntensity = 0.55;
-            if (/^Skin/.test(c.name || '')) c.roughness = 0.52;
+            var _mn = (c.name || '').toLowerCase();
+            if (/^skin/.test(_mn)) c.roughness = 0.52;
+            else if (/hair|eyebrow/.test(_mn)) c.roughness = 0.82;
+            else if (/shirt|shorts|sock|jersey/.test(_mn)) c.roughness = 0.78;
+            else if (/sneaker|shoe/.test(_mn)) c.roughness = 0.42;
+            else if (/pala|racket/.test(_mn)) c.roughness = 0.34;
             [c.map, c.normalMap].forEach(function (tx) { if (tx) tx.anisotropy = 8; });
             p.mats.push({ mat: c, head: /^Skin/.test(c.name || '') });
             return c;
@@ -9617,10 +9622,20 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
             spineYaw: 0, spinePitch: 0.42, hipYaw: 0, hipRoll: 0,
             shoulderRoll: 0.06, crouch: 0.55 };
         }
+        if (typeof state !== 'undefined' && state === 'serve' &&
+            typeof serveInfo !== 'undefined' && serveInfo &&
+            serveInfo.serverPlayer === p && !swingActive) {
+          // Server waiting: free hand forward holding/bouncing the
+          // ball, racket back ready -- never a hanging trembling arm.
+          targetPose = { rDown: 0.25, rFwd: -0.25, rElbow: 0.35, rWrist: 0.08,
+            lDown: 0.32, lFwd: 0.74, lElbow: 0.24, lWrist: -0.05,
+            spineYaw: -0.18, spinePitch: 0.14, hipYaw: -0.08, hipRoll: 0,
+            shoulderRoll: 0.02, crouch: 0.45 };
+        }
         // --- life: breathing, weight shift, split-step, racket bob ---
         var breath = Math.sin(tNow * 1.55 + p.breathPhase);
         var weight = Math.sin(tNow * 0.92 + p.breathPhase * 1.7);
-        var settle = swingActive ? 0.25 : 1;
+        var settle = swingActive ? 0.25 : ((typeof state !== 'undefined' && state === 'serve' && typeof serveInfo !== 'undefined' && serveInfo && serveInfo.serverPlayer === p) ? 0.25 : 1);
         targetPose.spinePitch += breath * 0.014 * settle;
         targetPose.shoulderRoll += (weight * 0.026 * p.ready + breath * 0.008) * settle;
         targetPose.hipRoll += weight * 0.034 * p.ready * settle;
@@ -9662,7 +9677,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         var fwdX0 = Math.sin(p.face), fwdZ0 = Math.cos(p.face);
         var lat0 = p.vx * -fwdZ0 + p.vz * fwdX0; // <0 = moving to his left
         var latFrac = Math.abs(lat0) / Math.max(aSpeed, 0.01);
-        var strafeAmt = p.runAmt * smooth01(0.5, 0.82, latFrac) *
+        var strafeAmt = p.runAmt * smooth01(0.35, 0.65, latFrac) *
           (1 - smooth01(2.9, 4.8, aSpeed));
         var idleAmt = Math.max(0, 1 - p.runAmt);
         var blend = Math.min(dt * 6, 1);
@@ -9675,8 +9690,12 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         p.cheerAmt += (cheerTarget - p.cheerAmt) * Math.min(dt * 5, 1);
         var wSum = Math.max(p.wIdle + p.wRun + p.wStrafe, 0.0001);
         var locoScale = 1 - p.cheerAmt;
-        var stride = (1.35 + (3.05 - 1.35) * smooth01(1.2, 4.2, aSpeed)) *
+        var runStride = (1.35 + (3.05 - 1.35) * smooth01(1.2, 4.2, aSpeed)) *
           ((p.h || 1.84) / 1.84);
+        // Lateral shuffle: short planted steps, not a running stride.
+        // Using the run stride phase-locked the strafe clip too slowly
+        // and the support foot skated sideways (Albert, v6.2.2).
+        var stride = runStride + (1.05 - runStride) * strafeAmt;
         if (aSpeed > 0.16) p.gaitPhase += dt * aSpeed / stride;
         if (aSpeed > 0.4) p.gaitPhase += Math.abs(p.faceVel) * dt * 0.13; // shuffle through turns
         if (p.mixer) {
@@ -9878,7 +9897,12 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
           targetYaw = 0;
           targetPitch = -0.04;
         }
-        if (inPlay && typeof ball !== 'undefined' && ball) {
+        if (typeof state !== 'undefined' && state === 'serve' &&
+            typeof serveInfo !== 'undefined' && serveInfo &&
+            serveInfo.serverPlayer === p) {
+          targetPitch = -0.3; // head up, watching the bounce/box
+          targetYaw = 0;
+        } else if (inPlay && typeof ball !== 'undefined' && ball) {
           var px = ball.x + (ball.vx || 0) * 0.1;
           var pz = ball.z + (ball.vz || 0) * 0.1;
           var dx = px - p.x, dz = pz - p.z;
@@ -10275,7 +10299,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         var inMatch = state === 'serve' || state === 'rally' ||
           state === 'point' || state === 'replay' || state === 'break';
         document.body.classList.toggle('breaking', state === 'break');
-        // v6.2.1: 'replaying' must never outlive the replay -- it hid
+        // v6.2.2: 'replaying' must never outlive the replay -- it hid
         // the action buttons on mobile for the rest of the match
         // (Albert, iPhone, from the third game). Self-heal every frame.
         document.body.classList.toggle('replaying', state === 'replay');
@@ -10459,7 +10483,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         if (bar) bar.classList.remove('show');
         if (commTimer) { clearTimeout(commTimer); commTimer = null; }
         applyLang();
-        if (window.PadelDS_Sobres) PadelDS_Sobres.setLang(lang); // v6.2.1 paritat ca/es/en sobres
+        if (window.PadelDS_Sobres) PadelDS_Sobres.setLang(lang); // v6.2.2 paritat ca/es/en sobres
         // Warm the new commentator + player-shout sprites when audio is
         // already unlocked (mid-match), without starting audio early.
         if (audioCtx && typeof preloadVoiceSprites === 'function') preloadVoiceSprites();
@@ -11253,6 +11277,13 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         incomingTarget = server === 'rival' ? { x: (box.x0 + box.x1) / 2, z: (box.z0 + box.z1) / 2 } : null;
         rivalDesignated = server === 'you' ? recv : sp;
         ball.serveNum = 1;
+        // Reset in the server's FREE hand every point (never left on
+        // the ground, never in the racket hand).
+        var _fs = sp.def && sp.def.lefty ? 0.34 : -0.34;
+        ball.x = sp.x + _fs * sSide; ball.y = 0.82;
+        ball.z = sp.z - sSide * 0.55;
+        ball.vx = ball.vy = ball.vz = 0;
+        if (typeof ballMesh !== 'undefined') ballMesh.position.set(ball.x, ball.y, ball.z);
         ball.live = false; ball.dead = false; ball.serveShot = false;
         stats.rally = 0;
         resetPointFacts(server); // v5.2.1: facts of THIS point start clean
@@ -11635,7 +11666,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         breakInfo = null; pendingBreak = null;
         setChainFaded(false);
         document.body.classList.remove('breaking');
-        document.body.classList.remove('replaying'); // v6.2.1 belt and braces
+        document.body.classList.remove('replaying'); // v6.2.2 belt and braces
         $('breakUI').classList.remove('show');
         if (breakProps) { breakProps.group.visible = false;
           breakProps.items.forEach(function (i) { i.visible = false; }); }
@@ -11789,7 +11820,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
             if (typeof applyDailyChallenge === 'function') applyDailyChallenge(win);
           }
           checkAchievements();
-          // v6.2.1 sobres: monedes gratis per jugar partit real
+          // v6.2.2 sobres: monedes gratis per jugar partit real
           // (matchPlayed +30, matchWin +80; sense avantatge de pagament)
           if (window.PadelDS_Sobres) {
             PadelDS_Sobres.recordEvent('matchPlayed');
@@ -12958,7 +12989,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
       }
       var replayAngle = -1;
       function endReplay() { if (pendingBreak && !pendingMatchEnd) { var pb2 = pendingBreak; pendingBreak = null;
-          // v6.2.1: clean the replay chrome BEFORE the break, or
+          // v6.2.2: clean the replay chrome BEFORE the break, or
           // body.replaying stays on and .actions{display:none} on
           // mobile hides SERVEIX/COLPEJA for the rest of the match
           document.body.classList.remove('replaying');
@@ -13110,8 +13141,13 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         if (state === 'serve') {
           var sp = serveInfo.serverPlayer;
           sp.tx = serveInfo.spotX; sp.tz = serveInfo.sSide * 8.3;
-          ball.x = sp.x; ball.y = 0.92; ball.z = sp.z - serveInfo.sSide * 0.55;
-          ballMesh.position.set(ball.x, ball.y + Math.sin(time * 3) * 0.02, ball.z);
+          // Padel serve ritual: bounce the ball in front, head up,
+          // underhand contact below the waist -- never a tennis toss.
+          var _freeSide = sp.def && sp.def.lefty ? 0.34 : -0.34;
+          ball.x = sp.x + _freeSide * serveInfo.sSide;
+          ball.y = 0.16 + Math.abs(Math.sin(time * 2.4)) * 0.78;
+          ball.z = sp.z - serveInfo.sSide * 0.55;
+          ballMesh.position.set(ball.x, ball.y, ball.z);
           if (sp !== you) {
             stateT -= dt;
             if (stateT < 0.42 && sp.swing < 0) {
@@ -13239,14 +13275,14 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
 
         // dynamic camera behind the player
         if (state !== 'replay' && state !== 'break') {
-          var matchFov = camera.aspect < 0.52 ? 74 : (camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 46));
+          var matchFov = camera.aspect < 0.52 ? 74 : (camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 44));
           if (Math.abs(camera.fov - matchFov) > 0.01) {
             camera.fov += (matchFov - camera.fov) * Math.min(dt * 3.2, 1);
             camera.updateProjectionMatrix();
           }
           var narrow = camera.aspect < 0.52;
           var cx = clamp(you.x * (narrow ? 0.34 : 0.62) + ball.x * 0.28, narrow ? -1.7 : -3.1, narrow ? 1.7 : 3.1);
-          var cz = narrow ? 17.8 : 15.6, cy = narrow ? 9.4 : 8.4;
+          var cz = narrow ? 17.2 : 15.2, cy = narrow ? 8.8 : 7.4;
           camera.position.x += (cx - camera.position.x) * Math.min(dt * 3.2, 1);
           camera.position.y += (cy - camera.position.y) * Math.min(dt * 3.2, 1);
           camera.position.z += (cz - camera.position.z) * Math.min(dt * 3.2, 1);
@@ -13254,7 +13290,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
             camera.position.x += (Math.random() * 2 - 1) * shake * 0.14;
             camera.position.y += (Math.random() * 2 - 1) * shake * 0.1;
           }
-          camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.2, 0.2);
+          camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.35, -1.2);
         }
         if (aimRingT > 0) {
           aimRingT -= dt;
@@ -13287,7 +13323,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         });
       }
       function showMenu() {
-        if (window.PadelDS_Sobres) PadelDS_Sobres.stopGame(); // v6.2.1: minijoc/àudio sobres aturats en sortir
+        if (window.PadelDS_Sobres) PadelDS_Sobres.stopGame(); // v6.2.2: minijoc/àudio sobres aturats en sortir
         stopVoiceClips(); // v5.2.1: match commentary never talks over the menu
         if (typeof restoreSavedCourt === 'function') restoreSavedCourt();
         hideAllScreens();
@@ -14902,7 +14938,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
       // El número vive SOLO en servidor (secret BIZUM_NUMBER de la
       // Edge Function) y llega al cliente por correo. Nunca aquí.
       var BIZUM_NUMBER = '';
-      // Fase 2 ACTIVADA v6.2.1 (2026-12-27): Payment Links live amb
+      // Fase 2 ACTIVADA v6.2.2 (2026-12-27): Payment Links live amb
       // camp opcional «Referencia de pedido» i tornada a
       // padelds.duckdns.org/?pago=ok. A l'app el botó només diu
       // «Pagar»/«Pay» (regla Albert); la plataforma només es nomena
@@ -16006,7 +16042,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
 
       $('btnModeRanking').addEventListener('click', function () { ensureAudio(); showRanking(); });
 
-      // ---- v6.2.1: Sobres / missions / monedes ----
+      // ---- v6.2.2: Sobres / missions / monedes ----
       var sobresInit = false;
       var SOBRES_PAIR_IDX = { 'coello-tapia': ['m',0], 'galan-chingotto': ['m',1],
         'lebron-augsburger': ['m',2], 'stupaczuk-sanz': ['m',3], 'yanguas-guerrero': ['m',4],
@@ -17494,18 +17530,18 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
 
       // ---- Circuit venues: selector + theme application ----
       var MOOD_LIGHT = {
-        day:    { hemiSky: 0xd6ecff, hemiGround: 0x2a3a2a, hemiI: 0.82, key: 0xfff6e8, keyI: 2.15,
-                  fill: 0xbfd9ff, fillI: 0.7, rim: 0xcfe6ff, rimI: 0.8, lamp: 0xfff3cf, lampI: 1.1,
-                  exposure: 1.05, standTint: 0xffffff, floor: 0x16222e, dark: 0x101c26, frame: 0x1b2735, glassOpacity: 0.18 },
+        day:    { hemiSky: 0xdcefff, hemiGround: 0x16283d, hemiI: 0.95, key: 0xfff1d8, keyI: 2.65,
+                  fill: 0xbcd9ff, fillI: 0.85, rim: 0xffffff, rimI: 1.15, lamp: 0xfff3cf, lampI: 1.1,
+                  exposure: 1.06, standTint: 0xffffff, floor: 0x16222e, dark: 0x101c26, frame: 0x1b2735, glassOpacity: 0.18 },
         sunset: { hemiSky: 0xffd9b8, hemiGround: 0x33241c, hemiI: 0.62, key: 0xffd9a8, keyI: 2.0,
                   fill: 0x9ab8e8, fillI: 0.55, rim: 0xffb36b, rimI: 1.0, lamp: 0xffe9c4, lampI: 1.7,
                   exposure: 1.04, standTint: 0xf2ddc8, floor: 0x1a141e, dark: 0x140f18, frame: 0x241c28, glassOpacity: 0.22 },
         night:  { hemiSky: 0x9fc4ff, hemiGround: 0x0c141f, hemiI: 0.4, key: 0xffe9c4, keyI: 1.75,
                   fill: 0x7fb2ff, fillI: 0.45, rim: 0x7fd0ff, rimI: 1.25, lamp: 0xfff0bd, lampI: 2.8,
                   exposure: 1.0, standTint: 0x71839c, floor: 0x05090f, dark: 0x070d16, frame: 0x101c2a, glassOpacity: 0.27 },
-        indoor: { hemiSky: 0xd6ecff, hemiGround: 0x24301f, hemiI: 0.64, key: 0xfff6e8, keyI: 1.98,
-                  fill: 0xbfd9ff, fillI: 0.68, rim: 0xcfe6ff, rimI: 0.82, lamp: 0xfff3cf, lampI: 1.6,
-                  exposure: 1.03, standTint: 0xffffff, floor: 0x11101e, dark: 0x120e22, frame: 0x1e1830, glassOpacity: 0.2 }
+        indoor: { hemiSky: 0xdcefff, hemiGround: 0x16283d, hemiI: 0.85, key: 0xfff1d8, keyI: 2.5,
+                  fill: 0xbcd9ff, fillI: 0.85, rim: 0xffffff, rimI: 1.05, lamp: 0xfff3cf, lampI: 1.6,
+                  exposure: 1.06, standTint: 0x9fb0c0, floor: 0x11101e, dark: 0x120e22, frame: 0x1e1830, glassOpacity: 0.16 }
       };
       function venueTheme(v) {
         var m = MOOD_LIGHT[v.mood] || MOOD_LIGHT.indoor;
@@ -17974,9 +18010,9 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         updateBallFx(dt);
         var cx = clamp(you.x * 0.62 + ball.x * 0.28, -3.1, 3.1);
         camera.position.x += (cx - camera.position.x) * Math.min(dt * 3.2, 1);
-        camera.position.y += (8.4 - camera.position.y) * Math.min(dt * 3.2, 1);
-        camera.position.z += (15.6 - camera.position.z) * Math.min(dt * 3.2, 1);
-        camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.2, 0.2);
+        camera.position.y += (7.4 - camera.position.y) * Math.min(dt * 3.2, 1);
+        camera.position.z += (15.2 - camera.position.z) * Math.min(dt * 3.2, 1);
+        camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.35, -1.2);
       }
 
       // ---- Quick chat (lobby + online match, existing P2P channels) ----
@@ -18709,9 +18745,9 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         if (state === 'present') { cineFrame(dt, true, true); return; }
         var cx = clamp(you.x * 0.62 + ball.x * 0.28, -3.1, 3.1);
         camera.position.x += (cx - camera.position.x) * Math.min(dt * 3.2, 1);
-        camera.position.y += (8.4 - camera.position.y) * Math.min(dt * 3.2, 1);
-        camera.position.z += (15.6 - camera.position.z) * Math.min(dt * 3.2, 1);
-        camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.2, 0.2);
+        camera.position.y += (7.4 - camera.position.y) * Math.min(dt * 3.2, 1);
+        camera.position.z += (15.2 - camera.position.z) * Math.min(dt * 3.2, 1);
+        camera.lookAt(clamp(you.x * 0.38 + ball.x * 0.18, -2.2, 2.2), 0.35, -1.2);
         updateBallFx(dt);
       }
       function netTick(dt) {
@@ -18759,22 +18795,31 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         }
       }
       function tvRender() {
-        // ONE broadcast view for the whole TV. Split screen rendered
-        // the scene twice: on Albert's FireTV that meant pixels,
-        // ~1 fps and the browser being killed back to Home. A single
-        // elevated camera behind player 1 sees both pairs, halves
-        // draw calls/triangles, and lets us afford 0.75 pixel ratio
-        // + 512px kit textures so real players stay readable.
+        // v6.2.2 split screen, ONE scene: two cameras/viewports share
+        // models, textures, materials and animation. No second scene,
+        // no duplicated GLB. Internal resolution is adaptive (TV.pr)
+        // and shadows/env/decor stay off on TV, so FireTV spends its
+        // budget on real players + commentators, not pixels.
         var w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
-        if (!tvCam1) tvCam1 = camera.clone();
-        tvCam1.aspect = w / h; tvCam1.fov = 50; tvCam1.updateProjectionMatrix();
-        var fx = clamp(ball.x * 0.32 + you.x * 0.18, -2.4, 2.4);
-        tvCam1.position.set(fx * 0.55, 9.0, 16.8);
-        tvCam1.lookAt(fx, 0.1, -0.4);
+        var half = Math.floor(w / 2);
+        if (!tvCam1) { tvCam1 = camera.clone(); tvCam2 = camera.clone(); }
+        var fx1 = clamp(ball.x * 0.32 + you.x * 0.18, -2.4, 2.4);
+        var fx2 = clamp(-(ball.x * 0.32 + rival.x * 0.18), -2.4, 2.4);
+        tvCam1.aspect = half / h; tvCam1.fov = 58; tvCam1.updateProjectionMatrix();
+        tvCam1.position.set(fx1 * 0.55, 7.4, 15.2);
+        tvCam1.lookAt(fx1, 0.35, -1.2);
+        tvCam2.aspect = (w - half) / h; tvCam2.fov = 58; tvCam2.updateProjectionMatrix();
+        tvCam2.position.set(fx2 * 0.55, 7.4, -15.2);
+        tvCam2.lookAt(fx2, 0.35, 1.2);
+        var t0 = performance.now();
+        renderer.info.autoReset = false; renderer.info.reset();
+        renderer.setScissorTest(true);
+        renderer.setViewport(0, 0, half, h); renderer.setScissor(0, 0, half, h);
+        renderer.render(scene, tvCam1);
+        renderer.setViewport(half, 0, w - half, h); renderer.setScissor(half, 0, w - half, h);
+        renderer.render(scene, tvCam2);
         renderer.setScissorTest(false);
         renderer.setViewport(0, 0, w, h);
-        var t0 = performance.now();
-        renderer.render(scene, tvCam1);
         TV.renders++;
         TV.frameMs = TV.frameMs * 0.9 + (performance.now() - t0) * 0.1;
       }
@@ -18838,7 +18883,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
       function tvLite() {
         // FireTV: real GLB players in LOD (see attachRig), no decor/glass/chain
         // (transparent overdraw), no shadows/env, one render ~960x540.
-        TV.pr = 0.75;
+        TV.pr = 0.66; // ~1280x720 internal on 1080p TV, adaptive down
         scene.environment = null; scene.fog = null;
         scene.traverse(function (o) {
           o.castShadow = false; o.receiveShadow = false;
@@ -18948,7 +18993,7 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         if (!(typeof state !== 'undefined' && state === 'break'))
-          camera.fov = camera.aspect < 0.52 ? 74 : (camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 46)); // Android narrow: whole court
+          camera.fov = camera.aspect < 0.52 ? 74 : (camera.aspect < 0.8 ? 64 : (camera.aspect < 1.25 ? 52 : 44)); // Android narrow: whole court
         camera.updateProjectionMatrix();
         if (typeof state !== 'undefined' && state === 'custom') updateCustomFrame();
       }
@@ -18990,13 +19035,17 @@ window.PadelDS_Sobres={init:init,setLang:setLang,recordEvent:recordEvent,
               TV.perfAcc += rawDt; TV.perfN++;
               if (TV.perfN >= 150) {
                 var avgDt = TV.perfAcc / TV.perfN; TV.perfAcc = 0; TV.perfN = 0;
-                if (avgDt > 0.05 && TV.pr > 0.5) {
-                  TV.pr = Math.max(0.5, TV.pr - 0.13);
+                if ((avgDt > 0.05 || TV.frameMs > 26) && TV.pr > 0.42) {
+                  TV.pr = Math.max(0.42, TV.pr - 0.08);
                   renderer.setPixelRatio(TV.pr); resize();
+                } else if (TV.frameMs > 40) {
+                  // Stability watchdog: 20 fps stable beats a FireTV
+                  // browser kill back to Home. Logic/audio unchanged.
+                  TV.renderEvery = 50;
                 }
               }
             }
-            if (now - TV.lastRender >= 33) { TV.lastRender = now; tvRender(); }
+            if (now - TV.lastRender >= (TV.renderEvery || 33)) { TV.lastRender = now; tvRender(); }
           }
           else renderer.render(scene, camera);
         } catch (err) {

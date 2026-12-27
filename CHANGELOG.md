@@ -1,5 +1,39 @@
 # CHANGELOG — PadelDS
 
+## v6.2.2 — 27 de diciembre de 2026 — Luz/cámara/pista, TV doble pantalla, saque y lateral
+
+Paso 1 del hiperrealismo aprobado por Albert (referencia KorrPadel):
+luz/cámara/pista/sombras. Animaciones de pádel y base de jugador nueva
+quedan para los pasos siguientes.
+
+- **Luz broadcast:** clave cálida, relleno frío posterior y contraluz
+  más fuertes en día/indoor, exposición 1.06, niebla más lejos,
+  gradería indoor más oscura y cristal menos opaco.
+- **Cámara:** más baja y cercana (7.4/15.2, mirada -1.2; FOV ancho 44)
+  en partido, entrenamiento y online, manteniendo seguimiento lateral
+  y FOV vertical móvil. En pantallas estrechas, 8.8/17.2.
+- **Pista/materiales:** Barcelona más saturada (#0757c4), textura sRGB,
+  turf roughness 0.6 con envMapIntensity 0.4, apron 0.72, sombras
+  PCFSoft (apagadas en TV/LOWQ) y roughness por tipo en jugadores
+  (piel/cabello/equipación/zapatillas/pala).
+- **TV doble pantalla real:** una sola escena, dos cámaras/viewports,
+  modelos/texturas/materiales compartidos, mandos por QR, comentaristas
+  intactos. Resolución interna adaptativa (pixelRatio 0.66 → 0.42),
+  sombras/entorno/decoración off, LOD y texturas reducidas, render
+  30 fps y watchdog a 20 fps estables antes que arriesgar que FireTV
+  cierre la app. Objetivo 30 fps, mínimo aceptado 20 estables.
+- **Saque de pádel:** pelota botando delante en la mano libre (nunca en
+  la de la pala), cabeza arriba, brazo libre adelantado sin temblor,
+  contacto por abajo. Reset de pelota en mano libre en cada saque.
+- **Lateral sin patinar:** el shuffle usa pasos cortos plantados
+  (stride 1.05 m) y el clip strafe entra antes en diagonal.
+  Regresión `test/lateral_patinatge_prueba.js`.
+- **Pruebas:** harness Chromium iPhone/desktop/TV, hard checks OK,
+  botones SERVEIX/COLPEJA visibles y clicables, 0 errores JS en la
+  captura de partido. **Honesto:** SwiftShader no equivale a GPU real;
+  fps de Mac Intel/FireTV/iPhone reales pendientes de veredicto.
+  Aviso previo `audioStopsOnHide` sigue abierto.
+
 ## v6.2.1 — 27 de diciembre de 2026 — Botones de acción tras el descanso
 
 Bug reportado por Albert en iPhone (capturas 18:48): a partir del tercer

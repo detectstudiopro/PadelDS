@@ -1,6 +1,6 @@
 # PROGRESO — PadelDS (actualizado el 27 de diciembre de 2026)
 
-**Producción: v6.2.1** en https://padelds.duckdns.org/ (push a `main` → VPS,
+**Producción: v6.2.2** en https://padelds.duckdns.org/ (push a `main` → VPS,
 ≤ 60 s; ver `docs/DESPLIEGUE.md`). Cambios por versión en `CHANGELOG.md`.
 
 Estado resumido: 14 parejas reales fijas de Premier Padel, torneo relámpago
@@ -8,7 +8,7 @@ cada hora (08:00–23:00), ranking y niveles, sobres/misiones/monedas con pala
 equipable y 150 monedas gratis/día (v6.2.0), tienda de bromas personalizadas
 con botón «Pagar» + Bizum alternativo,
 en línea con lobby y sala por Supabase Realtime (Trystero de refuerzo),
-PadelDS TV con vista única de retransmisión + QR + mandos horizontales, panel
+PadelDS TV doble pantalla una escena/dos cámaras + QR + mandos horizontales, calidad adaptativa 30 fps objetivo/20 mínimo, panel
 Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
@@ -19,10 +19,10 @@ Admin, català/castellano/English. **GRATIS 100 %.**
    **veredicto de Albert en su iPhone** (flip/pantalla/compra) pendiente.
    Detalle en `CHANGELOG.md` v6.2.0.
 
-1. **PadelDS TV v6.1.4 sin veredicto en FireTV real.** La pantalla partida
-   (v6.1.0–v6.1.3) falló en la FireTV de Albert (~1 fps, salidas al inicio);
-   la vista única de la v6.1.4 está publicada pero **sin probar** en su tele.
-   No se afirma que esté arreglado.
+1. **PadelDS TV v6.2.2 doble pantalla sin veredicto en FireTV real.**
+   Una escena/dos viewports, resolución adaptativa y watchdog 20 fps;
+   falta probar estabilidad/fps en la FireTV de Albert. No se afirma
+   que esté arreglado hasta ese veredicto.
 2. **«Entradas recientes» del Admin inactivas.** El código está subido, pero la
    Edge Function `admin-api` de Supabase **no se ha redesplegado**, así que la
    función sigue inactiva hasta ese redespliegue.
