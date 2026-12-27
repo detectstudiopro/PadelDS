@@ -1,12 +1,46 @@
 # CHANGELOG — PadelDS
 
-## Correcció post-v6.2.2 — 27 de desembre de 2026 — Pose de servei i pilota
+## v6.2.3 — 27 de diciembre de 2026 — Experiencia de juego primero
 
-- Pose de servei menys exagerada: mà lliure a la cintura, pala recollida
-  sense anar darrere/alta, menys gir de pelvis.
-- Halo visual de la pilota reduït de 0,19 m a 0,105 m i opacitat 0,32;
-  la pilota física continua sent de 0,064 m de diàmetre.
-- Pendent veredicte d'Albert en dispositiu real.
+Decisión de Albert tras vídeo iPhone: «Primer jugar, desprès millorar
+jugadors si fa falta». Modelos hiperrealistas aparcados.
+
+- **Botones no tapados:** repetición/compartir y estadísticas se mueven
+  por encima de la fila SERVEIX/COLPEJA/GLOBO/SMASH, se ocultan en
+  repetición/descanso y la caja de error ya no tapa los controles.
+- **Pelota de pádel, no de fútbol:** radio visual 0,15 m → 0,04 m
+  (30 cm → 8 cm de diámetro), con estela/anillos/sombra reajustados.
+- **Cristal jugable:** si la predicción dice cristal tras el bote, no se
+  golpea antes; el jugador se gira hacia el cristal, la etiqueta pasa de
+  «Vidre · gira’t i espera» a «ARA! Colpeja» al tocar, y la salida de
+  pared confirma con «Sortida de vidre!», ráfaga cian y comentario.
+  Radios de contacto más honestos (manual 1,70 m, IA 1,35 m).
+- **Repetición/descanso fáciles de saltar:** botón grande centrado,
+  tocar la pantalla también salta; teclado Espacio/Enter/Esc en
+  repetición y Enter/Esc en descanso.
+- **Descansos nivel pro, plátanos no fuera:** bancos de lamas con patas,
+  mesa, nevera con tapa/asa/cierre, toallas con franjas, bolsas con
+  cremallera, palas apoyadas, botellas con hombro/tapón/etiqueta y
+  plátanos con cuerpo ahusado, estrías, tallo, punta, piel abierta y
+  pulpa. Animación escalonada por jugador, botella/plátano a la boca.
+- **Plafones LED TV:** fondo y laterales fuera de la pista reaccionan a
+  víbora, bandeja, smash/X3/X4, salida de cristal, juego/set/partido y
+  puntazos con texto grande, pareja/jugador, confeti, pelota/pala y
+  cristal agrietado; luego vuelve la publicidad de la sede. Sin tapar
+  juego ni botones.
+- **Problemas encontrados en prueba:** la primera captura iPhone mostró
+  la caja de error local (modelos GLB ausentes en la copia local) sobre
+  los botones y plafones laterales como bloques; se corrigieron a
+  caja sobre controles y planos LED con trasera. El temporizador LED
+  no volvía a `null`; corregido.
+- **Pruebas:** regresión nueva `test/experiencia_joc_prueba.js`
+  (14 assertions), botones/descanso 4, reglas 38/38, controles 15/15,
+  transiciones 9/9, motor 53/53, repeticiones 29/29. Chromium
+  iPhone/desktop con locutores distintos y retorno forzado; SwiftShader
+  es mucho más lento que GPU real y la copia local no tiene GLB, así
+  que **no** se afirma partida completa visual ni veredicto real:
+  falta el iPhone/Mac/FireTV de Albert para botones, cristal, tamaño
+  de pelota, descansos/plátanos y LED.
 
 ## v6.2.2 — 27 de diciembre de 2026 — Luz/cámara/pista, TV doble pantalla, saque y lateral
 

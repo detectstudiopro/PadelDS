@@ -1,6 +1,6 @@
 # PROGRESO — PadelDS (actualizado el 27 de diciembre de 2026)
 
-**Producción: v6.2.2 + correcció pose/halo post-6.2.2** en https://padelds.duckdns.org/ (push a `main` → VPS,
+**Producción: v6.2.3** en https://padelds.duckdns.org/ (push a `main` → VPS,
 ≤ 60 s; ver `docs/DESPLIEGUE.md`). Cambios por versión en `CHANGELOG.md`.
 
 Estado resumido: 14 parejas reales fijas de Premier Padel, torneo relámpago
@@ -12,6 +12,15 @@ PadelDS TV doble pantalla una escena/dos cámaras + QR + mandos horizontales, ca
 Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
+
+-1. **v6.2.3 experiencia de juego sin veredicto real.** Botones no
+   tapados, pelota 8 cm, giro/espera/salida de cristal con feedback,
+   salto fácil de repetición/descanso, descansos con plátanos detallados
+   y LED que celebran víbora/smash/puntazos están en producción tras
+   pruebas automáticas/Chromium; falta que Albert lo confirme en su
+   iPhone (y Mac/FireTV para LED/TV). Jugadores hiperrealistas aparcados
+   por decisión suya: primero jugar.
+
 
 0. **v6.2.0 sobres/pagos: webhook de acreditación pendiente** (las monedas
    compradas no se acreditan solas hasta que exista; el cliente no lo finge),
