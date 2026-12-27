@@ -1,5 +1,83 @@
 # CHANGELOG — PadelDS
 
+## v6.2.0 — 27 de diciembre de 2026 — Sobres, monedas y pagos
+
+Decisión de Albert (2026-12-27): «Doncs vinga endavant amb tot» — integrar en
+producción los sobres/monedas del prototipo local aprobado («Ara si» en el
+flip de iPhone) y los pagos.
+
+### Sobres / misiones / monedas (pantalla nueva desde la home)
+
+- **Economía unificada = la de la preview aprobada**, porque los packs de
+  monedas de pago ya estaban creados para esa escala: Sobre Pista **100**,
+  Sobre Major **300** (Rara o mejor garantizada), Sobre Leyenda **750**
+  (Épica o Leyenda garantizada); 3 cartas por sobre, **ninguna repetida
+  dentro del mismo sobre**, duplicadas → monedas (20/50/120/300).
+  La otra economía del prototipo (`logic.js` Bronze/Plata/Oro/Leyenda)
+  queda como **referencia probada** (4.199 assertions), no como economía viva.
+- Probabilidades por carta **visibles** en cada sobre y equivalencia en €
+  (500 monedas = 0,99 € → Pista ≈0,20 €, Major ≈0,59 €, Leyenda ≈1,49 €).
+  El sorteo tira primero la rareza y después una pareja no repetida de esa
+  rareza, para que el «sin repetidas» no sesgue las probabilidades anunciadas
+  (medido: 60.000 cartas Pista ≈ 55,8/29,2/11,9/3,1 % frente a 55/30/12/3).
+- **Colección** de las 14 parejas reales (8 masculinas + 6 femeninas, nombres
+  nunca traducidos, mismo color por pareja) con **20 fotos genéricas**
+  (10 masculinas + 10 femeninas en `assets/sobres/`, una propia por pareja;
+  nunca caras falsas etiquetadas con nombres reales). Carta centrada a
+  pantalla completa con flip iOS por JS inline (sin depender de
+  `backface-visibility`, lección del prototipo).
+- **Pala equipable**: equipar una pareja la selecciona en la selección
+  existente del partido (categoría + índice real); es la que entra en pista.
+  Mejoras por nivel aplicadas **solo al minijuego** (zona de golpe, centro
+  PERFECTO, control, margen de saque): ningún pago da ventaja en el partido real.
+- **Misiones diarias**: 3/día deterministas (las mismas para todos ese día),
+  camino de niveles con recompensas, **minijuego «Colpeja»** y
+  **150 monedas gratis cada día**. Jugar un partido real suma monedas gratis
+  (+30, +80 si ganas), una vez por partido.
+- Progreso de sobres en `localStorage` (`padelds_sobres_v1`). El saldo de
+  monedas compradas llegará por **webhook al servidor** (pieza separada):
+  queda el hook documentado `PadelDS_SobresServer.fetchBalance(nick)` y, sin
+  él, al volver de pagar **no se acredita nada desde el cliente**; el mensaje
+  dice que las monedas se acreditarán cuando se confirme el pago.
+
+### Pagos (botón solo «Pagar» / «Pay»)
+
+- Packs de monedas: 500/0,99 € · 1.700/2,99 € · 3.000/4,99 € · 6.500/9,99 €
+  con Payment Links live, campo obligatorio «Nick de PadelDS» y
+  `client_reference_id=nick` (+ `prefilled_email` si lo tenemos).
+- Tienda de bromas: los 6 Payment Links (Tu broma 1,99 €, Pack grupo
+  4,99 €, Tu jugador 10,99 €, Club exclusivo 19,99 €, Broma extra 1,99 €,
+  Jugador extra 4,99 €) en `PAYMENT_LINKS`, con
+  `client_reference_id=PD-…` (referencia del pedido, actualizada con la del
+  servidor cuando responde) y `prefilled_email`. **Bizum manual se mantiene
+  como alternativa** en el resumen. Extras añadidos como tarjetas/opciones.
+- En la app el botón solo dice **«Pagar»** (ca/es) / **«Pay»** (en); la
+  plataforma solo se nombra en la página de pago si es obligatorio.
+- Guardarraíles: aviso «La compra de monedas es solo para mayores de
+  18 años» antes de Pagar e **interruptor local para desactivar la compra**
+  de monedas (ca/es/en). Paridad completa ca/es/en de todo lo nuevo
+  (167 claves × 3 idiomas).
+
+### Problemas encontrados y pendientes (sin maquillaje)
+
+- **Acreditación por webhook: pendiente** (otra pieza). Hasta que exista,
+  quien pague monedas no las verá acreditadas automáticamente; el cliente
+  no finge lo contrario. No compartir los enlaces hasta que el webhook
+  acredite al nick, o asumir soporte manual.
+- **Fotos binarias**: las 20 `.webp` (3,03 MB en total) van como ficheros en
+  `assets/sobres/`; el push por conector es UTF-8, así que esta subida
+  necesita git/VPS para los binarios. No se incrustan como data-URI
+  (serían ~4 MB de JS en el monolito y frenarían la carga).
+- **Veredicto real pendiente**: iPhone de Albert (flip, pantalla Sobres,
+  compra) y partida real con la pareja equipada. Lo probado aquí es
+  headless (390×844 y 1280×900) + lógica en Node.
+- Fotos genéricas: pendiente decidir si se hacen con semejanza real por
+  pareja (generadas/licencia/ilustración) sin etiquetar caras falsas.
+- Legal/operativo antes de vender en serio: términos, reembolsos,
+  IVA/facturación y normativa de sobres aleatorios/menores (ver
+  guardarraíles aplicados arriba; no es asesoramiento legal).
+
+
 ## Auditoria 27/12/2026 — PAT fora del remote, .bak fora
 
 - El remote git de la VPS portava un PAT de GitHub embegut a la URL

@@ -1,15 +1,23 @@
 # PROGRESO — PadelDS (actualizado el 26 de diciembre de 2026)
 
-**Producción: v6.1.6** en https://padelds.duckdns.org/ (push a `main` → VPS,
+**Producción: v6.2.0** en https://padelds.duckdns.org/ (push a `main` → VPS,
 ≤ 60 s; ver `docs/DESPLIEGUE.md`). Cambios por versión en `CHANGELOG.md`.
 
 Estado resumido: 14 parejas reales fijas de Premier Padel, torneo relámpago
-cada hora (08:00–23:00), ranking y niveles, tienda de bromas personalizadas,
+cada hora (08:00–23:00), ranking y niveles, sobres/misiones/monedas con pala
+equipable y 150 monedas gratis/día (v6.2.0), tienda de bromas personalizadas
+con botón «Pagar» + Bizum alternativo,
 en línea con lobby y sala por Supabase Realtime (Trystero de refuerzo),
 PadelDS TV con vista única de retransmisión + QR + mandos horizontales, panel
 Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
+
+0. **v6.2.0 sobres/pagos: webhook de acreditación pendiente** (las monedas
+   compradas no se acreditan solas hasta que exista; el cliente no lo finge),
+   subida binaria de las 20 fotos de `assets/sobres/` por git/VPS, y
+   **veredicto de Albert en su iPhone** (flip/pantalla/compra) pendiente.
+   Detalle en `CHANGELOG.md` v6.2.0.
 
 1. **PadelDS TV v6.1.4 sin veredicto en FireTV real.** La pantalla partida
    (v6.1.0–v6.1.3) falló en la FireTV de Albert (~1 fps, salidas al inicio);
