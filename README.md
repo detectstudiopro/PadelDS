@@ -6,7 +6,7 @@ Juego web de pádel 3D estilo retransmisión deportiva, jugable en el móvil y e
 
 ▶️ **Juega aquí:** https://padelds.duckdns.org/
 
-Versión actual en producción: **v6.2.0**.
+Versión actual en producción: **v6.2.1**.
 
 ## Qué incluye
 

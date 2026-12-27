@@ -1,5 +1,32 @@
 # CHANGELOG — PadelDS
 
+## v6.2.1 — 27 de diciembre de 2026 — Botones de acción tras el descanso
+
+Bug reportado por Albert en iPhone (capturas 18:48): a partir del tercer
+juego desaparecían los botones de acción (SERVEIX/COLPEJA/GLOBO/SMASH) y
+no era jugable; las estadísticas 2-1 quedaban sobre la pista sin botones.
+
+- **Causa:** `endReplay()` entraba al descanso (cambio de lado tras juego
+  impar) sin quitar `body.replaying`. En móvil,
+  `body.replaying .actions{display:none}` ocultaba los botones el resto
+  del partido. En escritorio no se veía (override ≥1024px de v6.0.1).
+- **Reproducido jugando puntos** en emulación iPhone 390×844: tras el
+  primer descanso los botones pasaban a `display:none` permanente,
+  también en el cuarto juego (marcador de juegos 3).
+- **Arreglo:** `endReplay()` limpia la croma de repetición antes del
+  descanso; `syncMatchChrome()` sincroniza `body.replaying` con el estado
+  cada frame (autocuración); `endBreak()` también la quita.
+- **Regresión:** `test/botons_descans_prueba.js` (4 assertions) añadida a
+  `npm run pruebas`. Reglas 38/38, controles 15/15, transiciones 9/9,
+  motor 53/53. La cadena completa se detiene en
+  `modelos_humanos_prueba.js` por GLB ausentes en la copia local
+  (`assets/modelos/*.glb`), fallo previo y ajeno a este cambio.
+- **Pendiente honesto:** partidas completas en emuladores iOS 26/27/
+  beta 27.4 y Android recientes no están disponibles en esta máquina
+  Linux (sin Xcode ni Android SDK); se prueban equivalentes Chromium con
+  viewport/UA/táctil iPhone y Android, y falta el veredicto de Albert en
+  su iPhone real.
+
 ## v6.2.0 — 27 de diciembre de 2026 — Sobres, monedas y pagos
 
 Decisión de Albert (2026-12-27): «Doncs vinga endavant amb tot» — integrar en
