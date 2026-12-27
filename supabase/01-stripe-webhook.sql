@@ -132,7 +132,7 @@ revoke all on public.stripe_events, public.padelds_coins,
 create or replace function public.padelds_account_key(p_nick text, p_email text)
 returns text
 language sql immutable
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp
 as $$
   select case
     when p_nick is null or p_email is null or btrim(p_email) = '' then null
@@ -152,7 +152,7 @@ create or replace function public.padelds_stripe_record_event(
   p_order_ref text, p_amount_total integer, p_currency text)
 returns jsonb
 language plpgsql security definer
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp
 as $$
 begin
   insert into public.stripe_events
@@ -175,7 +175,7 @@ create or replace function public.padelds_stripe_credit_coins(
   p_coins integer, p_email text)
 returns jsonb
 language plpgsql security definer
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp
 as $$
 declare
   v_nick text := btrim(coalesce(p_nick, ''));
@@ -248,7 +248,7 @@ create or replace function public.padelds_stripe_mark_shop_paid(
   p_sku text, p_email text)
 returns jsonb
 language plpgsql security definer
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp
 as $$
 declare
   v_order public.pedidos_bromas%rowtype;
@@ -321,7 +321,7 @@ create or replace function public.padelds_stripe_refund(
   p_charge_id text, p_amount integer, p_amount_refunded integer)
 returns jsonb
 language plpgsql security definer
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp
 as $$
 declare
   v_tx public.padelds_coin_tx%rowtype;
@@ -422,7 +422,7 @@ grant execute on function public.padelds_stripe_refund(text,text,text,text,text,
 create or replace function public.padelds_coins_balance(p_nick text, p_email text)
 returns table (nick text, balance integer, updated_at timestamptz)
 language plpgsql security definer
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp
 as $$
 declare
   v_key text := public.padelds_account_key(p_nick, p_email);
@@ -449,7 +449,7 @@ $$;
 create or replace function public.padelds_coins_balance_by_key(p_key text)
 returns table (nick text, balance integer, updated_at timestamptz)
 language sql security definer
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp
 as $$
   select c.nick, c.balance, c.updated_at
   from public.padelds_coins c

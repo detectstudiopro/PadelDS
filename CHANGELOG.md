@@ -21,11 +21,19 @@ no era jugable; las estadísticas 2-1 quedaban sobre la pista sin botones.
   motor 53/53. La cadena completa se detiene en
   `modelos_humanos_prueba.js` por GLB ausentes en la copia local
   (`assets/modelos/*.glb`), fallo previo y ajeno a este cambio.
-- **Pendiente honesto:** partidas completas en emuladores iOS 26/27/
-  beta 27.4 y Android recientes no están disponibles en esta máquina
-  Linux (sin Xcode ni Android SDK); se prueban equivalentes Chromium con
-  viewport/UA/táctil iPhone y Android, y falta el veredicto de Albert en
-  su iPhone real.
+- **Webhook Stripe desplegado** (SQL + Edge Function + endpoint) con
+  `search_path = public, extensions, pg_temp` corregido en todas las
+  funciones; pendiente la primera entrega real de Stripe.
+- **Partidas completas jugadas** (puntos reales, retorno forzado con el
+  botón, descansos y repeticiones vistos, botones visibles en
+  serve/rally siempre, audio parado al ocultar/salir, 0 errores de
+  consola): 5 perfiles equivalentes Chromium (viewport/UA/táctil) —
+  iPhone tipo iOS 26, iPhone tipo iOS 27, iPhone tipo beta 27.4,
+  Android 16 y Android 15 — con parejas y locutores distintos.
+  **Honesto:** los emuladores iOS 26/27/beta 27.4 y Android reales no
+  están disponibles en esta máquina Linux (sin Xcode ni Android SDK);
+  son equivalentes de emulación, no Safari/WebKit real. Falta el
+  veredicto de Albert en su iPhone real.
 
 ## v6.2.0 — 27 de diciembre de 2026 — Sobres, monedas y pagos
 

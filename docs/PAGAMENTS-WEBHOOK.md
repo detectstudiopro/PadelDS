@@ -1,8 +1,13 @@
 # PadelDS — Webhook Stripe: monedes + comandes de la botiga
 
-Preparat i provat **en local** el 2026-12-27. **Res desplegat**: ni
-Supabase, ni VPS, ni Stripe. Producció intacta. Falta el desplegament
-amb la passkey d'Albert (passos §4) i la integració al client (§6).
+**Desplegat el 2026-12-27** (SQL + Edge Function a Supabase i endpoint
+a Stripe, amb la passkey d'Albert). Proves locals: 64 assertions amb
+payloads signats, inclosa idempotència per `event.id` i per
+`payment_intent`. **Pendent: la primera entrega real** d'un esdeveniment
+de Stripe contra l'endpoint desplegat (cap compra real feta per provar;
+no es promocionen els enllaços de monedes fins verificar-la).
+Correcció 2026-12-27: `search_path = public, extensions, pg_temp` a
+totes les funcions del SQL (pgcrypto viu a `extensions` a Supabase).
 
 ## 1. Fitxers
 
