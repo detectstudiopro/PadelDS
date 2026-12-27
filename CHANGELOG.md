@@ -1,5 +1,35 @@
 # CHANGELOG — PadelDS
 
+## v6.2.5 — 27 de diciembre de 2026 — LED en idioma, textos contenidos, plátano real
+
+Capturas iPhone de Albert en v6.2.4: en catalán los plafones decían
+«¡PUNTO!»/«¡PUNTAZO!», el texto del punto se salía de pantalla, las
+estadísticas tenían columnas desalineadas y el plátano era «para un
+dinosaurio» y parecía una mazorca.
+
+- **LED ca/es/en:** textos de celebración localizados (ca PUNT! /
+  PUNTÀS! / QUIN PUNT!, es ¡PUNTO! / ¡PUNTAZO! / ¡QUÉ PUNTO!,
+  en POINT! / HUGE POINT! / WHAT A POINT!; víbora/bandeja/smash en
+  cada idioma). Ningún texto LED queda hardcoded en castellano.
+- **Sin desbordamiento:** subtítulos LED y del plafón superior
+  reducen fuente hasta caber; banner de punto con ancho máximo,
+  padding y salto de línea dentro de la pantalla iPhone.
+- **Estadísticas alineadas:** columnas fijas de 68 px para cada
+  pareja en cabecera y filas; los nombres largos parten sin mover
+  los valores.
+- **Plátano, no mazorca:** una sola piel amarilla lisa y curvada
+  (tubo suave), sin esferas segmentadas, estrías ni manchas que
+  leían como granos de maíz; pulpa y piel abierta suaves, mordida
+  visible, escala de ~20 cm agarrado en el puño.
+- **Problemas en prueba:** la copia local sigue sin GLB de jugadores
+  y SwiftShader es lento; las capturas Chromium prueban encuadre y
+  textos, no el veredicto real de Albert.
+- **Pruebas:** experiencia de juego 31 assertions, botones/descanso 4,
+  reglas 38/38, controles 15/15, transiciones 9/9, repeticiones
+  29/29, motor 53/53; Chromium iPhone 390×844 con banner PUNT
+  contenido y estadísticas alineadas en captura. El plátano agarrado
+  no se pudo ver en local por los GLB ausentes: falta iPhone real.
+
 ## v6.2.4 — 27 de diciembre de 2026 — Repetición/descanso cinematográficos
 
 Capturas iPhone de Albert en v6.2.3: no se veía botón para saltar la

@@ -1,4 +1,4 @@
-/* PadelDS v6.2.4 — experiència de joc (vídeo Albert 2026-12-27):
+/* PadelDS v6.2.5 — experiència de joc (vídeo Albert 2026-12-27):
  * botons tapats, plàtans de descans, vidre, pilota de futbol,
  * repetició impossible de saltar i plafons LED que reaccionen. */
 import { readFileSync } from "node:fs";
@@ -22,13 +22,25 @@ assert(html.includes("ball.bounces >= 1 && !ball.afterGlass && lastBallPred && l
 assert(html.includes("glassNow: 'ARA! Colpeja'"), "feedback ARA després del vidre");
 assert(html.includes("you.faceT = Math.atan2(lastBallPred.glass.x - you.x"),
   "el jugador es gira cap al vidre");
-assert(html.includes("function banana()") && html.includes("peel strips folded back"),
-  "plàtan detallat amb pell oberta, no un tub");
+assert(html.includes("function banana()") && html.includes("smooth curved yellow peel") &&
+  html.includes("TubeGeometry(curve,40,0.021,18,false)"),
+  "plàtan pell groga llisa corbada, sense grans de panotxa");
+assert(!html.includes("overlapping scaled spheres") && html.includes("holder.scale.setScalar(i%2===0?1.08:0.62)"),
+  "plàtan mida real ~20 cm, no dinosaure");
 assert(html.includes("function bottle(color)") && html.includes("kitBag") && html.includes("leaningPala"),
   "descans pro: ampolles, bosses, pales i tovalloles");
-assert(html.includes("function ledCelebrate") && html.includes("¡VÍBORA!") &&
-  html.includes("¡SMASH!") && html.includes("¡PUNTAZO!"),
-  "plafons LED reaccionen a víbora/smash/puntàs");
+assert(html.includes("function ledCelebrate") && html.includes("ledVibora: 'VÍBORA!'") &&
+  html.includes("ledPoint: 'PUNT!'") && html.includes("ledPointBig: 'PUNTÀS!'") &&
+  html.includes("ledPoint: '¡PUNTO!'") && html.includes("ledPoint: 'POINT!'"),
+  "plafons LED ca/es/en: PUNT/PUNTO/POINT, no castellà en català");
+assert(!html.includes("ledCelebrate('¡PUNTO!'") && !html.includes("ledCelebrate('¡VÍBORA!'"),
+  "cap text LED hardcoded en castellà");
+assert(html.includes("measureText(sub).width > w-360") && html.includes("measureText(sub).width > w-260"),
+  "subtítols LED ajusten mida, sense desbordament");
+assert(html.includes("max-width: min(680px, calc(100vw - 28px))"),
+  "banner punt contingut dins pantalla iPhone");
+assert(html.includes("grid-template-columns:minmax(0,1fr) 68px 68px"),
+  "estadístiques columnes fixes alineades");
 assert(html.includes("side.position.set(sx * (HX + 1.75)"),
   "plafons laterals fora de la pista, sense tapar joc ni botons");
 
