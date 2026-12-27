@@ -1,5 +1,13 @@
 # CHANGELOG — PadelDS
 
+## Correcció post-v6.2.2 — 27 de desembre de 2026 — Pose de servei i pilota
+
+- Pose de servei menys exagerada: mà lliure a la cintura, pala recollida
+  sense anar darrere/alta, menys gir de pelvis.
+- Halo visual de la pilota reduït de 0,19 m a 0,105 m i opacitat 0,32;
+  la pilota física continua sent de 0,064 m de diàmetre.
+- Pendent veredicte d'Albert en dispositiu real.
+
 ## v6.2.2 — 27 de diciembre de 2026 — Luz/cámara/pista, TV doble pantalla, saque y lateral
 
 Paso 1 del hiperrealismo aprobado por Albert (referencia KorrPadel):

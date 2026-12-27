@@ -160,12 +160,12 @@ Escena.prototype.crearPelota = function (opciones) {
   /* Halo de ayuda visual: NO cambia el tamaño ni la física de la pelota, solo
      la hace reconocible a distancia. */
   var halo = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.19, 0.19),
+    new THREE.PlaneGeometry(0.105, 0.105),
     new THREE.MeshBasicMaterial({
       map: o.haloTex || null,
       color: 0xfff3b0,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.32,
       depthWrite: false,
       side: THREE.DoubleSide
     })

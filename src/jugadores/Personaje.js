@@ -922,17 +922,17 @@ Personaje.prototype._poseSaque = function (est) {
 
   /* --- Brazo de la PELOTA (izquierdo): la sujeta, la suelta y la acompaña --- */
   var aPelota = [
-    [0.00, 0.58, -0.95],   // la pelota en la mano, delante, a la cintura
-    [0.55, 0.42, -0.45],   // se abre la mano y baja con la pelota
-    [1.19, 0.24, -0.22],   // el brazo acompaña la pelota baja
+    [0.00, 0.38, -0.38],   // la pelota en la mano, delante, a la cintura
+    [0.55, 0.30, -0.28],   // se abre la mano y baja con la pelota
+    [1.19, 0.18, -0.18],   // el brazo acompaña la pelota baja
     [1.60, 0.10, -0.60]    // recogida para el siguiente golpe
   ];
   /* --- Brazo de la PALA: recogida detrás, swing, contacto bajo y seguimiento --- */
   var aPala = [
-    [0.00, -0.62, -1.30],  // pala detrás y alta, codo flexionado
-    [0.55, -0.30, -1.05],  // empieza el swing
-    [1.19,  0.48, -0.18],  // brazo extendido hacia abajo: contacto con la pelota baja
-    [1.60,  0.66, -0.55]   // seguimiento hacia delante y arriba
+    [0.00, -0.18, -0.55],  // pala detrás y alta, codo flexionado
+    [0.55, -0.08, -0.45],  // empieza el swing
+    [1.19,  0.38, -0.12],  // brazo extendido hacia abajo: contacto con la pelota baja
+    [1.60,  0.52, -0.38]   // seguimiento hacia delante y arriba
   ];
   /* --- Torso y cabeza: giran hacia el cuadro al contactar --- */
   var aTorso = [
@@ -966,7 +966,7 @@ Personaje.prototype._poseSaque = function (est) {
   p.torso.x = leer(aTorso, 1, t);      p.torso.y = leer(aTorso, 2, t);
   /* Cadera: gira con el torso en el saque (de espaldas al preparar, abierta al
      contactar), que es de dónde sale la potencia en un saque de pádel. */
-  p.pelvis.y = -0.30 + 0.62 * suave(Math.max(0, Math.min(1, (t - 0.55) / 0.6)));
+  p.pelvis.y = -0.16 + 0.34 * suave(Math.max(0, Math.min(1, (t - 0.55) / 0.6)));
   p.cabeza.x = -0.12 + 0.22 * suave(Math.max(0, Math.min(1, (t - 0.55) / 0.6)));
   p.piernas.izq.cadera.x = leer(aPiernas, 1, t);
   p.piernas.izq.rodilla.x = leer(aPiernas, 2, t);

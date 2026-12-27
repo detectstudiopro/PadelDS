@@ -1,6 +1,6 @@
 # PROGRESO — PadelDS (actualizado el 27 de diciembre de 2026)
 
-**Producción: v6.2.2** en https://padelds.duckdns.org/ (push a `main` → VPS,
+**Producción: v6.2.2 + correcció pose/halo post-6.2.2** en https://padelds.duckdns.org/ (push a `main` → VPS,
 ≤ 60 s; ver `docs/DESPLIEGUE.md`). Cambios por versión en `CHANGELOG.md`.
 
 Estado resumido: 14 parejas reales fijas de Premier Padel, torneo relámpago
