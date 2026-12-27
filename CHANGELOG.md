@@ -1,5 +1,52 @@
 # CHANGELOG — PadelDS
 
+## v6.2.6 — 27 de diciembre de 2026 — Descanso rehecho: contacto real
+
+Vídeo iPhone de Albert en v6.2.5: «Mira el descans. No ha millorat.
+Els braços desapareixen. Es traspassen entre elles. Queda molt cutre
+tot. I ja no diguem q la beguda i el platan floten. No has millorat
+res». Tenía razón: botella/plátano se posicionaban con una fórmula
+junto a la cabeza, no en la mano; el culo no tocaba el banco y al
+cruzar, las parejas iban por el mismo carril atravesándose.
+
+- **Botella/plátano en la mano real:** anclados cada frame al hueso
+  de la mano libre (centro de la palma, 6 cm tras la muñeca) después
+  de posar el jugador; distancia ítem-mano medida 0,000 m en prueba.
+  Al beber/comer el tapón/punta de pulpa va a la boca y se mantiene
+  (subir → pausa en la boca → bajar → reposo, escalonado por jugador,
+  sin robots sincronizados). Mordida visible que avanza, como antes.
+- **Sentados de verdad:** llegada por delante del banco y entrada al
+  asiento por etapas (nunca atravesando el banco ni oscilando entre
+  waypoint y asiento), culo sobre asiento sólido acolchado, cadera
+  baja hasta el banco, muslos casi horizontales, tibias verticales,
+  pies planos, rodillas separadas; pareja a 1,24 m.
+- **Brazos visibles:** brazos hacia delante sobre los muslos, nunca
+  desaparecen tras el torso; pose de beber/comer buscada midiendo
+  distancia mano-boca en rejilla (mejor: mano a 0,19-0,26 m, el
+  tapón/punta cubre el resto). Todas las mallas de la pala en mano
+  se ocultan sentados y las palas apoyan al extremo del banco con
+  los colores de las parejas seleccionadas.
+- **Sin interpenetración:** cruce por carriles separados (propios
+  x -5,05, rivales x -5,7) + separación mínima 0,62 m entre
+  jugadores al caminar; distancia mínima medida al cruzar 0,73 m.
+- **Banco pro, no juguete:** asiento/respaldo acolchados azul marino
+  apagado, armazón oscuro, franja de acento fina; toallas entre los
+  asientos y al extremo (nunca bajo el culo), bolsas detrás del
+  banco, palas apoyadas en el extremo y botella+plátano de reserva
+  apoyados sobre la mesa lateral con contacto.
+- **Cámara TV:** plano de banco más cerca, primeros planos con la
+  cabeza dentro del encuadre (antes la tapaba la UI del descanso).
+- **Problemas en prueba:** SwiftShader dilata el tiempo ~10x; las
+  capturas se tomaron fijando la fase del descanso y esperando a que
+  los jugadores llegaran/sentaran con los GLB reales de producción
+  (descargados a local solo para probar; no van en el push).
+- **Pruebas:** experiencia de juego 42 assertions, botones/descanso 4,
+  reglas 38/38, controles 15/15, transiciones 9/9, repeticiones
+  29/29, motor 53/53; Chromium iPhone 390×844 con GLB reales:
+  banco propio, primer plano plátano en la boca y banco rival,
+  inspeccionados visualmente (contact sheet en your_files/padelds-626).
+  Falta el veredicto real de Albert en su iPhone.
+
 ## v6.2.5 — 27 de diciembre de 2026 — LED en idioma, textos contenidos, plátano real
 
 Capturas iPhone de Albert en v6.2.4: en catalán los plafones decían

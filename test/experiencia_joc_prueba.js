@@ -23,9 +23,9 @@ assert(html.includes("glassNow: 'ARA! Colpeja'"), "feedback ARA després del vid
 assert(html.includes("you.faceT = Math.atan2(lastBallPred.glass.x - you.x"),
   "el jugador es gira cap al vidre");
 assert(html.includes("function banana()") && html.includes("smooth curved yellow peel") &&
-  html.includes("TubeGeometry(curve,40,0.021,18,false)"),
+  html.includes("TubeGeometry(curve,40,0.033,18,false)"),
   "plàtan pell groga llisa corbada, sense grans de panotxa");
-assert(!html.includes("overlapping scaled spheres") && html.includes("holder.scale.setScalar(i%2===0?1.08:0.62)"),
+assert(!html.includes("overlapping scaled spheres") && html.includes("holder.scale.setScalar(i%2===0?0.88:0.55)"),
   "plàtan mida real ~20 cm, no dinosaure");
 assert(html.includes("function bottle(color)") && html.includes("kitBag") && html.includes("leaningPala"),
   "descans pro: ampolles, bosses, pales i tovalloles");
@@ -67,6 +67,29 @@ assert(html.includes('TV cuts') && html.includes('telephoto close'),
   "repetició cinematogràfica amb talls i teleobjectiu");
 assert(html.includes('visible bite') && html.includes('ud.bites'),
   "plàtan amb mossegada visible que avança a cada mos");
-assert(html.includes('peel grip in fist, flesh tip to mouth') && html.includes('pl.breakLift = lift'),
-  "plàtan ben agafat i braç sincronitzat amb la boca");
+assert(html.includes('function syncBreakItems') && html.includes('hand.getWorldPosition(_handV)') &&
+  html.includes('item.position.copy(_handV)'),
+  "ampolla/plàtan ancorats a l'os real de la mà, mai flotant");
+assert(html.includes('cap to lips on lift') && html.includes('flesh tip to mouth on lift'),
+  "tap/punta a la boca durant la pausa de beure/menjar");
+assert(html.includes('raise -> HOLD at the mouth -> lower'),
+  "cicle beure/menjar amb pausa a la boca, esglaonat per jugador");
+assert(html.includes('[-6.2, 1.08], [-6.2, 2.32]') && html.includes('hips land on the bench seat'),
+  "cul centrat al seient del banc, parella separada 1,24 m");
+assert(html.includes('SPLIT lanes') && html.includes('separation: nobody walks/sits through anybody'),
+  "creuament per carrils separats + separació anti-interpenetració");
+assert(html.includes('free arm stays OUTSIDE') && html.includes('elbowCap = 0.88 + 1.62 * sitAmt'),
+  "braços visibles fora del tors, colze real per beure/menjar");
+assert(html.includes('spare bottle + banana resting on each side table'),
+  "ampolla/plàtan de reserva recolzats a la taula amb contacte");
+assert(html.includes('breakInfo.approach') && html.includes('pl.breakStage = 1'),
+  "arribada per davant del banc i entrada al seient per etapes, sense travessar-lo");
+assert(html.includes('solid padded seat: buttocks contact') && html.includes('breakSit || 0) * 0.46'),
+  "natges sobre seient sòlid, peus plans");
+assert(html.includes('p.palaNodes = []') && html.includes('n.visible = pl.breakSit < 0.6'),
+  "totes les malles de pala amagades assegut, pala recolzada al banc");
+assert(html.includes("targetPose.lElbow = (0.62 + drink * 1.82)"),
+  "colze plegat de veritat: mà a la boca per beure/menjar");
+assert(html.includes('leaning palas take the selected pairs'),
+  "pales recolzades amb colors de les parelles seleccionades");
 console.log(`experiencia_joc_prueba: ${ok} assertions OK`);
