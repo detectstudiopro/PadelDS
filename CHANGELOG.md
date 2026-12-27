@@ -1,5 +1,19 @@
 # CHANGELOG — PadelDS
 
+## Auditoria 27/12/2026 — PAT fora del remote, .bak fora
+
+- El remote git de la VPS portava un PAT de GitHub embegut a la URL
+  de `.git/config`. El repo és públic i l'autoupdate només fa fetch:
+  remote canviat a `https://github.com/detectstudiopro/PadelDS.git`
+  sense credencial, fetch verificat com a usuari albert, HEAD =
+  origin/main. L'autoupdate (cron cada minut) no es trenca.
+  **Recomanació: revocar/rotar aquell PAT a GitHub** (Settings →
+  Developer settings → Personal access tokens), perquè va viure en
+  clar al disc; ja no fa falta per a res.
+- `index.html.bak_icono` (4,1 MB) fora de producció, amb còpia
+  prèvia a `/srv/copias/escombraries-20261227/padelds-bak_icono.tgz`.
+- Detall a `docs/2026-12-27-AUDITORIA-ARREGLOS.md`.
+
 Registro de cambios por versión. Detalle ampliado en `CAMBIOS.md`.
 Estado actual y pendientes en `PROGRESO.md`; geometrías, materiales y
 decisiones en `docs/MODELOS_Y_RECURSOS.md`.
