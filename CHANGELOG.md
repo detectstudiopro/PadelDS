@@ -1,5 +1,21 @@
 # CHANGELOG — PadelDS
 
+## v6.3.0 — 28 de diciembre de 2026 — Glosario completo jugable
+
+Todos los términos del glosario de Padel Magazine están en el juego y se
+ven ejecutados por los jugadores, con nombre en pantalla, LED de pista y
+comentario en ca/es/en: esmaixada tallada (ca) / bandeja (es/en), víbora,
+contraparet/contrapared, dormilona (dejada tras cristal, bote muerto),
+nevera (tres golpes seguidos al mismo rival), ganxo/gancho, rulo, smash,
+par 3 (salida por la puerta), par 4 (fuera por la ventana), punt d'or,
+sorteig/sorteo en la presentación, pala con grip y overgrip visible y
+paletero en los bancos. Cada golpe nuevo tiene pose propia (ganxo, rulo,
+dormilona, contraparet, nevera), trayectoria/efecto propios y entra en
+estadísticas por tipo. Prueba nueva `test/glossari_prueba.js`.
+
+Pendiente de veredicto real de Albert en iPhone: que cada golpe se lea
+como el gesto real y no solo como etiqueta.
+
 ## v6.2.6 — 27 de diciembre de 2026 — Descanso rehecho: contacto real
 
 Vídeo iPhone de Albert en v6.2.5: «Mira el descans. No ha millorat.

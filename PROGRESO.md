@@ -1,6 +1,6 @@
-# PROGRESO — PadelDS (actualizado el 27 de diciembre de 2026)
+# PROGRESO — PadelDS (actualizado el 28 de diciembre de 2026)
 
-**Producción: v6.2.6** en https://padelds.duckdns.org/ (push a `main` → VPS,
+**Producción: v6.3.0** en https://padelds.duckdns.org/ (push a `main` → VPS,
 ≤ 60 s; ver `docs/DESPLIEGUE.md`). Cambios por versión en `CHANGELOG.md`.
 
 Estado resumido: 14 parejas reales fijas de Premier Padel, torneo relámpago
@@ -13,7 +13,7 @@ Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
 
--1. **v6.2.6 descanso rehecho sin veredicto real.** Vídeo de Albert
+-1. **v6.3.0 descanso rehecho sin veredicto real.** Vídeo de Albert
    en v6.2.5 (brazos que desaparecen, jugadores que se atraviesan,
    bebida/plátano flotando): ítems anclados al hueso de la mano
    (distancia 0,000 m medida), culo en el asiento, carriles de cruce
