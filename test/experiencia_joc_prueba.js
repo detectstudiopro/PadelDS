@@ -25,8 +25,8 @@ assert(html.includes("you.faceT = Math.atan2(lastBallPred.glass.x - you.x"),
 assert(html.includes("function banana()") && html.includes("smooth curved yellow peel") &&
   html.includes("TubeGeometry(curve,40,0.033,18,false)"),
   "plàtan pell groga llisa corbada, sense grans de panotxa");
-assert(!html.includes("overlapping scaled spheres") && html.includes("holder.scale.setScalar(i%2===0?0.88:0.55)"),
-  "plàtan mida real ~20 cm, no dinosaure");
+assert(!html.includes("overlapping scaled spheres") && html.includes("holder.scale.setScalar(i%2===0?0.88:0.72)"),
+  "plàtan llegible ~25 cm, no dinosaure");
 assert(html.includes("function bottle(color)") && html.includes("kitBag") && html.includes("leaningPala"),
   "descans pro: ampolles, bosses, pales i tovalloles");
 assert(html.includes("function ledCelebrate") && html.includes("ledVibora: 'VÍBORA!'") &&
@@ -84,11 +84,11 @@ assert(html.includes('spare bottle + banana resting on each side table'),
   "ampolla/plàtan de reserva recolzats a la taula amb contacte");
 assert(html.includes('breakInfo.approach') && html.includes('pl.breakStage = 1'),
   "arribada per davant del banc i entrada al seient per etapes, sense travessar-lo");
-assert(html.includes('solid padded seat: buttocks contact') && html.includes('breakSit || 0) * 0.46'),
+assert(html.includes('solid padded seat: buttocks contact') && html.includes('breakSit || 0) * 0.49'),
   "natges sobre seient sòlid, peus plans");
 assert(html.includes('p.palaNodes = []') && html.includes('n.visible = pl.breakSit < 0.6'),
   "totes les malles de pala amagades assegut, pala recolzada al banc");
-assert(html.includes("targetPose.lElbow = (0.62 + drink * 1.82)"),
+assert(html.includes("targetPose.lElbow = (0.62 + drink * 1.7)"),
   "colze plegat de veritat: mà a la boca per beure/menjar");
 assert(html.includes('leaning palas take the selected pairs'),
   "pales recolzades amb colors de les parelles seleccionades");

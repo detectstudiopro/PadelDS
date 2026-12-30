@@ -1,5 +1,59 @@
 # CHANGELOG — PadelDS
 
+## v6.4.4 — 30 de diciembre de 2026 — Descanso: manos sin temblar y plátano legible
+
+Albert, forzando el descanso: «I el descans, és terrible. Les mans
+tremolen com si tinguéssin parkinson i el platan... en fi... desprès
+força un descans i mira frame a frame. Veuràs q és tot un desastre».
+Forzado y mirado fotograma a fotograma: tenía razón en todo.
+
+- **Causa raíz del temblor**: el curl de dedos sentado se aplicaba
+  después del mixer en cada fotograma, pero los huesos de los dedos
+  NO estaban en la foto/restauración `_basePose` (solo huesos
+  mayores). Como three.js puede no reescribir valores idénticos del
+  clip, la rotación de los dedos se ACUMULABA fotograma a
+  fotograma: dedos que se enroscaban y temblaban sin parar.
+  Arreglo: dedos incluidos en `_basePose`, restaurados cada
+  fotograma como el resto del esqueleto.
+- **Menos temblor general sentado**: la «vida» (respiración y
+  balanceo de peso) se amortigua un 85 % sentado y el clip Idle se
+  ralentiza igual; el primer plano de botella/plátano se ancla al
+  asiento, no al objeto, para que la cámara no amplifique el
+  movimiento de la mano.
+- **Agarre de verdad**: curl graduado por articulación (base 0,8 /
+  media 0,95 / distal 0,65, pulgar 0,45); la mano de la pala
+  descansa relajada sobre el muslo con curl ligero, nunca abierta
+  en garra.
+- **Plátano, segunda causa**: el vector de la punta (`_tipV`) se
+  reutilizaba como vector de agarre en el mismo bucle, así que la
+  orientación del plátano se calculaba desde un vector corrupto y
+  la fruta quedaba tumbada sobre el antebrazo. Vector de agarre
+  separado (`_gripV`).
+- **Plátano legible**: de ~20 a ~25 cm, roll sobre su eje largo
+  para que la curva mire a pista y no se esconda tras la muñeca,
+  objeto orgulloso de la palma (centro de palma 0,06→0,085 y
+  desplazamiento hacia fuera), agarrado por la piel con la punta
+  de pulpa hacia la boca.
+- **Mano a la boca**: pose de beber/comer reajustada midiendo la
+  distancia objeto-boca fotograma a fotograma (lDown 0,2+0,55·lift,
+  lFwd 0,58-0,2·lift, codo 0,62+1,7·lift); dos intentos previos
+  (brazo hacia delante / brazo arriba) alejaban la mano de la boca
+  y se descartaron con captura.
+- **Pies en el suelo**: caída de cadera 0,46→0,49 y tibia
+  1,12→1,02; culo en el asiento y pies planos, sin flotar.
+- **Pruebas**: nueva `test/descans_mans_prueba.js` (12 aserciones,
+  encadenada a `npm run pruebas`); actualizadas
+  `experiencia_joc_prueba` (plátano, caída, codo) y
+  `animacions_canell_prueba` (versión). Regresión: cadena hasta el
+  fallo preexistente `modelos_humanos_prueba` (assets
+  Soldier/Michelle/Deportista ausentes en local, no de esta
+  versión) y cola posterior en verde por separado.
+- **Sin verificar**: veredicto de Albert en iPhone forzando el
+  descanso (manos quietas, plátano en el puño y a la boca, botella
+  agarrada, pies en el suelo). En local los modelos de la pareja
+  rival no cargan (assets ausentes) y el banco rival se ve vacío
+  en captura; en producción cargan. No dar por bueno sin su ojo.
+
 ## v6.4.3 — 30 de diciembre de 2026 — Anuncios de marcador sin pausa
 
 Albert: «Ventatja per a» y tardaba unos segundos en decir el nombre:

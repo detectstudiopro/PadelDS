@@ -1,5 +1,19 @@
 # PadelDS — Registro de cambios
 
+## v6.4.4 — 30 de diciembre de 2026 — Descanso: manos sin temblar
+
+Albert: «Les mans tremolen com si tinguéssin parkinson i el
+platan... tot un desastre». Causa: los dedos no estaban en la
+restauración `_basePose` y su curl sentado se acumulaba cada
+fotograma. Dedos restaurados, vida/Idle amortiguados sentado,
+primer plano anclado al asiento, curl graduado por articulación
+en ambas manos, plátano ~25 cm con la curva a pista agarrado por
+la piel, mano a la boca de frente y pies en el suelo. Prueba
+nueva `test/descans_mans_prueba.js`; regresión en verde salvo el
+fallo preexistente de assets en local. Detalle en `CHANGELOG.md`
+v6.4.4. **Producción v6.4.4**; pendiente veredicto de Albert en
+iPhone forzando el descanso.
+
 ## v6.4.3 — 30 de diciembre de 2026 — Anuncios de marcador sin pausa
 
 Albert: «Ventatja per a» y pausa larga antes de los nombres. Los

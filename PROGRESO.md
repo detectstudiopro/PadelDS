@@ -1,9 +1,10 @@
 # PROGRESO — PadelDS (actualizado el 30 de diciembre de 2026)
 
-**Producción: v6.4.3** en https://padelds.duckdns.org/ (push a `main` → VPS,
-≤ 60 s; ver `docs/DESPLIEGUE.md`): anuncios de marcador encadenados
-sin pausa de silencio («Ventatja per a X i Y» seguido, recorte
-audible de cada clip), sobre v6.4.2 texto de golpe solo en LED y la
+**Producción: v6.4.4** en https://padelds.duckdns.org/ (push a `main` → VPS,
+≤ 60 s; ver `docs/DESPLIEGUE.md`): descanso con manos sin temblar
+(dedos en `_basePose`; su curl se acumulaba cada fotograma) y
+plátano legible agarrado por la piel, sobre v6.4.3 anuncios de
+marcador sin pausa, v6.4.2 texto de golpe solo en LED y la
 base v6.4.0 de animaciones aprobadas (port de parámetros; ver
 `CHANGELOG.md`).
 Cambios por versión en `CHANGELOG.md`.
@@ -17,6 +18,10 @@ PadelDS TV doble pantalla una escena/dos cámaras + QR + mandos horizontales, ca
 Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
+
+-5. **v6.4.4 descanso sin veredicto real.** Manos quietas, plátano
+   en el puño y a la boca, botella agarrada, pies en el suelo:
+   falta que Albert fuerce el descanso en iPhone y lo confirme.
 
 -4. **v6.4.3 anuncios sin pausa sin veredicto real.** Recorte
    audible de clips encadenados; falta que Albert lo oiga en
