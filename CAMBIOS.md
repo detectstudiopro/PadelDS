@@ -1,5 +1,17 @@
 # PadelDS — Registro de cambios
 
+## v6.4.3 — 30 de diciembre de 2026 — Anuncios de marcador sin pausa
+
+Albert: «Ventatja per a» y pausa larga antes de los nombres. Los
+clips encadenados del marcador llevaban silencio empaquetado;
+`voiceClipTrim()` recorta cada trozo a su tramo audible (umbral
+relativo, márgenes cortos, caché) y el hueco entre clips baja a
+20 ms. Todos los anuncios (ventaja/punto/juego/set/partido),
+ca/es/en. Prueba nueva `test/veus_pausa_prueba.js`; regresión en
+verde salvo el fallo preexistente de assets en local. Detalle en
+`CHANGELOG.md` v6.4.3. **Producción v6.4.3**; pendiente veredicto
+de Albert en iPhone.
+
 ## v6.4.2 — 30 de diciembre de 2026 — Texto de golpe solo en el LED
 
 Albert: el texto del golpe que aparezca en el LED y basta, nada en

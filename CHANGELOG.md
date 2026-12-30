@@ -1,5 +1,35 @@
 # CHANGELOG — PadelDS
 
+## v6.4.3 — 30 de diciembre de 2026 — Anuncios de marcador sin pausa
+
+Albert: «Ventatja per a» y tardaba unos segundos en decir el nombre:
+«Ventatja per a .................... X i Y». Ha de ser seguido.
+
+- **Causa**: los anuncios de marcador son clips encadenados
+  («Avantatge per a» + nombres de la pareja + cola; igual punto,
+  juego, set y partido) y cada trozo del sprite lleva silencio
+  largo al principio/final dentro de su duración empaquetada, así
+  que entre trozo y trozo se oía ese silencio entero.
+- **Arreglo**: `voiceClipTrim()` recorta cada trozo a su tramo
+  audible en tiempo real (escaneo de picos por bloques, umbral
+  relativo al pico del trozo para no comerse consonantes suaves,
+  margen 25 ms antes / 70 ms después, caché por clip). La cola de
+  seguridad de 0,12 s queda solo para trozos sin recorte; en los
+  recortados, 0,02 s. Hueco entre clips encadenados 45→20 ms.
+  Aplica a todos los anuncios de marcador y a cualquier frase
+  encadenada, en ca/es/en y todas las parejas de comentaristas.
+- **Pruebas**: nueva `test/veus_pausa_prueba.js` (encadenada a
+  `npm run pruebas`): extrae `voiceClipTrim` y lo ejecuta sobre un
+  trozo sintético con 1,2 s de silencio inicial y 2 s final —
+  recorta a ~0,9 s audibles; trozo mudo cae al fallback crudo sin
+  comerse nada. Regresión: cadena `npm run pruebas` hasta el fallo
+  preexistente de `modelos_humanos` (assets ausentes en local,
+  igual que v6.4.0–6.4.2); cola por separado en verde
+  (botons 4, lateral 3, experiencia 42, canell 114, glossari,
+  veus_pausa, controles 15/15, motor 53/53).
+- **Pendiente**: veredicto de Albert en iPhone — «Ventatja per a X
+  i Y» seguido, sin pausa y sin sílabas cortadas.
+
 ## v6.4.2 — 30 de diciembre de 2026 — Texto de golpe solo en el LED
 
 Albert, tras la v6.4.1: «simplement que el text aparegui al LED, no

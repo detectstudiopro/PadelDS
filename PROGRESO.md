@@ -1,8 +1,9 @@
 # PROGRESO — PadelDS (actualizado el 30 de diciembre de 2026)
 
-**Producción: v6.4.2** en https://padelds.duckdns.org/ (push a `main` → VPS,
-≤ 60 s; ver `docs/DESPLIEGUE.md`): texto de golpe traducido ca/es/en
-(sin `SHOT_LOB`) solo en los plafones LED, nada en pantalla, sobre la
+**Producción: v6.4.3** en https://padelds.duckdns.org/ (push a `main` → VPS,
+≤ 60 s; ver `docs/DESPLIEGUE.md`): anuncios de marcador encadenados
+sin pausa de silencio («Ventatja per a X i Y» seguido, recorte
+audible de cada clip), sobre v6.4.2 texto de golpe solo en LED y la
 base v6.4.0 de animaciones aprobadas (port de parámetros; ver
 `CHANGELOG.md`).
 Cambios por versión en `CHANGELOG.md`.
@@ -16,6 +17,10 @@ PadelDS TV doble pantalla una escena/dos cámaras + QR + mandos horizontales, ca
 Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
+
+-4. **v6.4.3 anuncios sin pausa sin veredicto real.** Recorte
+   audible de clips encadenados; falta que Albert lo oiga en
+   iPhone: ventaja/punto/juego seguidos, sin sílabas cortadas.
 
 -3. **v6.4.2 texto de golpe solo LED sin veredicto real.**
    Globo/chiquita/volea/derecha/revés/saque traducidos ca/es/en,
