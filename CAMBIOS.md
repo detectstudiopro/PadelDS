@@ -1,5 +1,17 @@
 # PadelDS — Registro de cambios
 
+## v6.4.0 — 30 de diciembre de 2026 — Animaciones aprobadas
+
+Port de parámetros del harness `padelds-animacions-joc/joc.html` a
+`SWING_POSES`/`posePlayer`: muñeca siempre (retardo -> latigazo en el
+impacto -> acompañamiento, un solo golpe por swing), xiquita nueva
+conectada al contacto corto/bajo, split-step de 1,15 s con aterrizaje
+de rodillas dobladas, techo de cadencia Run/Strafe (1,9/2,1 ciclos/s)
+y muñeca de zurdos corregida. **No es retarget Cosindra** (clips fuera
+de producción; riesgo no asumido) ni IK de pie plantado. Detalle y
+pruebas en `CHANGELOG.md` v6.4.0. **Producción v6.4.0**;
+pendiente veredicto de Albert en iPhone antes de desplegar.
+
 ## v6.1.6 — 26 de diciembre de 2026 — Sala en línea por Supabase
 
 - La **sala** de la partida en línea pasa a Supabase Realtime (en la v6.1.5 ya

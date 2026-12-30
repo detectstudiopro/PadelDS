@@ -1,7 +1,9 @@
-# PROGRESO — PadelDS (actualizado el 28 de diciembre de 2026)
+# PROGRESO — PadelDS (actualizado el 30 de diciembre de 2026)
 
 **Producción: v6.3.0** en https://padelds.duckdns.org/ (push a `main` → VPS,
-≤ 60 s; ver `docs/DESPLIEGUE.md`). Cambios por versión en `CHANGELOG.md`.
+≤ 60 s; ver `docs/DESPLIEGUE.md`). **Producción: v6.4.0**
+(animaciones aprobadas, port de parámetros; ver `CHANGELOG.md`).
+Cambios por versión en `CHANGELOG.md`.
 
 Estado resumido: 14 parejas reales fijas de Premier Padel, torneo relámpago
 cada hora (08:00–23:00), ranking y niveles, sobres/misiones/monedas con pala
@@ -12,6 +14,15 @@ PadelDS TV doble pantalla una escena/dos cámaras + QR + mandos horizontales, ca
 Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
+
+-2. **v6.4.0 animaciones en producción.** Port de
+   parámetros del harness aprobado (muñeca siempre retardo->latigazo->
+   acompañamiento, xiquita nueva, split-step 1,15 s, techo de cadencia
+   Run/Strafe, muñeca de zurdos); NO retarget Cosindra ni IK de pie
+   plantado. Regresión 568 ok con el mismo fallo preexistente de assets
+   ausentes (Soldier/Michelle/Deportista) y prueba headless jugando
+   (SERVEIX/COLPEJA visibles, contactos). Falta veredicto de Albert en
+   iPhone real antes de desplegar; producción sigue v6.3.0.
 
 -1. **v6.3.0 descanso rehecho sin veredicto real.** Vídeo de Albert
    en v6.2.5 (brazos que desaparecen, jugadores que se atraviesan,

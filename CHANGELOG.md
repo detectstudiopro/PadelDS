@@ -1,5 +1,57 @@
 # CHANGELOG — PadelDS
 
+## v6.4.0 — 30 de diciembre de 2026 — Animaciones aprobadas (port de parámetros)
+
+Integración segura de las animaciones aprobadas en el harness local
+`padelds-animacions-joc/joc.html` (tabla SHOTS) al sistema existente
+`SWING_POSES`/`posePlayer` de `index.html`. **Es un port de parámetros,
+no un retarget Cosindra**: los clips Cosindra viven fuera de producción
+y retargetearlos dentro del monolito pondría en riesgo rendimiento,
+botones y comentarios; no se ha hecho. Albert: «si no trenques res, sí».
+**Sin desplegar ni push**: producción sigue en v6.3.0 hasta su veredicto.
+
+- **Muñeca SIEMPRE en cada golpe** (`SHOT_WRIST`): retardo en la armada
+  -> latigazo en el impacto -> acompañamiento, un solo golpe por swing
+  (víbora incluida: un solo latigazo -42° -> 0° -> +55°). Valores del
+  harness en grados (bandeja -48/+5/+50, volea -36/0/+28, remate
+  -55/0/+45, rulo -48/+5/+55, globo -38/+8/+30, dormilona suave
+  -22/-4/+10, contraparet -40/0/+32, vidre/pared -28/0/+22, saque
+  -24/+4/+30, plano/drive -30/+2/+34), escala 0,65 porque en
+  producción `rWrist` mueve antebrazo+mano y en el harness solo la mano.
+  Revés y ganxo derivados de plano/bandeja (sin clip propio en harness).
+- **Xiquita nueva** (faltaba): pose propia baja y agachada (crouch 0,9
+  del harness, muñeca -26/0/+14, acompañamiento corto) y gesto elegido
+  en el contacto cuando la bola va realmente corta y baja a los pies
+  (objetivo 1,6-3,8 m, contacto bajo lejos de red). Solo cambia el
+  gesto visual: trayectoria, marcador y comentarios intactos.
+- **Split-step**: ciclo de 1,15 s del harness, saltito de ±1,8 cm,
+  aterrizaje con rodillas dobladas y pies separados (antes oscilación
+  de 0,8 cm sin flexión de aterrizaje).
+- **Locomoción Run/Strafe**: clips nativos Ara ya presentes (rodillas
+  doblan) + techo de cadencia del harness (Run 1,9 ciclos/s, Strafe
+  2,1) para que el sprint no sea molinillo. La IK de pie plantado del
+  harness NO se ha portado (riesgo en el monolito); se mantiene la fase
+  bloqueada a la zancada y el arreglo lateral de v6.3.0.
+- **Zurdos**: en swing la muñeca de la pala pasa a la izquierda (antes
+  se intercambiaba con `lWrist`≈0 y Coello/Augsburger/Josemaría
+  golpeaban sin muñeca). Fuera de swing (descanso) se mantiene el swap.
+- Globo (0,78 s) y bandeja (0,72 s) algo más lentos, hacia el strike
+  aprobado del harness (0,30/0,18 s).
+- **Pruebas**: nueva `test/animacions_canell_prueba.js` (114 assertions:
+  cada golpe retardo<espera, latigazo monótono, un solo mínimo,
+  valores clave víbora/bandeja/volea, xiquita, split, cadencia, zurdos),
+  encadenada en `npm run pruebas`. Regresión completa: 568 ok, mismo
+  fallo preexistente de `modelos_humanos_prueba.js` (assets
+  Soldier/Michelle/Deportista ausentes en local, igual que en v6.3.0);
+  botons/descans 4, lateral 3, experiencia 42, glossari OK por separado.
+  Chromium headless (viewport iPhone, SwiftShader): nick -> JUGA ARA ->
+  serve/rally, botones SERVEIX y COLPEJA visibles con rectángulo en
+  pantalla, contactos reales, sin errores de página (404/túnel de
+  recursos externos en local, preexistentes).
+- **Pendiente de veredicto real de Albert en iPhone**: que la muñeca se
+  lea en cada golpe sin pala torcida, xiquita reconocible, split-step
+  natural y sin patinaje nuevo. Hasta entonces no se despliega.
+
 ## v6.3.0 — 28 de diciembre de 2026 — Glosario completo jugable
 
 Todos los términos del glosario de Padel Magazine están en el juego y se
