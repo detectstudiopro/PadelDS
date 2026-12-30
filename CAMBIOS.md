@@ -1,5 +1,16 @@
 # PadelDS — Registro de cambios
 
+## v6.4.1 — 30 de diciembre de 2026 — Texto de golpe traducido y pequeño
+
+Albert: `SHOT_LOB` sin idioma y texto de golpe tan grande que tapaba
+el juego. Faltaba `shot_lob` en ca/es/en; añadidos globo/lob,
+xiquita/chiquita, volea/volley, dreta/derecha/forehand,
+revés/backhand y servei/saque/serve en los tres idiomas, guarda
+anti-clave-cruda (sin traducción no hay texto) y banner de golpe en
+pastilla pequeña arriba (900 ms, no tapa pista ni botones; el de
+punto sigue grande). Detalle y pruebas en `CHANGELOG.md` v6.4.1.
+**Producción v6.4.1**; pendiente veredicto de Albert en iPhone.
+
 ## v6.4.0 — 30 de diciembre de 2026 — Animaciones aprobadas
 
 Port de parámetros del harness `padelds-animacions-joc/joc.html` a

@@ -1,5 +1,36 @@
 # CHANGELOG — PadelDS
 
+## v6.4.1 — 30 de diciembre de 2026 — Texto de golpe traducido y pequeño
+
+Albert en iPhone (v6.4.0): salía `SHOT_LOB` sin idioma y el texto del
+golpe era tan grande que no dejaba ver para continuar el juego.
+
+- **Causa**: `shotType='lob'` buscaba `shot_lob`, que no existía en
+  ca/es/en, y `t()` devolvía la clave cruda en banner y LED.
+- **Traducciones completas** de todos los golpes que pueden llegar al
+  banner en ca/es/en: globo/lob, xiquita/chiquita, volea/volley,
+  dreta/derecha/forehand, revés/backhand y servei/saque/serve (los del
+  glosario ya estaban).
+- **Protección**: si falta una traducción futura, no se muestra texto
+  de golpe; nunca una clave cruda en pantalla.
+- **Banner de golpe pequeño**: pastilla centrada arriba (top 21 %,
+  ~16 px en iPhone frente a ~39 px antes, 900 ms) que no tapa la
+  pista ni los botones. El banner de punto sigue grande. El evento
+  de red lleva el flag `small` para el invitado en línea.
+- **Pruebas**: `test/glossari_prueba.js` ampliada (cada `shot_*` en
+  ca/es/en = 3, guarda anti-clave-cruda, banner pequeño) y encadenada
+  en `npm run pruebas`; aserción de versión de
+  `animacions_canell_prueba.js` a v6.4.1 (114 OK). Regresión completa:
+  mismo fallo preexistente de `modelos_humanos_prueba.js` (assets
+  Soldier/Michelle/Deportista ausentes en local) que corta la cadena;
+  cola por separado verde (botons 4, lateral 3, experiencia 42,
+  canell 114, glossari, controles 15/15, motor 53/53). Chromium
+  headless iPhone: título v6.4.1, pastilla «Globo» 93×33 px, sin
+  errores de página.
+- **Pendiente**: veredicto de Albert en iPhone (que el texto pequeño
+  se lea sin tapar el juego y que no vuelva ninguna clave cruda).
+  Copia previa v6.4.0 para rollback si hiciera falta.
+
 ## v6.4.0 — 30 de diciembre de 2026 — Animaciones aprobadas (port de parámetros)
 
 Integración segura de las animaciones aprobadas en el harness local

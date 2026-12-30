@@ -4,7 +4,20 @@ const terms=['Esmaixada tallada','Contraparet','Dormilona','Nevera','Ganxo','ove
 let fail=0;
 for(const t of terms){ if(!s.includes(t)){console.log('FAIL term',t);fail++} }
 for(const k of ['ganxo','rulo','dormilona','contraparet','nevera']){ if(!s.includes(k+': [')&&!s.includes("shotType = '"+k+"'")){console.log('FAIL shot',k);fail++} }
-if(!s.includes("ledCelebrate(t('shot_' + shotType)")){console.log('FAIL LED');fail++}
-if(!s.includes("showBanner(t('shot_' + shotType)")){console.log('FAIL banner');fail++}
-console.log(fail?`glossari ${fail} FAIL`:'glossari OK 17 termes ca/es/en, animacions, LED/banner/comentaris');
+// v6.4.1: every shotType/swingKind that can reach the banner has a
+// shot_* label in ca, es and en (SHOT_LOB raw-key bug: lob was missing).
+const shotKeys=['bandeja','vibora','pared','x3','x4','smash','contraparet','dormilona','nevera','ganxo','rulo','golden','sorteig','lob','xiquita','volley','drive','backhand','serve'];
+for(const k of shotKeys){
+  const n=(s.match(new RegExp("shot_"+k+": '",'g'))||[]).length;
+  if(n!==3){console.log('FAIL shot_'+k+' labels ca/es/en =',n);fail++}
+}
+for(const t of ["shot_lob: 'Globo'","shot_lob: 'Lob'","shot_xiquita: 'Xiquita'","shot_xiquita: 'Chiquita'"]){
+  if(!s.includes(t)){console.log('FAIL label',t);fail++}
+}
+// raw-key guard + small shot banner that does not cover court/buttons
+if(!s.includes("shotLabel !== 'shot_' + shotType")){console.log('FAIL raw-key guard');fail++}
+if(!s.includes('showBanner(shotLabel, p.def.short, 900, true)')){console.log('FAIL small shot banner call');fail++}
+if(!s.includes('.banner.small .big')){console.log('FAIL small banner CSS');fail++}
+if(!s.includes("ledCelebrate(shotLabel.toUpperCase()")){console.log('FAIL LED label');fail++}
+console.log(fail?`glossari ${fail} FAIL`:'glossari OK 17 termes + tots els cops ca/es/en, banner petit, sense claus crues');
 process.exit(fail?1:0);
