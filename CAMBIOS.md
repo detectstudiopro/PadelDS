@@ -1,5 +1,15 @@
 # PadelDS — Registro de cambios
 
+## v6.4.2 — 30 de diciembre de 2026 — Texto de golpe solo en el LED
+
+Albert: el texto del golpe que aparezca en el LED y basta, nada en
+pantalla. Fuera el banner/pastilla de golpe v6.4.1 (y la etiqueta
+«Sortida de vidre!»); nombre traducido ca/es/en solo en plafones
+LED, también para el invitado en línea (evento de red `led`).
+Guarda anti-clave-cruda intacta; banner de punto grande como antes.
+Detalle en `CHANGELOG.md` v6.4.2. **Producción v6.4.2**; pendiente
+veredicto de Albert en iPhone.
+
 ## v6.4.1 — 30 de diciembre de 2026 — Texto de golpe traducido y pequeño
 
 Albert: `SHOT_LOB` sin idioma y texto de golpe tan grande que tapaba

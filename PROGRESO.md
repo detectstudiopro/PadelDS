@@ -1,9 +1,10 @@
 # PROGRESO — PadelDS (actualizado el 30 de diciembre de 2026)
 
-**Producción: v6.4.1** en https://padelds.duckdns.org/ (push a `main` → VPS,
+**Producción: v6.4.2** en https://padelds.duckdns.org/ (push a `main` → VPS,
 ≤ 60 s; ver `docs/DESPLIEGUE.md`): texto de golpe traducido ca/es/en
-(sin `SHOT_LOB`) y banner pequeño que no tapa el juego, sobre la base
-v6.4.0 de animaciones aprobadas (port de parámetros; ver `CHANGELOG.md`).
+(sin `SHOT_LOB`) solo en los plafones LED, nada en pantalla, sobre la
+base v6.4.0 de animaciones aprobadas (port de parámetros; ver
+`CHANGELOG.md`).
 Cambios por versión en `CHANGELOG.md`.
 
 Estado resumido: 14 parejas reales fijas de Premier Padel, torneo relámpago
@@ -16,10 +17,11 @@ Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
 
--3. **v6.4.1 texto de golpe sin veredicto real.** Globo/chiquita/volea/
-   derecha/revés/saque traducidos ca/es/en, guarda anti-clave-cruda y
-   banner de golpe en pastilla pequeña (900 ms). Falta que Albert lo
-   vea en iPhone: que se lea sin tapar pista ni botones.
+-3. **v6.4.2 texto de golpe solo LED sin veredicto real.**
+   Globo/chiquita/volea/derecha/revés/saque traducidos ca/es/en,
+   guarda anti-clave-cruda y nombre del golpe solo en plafones LED
+   (nada en pantalla, también invitado en línea). Falta que Albert
+   lo vea en iPhone: LED legible y pantalla limpia jugando.
 
 -2. **v6.4.0 animaciones en producción.** Port de
    parámetros del harness aprobado (muñeca siempre retardo->latigazo->
@@ -28,7 +30,7 @@ Admin, català/castellano/English. **GRATIS 100 %.**
    plantado. Regresión 568 ok con el mismo fallo preexistente de assets
    ausentes (Soldier/Michelle/Deportista) y prueba headless jugando
    (SERVEIX/COLPEJA visibles, contactos). Falta veredicto de Albert en
-   iPhone real (desplegado como v6.4.0 y luego v6.4.1).
+   iPhone real (desplegado como v6.4.0, v6.4.1 y v6.4.2).
 
 -1. **v6.3.0 descanso rehecho sin veredicto real.** Vídeo de Albert
    en v6.2.5 (brazos que desaparecen, jugadores que se atraviesan,

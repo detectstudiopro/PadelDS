@@ -1,5 +1,26 @@
 # CHANGELOG — PadelDS
 
+## v6.4.2 — 30 de diciembre de 2026 — Texto de golpe solo en el LED
+
+Albert, tras la v6.4.1: «simplement que el text aparegui al LED, no
+fa falta que es vegi en la pantalla».
+
+- **Sin banner de golpe en pantalla**: eliminado el `showBanner` del
+  golpe (y la pastilla pequeña v6.4.1 con su CSS y el flag `small`
+  de red); el nombre del golpe, traducido ca/es/en, sale solo en
+  los plafones LED (fondo, laterales y plafón superior de la sede),
+  2,1 s, con la guarda anti-clave-cruda de v6.4.1 intacta.
+- **En línea**: el evento de red del golpe pasa de `banner` a `led`,
+  para que el invitado también lo vea en su LED y no en pantalla.
+- También fuera la etiqueta de pantalla «Sortida de vidre!» tras la
+  salida de pared (texto de golpe; la guía previa gira't/espera/ARA
+  y el chip de timing se quedan). El banner de punto sigue grande.
+- **Pruebas**: `test/glossari_prueba.js` exige LED-only (sin
+  `showBanner(shotLabel`, sin `.banner.small`, evento/handler `led`
+  de red) y cada `shot_*` en ca/es/en; versión a v6.4.2 en
+  `animacions_canell_prueba.js`. Regresión y headless en la entrada
+  de despliegue; pendiente veredicto de Albert en iPhone.
+
 ## v6.4.1 — 30 de diciembre de 2026 — Texto de golpe traducido y pequeño
 
 Albert en iPhone (v6.4.0): salía `SHOT_LOB` sin idioma y el texto del

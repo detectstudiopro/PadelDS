@@ -1,4 +1,4 @@
-/* PadelDS v6.4.1 — port de paràmetres aprovats del harness
+/* PadelDS v6.4.2 — port de paràmetres aprovats del harness
  * padelds-animacions-joc/joc.html (taula SHOTS) al sistema
  * SWING_POSES/posePlayer de producció. NO és retarget Cosindra.
  * Canell SEMPRE: retard -> fuetada a l'impacte -> acompanyament,
@@ -17,7 +17,7 @@ const { SWING_POSES, SHOT_WRIST, SWING_DUR, READY, samplePose } =
   new Function('clamp', s.slice(a, b) +
     ';return {SWING_POSES,SHOT_WRIST,SWING_DUR,READY,samplePose};')(clamp);
 
-t('versió 6.4.1 a la UI', s.includes('<title>PadelDS v6.4.1'));
+t('versió 6.4.2 a la UI', s.includes('<title>PadelDS v6.4.2'));
 t('READY amb canell en retard', READY.rWrist < -0.1);
 t('xiquita existeix amb durada pròpia', !!SWING_POSES.xiquita && SWING_DUR.xiquita > 0.5);
 t('xiquita connectada al contacte curt/baix', s.includes("? 'xiquita'"));
