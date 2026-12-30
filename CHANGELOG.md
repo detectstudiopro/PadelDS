@@ -1,5 +1,57 @@
 # CHANGELOG — PadelDS
 
+## v6.4.5 — 30 de diciembre de 2026 — Descanso GEM-X aprobado integrado
+
+Albert, sobre la previa completa (llegan caminando, se sientan
+sobre el banco, beben/comen, cámara dron): «No és perfecte però ho
+donem x bo xq de lluny a vista de dron no es veu gaire».
+Integrado en producción como port de parámetros de la previa
+aprobada sobre el sistema de poses del juego — NO retarget GEM-X
+completo ni IK de pie plantado dentro del juego monolítico.
+
+- **Caminar diferente, sin deslizar**: cada jugador con zancada,
+  ritmo, fase de marcha y velocidad de sentarse propios
+  (stride 0,86/1,10/0,94/1,16; pace 0,92/1,08/0,97/1,12; fases
+  0,12/0,63/0,38/0,81; sit 2,4/1,9/2,1/1,7). La fase sigue
+  bloqueada a la distancia recorrida (clips Run/Strafe nativos,
+  rodillas dobladas), así el pie de apoyo se planta en vez de
+  patinar y nadie imita a nadie. Sentarse escalonado.
+- **Sobre el banco, no dentro**: caída de cadera sentado
+  0,49→0,46; el culo queda sobre el asiento sólido.
+- **Botella con la mano fuera**: Ø~5,9 cm (escala x/z 0,60,
+  y 0,92; antes ~8,3 cm y los dedos quedaban dentro/detrás),
+  botella 4 cm detrás del centro del puño todo el clip para que
+  la mano entera se vea delante, curl de dedos al 75 % con pulgar
+  entero: pinza visible, no demasiado apretada. Punto de boca
+  botella adelante 0,12 / abajo 0,08.
+- **Plátano intacto** (aprobado): escala 0,72, agarre completo,
+  punto de boca adelante 0,11 / abajo 0,15, punta a la boca y
+  cuerpo colgando abajo.
+- **Cámara dron**: llegada alta y ancha bajando en órbita hacia
+  los bancos, push-in en planos de banco y primer plano
+  (1,12→0,88 / 1,14→0,88), y al cruzar/volver se eleva y se
+  aleja. Cortes TV y botón de saltar intactos.
+- **Problemas encontrados por el camino** (documentados en la
+  previa): botella fuera de la mano, plátano al ojo/hombro/pecho,
+  mano dentro de la botella en varias iteraciones, caminata
+  idéntica deslizando. Corregidos en la previa con IK, anclaje al
+  centroide de falanges, Ø5,9 cm y marcha por distancia; en
+  producción se portan los parámetros, no el IK completo.
+- **Pruebas**: nueva `test/descans_gemx_prueba.js` (10 aserciones,
+  encadenada a `npm run pruebas`); actualizadas
+  `descans_mans_prueba`, `experiencia_joc_prueba` y
+  `animacions_canell_prueba`. Cadena completa hasta el fallo
+  preexistente `modelos_humanos_prueba` (assets
+  Soldier/Michelle/Deportista ausentes en local) y cola posterior
+  en verde por separado (botones descanso, lateral, experiencia
+  42, muñeca 114, glosario, voces, manos 12, GEM-X 10, controles
+  15/15, motor 53/53). Sintaxis del JS inline verificada.
+- **Sin verificar**: veredicto de Albert en iPhone forzando el
+  descanso en producción (caminata diferente sin deslizar, culo
+  sobre el banco, mano fuera de la botella, plátano a la boca,
+  dron). La previa era a vista de dron; en primer plano de
+  producción puede verse distinto. No dar por bueno sin su ojo.
+
 ## v6.4.4 — 30 de diciembre de 2026 — Descanso: manos sin temblar y plátano legible
 
 Albert, forzando el descanso: «I el descans, és terrible. Les mans

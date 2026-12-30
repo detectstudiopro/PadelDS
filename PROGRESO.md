@@ -1,9 +1,11 @@
 # PROGRESO — PadelDS (actualizado el 30 de diciembre de 2026)
 
-**Producción: v6.4.4** en https://padelds.duckdns.org/ (push a `main` → VPS,
-≤ 60 s; ver `docs/DESPLIEGUE.md`): descanso con manos sin temblar
-(dedos en `_basePose`; su curl se acumulaba cada fotograma) y
-plátano legible agarrado por la piel, sobre v6.4.3 anuncios de
+**Producción: v6.4.5** en https://padelds.duckdns.org/ (push a `main` → VPS,
+≤ 60 s; ver `docs/DESPLIEGUE.md`): descanso aprobado por Albert
+a vista de dron (caminar diferente sin deslizar, sobre el banco,
+botella Ø5,9 cm mano fuera, plátano a la boca, cámara dron; port
+de parámetros GEM-X, no retarget completo), sobre v6.4.4 manos
+sin temblar, v6.4.3 anuncios de
 marcador sin pausa, v6.4.2 texto de golpe solo en LED y la
 base v6.4.0 de animaciones aprobadas (port de parámetros; ver
 `CHANGELOG.md`).
@@ -18,6 +20,12 @@ PadelDS TV doble pantalla una escena/dos cámaras + QR + mandos horizontales, ca
 Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
+
+-6. **v6.4.5 descanso sin veredicto real en producción.** La
+   previa se aprobó a vista de dron; falta que Albert fuerce el
+   descanso en iPhone: caminata diferente sin deslizar, culo
+   sobre el banco, mano fuera de la botella, plátano a la boca,
+   dron sin tapar botones y salto del descanso intacto.
 
 -5. **v6.4.4 descanso sin veredicto real.** Manos quietas, plátano
    en el puño y a la boca, botella agarrada, pies en el suelo:

@@ -1,5 +1,19 @@
 # PadelDS — Registro de cambios
 
+## v6.4.5 — 30 de diciembre de 2026 — Descanso aprobado (GEM-X/dron)
+
+Albert: «No és perfecte però ho donem x bo xq de lluny a vista de
+dron no es veu gaire». Port de parámetros de la previa aprobada:
+caminar diferente por jugador (zancada/ritmo/fase/sentarse) con
+fase bloqueada a distancia, culo sobre el banco (caída 0,46),
+botella Ø~5,9 cm 4 cm detrás del puño con curl 75 % (mano fuera,
+pinza), plátano intacto a la boca, cámara dron que baja, empuja
+y se eleva. NO retarget GEM-X completo en el juego. Prueba nueva
+`test/descans_gemx_prueba.js`; regresión en verde salvo fallo
+preexistente de assets en local. Detalle en `CHANGELOG.md`
+v6.4.5. **Producción v6.4.5**; pendiente veredicto de Albert en
+iPhone forzando el descanso.
+
 ## v6.4.4 — 30 de diciembre de 2026 — Descanso: manos sin temblar
 
 Albert: «Les mans tremolen com si tinguéssin parkinson i el
