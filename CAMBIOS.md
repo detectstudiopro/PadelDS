@@ -1,5 +1,19 @@
 # PadelDS — Registro de cambios
 
+## v6.4.6 — 30 de diciembre de 2026 — Contrarios a contratemps
+
+Albert: «I la parella de l'equip contrari? … A contratemps q no
+es vegi a l'unisono». Rivales invertidos (plàtan/ampolla frente
+a ampolla/plàtan de la pareja de Albert), ciclo anclado al
+tiempo del descanso con offsets 0,45/0,35/0,93/0,80 y puerta
+para que los contrarios aguanten en reposo hasta después de los
+propios: picos ~3,6/4,1 s propios y ~6,3/7,0 s rivales, nunca a
+l'unísono. Primer plano final a la ampolla rival (jugador 3).
+Prueba nueva `test/descans_contratemps_prueba.js`; regresión en
+verde salvo fallo preexistente de assets en local. Detalle en
+`CHANGELOG.md` v6.4.6. **Producción v6.4.6**; pendiente veredicto
+de Albert en iPhone forzando el descanso.
+
 ## v6.4.5 — 30 de diciembre de 2026 — Descanso aprobado (GEM-X/dron)
 
 Albert: «No és perfecte però ho donem x bo xq de lluny a vista de

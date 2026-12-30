@@ -1,7 +1,9 @@
 # PROGRESO — PadelDS (actualizado el 30 de diciembre de 2026)
 
-**Producción: v6.4.5** en https://padelds.duckdns.org/ (push a `main` → VPS,
-≤ 60 s; ver `docs/DESPLIEGUE.md`): descanso aprobado por Albert
+**Producción: v6.4.6** en https://padelds.duckdns.org/ (push a `main` → VPS,
+≤ 60 s; ver `docs/DESPLIEGUE.md`): contrarios a contratemps en el
+descanso (rivales invertidos plátano/botella, picos después de la
+pareja propia, nunca a l'unísono) sobre v6.4.5 descanso aprobado por Albert
 a vista de dron (caminar diferente sin deslizar, sobre el banco,
 botella Ø5,9 cm mano fuera, plátano a la boca, cámara dron; port
 de parámetros GEM-X, no retarget completo), sobre v6.4.4 manos
@@ -20,6 +22,13 @@ PadelDS TV doble pantalla una escena/dos cámaras + QR + mandos horizontales, ca
 Admin, català/castellano/English. **GRATIS 100 %.**
 
 ## Pendientes reales (sin maquillaje)
+
+-7. **v6.4.6 contrarios a contratemps sin veredicto real.** Falta
+   que Albert fuerce el descanso en iPhone: rivales invertidos
+   (plátano/botella), picos después de su pareja sin unísono y
+   primer plano de la botella rival. Verificado solo con
+   diagnóstico headless (lift por jugador) y matemática de
+   picos; los modelos no cargan en local.
 
 -6. **v6.4.5 descanso sin veredicto real en producción.** La
    previa se aprobó a vista de dron; falta que Albert fuerce el

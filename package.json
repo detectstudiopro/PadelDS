@@ -1,11 +1,11 @@
 {
   "name": "padelds",
-  "version": "6.4.5",
+  "version": "6.4.6",
   "description": "Padel Direct Strike - juego de padel 3D para navegador",
   "main": "index.js",
   "scripts": {
     "start": "node servidor.cjs",
-    "pruebas": "node test/saque_rotacion_prueba.js && node test/saque_gesto_prueba.js && node test/saque_padel_prueba.js && node test/reglas_prueba.js && node test/fisica_prueba.js && node test/motor_prueba.js && node test/contacto_real_prueba.js && node test/transiciones_prueba.js && node test/rendimiento_visual_prueba.js && node test/caminar_pies_prueba.js && node test/controles_prueba.js && node test/persistencia_prueba.js && node test/camaras_prueba.js && node test/repeticiones_prueba.js && node test/calidad_prueba.js && node test/escena_prueba.js && node test/personaje_prueba.js && node test/torneos_prueba.js && node test/modelos_humanos_prueba.js && node test/botons_descans_prueba.js && node test/lateral_patinatge_prueba.js && node test/experiencia_joc_prueba.js && node test/animacions_canell_prueba.js && node test/glossari_prueba.js && node test/veus_pausa_prueba.js && node test/descans_mans_prueba.js && node test/descans_gemx_prueba.js",
+    "pruebas": "node test/saque_rotacion_prueba.js && node test/saque_gesto_prueba.js && node test/saque_padel_prueba.js && node test/reglas_prueba.js && node test/fisica_prueba.js && node test/motor_prueba.js && node test/contacto_real_prueba.js && node test/transiciones_prueba.js && node test/rendimiento_visual_prueba.js && node test/caminar_pies_prueba.js && node test/controles_prueba.js && node test/persistencia_prueba.js && node test/camaras_prueba.js && node test/repeticiones_prueba.js && node test/calidad_prueba.js && node test/escena_prueba.js && node test/personaje_prueba.js && node test/torneos_prueba.js && node test/modelos_humanos_prueba.js && node test/botons_descans_prueba.js && node test/lateral_patinatge_prueba.js && node test/experiencia_joc_prueba.js && node test/animacions_canell_prueba.js && node test/glossari_prueba.js && node test/veus_pausa_prueba.js && node test/descans_mans_prueba.js && node test/descans_gemx_prueba.js && node test/descans_contratemps_prueba.js",
     "e2e:rotacion": "node test/e2e_rotacion.mjs"
   },
   "keywords": [],

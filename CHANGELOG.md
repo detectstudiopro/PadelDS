@@ -1,5 +1,58 @@
 # CHANGELOG — PadelDS
 
+## v6.4.6 — 30 de diciembre de 2026 — Contrarios a contratemps en el descanso
+
+Albert: «I la parella de l'equip contrari? I q faran aigua igual
+i platan? A contratemps q no es vegi a l'unisono». Port de los
+parámetros de la previa de dos parejas (propios Tapia agua /
+Coello plátano; rivales Galán plátano / Chingotto agua con
+actionDelay 1,4/2,3 s) sobre el descanso v6.4.5 — NO retarget
+completo, igual que la base.
+
+- **Rivales invertidos**: la pareja de Albert ampolla/plàtan y la
+  contraria plàtan/ampolla (`breakKinds` y `breakItemKind` =
+  bottle/banana/banana/bottle). Antes los rivales repetían
+  ampolla/plàtan por paridad de índice. Escala, punto de boca,
+  grip, offset de mano y mordida ahora van por tipo de objeto,
+  no por paridad, para que la inversión no rompa la pinza ni el
+  plátano aprobado.
+- **Contratemps de verdad**: el ciclo de beber/comer ya no cuelga
+  del reloj global (la fase al empezar el descanso era aleatoria)
+  sino del tiempo del descanso, con offsets por jugador
+  (0,45/0,35/0,93/0,80) y puerta para los rivales: aguantan el
+  objeto en reposo hasta 2,4 s después de la llegada, cuando la
+  pareja de Albert ya ha actuado. Picos medidos en el descanso
+  normal (11 s): propios ~3,6 y ~4,1 s, rivales ~6,3 y ~7,0 s —
+  nadie a l'unísono y los contrarios después, coincidiendo con
+  los cortes TV a cada banco. En descanso de set el ciclo se
+  repite escalonado; en tiebreak (6,5 s) los rivales aguantan en
+  reposo, sin actuar.
+- **Cámara**: el primer plano final pasa al jugador 3 (la
+  ampolla rival invertida), antes jugador 2.
+- **Problema encontrado**: con solo cambiar offsets, la cola del
+  ciclo repetido hacía bajar la ampolla rival justo al sentarse
+  (pico anterior durante la llegada); la puerta contratemps lo
+  corta. Verificado con diagnóstico en el juego headless
+  forzando el descanso: a 3,9-4,4 s actúan los propios con
+  rivales a lift 0; a 6,6 s pico del plátano rival y ampolla
+  subiendo; a 7,3 s ambos rivales en pico y propios en reposo.
+  Los modelos Ara no cargan en local (assets ausentes), así que
+  la verificación visual de jugadores sigue pendiente en
+  producción/iPhone.
+- **Pruebas**: nueva `test/descans_contratemps_prueba.js` (9
+  aserciones, encadenada a `npm run pruebas`, incluye la
+  matemática de picos); actualizadas versión en
+  `descans_gemx_prueba`, `descans_mans_prueba` y
+  `animacions_canell_prueba`. Cadena completa hasta el fallo
+  preexistente `modelos_humanos_prueba` (assets
+  Soldier/Michelle/Deportista ausentes en local) y cola posterior
+  en verde por separado (botones descanso 4, lateral 3,
+  experiencia 42, muñeca 114, glosario, voces, manos 12, GEM-X
+  10, contratemps 9, controles 15/15, motor 53/53).
+- **Sin verificar**: veredicto de Albert en iPhone forzando el
+  descanso (rivales invertidos, contratemps sin unísono, primer
+  plano de la ampolla rival). No dar por bueno sin su ojo.
+
 ## v6.4.5 — 30 de diciembre de 2026 — Descanso GEM-X aprobado integrado
 
 Albert, sobre la previa completa (llegan caminando, se sientan
