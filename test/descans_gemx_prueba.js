@@ -11,7 +11,7 @@ function t(name, cond) {
   if (!cond) { console.error('FALLO ' + name); process.exit(1); }
   ok++; console.log('  OK   ' + name);
 }
-t('versió 6.4.6 a la UI', s.includes('<title>PadelDS v6.4.6'));
+t('versió 6.4.7 a la UI', s.includes('<title>PadelDS v6.4.7'));
 t('ampolla Ø~5,9 cm (escala x/z 0,60, y 0,92)',
   s.includes('holder.scale.set(0.60,0.92,0.60)'));
 t('plàtan intacte 0,72', s.includes('holder.scale.setScalar(0.72)'));
@@ -22,7 +22,7 @@ t('pinça ampolla: curl dits 75%, polze ple',
 t('boca ampolla .12/.08 i plàtan .11/.15',
   s.includes("var mfwd = pl.breakItemKind === 'bottle' ? 0.12 : 0.11, mdown = pl.breakItemKind === 'bottle' ? 0.08 : 0.15;"));
 t('caminar diferent: stride/ritme/fase per jugador',
-  s.includes('pl.breakStrideK = [0.86, 1.10, 0.94, 1.16][i];') &&
+  s.includes('pl.breakStrideK = [0.94, 1.06, 0.97, 1.09][i];') &&
   s.includes('pl.breakPaceK = [0.92, 1.08, 0.97, 1.12][i];') &&
   s.includes('pl.gaitPhase = [0.12, 0.63, 0.38, 0.81][i];') &&
   s.includes('stride *= p.breakStrideK;'));

@@ -17,12 +17,12 @@ const { SWING_POSES, SHOT_WRIST, SWING_DUR, READY, samplePose } =
   new Function('clamp', s.slice(a, b) +
     ';return {SWING_POSES,SHOT_WRIST,SWING_DUR,READY,samplePose};')(clamp);
 
-t('versió 6.4.6 a la UI', s.includes('<title>PadelDS v6.4.6'));
+t('versió 6.4.7 a la UI', s.includes('<title>PadelDS v6.4.7'));
 t('READY amb canell en retard', READY.rWrist < -0.1);
 t('xiquita existeix amb durada pròpia', !!SWING_POSES.xiquita && SWING_DUR.xiquita > 0.5);
 t('xiquita connectada al contacte curt/baix', s.includes("? 'xiquita'"));
 t('split-step cicle 1.15s', s.includes('Math.sin(tNow * 5.46'));
-t('sostre de cadència Run/Strafe', s.includes('1.9 + 0.2 * strafeAmt'));
+t('sostre de cadència Run/Strafe', s.includes('2.6 - 0.3 * strafeAmt'));
 t('canell esquerrans en swing', s.includes('tp.lWrist = tp.rWrist'));
 
 for (const [kind, w] of Object.entries(SHOT_WRIST)) {

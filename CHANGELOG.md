@@ -1,5 +1,54 @@
 # CHANGELOG — PadelDS
 
+## v6.4.7 — 31 de diciembre de 2026 — Correr sin patinar
+
+Albert, sobre el reel con gameplay real: «Els jugadors patinen
+no corren». Tenía razón, y la causa era medible. FK sobre los
+GLB Ara (Tapia/Coello/Galán): en el clip Run el pie de apoyo
+viaja hacia atrás 0,41-0,48 m durante ~19 % del ciclo, así que
+solo se planta si el cuerpo recorre ~2,32 m por ciclo. La
+zancada supuesta anterior variaba con la velocidad (1,35→3,05 m)
+y solo plantaba cerca de 2,9 m/s: por debajo los pies molinaban
+hacia atrás, por encima patinaban hacia delante, y el techo de
+cadencia de 1,9 ciclos/s hacía patinar el sprint de 7,4 m/s a
+~3 m/s. Además la fase colgaba de la velocidad suavizada
+(animSpeed), así que patinaba en cada aceleración/frenada, el
+peso Idle diluía la zancada hasta 1,5 m/s y el clip Strafe
+(pie de apoyo ~0,30 m/ciclo, shuffle lento) se usaba hasta
+4,8 m/s patinando de lado.
+
+- **Zancada medida, no supuesta**: Run 2,32 m/ciclo (escalada
+  por altura), Strafe 0,62 m de compromiso; cadencia hasta
+  2,6 ciclos/s (5,2 pasos/s): plantado exacto hasta ~6 m/s y
+  deslizamiento <1,5 m/s a 7,4 m/s (antes ~3,0).
+- **Fase con la velocidad real** (`speedNow`), no la suavizada;
+  fuera el avance de fase por giro de cara, que patinaba en
+  los giros. Peso Run completo a 0,95 m/s; mezcla más rápida.
+- **Strafe solo a baja velocidad** (se apaga 1,7-3,1 m/s): el
+  desplazamiento lateral rápido gira y corre en vez de patinar
+  de lado con un clip de shuffle lento.
+- **Lite/TV**: fase bloqueada a la distancia (~1,74 m/ciclo),
+  antes colgaba del reloj y patinaba a toda velocidad.
+- **Descanso**: variación de zancada por jugador más suave
+  (0,94/1,06/0,97/1,09) — siguen sin imitarse, patinan menos.
+- **Pruebas**: nueva `test/correr_sense_patinar_prueba.js`
+  (17 aserciones: fórmula fijada + matemática de deslizamiento
+  1-7,4 m/s y testigos de la fórmula vieja), encadenada a
+  `npm run pruebas`; actualizadas `lateral_patinatge` (4),
+  `animacions_canell` (techo de cadencia) y `descans_gemx`
+  (zancadas del descanso). Cadena completa hasta el fallo
+  preexistente `modelos_humanos_prueba` (assets
+  Soldier/Michelle/Deportista ausentes en local) y cola en
+  verde por separado (descanso 4, lateral 4, experiencia 42,
+  muñeca 114, glosario, voces, manos 12, GEM-X 10,
+  contratemps 9, correr 17, controles 15/15, motor 53/53).
+- **Sin verificar**: ojo de Albert en iPhone jugando (correr,
+  lateral rápido, sprint a cristal) — la verificación es
+  numérica sobre los clips reales, no visual en partido.
+  A sprint máximo (>6 m/s) queda deslizamiento residual por
+  el techo de cadencia humano; quitarlo del todo exigiría
+  alargar la zancada del clip (IK de pie plantado), no hecho.
+
 ## v6.4.6 — 30 de diciembre de 2026 — Contrarios a contratemps en el descanso
 
 Albert: «I la parella de l'equip contrari? I q faran aigua igual

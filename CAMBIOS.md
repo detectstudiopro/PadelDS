@@ -1,5 +1,21 @@
 # PadelDS — Registro de cambios
 
+## v6.4.7 — 31 de diciembre de 2026 — Correr sin patinar
+
+Albert: «Els jugadors patinen no corren». Zancada del clip Run
+medida por FK en los GLB Ara: el pie de apoyo solo se planta
+con ~2,32 m de cuerpo por ciclo; la fórmula vieja (1,35→3,05 m
+según velocidad, techo 1,9 ciclos/s, fase con velocidad
+suavizada) solo plantaba cerca de 2,9 m/s y patinaba ~3 m/s en
+sprint. Ahora zancada medida constante, fase con la velocidad
+real, cadencia hasta 2,6 ciclos/s (plantado hasta ~6 m/s),
+Strafe solo a baja velocidad, lite/TV bloqueado a distancia y
+zancadas del descanso más suaves. Prueba nueva
+`test/correr_sense_patinar_prueba.js` (17); regresión en verde
+salvo fallo preexistente de assets en local. Detalle en
+`CHANGELOG.md` v6.4.7. **Producción v6.4.7**; pendiente ojo de
+Albert en iPhone jugando.
+
 ## v6.4.6 — 30 de diciembre de 2026 — Contrarios a contratemps
 
 Albert: «I la parella de l'equip contrari? … A contratemps q no

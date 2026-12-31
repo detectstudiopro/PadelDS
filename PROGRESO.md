@@ -1,7 +1,10 @@
-# PROGRESO — PadelDS (actualizado el 30 de diciembre de 2026)
+# PROGRESO — PadelDS (actualizado el 31 de diciembre de 2026)
 
-**Producción: v6.4.6** en https://padelds.duckdns.org/ (push a `main` → VPS,
-≤ 60 s; ver `docs/DESPLIEGUE.md`): contrarios a contratemps en el
+**Producción: v6.4.7** en https://padelds.duckdns.org/ (push a `main` → VPS,
+≤ 60 s; ver `docs/DESPLIEGUE.md`): correr sin patinar (zancada
+Run medida 2,32 m/ciclo, fase con velocidad real, cadencia
+2,6 ciclos/s, Strafe solo lento) sobre v6.4.6 contrarios a
+contratemps en el
 descanso (rivales invertidos plátano/botella, picos después de la
 pareja propia, nunca a l'unísono) sobre v6.4.5 descanso aprobado por Albert
 a vista de dron (caminar diferente sin deslizar, sobre el banco,
