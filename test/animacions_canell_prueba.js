@@ -17,7 +17,7 @@ const { SWING_POSES, SHOT_WRIST, SWING_DUR, READY, samplePose } =
   new Function('clamp', s.slice(a, b) +
     ';return {SWING_POSES,SHOT_WRIST,SWING_DUR,READY,samplePose};')(clamp);
 
-t('versió 6.4.7 a la UI', s.includes('<title>PadelDS v6.4.7'));
+t('versió 6.4.8 a la UI', s.includes('<title>PadelDS v6.4.8'));
 t('READY amb canell en retard', READY.rWrist < -0.1);
 t('xiquita existeix amb durada pròpia', !!SWING_POSES.xiquita && SWING_DUR.xiquita > 0.5);
 t('xiquita connectada al contacte curt/baix', s.includes("? 'xiquita'"));

@@ -11,7 +11,7 @@ function t(name, cond) {
   if (!cond) { console.error('FALLO ' + name); process.exit(1); }
   ok++; console.log('  OK   ' + name);
 }
-t('versió 6.4.7 a la UI', s.includes('<title>PadelDS v6.4.7'));
+t('versió 6.4.8 a la UI', s.includes('<title>PadelDS v6.4.8'));
 t('dits inclosos a _basePose (restaurats cada fotograma)',
   /\(p\.fingerBones \|\| \[\]\)\.forEach\(function \(fb\) \{\s*\n\s*if \(fb\.bone && seenBone\.indexOf\(fb\.bone\) < 0\)/.test(s));
 t('curl graduat per articulació, ambdues mans',

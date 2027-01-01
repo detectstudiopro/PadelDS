@@ -11,7 +11,7 @@ function t(name, cond) {
   if (!cond) { console.error('FALLO ' + name); process.exit(1); }
   ok++; console.log('  OK   ' + name);
 }
-t('versió 6.4.7 a la UI', s.includes('<title>PadelDS v6.4.7'));
+t('versió 6.4.8 a la UI', s.includes('<title>PadelDS v6.4.8'));
 t('ampolla Ø~5,9 cm (escala x/z 0,60, y 0,92)',
   s.includes('holder.scale.set(0.60,0.92,0.60)'));
 t('plàtan intacte 0,72', s.includes('holder.scale.setScalar(0.72)'));

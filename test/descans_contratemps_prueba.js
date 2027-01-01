@@ -1,4 +1,4 @@
-/* PadelDS v6.4.7 — contraris a contratemps (Albert 2026-12-30:
+/* PadelDS v6.4.8 — contraris a contratemps (Albert 2026-12-30:
  * «I la parella de l'equip contrari? I q faran aigua igual i
  * platan? A contratemps q no es vegi a l'unisono»): parella
  * pròpia ampolla/plàtan, contraris INVERTITS plàtan/ampolla, i
@@ -12,7 +12,7 @@ function t(name, cond) {
   if (!cond) { console.error('FALLO ' + name); process.exit(1); }
   ok++; console.log('  OK   ' + name);
 }
-t('versió 6.4.7 a la UI', s.includes('<title>PadelDS v6.4.7'));
+t('versió 6.4.8 a la UI', s.includes('<title>PadelDS v6.4.8'));
 t('objectes invertits als contraris (ampolla/plàtan/plàtan/ampolla)',
   s.includes("var breakKinds=['bottle','banana','banana','bottle'];") &&
   s.includes("pl.breakItemKind = ['bottle', 'banana', 'banana', 'bottle'][i];"));

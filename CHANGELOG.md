@@ -1,5 +1,26 @@
 # CHANGELOG — PadelDS
 
+## v6.4.8 — 1 de enero de 2027 — Doble falta y «net», no «let»
+
+Albert: «si hi ha 2 faltes o sigui doble falta, es punt per
+l'altre equip i tu treus des de l'altre cantó. Quan diu let,
+crec q en realitat és net, no?» Tenía razón en lo segundo y lo
+primero ya se cumplía, ahora con test que lo fija:
+
+- **Doble falta verificada**: la segunda falta da el punto al
+  equipo contrario (`endPoint` al rival del servidor) y el
+  siguiente saque sale del otro lado, porque el lado se decide
+  por paridad de puntos totales y el punto de la doble falta
+  cambia la paridad. Sin cambio de lógica; test nuevo
+  `test/doble_falta_net_prueba.js` (10 aserciones).
+- **«Net», no «let»**: tocar la red en el saque y entrar se
+  anuncia «Net» en el banner, el árbitro dice «Xarxa!/¡Red!/Net!»
+  (clips existentes, ya no suena el clip «let»), y ayuda y
+  comentarios ca/es/en dicen net. «Let» queda solo como término
+  de interferencia, sin uso en juego.
+- Pendiente veredicto de Albert en iPhone: doble falta en
+  partido real y anuncio «Net» al tocar la red y entrar.
+
 ## v6.4.7 — 31 de diciembre de 2026 — Correr sin patinar
 
 Albert, sobre el reel con gameplay real: «Els jugadors patinen
